@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "V3SOFT CartoLinka",
+  "short_name": "CartoLinka",
+  "description": "WebGL animátor GPX a TCX trás s telemetriou, POI a výškovým profilom",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
