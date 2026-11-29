@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v1.137 (WebGL GPU Engine)</title>
+    <title>V3SOFT CartoLinka v1.138 (WebGL GPU Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -3671,7 +3671,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v1.137</span>
+                <span class="app-version-num">v1.138</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -4181,6 +4181,8 @@
                                     <option value="clock">🕒 Čas jazdy</option>
                                     <option value="speedometer">⏱️ Rýchlosť</option>
                                     <option value="stopwatch">⏱️ Tempo (Stopky)</option>
+                                    <option value="walking">🥾 Chôdza</option>
+                                    <option value="running">🏃 Beh</option>
                                     <option value="heart">❤️ Srdcový tep</option>
                                     <option value="power">⚡ Výkon (Watty)</option>
                                     <option value="cadence">🔄 Kadencia</option>
@@ -4524,7 +4526,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v1.137</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v1.138</span>
             <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
         </div>
         <div class="help-modal-body">
@@ -4683,7 +4685,7 @@
                 <div class="help-item">
                     <span class="help-item-title">Súhrn jazdy – 📋 SÚHRN:</span>
                     Otvára editor záverečného súhrnu štatistík jazdy, ktorý sa automaticky zobrazí vycentrovaný v strede obrazovky po dokončení animácie trasy:
-                    <br>• <strong>Automatické štatistiky (oranžové riadky):</strong> Po nahratí trasy aplikácia automaticky vypočíta až 12 súhrnných položiek (<em>Prejdená vzdialenosť, Nastúpané metre, Celkový čas jazdy, Čistý čas jazdy bez prestávok, Priemerná rýchlosť z čistého času, Maximálna rýchlosť, Priemerné tempo pohybu, Priemerný tep, Priemerný výkon, Priemerná kadencia, Celkový počet otáčok</em> a <em>Priemerná teplota v pohybe</em>) a zapne tie, ktoré zodpovedajú rozpoznanej aktivite a dostupným senzorom.
+                    <br>• <strong>Automatické štatistiky (oranžové riadky):</strong> Po nahratí trasy aplikácia automaticky vypočíta až 14 súhrnných položiek (<em>Prejdená vzdialenosť, Nastúpané metre, Celkový čas jazdy, Čistý čas jazdy bez prestávok, Priemerná rýchlosť z čistého času, Maximálna rýchlosť, Priemerné tempo pohybu, Chôdza a Beh s podielom v km, čase a %, Priemerný tep, Priemerný výkon, Priemerná kadencia v rpm alebo kr/min, Celkový počet otáčok / krokov</em> a <em>Priemerná teplota v pohybe</em>) a zapne tie, ktoré zodpovedajú rozpoznanej aktivite a dostupným senzorom. Pri chodeckých aktivitách (<em>Turistika / Beh</em>) automaticky normalizuje polovičný zápis kadencie z hodiniek na reálne <em>kr/min</em> a <em>Celkový počet krokov</em> a rozlíši úseky chôdze a behu podľa kadencie, sklonu, rýchlosti a tepu.
                     <br>• <strong>Úprava a vlastné položky:</strong> Každý riadok môžete zapnúť/vypnúť (<em>ZAP/VYP</em>), ľubovoľne prepísať jeho text (oddelením cez dvojbodku <code>Názov: Hodnota</code> sa v záverečnom okne automaticky naformátuje veľká hodnota nad menším popisom), zmeniť mu ikonu, dĺžku zobrazenia pri náhľade (sek), pridať vlastný riadok tlačidlom <strong>+ Pridať</strong> alebo vyskúšať živý náhľad súhrnu priamo nad mapou tlačidlom <strong>👁️</strong>.
                     <br>• <strong>Druhé záverečné okno – 🗺️ Profil & Silueta (ZAP / VYP):</strong> Priamo v hlavičke editora súhrnu môžete prepínačom <em>🗺️ Profil & Silueta: ZAP</em> zapnúť druhé, dvojnásobne široké okno (s rovnakou výškou) vedľa tabuľky štatistík. Jeho horná časť zobrazuje celkový <strong>výškový profil trasy</strong> a spodná časť pod deliacou čiarou vykresľuje <strong>čistú siluetu (pôdorys) celej trasy</strong> tenkou čiarou vo farbe písma s vyznačeným bodom štartu/cieľa a jemným tieňom.
                     <br>• <strong>Záverečná sekvencia po skončení animácie:</strong> Po príchode čiary do cieľa sa po <em>0,5 s</em> plynulo stiahnu priebežné HUD okná a profil, po <em>1,0 s</em> sa mapový podklad jemne stlmí, odhluční do čiernobieleho tónu a rozmaže (okrem čierneho pozadia a Chroma Key plátien), pričom sa súčasne plynulo zneviditeľní aj vykreslená čiara trasy, a po <em>2,0 s</em> sa v strede obrazovky s pulzným efektom rozsvieti finálny <strong>Súhrn jazdy</strong> (spolu s oknom <strong>Profil & Silueta trasy</strong>).
@@ -4754,7 +4756,7 @@
                 <h3>7. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v1.137M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v1.138M</em>):
                     <br>• <strong>4 akordeónové sekcie:</strong> Namiesto štyroch širokých riadkov sú nastavenia rozdelené do 4 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Optimalizované rozmery a orientácia displeja:</strong> Pre zachovanie maximálneho čistého výhľadu na mapu sú na mobile pevne prednastavené optimálne hodnoty mierky HUD (40 %), písma (32 px), priehľadnosti (85 %), loga Mapy.com (32 px), štýlu panela (NORMAL) a buffera dlaždíc (8), pričom tieto ladiace posuvníky a prepínač MINI HUD sú na mobile skryté. Okno výškového profilu (<em>⛰️ Profil</em>) sa na mobilnom displeji zobrazuje iba pri otočení telefónu <strong>na šírku (landscape)</strong>.
@@ -4795,7 +4797,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v1.137</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v1.138</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -6983,7 +6985,9 @@
         heart: '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
         power: '<svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>',
         cadence: '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>',
-        revolutions: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>'
+        revolutions: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
+        walking: '<svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM17.5 10.78c-1.23-.37-2.22-1.17-2.8-2.18l-1-1.6c-.41-.65-1.11-1-1.84-1-.78 0-1.59.5-1.78 1.44S7 23 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1 1.15 2.41 2.01 4 2.34V23H19V9h-1.5v1.78zM7.43 13.13l-2.12-.41c-.54-.11-.9-.63-.79-1.17l.76-3.93c.21-1.08 1.26-1.79 2.34-1.58l1.16.23-1.35 6.86z"/></svg>',
+        running: '<svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>'
     };
 
     const POI_ICON_OPTIONS = [
@@ -7012,7 +7016,9 @@
         { value: 'heart', label: '❤️ Srdcový tep' },
         { value: 'power', label: '⚡ Výkon (Watty)' },
         { value: 'cadence', label: '🔄 Kadencia' },
-        { value: 'revolutions', label: '⚙️ Počet otáčok' }
+        { value: 'revolutions', label: '⚙️ Počet otáčok' },
+        { value: 'walking', label: '🥾 Chôdza' },
+        { value: 'running', label: '🏃 Beh' }
     ];
 
     let poiItems = []; // [{ id, km, name, icon, duration, photoData, enabled, isAuto, autoType, rawTempC, triggered }]
@@ -8852,11 +8858,45 @@
         }
         if (summaryItems && summaryItems.length > 0) {
             let sumChanged = false;
+            const ptsForSumRecalc = (rawPoints && rawPoints.length >= 2) ? rawPoints : originalRawPoints;
+            const freshSumByType = {};
+            if (typeof analyzeTrackSummaryStats === 'function' && ptsForSumRecalc && ptsForSumRecalc.length >= 2) {
+                const freshList = analyzeTrackSummaryStats(ptsForSumRecalc);
+                for (let f = 0; f < freshList.length; f++) {
+                    if (freshList[f].autoType) {
+                        freshSumByType[freshList[f].autoType] = freshList[f];
+                    }
+                }
+                // Doplnenie chýbajúcich automatických položiek Chôdza / Beh (ak boli dáta uložené zo staršej verzie)
+                ['sum_walk_stats', 'sum_run_stats'].forEach(wt => {
+                    if (freshSumByType[wt] && !summaryItems.some(item => item.autoType === wt)) {
+                        const paceIdx = summaryItems.findIndex(item => item.autoType === 'sum_avg_pace');
+                        if (paceIdx !== -1) {
+                            const insertAt = (wt === 'sum_run_stats' && summaryItems[paceIdx + 1] && summaryItems[paceIdx + 1].autoType === 'sum_walk_stats')
+                                ? paceIdx + 2
+                                : paceIdx + 1;
+                            summaryItems.splice(insertAt, 0, freshSumByType[wt]);
+                        } else {
+                            summaryItems.push(freshSumByType[wt]);
+                        }
+                        sumChanged = true;
+                    }
+                });
+            }
+
             for (let i = 0; i < summaryItems.length; i++) {
                 const s = summaryItems[i];
-                const missingVal = (typeof isSummaryValueMissing === 'function') ? isSummaryValueMissing(s.name) : String(s.name || '').includes('--');
 
-                if (s.isAuto && (s.autoType === 'sum_total_rev' || s.icon === 'revolutions')) {
+                // Pri prepnutí medzi chodeckou a kolesovou aktivitou prepočítame kadenciu (rpm <-> kr/min), počet krokov/otáčok aj Chôdza/Beh
+                if (s.isAuto && s.autoType && freshSumByType[s.autoType]) {
+                    if (s.autoType === 'sum_avg_cad' || s.autoType === 'sum_total_rev' || s.autoType === 'sum_walk_stats' || s.autoType === 'sum_run_stats') {
+                        const freshItem = freshSumByType[s.autoType];
+                        if (s.name !== freshItem.name) {
+                            s.name = freshItem.name;
+                            sumChanged = true;
+                        }
+                    }
+                } else if (s.isAuto && (s.autoType === 'sum_total_rev' || s.icon === 'revolutions')) {
                     const rawStr = String(s.name || '');
                     const colonIdx = rawStr.indexOf(':');
                     if (colonIdx !== -1) {
@@ -8872,6 +8912,8 @@
                         }
                     }
                 }
+
+                const missingVal = (typeof isSummaryValueMissing === 'function') ? isSummaryValueMissing(s.name) : String(s.name || '').includes('--');
 
                 if (missingVal) {
                     if (s.enabled) {
@@ -8899,6 +8941,19 @@
                         if (s.enabled !== targetPaceEnabled) {
                             s.enabled = targetPaceEnabled;
                             sumChanged = true;
+                        }
+                    } else if (s.autoType === 'sum_walk_stats' || s.autoType === 'sum_run_stats') {
+                        if (!isFootActivity) {
+                            if (s.enabled) {
+                                s.enabled = false;
+                                sumChanged = true;
+                            }
+                        } else if (applyDefaults && freshSumByType[s.autoType]) {
+                            const targetWalkRunEnabled = Boolean(freshSumByType[s.autoType].enabled);
+                            if (s.enabled !== targetWalkRunEnabled) {
+                                s.enabled = targetWalkRunEnabled;
+                                sumChanged = true;
+                            }
                         }
                     }
                 }
@@ -9105,6 +9160,10 @@
             : 0;
         const vAvg = movingTimeHours > 1e-4 ? (movingDistKm / movingTimeHours) : 0;
         const avgCad = cadCount > 10 ? (cadSum / cadCount) : 0;
+        const footCadMultDetect = (hasCadData && typeof getFootCadenceMultiplier === 'function')
+            ? getFootCadenceMultiplier(origPoints)
+            : 1;
+        const normalizedFootCad = avgCad * footCadMultDetect;
 
         // 3. Rozhodovací strom (Heuristika)
         // A) Explicitné XML tagy pre chôdzu / turistiku / beh
@@ -9143,8 +9202,8 @@
             if (vAvg < 6.8 && v95 < 12.5 && vMax < 16.5) {
                 return 'turistika';
             }
-            // Beh: priemerná rýchlosť 6.8 – 16.5 km/h a 95. percentil pod ~21 km/h (alebo vysoká bežecká kadencia > 135 spm)
-            if ((vAvg >= 6.8 && vAvg <= 16.5 && v95 < 21.5) || (avgCad >= 135 && v95 < 24.0)) {
+            // Beh: priemerná rýchlosť 6.8 – 16.5 km/h a 95. percentil pod ~21 km/h (alebo vysoká bežecká kadencia >= 145 kr/min)
+            if ((vAvg >= 6.8 && vAvg <= 16.5 && v95 < 21.5) || (normalizedFootCad >= 145 && vAvg >= 5.0 && v95 < 24.0)) {
                 return 'beh';
             }
             // Pomalšia horská turistika s občasným pobehnutím dole kopcom
@@ -9730,6 +9789,265 @@
         return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
+    function formatCompactDurationHM(ms) {
+        if (!ms || isNaN(ms) || ms <= 0) return '0m';
+        const totalSec = Math.round(ms / 1000);
+        if (totalSec < 60) return `${totalSec}s`;
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        if (hrs > 0) {
+            return `${hrs}h ${String(mins).padStart(2, '0')}m`;
+        }
+        return `${mins}m`;
+    }
+
+    // Automatická normalizácia chodeckej/bežeckej kadencie (Garmin a väčšina GPX/TCX exportov ukladá cykly jednej nohy -> ×2 na reálne kr/min)
+    function getFootCadenceMultiplier(points) {
+        if (!points || points.length === 0) return 1;
+        const vals = [];
+        for (let i = 0; i < points.length; i++) {
+            const c = points[i].cad;
+            if (c !== null && !isNaN(c) && c > 5) {
+                vals.push(c);
+            }
+        }
+        if (vals.length === 0) return 1;
+        vals.sort((a, b) => a - b);
+        const p95 = vals[Math.min(vals.length - 1, Math.floor(vals.length * 0.95))];
+        // 108 cyklov jednej nohy = 216 kr/min (strop aj pre elitný šprint); plný zápis turistiky má p95 zvyčajne >= 112 kr/min
+        return (p95 <= 108) ? 2 : 1;
+    }
+
+    // Rozlíšenie úsekov Chôdza vs. Beh pre chodecké aktivity (kadencia + sklon + rýchlosť + tep + 8s časová hysterézia)
+    function analyzeWalkRunBreakdown(points, isTrimmedPts) {
+        if (!points || points.length < 2 || !hasTimeData) {
+            return { valid: false, walkDistKm: 0, walkTimeMs: 0, runDistKm: 0, runTimeMs: 0, walkPct: 0, runPct: 0, hasMixed: false };
+        }
+
+        const ptDist = p => isTrimmedPts ? p.cumDist : (p.origCumDist || 0);
+        const footCadMult = hasCadData ? getFootCadenceMultiplier(points) : 1;
+
+        // Referenčný priemerný tep počas aktívneho pohybu pre rozlíšenie prechodnej zóny (133 – 147 kr/min)
+        let hrSum = 0;
+        let hrWeight = 0;
+        if (hasHrData) {
+            for (let i = 1; i < points.length; i++) {
+                const p0 = points[i - 1];
+                const p1 = points[i];
+                if (!p0.timeMs || !p1.timeMs || p1.timeMs <= p0.timeMs) continue;
+                const dtMs = p1.timeMs - p0.timeMs;
+                if (dtMs > 30000) continue;
+                const dKm = Math.max(0, ptDist(p1) - ptDist(p0));
+                const spd = dKm / (dtMs / 3600000);
+                if (spd >= 1.2) {
+                    const h0 = (p0.hr !== null && !isNaN(p0.hr) && p0.hr > 0) ? p0.hr : null;
+                    const h1 = (p1.hr !== null && !isNaN(p1.hr) && p1.hr > 0) ? p1.hr : null;
+                    const hAvg = (h0 !== null && h1 !== null) ? (h0 + h1) * 0.5 : (h1 !== null ? h1 : h0);
+                    if (hAvg !== null) {
+                        hrSum += hAvg * dtMs;
+                        hrWeight += dtMs;
+                    }
+                }
+            }
+        }
+        const trackAvgHr = hrWeight > 0 ? (hrSum / hrWeight) : 0;
+
+        // 1. Hrubá klasifikácia jednotlivých segmentov s 10s vyhladeným oknom rýchlosti a sklonu
+        const segCount = points.length - 1;
+        const segStates = new Array(segCount); // 'pause' | 'walk' | 'run'
+        const segDts = new Float64Array(segCount);
+        const segDists = new Float64Array(segCount);
+
+        let wBack = 0;
+        let wFwd = 0;
+
+        for (let i = 1; i < points.length; i++) {
+            const idx = i - 1;
+            const p0 = points[i - 1];
+            const p1 = points[i];
+            if (!p0.timeMs || !p1.timeMs || p1.timeMs <= p0.timeMs) {
+                segStates[idx] = 'pause';
+                continue;
+            }
+
+            const dtMs = p1.timeMs - p0.timeMs;
+            const dKm = Math.max(0, ptDist(p1) - ptDist(p0));
+            segDts[idx] = dtMs;
+            segDists[idx] = dKm;
+
+            if (dtMs > 30000) {
+                segStates[idx] = 'pause';
+                continue;
+            }
+
+            const midTime = (p0.timeMs + p1.timeMs) * 0.5;
+            while (wBack < i - 1 && (!points[wBack].timeMs || (midTime - points[wBack].timeMs) > 5000)) {
+                wBack++;
+            }
+            if (wFwd < i) wFwd = i;
+            while (wFwd < points.length - 1 && points[wFwd + 1].timeMs && (points[wFwd + 1].timeMs - midTime) <= 5000) {
+                wFwd++;
+            }
+
+            const pB = points[wBack];
+            const pF = points[wFwd];
+            let localSpeedKmh = dKm / (dtMs / 3600000);
+            let localGradePct = 0;
+            if (pB.timeMs && pF.timeMs && pF.timeMs > pB.timeMs) {
+                const winDtH = (pF.timeMs - pB.timeMs) / 3600000;
+                const winDistKm = Math.max(0, ptDist(pF) - ptDist(pB));
+                if (winDtH > 1e-5) {
+                    localSpeedKmh = winDistKm / winDtH;
+                }
+                if (winDistKm >= 0.015) {
+                    const eleDiffM = (pF.ele || 0) - (pB.ele || 0);
+                    localGradePct = Math.max(-35, Math.min(35, (eleDiffM / (winDistKm * 1000)) * 100));
+                }
+            }
+
+            let normCad = 0;
+            if (hasCadData) {
+                const c0 = (p0.cad !== null && !isNaN(p0.cad) && p0.cad > 0) ? p0.cad : null;
+                const c1 = (p1.cad !== null && !isNaN(p1.cad) && p1.cad > 0) ? p1.cad : null;
+                const rawSegCad = (c0 !== null && c1 !== null) ? (c0 + c1) * 0.5 : (c1 !== null ? c1 : (c0 !== null ? c0 : 0));
+                normCad = rawSegCad * footCadMult;
+            }
+
+            let segHr = null;
+            if (hasHrData) {
+                const h0 = (p0.hr !== null && !isNaN(p0.hr) && p0.hr > 0) ? p0.hr : null;
+                const h1 = (p1.hr !== null && !isNaN(p1.hr) && p1.hr > 0) ? p1.hr : null;
+                segHr = (h0 !== null && h1 !== null) ? (h0 + h1) * 0.5 : (h1 !== null ? h1 : h0);
+            }
+
+            // Státie / pauza
+            if ((localSpeedKmh < 1.2 && (!hasCadData || normCad < 45)) || (hasCadData && normCad < 35 && localSpeedKmh < 2.0)) {
+                segStates[idx] = 'pause';
+                continue;
+            }
+
+            if (hasCadData && normCad >= 35) {
+                if (normCad >= 148 && localSpeedKmh >= 4.2) {
+                    segStates[idx] = 'run';
+                } else if (normCad <= 132 && localSpeedKmh < 10.5) {
+                    segStates[idx] = 'walk';
+                } else if (localSpeedKmh >= 10.5) {
+                    segStates[idx] = 'run';
+                } else {
+                    // Prechodná zóna (133 – 147 kr/min): rozhoduje sklon, rýchlosť a tep
+                    const runSpeedThresh = Math.max(4.8, Math.min(8.5, 7.0 - localGradePct * 0.14));
+                    if (localSpeedKmh >= runSpeedThresh) {
+                        if (trackAvgHr > 0 && segHr !== null) {
+                            segStates[idx] = (segHr >= trackAvgHr || localSpeedKmh >= runSpeedThresh + 0.8 || normCad >= 142) ? 'run' : 'walk';
+                        } else {
+                            segStates[idx] = 'run';
+                        }
+                    } else {
+                        segStates[idx] = 'walk';
+                    }
+                }
+            } else {
+                // Záložná klasifikácia bez kadencie (tempo korigované o sklon + tep)
+                const runSpeedThresh = Math.max(5.0, Math.min(8.8, 7.2 - localGradePct * 0.14));
+                if (localSpeedKmh >= runSpeedThresh) {
+                    if (trackAvgHr > 0 && segHr !== null) {
+                        segStates[idx] = (segHr >= trackAvgHr - 5 || localSpeedKmh >= runSpeedThresh + 1.0) ? 'run' : 'walk';
+                    } else {
+                        segStates[idx] = 'run';
+                    }
+                } else {
+                    segStates[idx] = 'walk';
+                }
+            }
+        }
+
+        // 2. Časová hysterézia (odfiltrovanie krátkych < 8s náhodných výkyvov chôdza/beh)
+        const MIN_BLOCK_MS = 8000;
+        const blocks = [];
+        for (let i = 0; i < segCount; i++) {
+            const st = segStates[i];
+            if (blocks.length === 0 || blocks[blocks.length - 1].state !== st) {
+                blocks.push({ state: st, start: i, end: i, durMs: segDts[i] });
+            } else {
+                blocks[blocks.length - 1].end = i;
+                blocks[blocks.length - 1].durMs += segDts[i];
+            }
+        }
+
+        for (let b = 0; b < blocks.length; b++) {
+            const blk = blocks[b];
+            if (blk.state === 'pause' || blk.durMs >= MIN_BLOCK_MS) continue;
+            let prevMov = null;
+            for (let p = b - 1; p >= 0; p--) {
+                if (blocks[p].state !== 'pause') { prevMov = blocks[p]; break; }
+            }
+            let nextMov = null;
+            for (let n = b + 1; n < blocks.length; n++) {
+                if (blocks[n].state !== 'pause') { nextMov = blocks[n]; break; }
+            }
+            let replaceState = null;
+            if (prevMov && nextMov && prevMov.state === nextMov.state && prevMov.state !== blk.state) {
+                replaceState = prevMov.state;
+            } else if (!prevMov && nextMov && nextMov.state !== blk.state && nextMov.durMs >= MIN_BLOCK_MS) {
+                replaceState = nextMov.state;
+            } else if (!nextMov && prevMov && prevMov.state !== blk.state && prevMov.durMs >= MIN_BLOCK_MS) {
+                replaceState = prevMov.state;
+            }
+            if (replaceState) {
+                blk.state = replaceState;
+                for (let s = blk.start; s <= blk.end; s++) {
+                    segStates[s] = replaceState;
+                }
+            }
+        }
+
+        // 3. Súčet kilometrov, času a percentuálneho podielu
+        let walkDistKm = 0;
+        let walkTimeMs = 0;
+        let runDistKm = 0;
+        let runTimeMs = 0;
+
+        for (let i = 0; i < segCount; i++) {
+            if (segStates[i] === 'walk') {
+                walkDistKm += segDists[i];
+                walkTimeMs += segDts[i];
+            } else if (segStates[i] === 'run') {
+                runDistKm += segDists[i];
+                runTimeMs += segDts[i];
+            }
+        }
+
+        const totalActiveDist = walkDistKm + runDistKm;
+        const totalActiveTime = walkTimeMs + runTimeMs;
+        if (totalActiveDist <= 0.001 && totalActiveTime <= 0) {
+            return { valid: false, walkDistKm: 0, walkTimeMs: 0, runDistKm: 0, runTimeMs: 0, walkPct: 0, runPct: 0, hasMixed: false };
+        }
+
+        let walkPct = totalActiveDist > 0.001
+            ? Math.round((walkDistKm / totalActiveDist) * 100)
+            : Math.round((walkTimeMs / Math.max(1, totalActiveTime)) * 100);
+        let runPct = 100 - walkPct;
+        if (runDistKm >= 0.05 && runPct === 0) {
+            runPct = 1;
+            walkPct = 99;
+        } else if (walkDistKm >= 0.05 && walkPct === 0) {
+            walkPct = 1;
+            runPct = 99;
+        }
+
+        const hasMixed = (walkDistKm >= 0.1 && runDistKm >= 0.1) || (walkPct >= 2 && runPct >= 2);
+        return {
+            valid: true,
+            walkDistKm,
+            walkTimeMs,
+            runDistKm,
+            runTimeMs,
+            walkPct,
+            runPct,
+            hasMixed
+        };
+    }
+
     function syncClearRecreateSummaryButtonUI() {
         if (!btnClearSummary) return;
         const isEmpty = (summaryItems.length === 0);
@@ -9997,8 +10315,40 @@
             triggered: false
         });
 
+        // 7b & 7c. Rozlíšenie Chôdza / Beh (km, čas a percentuálny podiel pre chodecké aktivity)
+        const walkRunInfo = analyzeWalkRunBreakdown(points, isTrimmedPts);
+        const hasValidWalkRun = Boolean(walkRunInfo && walkRunInfo.valid);
+        const enableWalkRunDefault = Boolean(isFootActivitySum && hasValidWalkRun && walkRunInfo.hasMixed);
+        result.push({
+            id: summaryNextId++,
+            km: summaryTriggerKm,
+            name: hasValidWalkRun
+                ? `Chôdza: ${walkRunInfo.walkDistKm.toFixed(1)} km • ${formatCompactDurationHM(walkRunInfo.walkTimeMs)} (${walkRunInfo.walkPct}%)`
+                : 'Chôdza: --',
+            icon: 'walking',
+            duration: 5.0,
+            enabled: enableWalkRunDefault,
+            isAuto: true,
+            autoType: 'sum_walk_stats',
+            triggered: false
+        });
+        result.push({
+            id: summaryNextId++,
+            km: summaryTriggerKm,
+            name: hasValidWalkRun
+                ? `Beh: ${walkRunInfo.runDistKm.toFixed(1)} km • ${formatCompactDurationHM(walkRunInfo.runTimeMs)} (${walkRunInfo.runPct}%)`
+                : 'Beh: --',
+            icon: 'running',
+            duration: 5.0,
+            enabled: enableWalkRunDefault,
+            isAuto: true,
+            autoType: 'sum_run_stats',
+            triggered: false
+        });
+
         // Výpočet priemerného tepu (počas pohybu), priemerného výkonu (počas pohybu a mimo nulových hodnôt),
-        // priemernej kadencie (počas pohybu a nenulové hodnoty) a celkového počtu otáčok
+        // priemernej kadencie (s normalizáciou na kr/min pri chodeckých aktivitách) a celkového počtu otáčok / krokov
+        const cadMultiplier = (isFootActivitySum && hasCadData) ? getFootCadenceMultiplier(points) : 1;
         let hrWeightedSum = 0;
         let hrWeightTotal = 0;
         let pwrWeightedSum = 0;
@@ -10065,9 +10415,12 @@
                                 cadDt = dtMs * 0.5;
                             }
                             if (segCad !== null && segCad > 0) {
-                                cadWeightedSum += segCad * cadDt;
-                                cadWeightTotal += cadDt;
-                                totalRevolutions += segCad * (cadDt / 60000);
+                                const normSegCad = segCad * cadMultiplier;
+                                if (!isFootActivitySum || normSegCad >= 40) {
+                                    cadWeightedSum += normSegCad * cadDt;
+                                    cadWeightTotal += cadDt;
+                                }
+                                totalRevolutions += normSegCad * (cadDt / 60000);
                             }
                         }
                         // Započítanie teploty iba počas reálneho pohybu (>= 3.5 km/h) a mimo stojacich/chladiacich úsekov
@@ -10085,7 +10438,13 @@
                         const c1 = (p1.cad !== null && !isNaN(p1.cad) && p1.cad > 0) ? p1.cad : 0;
                         const avgSegCad = (c0 + c1) * 0.5;
                         if (avgSegCad > 0) {
-                            totalRevolutions += avgSegCad * (dtMs / 60000);
+                            const normSegCad = avgSegCad * cadMultiplier;
+                            totalRevolutions += normSegCad * (dtMs / 60000);
+                            // Pri pomalom stúpaní do strmého kopca na turistike (rýchlosť >= 1.0 km/h alebo aktívny krok >= 65 kr/min) započítame aj kadenciu
+                            if (isFootActivitySum && normSegCad >= 40 && (segSpeedKmh >= 1.0 || normSegCad >= 65)) {
+                                cadWeightedSum += normSegCad * dtMs;
+                                cadWeightTotal += dtMs;
+                            }
                         }
                     }
                 }
@@ -10115,8 +10474,11 @@
             for (let i = 0; i < points.length; i++) {
                 const c = points[i].cad;
                 if (c !== null && !isNaN(c) && c > 0) {
-                    cadWeightedSum += c;
-                    cadWeightTotal += 1;
+                    const normC = c * cadMultiplier;
+                    if (!isFootActivitySum || normC >= 40) {
+                        cadWeightedSum += normC;
+                        cadWeightTotal += 1;
+                    }
                 }
             }
         }
@@ -10175,12 +10537,13 @@
             triggered: false
         });
 
-        // 10. Priemerná kadencia (počas pohybu a nenulové hodnoty)
+        // 10. Priemerná kadencia (počas pohybu a nenulové hodnoty; pri chodeckých aktivitách v kr/min)
         const hasValidCad = Boolean(hasCadData && avgMovingCad !== null);
+        const cadUnitStr = isFootActivitySum ? 'kr/min' : 'rpm';
         result.push({
             id: summaryNextId++,
             km: summaryTriggerKm,
-            name: `Priemerná kadencia: ${hasValidCad ? avgMovingCad + ' rpm' : '-- rpm'}`,
+            name: `Priemerná kadencia: ${hasValidCad ? avgMovingCad + ' ' + cadUnitStr : '-- ' + cadUnitStr}`,
             icon: 'cadence',
             duration: 5.0,
             enabled: hasValidCad,
@@ -12577,11 +12940,30 @@
                     renderSummaryList();
                 } else {
                     let addedAnySum = false;
+                    const isFootLoaded = (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
+                    const savedCadItem = summaryItems.find(item => item.isAuto && item.autoType === 'sum_avg_cad');
+                    const needsFootCadMigration = Boolean(isFootLoaded && savedCadItem && String(savedCadItem.name || '').includes('rpm'));
+
                     for (let s = 0; s < autoSummary.length; s++) {
                         const asItem = autoSummary[s];
-                        const exists = summaryItems.some(item => item.autoType === asItem.autoType);
-                        if (!exists) {
-                            summaryItems.push(asItem);
+                        const existingItem = summaryItems.find(item => item.autoType === asItem.autoType);
+                        if (!existingItem) {
+                            if (asItem.autoType === 'sum_walk_stats' || asItem.autoType === 'sum_run_stats') {
+                                const paceIdx = summaryItems.findIndex(item => item.autoType === 'sum_avg_pace');
+                                if (paceIdx !== -1) {
+                                    const insertAt = (asItem.autoType === 'sum_run_stats' && summaryItems[paceIdx + 1] && summaryItems[paceIdx + 1].autoType === 'sum_walk_stats')
+                                        ? paceIdx + 2
+                                        : paceIdx + 1;
+                                    summaryItems.splice(insertAt, 0, asItem);
+                                } else {
+                                    summaryItems.push(asItem);
+                                }
+                            } else {
+                                summaryItems.push(asItem);
+                            }
+                            addedAnySum = true;
+                        } else if (needsFootCadMigration && existingItem.isAuto && (asItem.autoType === 'sum_avg_cad' || asItem.autoType === 'sum_total_rev')) {
+                            existingItem.name = asItem.name;
                             addedAnySum = true;
                         }
                     }
