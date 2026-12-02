@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.16 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.143 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -981,394 +981,6 @@
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
             pointer-events: none;
             user-select: none;
-        }
-
-        /* Plávajúce PC tlačidlo EXPORT (.clink) vľavo dole mimo horného panela + rozbaľovacie okno + notifikácia */
-        #clink-export-wrapper {
-            position: absolute;
-            left: 20px;
-            bottom: 16px;
-            z-index: 8860;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            pointer-events: none;
-            transition: bottom 0.18s ease, opacity 0.2s ease;
-        }
-        #clink-export-wrapper.above-google-attr {
-            bottom: 48px;
-        }
-        #clink-export-wrapper.clink-hidden {
-            display: none !important;
-        }
-        body.is-mobile-browser #btn-clink-export {
-            height: 34px !important;
-            padding: 0 8px !important;
-            font-size: 11px !important;
-            border-radius: 5px !important;
-            gap: 4px !important;
-        }
-        body.is-mobile-browser #clink-export-popover {
-            position: fixed !important;
-            top: 10px !important;
-            bottom: auto !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            width: 94vw !important;
-            max-width: 390px !important;
-            z-index: 10020 !important;
-            background: #1b1b1b !important;
-            border: 1px solid #484848 !important;
-            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92) !important;
-            padding: 14px !important;
-        }
-        body.is-mobile-browser #clink-export-popover .clink-mode-btn,
-        body.is-mobile-browser #clink-export-popover #clink-export-filename,
-        body.is-mobile-browser #clink-export-popover .clink-ext-badge,
-        body.is-mobile-browser #clink-export-popover #btn-clink-do-export {
-            height: 36px !important;
-            font-size: 13px !important;
-        }
-        body.is-mobile-browser #clink-export-popover #btn-close-clink-export {
-            height: 30px !important;
-            width: 32px !important;
-            padding: 0 !important;
-            justify-content: center !important;
-            font-size: 14px !important;
-            font-weight: 900 !important;
-        }
-        body.is-mobile-browser #clink-status-toast {
-            position: fixed !important;
-            bottom: 18px !important;
-            left: 50% !important;
-            transform: translateX(-50%) translateY(8px) !important;
-            z-index: 10030 !important;
-            max-width: 92vw !important;
-            white-space: normal !important;
-            text-align: center !important;
-        }
-        body.is-mobile-browser #clink-status-toast.visible {
-            transform: translateX(-50%) translateY(0) !important;
-        }
-        #clink-export-wrapper > * {
-            pointer-events: auto;
-        }
-        #btn-clink-export {
-            height: 34px;
-            padding: 0 13px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 0.45px;
-            gap: 6px;
-            justify-content: center;
-            background: linear-gradient(180deg, #00897b 0%, #00695c 100%);
-            border: 1px solid #26a69a;
-            border-bottom-color: #003d33;
-            color: #ffffff;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-                        0 4px 12px rgba(0, 0, 0, 0.55),
-                        0 0 10px rgba(0, 150, 136, 0.40);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-            transition: background 0.2s, box-shadow 0.2s, transform 0.1s, border-color 0.2s;
-        }
-        #btn-clink-export:hover:not(:disabled) {
-            background: linear-gradient(180deg, #009688 0%, #00796b 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
-                        0 4px 14px rgba(0, 0, 0, 0.65),
-                        0 0 14px rgba(38, 166, 154, 0.65);
-        }
-        #btn-clink-export.active {
-            background: linear-gradient(180deg, #26a69a 0%, #00897b 100%);
-            border-color: #80cbc4;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5),
-                        0 4px 14px rgba(0, 0, 0, 0.65),
-                        0 0 16px rgba(77, 182, 172, 0.78);
-        }
-        #btn-clink-export:active:not(:disabled) {
-            transform: translateY(1px) scale(0.98);
-        }
-        #clink-export-popover {
-            position: absolute;
-            bottom: calc(100% + 10px);
-            left: 0;
-            width: 332px;
-            max-width: 90vw;
-            background: var(--normal-panel-bg, #222222);
-            border: 1px solid var(--normal-panel-border, #484848);
-            border-radius: 10px;
-            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.85);
-            padding: 12px 14px;
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            color: #ffffff;
-            box-sizing: border-box;
-        }
-        #clink-export-popover.open {
-            display: flex;
-        }
-        .clink-popover-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            padding-bottom: 7px;
-        }
-        .clink-popover-title {
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #00e5ff;
-            letter-spacing: 0.6px;
-        }
-        #btn-close-clink-export {
-            height: 24px;
-            padding: 0 8px;
-            font-size: 11px;
-            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
-            border: 1px solid #ff5252;
-            border-bottom-color: #8e0000;
-            color: #ffffff;
-        }
-        #btn-close-clink-export:hover {
-            background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%);
-        }
-        .clink-mode-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-        }
-        .clink-mode-btn {
-            height: 32px;
-            padding: 0 8px;
-            font-size: 11.5px;
-            font-weight: 800;
-            justify-content: center;
-            background: #2e2e2e;
-            border: 1px solid #4a4a4a;
-            color: #cccccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-        .clink-mode-btn:hover:not(:disabled) {
-            background: #3c3c3c;
-            color: #ffffff;
-        }
-        .clink-mode-btn.selected {
-            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
-            border-color: #4dd0e1;
-            color: #ffffff;
-            box-shadow: 0 0 10px rgba(0, 188, 212, 0.45);
-        }
-        .clink-mode-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-        .clink-info-box {
-            font-size: 11px;
-            line-height: 1.45;
-            color: #cccccc;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 7px;
-            padding: 7px 9px;
-            font-variant-numeric: tabular-nums;
-        }
-        .clink-filename-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .clink-filename-group label {
-            font-size: 9.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #aaaaaa;
-            letter-spacing: 0.5px;
-        }
-        .clink-filename-input-row {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        #clink-export-filename {
-            flex: 1 1 auto;
-            min-width: 0;
-            height: 30px;
-            padding: 4px 8px;
-            font-size: 12px;
-            box-sizing: border-box;
-        }
-        .clink-ext-badge {
-            height: 30px;
-            padding: 0 8px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 5px;
-            background: rgba(0, 229, 255, 0.14);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            color: #7eeeff;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            user-select: none;
-            flex-shrink: 0;
-            box-sizing: border-box;
-        }
-        #btn-clink-do-export {
-            width: 100%;
-            height: 34px;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 800;
-            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
-            border: 1px solid #66bb6a;
-            border-bottom-color: #1b5e20;
-            color: #ffffff;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-                        0 3px 6px rgba(0, 0, 0, 0.5),
-                        0 0 10px rgba(76, 175, 80, 0.45);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-        }
-        #btn-clink-do-export:hover:not(:disabled) {
-            background: linear-gradient(180deg, #4caf50 0%, #388e3c 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
-                        0 3px 8px rgba(0, 0, 0, 0.6),
-                        0 0 14px rgba(102, 187, 106, 0.65);
-        }
-        #clink-status-toast {
-            background: rgba(18, 18, 18, 0.88);
-            border: 1px solid rgba(0, 229, 255, 0.45);
-            color: #ffffff;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            font-weight: 700;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(6px);
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-            pointer-events: none;
-            user-select: none;
-        }
-        #clink-status-toast.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        /* Téma SKLO pre plávajúci EXPORT widget */
-        #clink-export-wrapper.glass-theme #btn-clink-export {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.12) 100%);
-            backdrop-filter: blur(8px) saturate(130%);
-            -webkit-backdrop-filter: blur(8px) saturate(130%);
-            border: 1px solid rgba(255, 255, 255, 0.48);
-            border-bottom-color: rgba(255, 255, 255, 0.24);
-            color: #ffffff;
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.60),
-                        0 4px 12px rgba(0, 0, 0, 0.38);
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.82);
-        }
-        #clink-export-wrapper.glass-theme #btn-clink-export:hover:not(:disabled),
-        #clink-export-wrapper.glass-theme #btn-clink-export.active {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.20) 100%);
-            border-color: rgba(255, 255, 255, 0.82);
-            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85),
-                        0 4px 14px rgba(0, 0, 0, 0.48),
-                        0 0 14px rgba(255, 255, 255, 0.35);
-        }
-        #clink-export-wrapper.glass-theme #clink-export-popover {
-            background: var(--glass-popover-bg, rgba(18, 22, 28, 0.55));
-            backdrop-filter: blur(14px) saturate(135%);
-            -webkit-backdrop-filter: blur(14px) saturate(135%);
-            border-color: rgba(255, 255, 255, 0.38);
-            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.30);
-        }
-        #clink-export-wrapper.glass-theme .clink-popover-title {
-            color: #ffffff;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-        }
-        #clink-export-wrapper.glass-theme .clink-filename-group label {
-            color: #ffffff;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-        }
-        #clink-export-wrapper.glass-theme #clink-export-filename {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.38);
-            color: #ffffff;
-        }
-        #clink-export-wrapper.glass-theme .clink-mode-btn {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 255, 255, 0.30);
-            color: rgba(255, 255, 255, 0.85);
-        }
-        #clink-export-wrapper.glass-theme .clink-mode-btn.selected {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.22) 100%);
-            border-color: rgba(255, 255, 255, 0.85);
-            color: #ffffff;
-            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.35);
-        }
-        #clink-export-wrapper.glass-theme .clink-info-box {
-            background: rgba(255, 255, 255, 0.10);
-            border-color: rgba(255, 255, 255, 0.22);
-            color: #f0f0f0;
-        }
-        #clink-export-wrapper.glass-theme .clink-ext-badge {
-            background: rgba(255, 255, 255, 0.18);
-            border-color: rgba(255, 255, 255, 0.42);
-            color: #9bff0a;
-        }
-
-        /* Téma RETRO pre plávajúci EXPORT widget */
-        #clink-export-wrapper.retro-theme #btn-clink-export,
-        #clink-export-wrapper.retro-theme #btn-clink-do-export,
-        #clink-export-wrapper.retro-theme #btn-close-clink-export,
-        #clink-export-wrapper.retro-theme .clink-mode-btn {
-            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%);
-            color: var(--retro-main);
-            border: 1px solid var(--retro-border);
-            border-bottom-color: var(--retro-btn-btm);
-            box-shadow: inset 0 1px 0 var(--retro-glow-28),
-                        0 2px 5px rgba(0, 0, 0, 0.8),
-                        0 0 8px var(--retro-glow-32);
-            text-shadow: 0 0 6px var(--retro-glow-65);
-        }
-        #clink-export-wrapper.retro-theme .clink-mode-btn.selected,
-        #clink-export-wrapper.retro-theme #btn-clink-export.active {
-            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
-            color: var(--retro-bright);
-            border-color: var(--retro-bright);
-            box-shadow: 0 0 12px var(--retro-glow-65);
-        }
-        #clink-export-wrapper.retro-theme #clink-export-popover {
-            background: var(--retro-bg-panel);
-            border-color: var(--retro-border);
-            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.95), 0 0 18px var(--retro-glow-25);
-            color: var(--retro-main);
-        }
-        #clink-export-wrapper.retro-theme .clink-popover-header {
-            border-bottom-color: var(--retro-border-dark);
-        }
-        #clink-export-wrapper.retro-theme .clink-popover-title,
-        #clink-export-wrapper.retro-theme .clink-filename-group label {
-            color: var(--retro-main);
-            text-shadow: 0 0 6px var(--retro-glow-45);
-        }
-        #clink-export-wrapper.retro-theme .clink-info-box {
-            background: var(--retro-bg-card);
-            border-color: var(--retro-border-dark);
-            color: var(--retro-main);
-        }
-        #clink-export-wrapper.retro-theme #clink-export-filename,
-        #clink-export-wrapper.retro-theme .clink-ext-badge {
-            background: var(--retro-bg-input);
-            border-color: var(--retro-border-mid);
-            color: var(--retro-bright);
         }
 
 
@@ -4567,7 +4179,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.16 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.143 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5018,13 +4630,13 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.16</span>
+                <span class="app-version-num">v2.143</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
             <div class="control-group">
-                <label id="lbl-gpx-file">GPX / TCX / CLINK</label>
-                <input type="file" id="gpx-file" accept=".gpx,.tcx,.clink" style="width: 165px;" title="Nahrať záznam trasy (.gpx, .tcx) alebo uložený projekt / štýl CartoLinky (.clink)">
+                <label>GPX / TCX Súbor</label>
+                <input type="file" id="gpx-file" accept=".gpx,.tcx" style="width: 165px;" title="Nahrať záznam trasy vo formáte .gpx alebo .tcx">
             </div>
             <div class="control-group" id="cg-trim">
                 <label>Orezanie trasy (<span id="lbl-trim-start">0</span>% – <span id="lbl-trim-end">100</span>%)</label>
@@ -5745,30 +5357,6 @@
         <div id="google-attribution">
             Map data ©2026 Google
         </div>
-        <!-- Tlačidlo EXPORT (.clink): na PC plávajúce vľavo dole, na mobile presunuté do hornej lišty (💾 EXP) -->
-        <div id="clink-export-wrapper" class="glass-theme above-google-attr">
-            <button type="button" id="btn-clink-export" aria-expanded="false" aria-controls="clink-export-popover" aria-haspopup="dialog" title="Exportovať aktuálnu scénu ako komplexný projekt (.clink s trasou, fotkami a nastaveniami) alebo ako prenosný štýl (.clink)">💾 EXPORT</button>
-            <div id="clink-export-popover" role="dialog" aria-modal="false" aria-label="Export projektu alebo štýlu CartoLinka">
-                <div class="clink-popover-header">
-                    <span class="clink-popover-title">💾 Export (.clink)</span>
-                    <button type="button" id="btn-close-clink-export" title="Zavrieť okno exportu (Esc)">✕</button>
-                </div>
-                <div class="clink-mode-row">
-                    <button type="button" id="btn-clink-mode-project" class="clink-mode-btn" title="Uloží kompletný projekt: GPX/TCX trasu, orezanie, aktivitu, všetky 2D/3D nastavenia, POI body vrátane fotografií aj súhrn">📦 Komplexný</button>
-                    <button type="button" id="btn-clink-mode-style" class="clink-mode-btn selected" title="Uloží iba štýl a kameru (mapa, čiara, pásma, 2D/3D efekty, HUD) použiteľný na ľubovoľnú trasu">🎨 Len štýl</button>
-                </div>
-                <div id="clink-export-info" class="clink-info-box"></div>
-                <div class="clink-filename-group">
-                    <label for="clink-export-filename">Názov súboru</label>
-                    <div class="clink-filename-input-row">
-                        <input type="text" id="clink-export-filename" maxlength="96" spellcheck="false" autocomplete="off" placeholder="cartolinka_styl" title="Zadajte vlastný názov exportovaného súboru (prípona .clink sa doplní automaticky)">
-                        <span class="clink-ext-badge">.clink</span>
-                    </div>
-                </div>
-                <button type="button" id="btn-clink-do-export" title="Bezstratovo skomprimovať (GZIP) a stiahnuť súbor .clink na disk">💾 Stiahnuť .clink</button>
-            </div>
-            <div id="clink-status-toast" role="status" aria-live="polite"></div>
-        </div>
         <div id="hud">
             <div id="mob-hud-brand-logo">CartoLinka</div>
             <!-- Vzdialenosť (Pravítko) -->
@@ -6025,15 +5613,15 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.16</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.143</span>
             <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
         </div>
         <div class="help-modal-body">
             <div class="help-section">
                 <h3>1. Načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">GPX / TCX / CLINK Súbor:</span>
-                    Slúži na nahranie záznamu trasy vo formáte <code>.gpx</code> alebo <code>.tcx</code> (GPS súradnice, nadmorská výška, čas, výkon, tep, teplota, kadencia a Waypointy / CoursePoints) aj na okamžité otvorenie uložených archívnych súborov <code>.clink</code> (komplexných projektov aj samostatných vizuálnych štýlov) plne kompatibilných medzi <strong>PC aj mobilom</strong>.
+                    <span class="help-item-title">GPX / TCX Súbor:</span>
+                    Slúži na nahranie záznamu trasy z cyklopočítača alebo športových hodiniek vo formáte <code>.gpx</code> alebo <code>.tcx</code>. Aplikácia automaticky načíta GPS súradnice, nadmorskú výšku, časové značky, výkon (watty), srdcový tep (bpm), teplotu (°C) a uložené body záujmu (Waypointy / CoursePoints).
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">Orezanie trasy (0% – 100%):</span>
@@ -6306,24 +5894,16 @@
                     <span class="help-item-title">⚪ REC (5s):</span>
                     Skryje horný ovládací panel, prepne mapu na celú obrazovku, nastaví počiatočný pohľad kamery a po tichom odpočte na pozadí (bez rušivých čísel na obrazovke) automaticky spustí animáciu: v 2D presne po <strong>5 sekundách</strong>, v 3D režime po <strong>5 až maximálne 10 sekundách</strong>, počas ktorých na pozadí prednačíta mapové a terénne dlaždice v koridore trasy pre zvolenú úroveň priblíženia (so zamknutým stropom <code>maxzoom</code> a jemným prelínaním bez skokov). Ideálne pre čisté nahrávanie obrazovky (OBS Studio, Nvidia ShadowPlay). Stlačením klávesu <code>Esc</code> sa kedykoľvek vrátite späť do menu.
                 </div>
-                <div class="help-item">
-                    <span class="help-item-title">💾 EXPORT & Import projektov (.clink – PC & Mobil):</span>
-                    Na PC cez plávajúce tlačidlo <strong>💾 EXPORT</strong> v ľavom dolnom rohu mapy (pri podkladoch Google nad riadkom <em>Map data ©2026 Google</em>, počas animácie a <em>REC</em> skryté) a na mobile cez tlačidlo <strong>💾 EXP</strong> v hornej lište môžete archivovať vyladenú scénu s vlastným názvom súboru a bezstratovou GZIP kompresiou (0 % strata kvality fotografií):
-                    <br>• <em>📦 Komplexný projekt (.clink):</em> Do jedného súboru zabalí samotné GPX / TCX dáta, orezanie, typ aktivity, nastavenia 2D aj 3D kamery, farby a farebné pásma, HUD, všetky POI body vrátane vložených fotografií aj záverečný súhrn. Pôvodné fotky ani GPX nemusia zostať na rovnakom mieste a po načítaní cez <em>GPX / TCX / CLINK</em> sa scéna obnoví 1:1.
-                    <br>• <em>🎨 Len štýl (.clink):</em> Uloží výhradne vizuálny a kamerový setup (mapový podklad, stmavenie, farbenie a pásma, hrúbku, neón, stopu, 2D/3D kameru, efekty a HUD) bez viazanosti na konkrétnu trasu – po načítaní sa aplikuje na aktuálnu alebo budúcu trasu.
-                    <br>• <em>Obojsmerná kompatibilita PC ↔ Mobil & Bezpečnosť:</em> Jeden a ten istý súbor <code>.clink</code> funguje na PC aj v mobile. Export z mobilu ukladá len mobilné parametre (takže na PC neprepíše PC-only nastavenia ako Intro, Radar, 3D záver či veľkosť HUD), zatiaľ čo mobil pri otvorení PC súboru bezpečne uplatní mobilný profil (napr. strop náklonu 64° a klasický záver). <strong>Mapy.com API Kľúč</strong> sa do <code>.clink</code> nikdy neukladá a import neprepíše štýl horného panela ani vlastné uložené predvolené pásma (<em>ULOŽIŤ</em> v <em>⚙️ Config</em>).
-                </div>
             </div>
 
             <div class="help-section">
                 <h3>8. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.16M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.143M</em>):
                     <br>• <strong>4 akordeónové sekcie:</strong> Namiesto štyroch širokých riadkov sú nastavenia rozdelené do 4 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>3D prelet na mobile (sekcia 3. 🎥 Kamera & Rýchlosť):</strong> V 3. karte mobilného menu nájdete prepínač <strong>2D / 3D</strong> aj nastavenia <strong>🏔️ 3D Kamera</strong> s mobilným profilom optimalizovaným pre plynulý beh a nízku spotrebu pamäte na Android aj iOS.
-                    <br>• <strong>Export & Import projektov (.clink):</strong> Tlačidlo <strong>💾 EXP</strong> priamo v hornej lište umožňuje ukladať aj načítavať komplexné projekty (vrátane fotografií v POI) a štýly <code>.clink</code> plne kompatibilné s PC verziou.
                     <br>• <strong>Čistá obrazovka pre záznam na iPhone (⛶ 5s):</strong> Na zariadeniach bez natívneho Web Fullscreen API (iPhone Safari) tlačidlo <em>⛶ 5s</em> skryje horné menu pre čisté nahrávanie obrazovky a ticho spustí animáciu (v 3D s prednačítaním koridoru 5 – 10 s); ťuknutím na obrazovku sa kedykoľvek vrátite do menu.
                     <br>• <strong>Optimalizované rozmery a orientácia displeja:</strong> Pre zachovanie maximálneho čistého výhľadu na mapu sú na mobile pevne prednastavené optimálne hodnoty mierky HUD (40 %), písma (32 px), priehľadnosti (85 %), loga Mapy.com (32 px), štýlu panela (NORMAL), buffera dlaždíc (8) a klasického záveru súhrnu (ČB + Blur), pričom tieto ladiace posuvníky, voľby 3D záveru a prepínač MINI HUD sú na mobile skryté. Okno výškového profilu (<em>⛰️ Profil</em>) sa na mobilnom displeji zobrazuje iba pri otočení telefónu <strong>na šírku (landscape)</strong>.
                 </div>
@@ -6363,7 +5943,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.16</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.143</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -7339,8 +6919,6 @@
     }
 
     let currentTileLayer = null;
-    let lastLoadedTrackRawText = '';
-    let lastLoadedTrackFileName = '';
     let originalRawPoints = []; // Všetky pôvodné body načítané z GPX súboru [{lat, lon, ele, timeMs, origCumDist, origCumEle}]
     let rawPoints = [];         // Orezané body trasy [{lat, lon, ele, timeMs, cumDist, cumEle}]
     let activePoints = [];      // Ramer-Douglas-Peucker zjednodušené a zaoblené body krivky
@@ -9196,7 +8774,7 @@
         return allowNegative ? rounded : Math.max(0, rounded);
     }
 
-    function savePoisToStorage(silent = false) {
+    function savePoisToStorage() {
         try {
             const serializable = poiItems.map(p => ({
                 km: p.km,
@@ -9218,9 +8796,7 @@
             return true;
         } catch (err) {
             console.error('Chyba pri ukladaní POI do LocalStorage:', err);
-            if (!silent) {
-                alert('Pamäť prehliadača (LocalStorage ~5 MB) je plná! Fotografie alebo body záujmu sa nepodarilo uložiť. Odstráňte niektoré fotografie alebo staršie body záujmu.');
-            }
+            alert('Pamäť prehliadača (LocalStorage ~5 MB) je plná! Fotografie alebo body záujmu sa nepodarilo uložiť. Odstráňte niektoré fotografie alebo staršie body záujmu.');
             return false;
         }
     }
@@ -10846,8 +10422,7 @@
             [document.getElementById('grad-config-panel'), document.getElementById('btn-grad-config')],
             [typeof activityMenuPanelEl !== 'undefined' ? activityMenuPanelEl : document.getElementById('activity-menu-panel'), typeof btnActivityIndicatorEl !== 'undefined' ? btnActivityIndicatorEl : document.getElementById('btn-activity-indicator')],
             [document.getElementById('panel-color-panel'), document.getElementById('btn-panel-color')],
-            [document.getElementById('panel-3d-config'), document.getElementById('btn-3d-config')],
-            [document.getElementById('clink-export-popover'), document.getElementById('btn-clink-export')]
+            [document.getElementById('panel-3d-config'), document.getElementById('btn-3d-config')]
         ];
         for (let i = 0; i < pairs.length; i++) {
             const [p, b] = pairs[i];
@@ -14433,9 +14008,6 @@
         if (googleAttrEl) {
             googleAttrEl.style.display = isGoogleMap ? 'block' : 'none';
         }
-        if (typeof syncExportWidgetState === 'function') {
-            syncExportWidgetState();
-        }
 
         if (style === 'none' || style === 'green' || style === 'blue' || style === 'red') {
             mapDiv.classList.remove('map-end-filter');
@@ -15025,7 +14597,7 @@
         }
     }
 
-    function applyGpxTrim(fitMapBounds = false, preserveSavedItems = false) {
+    function applyGpxTrim(fitMapBounds = false) {
         if (originalRawPoints.length < 2) return;
         stopCurrentAnimation();
 
@@ -15096,11 +14668,11 @@
             }
         }
 
-        if (!preserveSavedItems && typeof updatePoisOnTrim === 'function') {
+        if (typeof updatePoisOnTrim === 'function') {
             updatePoisOnTrim();
         }
         renderTrimmedRoutePreview();
-        if (!preserveSavedItems && typeof updateAutoSummaryOnTrim === 'function') {
+        if (typeof updateAutoSummaryOnTrim === 'function') {
             updateAutoSummaryOnTrim();
         }
     }
@@ -15159,489 +14731,27 @@
         return Number.isFinite(n) ? n : NaN;
     }
 
-    // =========================================================================
-    // NAČÍTANIE GPX / TCX / .CLINK & EXPORT PROJEKTU / ŠTÝLU (PC & MOBIL)
-    // =========================================================================
-    const CLINK_FORMAT_VERSION = 1;
-    const clinkExportWrapperEl = document.getElementById('clink-export-wrapper');
-    const btnClinkExportEl = document.getElementById('btn-clink-export');
-    const clinkExportPopoverEl = document.getElementById('clink-export-popover');
-    const btnCloseClinkExportEl = document.getElementById('btn-close-clink-export');
-    const btnClinkModeProjectEl = document.getElementById('btn-clink-mode-project');
-    const btnClinkModeStyleEl = document.getElementById('btn-clink-mode-style');
-    const clinkExportInfoEl = document.getElementById('clink-export-info');
-    const clinkExportFilenameEl = document.getElementById('clink-export-filename');
-    const btnClinkDoExportEl = document.getElementById('btn-clink-do-export');
-    const clinkStatusToastEl = document.getElementById('clink-status-toast');
-    let clinkSelectedExportMode = 'style';
-    let clinkFilenameUserEdited = false;
-    let clinkToastTimeout = null;
-
-    function stripTrackExtension(nameStr) {
-        return String(nameStr || '').replace(/\.(gpx|tcx|clink)$/i, '').trim();
-    }
-
-    function sanitizeExportFileName(rawName, fallbackName) {
-        const stripped = stripTrackExtension(rawName);
-        const cleaned = stripped
-            .replace(/[<>:"/\\|?*\x00-\x1f]/g, '_')
-            .replace(/\s+/g, ' ')
-            .trim()
-            .replace(/^\.+|\.+$/g, '');
-        return cleaned || fallbackName;
-    }
-
-    function getDefaultClinkBaseName(mode) {
-        const trackBase = sanitizeExportFileName(lastLoadedTrackFileName, '');
-        if (mode === 'project') {
-            return trackBase || 'cartolinka_projekt';
-        }
-        return trackBase ? (trackBase + '_styl') : 'cartolinka_styl';
-    }
-
-    function showClinkToast(message, durationMs = 3400) {
-        if (!clinkStatusToastEl) return;
-        if (clinkToastTimeout) {
-            clearTimeout(clinkToastTimeout);
-            clinkToastTimeout = null;
-        }
-        clinkStatusToastEl.textContent = message;
-        clinkStatusToastEl.classList.add('visible');
-        clinkToastTimeout = setTimeout(() => {
-            clinkToastTimeout = null;
-            if (clinkStatusToastEl) clinkStatusToastEl.classList.remove('visible');
-        }, durationMs);
-    }
-
-    function formatClinkByteSize(bytes) {
-        if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
-
-    function updateClinkExportPopoverInfo() {
-        const hasTrack = Boolean(originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
-        if (!hasTrack && clinkSelectedExportMode === 'project') {
-            clinkSelectedExportMode = 'style';
-        }
-        if (btnClinkModeProjectEl) {
-            btnClinkModeProjectEl.disabled = !hasTrack;
-            btnClinkModeProjectEl.classList.toggle('selected', clinkSelectedExportMode === 'project');
-            btnClinkModeProjectEl.title = hasTrack
-                ? 'Uloží kompletný projekt: GPX/TCX trasu, orezanie, aktivitu, všetky 2D/3D nastavenia, POI body vrátane fotografií aj súhrn'
-                : 'Pre komplexný projekt najprv načítajte GPX / TCX trasu';
-        }
-        if (btnClinkModeStyleEl) {
-            btnClinkModeStyleEl.classList.toggle('selected', clinkSelectedExportMode === 'style');
-        }
-        if (clinkExportFilenameEl && !clinkFilenameUserEdited) {
-            clinkExportFilenameEl.value = getDefaultClinkBaseName(clinkSelectedExportMode);
-        }
-        if (clinkExportInfoEl) {
-            if (clinkSelectedExportMode === 'project' && hasTrack) {
-                const photoCount = poiItems.filter(p => typeof p.photoData === 'string' && p.photoData.startsWith('data:image/')).length;
-                const photoText = photoCount > 0 ? ` (${photoCount} foto v súbore)` : '';
-                const dimLabel = (typeof is3DModeActive === 'function' && is3DModeActive()) ? '3D' : '2D';
-                clinkExportInfoEl.textContent = `📦 Trasa + orezanie + ${dimLabel} nastavenia + ${poiItems.length} POI${photoText} + ${summaryItems.length} súhrn • bezstratová GZIP kompresia (API kľúč sa neukladá).`;
-            } else {
-                const dimLabel = (typeof is3DModeActive === 'function' && is3DModeActive()) ? '3D' : '2D';
-                clinkExportInfoEl.textContent = `🎨 Mapa + čiara + farebné pásma + ${dimLabel} kamera/efekty + HUD • prenosný štýl bez GPX, POI, súhrnu a bez API kľúča.`;
-            }
-        }
-    }
-
-    function syncExportWidgetState() {
-        if (IS_MOBILE_BROWSER) {
-            const busy = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning);
-            if (btnClinkExportEl) {
-                btnClinkExportEl.disabled = busy;
-            }
-            if (busy && clinkExportPopoverEl && clinkExportPopoverEl.classList.contains('open')) {
-                setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-            }
-            if (clinkExportPopoverEl && clinkExportPopoverEl.classList.contains('open')) {
-                updateClinkExportPopoverInfo();
-            }
+    // Načítanie a spracovanie GPX / TCX + jednorazová alokácia Float64Array polí
+    document.getElementById('gpx-file').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const MAX_TRACK_FILE_BYTES = 50 * 1024 * 1024;
+        if (file.size > MAX_TRACK_FILE_BYTES) {
+            alert('Súbor je príliš veľký. Maximálna podporovaná veľkosť je 50 MB.');
+            e.target.value = '';
             return;
         }
-        if (!clinkExportWrapperEl) return;
-        const mapStyleVal = document.getElementById('map-style')?.value || 'satellite_hybrid';
-        const isGoogleMap = (mapStyleVal === 'satellite' || mapStyleVal === 'satellite_hybrid');
-        clinkExportWrapperEl.classList.toggle('above-google-attr', isGoogleMap);
 
-        const controlsHidden = (typeof controlsEl !== 'undefined' && controlsEl && controlsEl.style.display === 'none');
-        const fsActive = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        const shouldHide = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || controlsHidden || fsActive);
-        clinkExportWrapperEl.classList.toggle('clink-hidden', shouldHide);
-        if (shouldHide && clinkExportPopoverEl && clinkExportPopoverEl.classList.contains('open')) {
-            setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-        }
-
-        const ctrlEl = document.getElementById('controls');
-        if (ctrlEl) {
-            clinkExportWrapperEl.classList.toggle('glass-theme', ctrlEl.classList.contains('glass-theme'));
-            clinkExportWrapperEl.classList.toggle('retro-theme', ctrlEl.classList.contains('retro-theme'));
-        }
-        if (clinkExportPopoverEl && clinkExportPopoverEl.classList.contains('open')) {
-            updateClinkExportPopoverInfo();
-        }
-    }
-
-    function buildClinkStylePayload() {
-        syncCurrentActivityGradFromDom();
-        const clonedGradByAct = JSON.parse(JSON.stringify(gradConfigByActivity || createDefaultGradConfigByActivity()));
-        const styleObj = {
-            viewMode: (typeof is3DModeActive === 'function' && is3DModeActive()) ? '3d' : '2d',
-            mapStyle: document.getElementById('map-style').value,
-            topoDim: document.getElementById('topo-dim') ? document.getElementById('topo-dim').value : '40',
-            lineColorMode: document.getElementById('line-color-mode').value,
-            lineColor: document.getElementById('line-color').value,
-            slopeColorMin: document.getElementById('slope-color-min').value,
-            slopeColorMid: document.getElementById('slope-color-mid').value,
-            slopeColorMax: document.getElementById('slope-color-max').value,
-            gradConfigByActivity: clonedGradByAct,
-            lineWidth: document.getElementById('line-width').value,
-            headSize: document.getElementById('head-size').value,
-            lineSmooth: document.getElementById('line-smooth').value,
-            neonEffect: document.getElementById('neon-effect').value,
-            trailMode: document.getElementById('trail-mode').value,
-            cometLength: document.getElementById('comet-length').value,
-            cameraMode: document.getElementById('camera-mode').value,
-            cameraZoom: document.getElementById('camera-zoom').value,
-            cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
-            cam3dPitch: cam3dPitchInput ? cam3dPitchInput.value : '58',
-            cam3dExaggeration: cam3dExagInput ? cam3dExagInput.value : '1.4',
-            cam3dOrbitSpeed: cam3dOrbitSpeedInput ? cam3dOrbitSpeedInput.value : '6',
-            milestoneKm: document.getElementById('milestone-km').value,
-            milestoneFlashEffect: document.getElementById('milestone-flash-effect').value,
-            milestoneFlashColor: document.getElementById('milestone-flash-color').value,
-            speedMode: document.getElementById('speed-mode').value,
-            animSpeed: document.getElementById('anim-speed').value,
-            animDuration: document.getElementById('anim-duration').value,
-            animTimelapse: document.getElementById('anim-timelapse').value,
-            animPointsSpeed: document.getElementById('anim-points-speed').value,
-            profileEnabled: Boolean(profileEnabled),
-            hudEnabled: Boolean(hudEnabled),
-            showDist: Boolean(showDist),
-            showEle: Boolean(showEle),
-            showSpeed: Boolean(showSpeed),
-            showPace: Boolean(showPace),
-            showPwr: Boolean(showPwr),
-            showHr: Boolean(showHr),
-            showSlope: Boolean(showSlope),
-            showTime: Boolean(showTime),
-            showTemp: Boolean(showTemp),
-            tempOffset: document.getElementById('temp-offset').value,
-            hudFontColor: document.getElementById('hud-font-color').value,
-            summaryVisualCardEnabled: Boolean(summaryVisualCardEnabled)
-        };
-        // PC-only parametre ukladáme iba pri exporte z PC, aby mobilný export po otvorení na PC neprepísal PC-only nastavenia
-        if (!IS_MOBILE_BROWSER) {
-            styleObj.mapyLogoSize = document.getElementById('mapy-logo-size')?.value || '50';
-            styleObj.cam3dSideAngle = cam3dSideAngleInput ? cam3dSideAngleInput.value : '0';
-            styleObj.cam3dSlopePitchEnabled = Boolean(cam3dSlopePitchEnabled);
-            styleObj.cam3dIntroMode = cam3dIntroModeSel ? cam3dIntroModeSel.value : 'fast';
-            styleObj.cam3dHillshade = cam3dHillshadeInput ? cam3dHillshadeInput.value : '25';
-            styleObj.cam3dSkyMood = cam3dSkyMoodSel ? cam3dSkyMoodSel.value : 'day';
-            styleObj.cam3dRadarSize = cam3dRadarSizeInput ? cam3dRadarSizeInput.value : '50';
-            styleObj.hudMode = hudMode;
-            styleObj.hudScale = document.getElementById('hud-scale') ? document.getElementById('hud-scale').value : '70';
-            styleObj.hudOpacity = document.getElementById('hud-opacity') ? document.getElementById('hud-opacity').value : '80';
-            styleObj.hudFontSize = document.getElementById('hud-font-size') ? document.getElementById('hud-font-size').value : '40';
-            styleObj.keepBuffer = document.getElementById('keep-buffer') ? document.getElementById('keep-buffer').value : '8';
-            styleObj.summary3DOutroMode = summary3DOutroMode;
-            styleObj.summary3DOutroDurationSec = summary3DOutroDurationSec;
-            styleObj.summary3DOutroCleanRoute = Boolean(summary3DOutroCleanRoute);
-            styleObj.summary3DOutroZoomOffset = summary3DOutroZoomOffset;
-            styleObj.poi3DPinsEnabled = Boolean(poi3DPinsEnabled);
-            styleObj.poi3DPinFontSize = poi3DPinFontSize;
-            styleObj.poi3DPinStemHeight = poi3DPinStemHeight;
-        }
-        return styleObj;
-    }
-
-    function sanitizeClinkStyleForApply(rawStyle) {
-        const safe = (rawStyle && typeof rawStyle === 'object') ? { ...rawStyle } : {};
-        // Nikdy neprepisovať tému a farby horného panela používateľa ani API kľúč
-        delete safe.panelStyle;
-        delete safe.panelColorGlass;
-        delete safe.panelColorNormal;
-        delete safe.panelColorRetro;
-        delete safe.mapyApiKey;
-        return safe;
-    }
-
-    function buildClinkExportObject(mode) {
-        const isProject = (mode === 'project' && originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
-        const payload = {
-            app: 'V3SOFT CartoLinka',
-            formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.16M' : 'v2.16',
-            sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
-            exportType: isProject ? 'project' : 'style',
-            exportedAt: new Date().toISOString(),
-            style: buildClinkStylePayload()
-        };
-        if (isProject) {
-            payload.track = {
-                fileName: lastLoadedTrackFileName || 'trasa.gpx',
-                rawXml: lastLoadedTrackRawText,
-                trimStart: parseFloat(trimStartInput.value) || 0,
-                trimEnd: parseFloat(trimEndInput.value) || 100,
-                trimStatsMode: document.getElementById('trim-stats-mode').value || 'preserve',
-                activity: currentTrackActivity,
-                activityIsManual: Boolean(currentActivityIsManual),
-                pois: poiItems.map(p => ({
-                    km: p.km,
-                    origKm: (typeof p.origKm === 'number' && !isNaN(p.origKm)) ? p.origKm : p.km,
-                    customKm: Boolean(p.customKm),
-                    customName: Boolean(p.customName),
-                    name: p.name,
-                    icon: p.icon,
-                    duration: p.duration,
-                    photoData: p.photoData || null,
-                    enabled: p.enabled !== false,
-                    pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
-                    isAuto: Boolean(p.isAuto),
-                    autoType: p.autoType || null,
-                    rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null
-                })),
-                summary: summaryItems.map(s => ({
-                    km: s.km,
-                    name: s.name,
-                    icon: s.icon,
-                    duration: s.duration,
-                    enabled: s.enabled !== false,
-                    isAuto: Boolean(s.isAuto),
-                    autoType: s.autoType || null,
-                    rawTempC: (typeof s.rawTempC === 'number' && !isNaN(s.rawTempC)) ? s.rawTempC : null
-                }))
-            };
-        }
-        return payload;
-    }
-
-    async function compressJsonStringToClinkBlob(jsonStr) {
-        const utf8Bytes = new TextEncoder().encode(jsonStr);
-        if (typeof CompressionStream === 'function') {
-            try {
-                const cs = new CompressionStream('gzip');
-                const writer = cs.writable.getWriter();
-                writer.write(utf8Bytes);
-                writer.close();
-                const compressedBuf = await new Response(cs.readable).arrayBuffer();
-                return new Blob([compressedBuf], { type: 'application/octet-stream' });
-            } catch (err) {
-                console.warn('GZIP kompresia zlyhala, použije sa nekomprimovaný JSON:', err);
-            }
-        }
-        return new Blob([utf8Bytes], { type: 'application/json;charset=utf-8' });
-    }
-
-    async function parseClinkArrayBuffer(arrayBuffer) {
-        const bytes = new Uint8Array(arrayBuffer);
-        let jsonText = '';
-        const isGzip = (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b);
-        if (isGzip) {
-            if (typeof DecompressionStream !== 'function') {
-                throw new Error('Tento prehliadač nepodporuje natívnu GZIP dekompresiu (.clink).');
-            }
-            const ds = new DecompressionStream('gzip');
-            const writer = ds.writable.getWriter();
-            writer.write(bytes);
-            writer.close();
-            jsonText = await new Response(ds.readable).text();
-        } else {
-            jsonText = new TextDecoder('utf-8').decode(bytes);
-        }
-        const parsed = JSON.parse(jsonText);
-        if (!parsed || typeof parsed !== 'object' || parsed.app !== 'V3SOFT CartoLinka' || !parsed.style) {
-            throw new Error('Súbor nie je platný súbor V3SOFT CartoLinka (.clink).');
-        }
-        return parsed;
-    }
-
-    async function triggerClinkExportDownload() {
-        const mode = (clinkSelectedExportMode === 'project' && originalRawPoints.length > 1 && lastLoadedTrackRawText) ? 'project' : 'style';
-        const fallbackBase = getDefaultClinkBaseName(mode);
-        const rawInputName = clinkExportFilenameEl ? clinkExportFilenameEl.value : fallbackBase;
-        const finalFileName = sanitizeExportFileName(rawInputName, fallbackBase) + '.clink';
-
-        if (btnClinkDoExportEl) {
-            btnClinkDoExportEl.disabled = true;
-            btnClinkDoExportEl.textContent = '⏳ Komprimujem...';
-        }
-        try {
-            const exportObj = buildClinkExportObject(mode);
-            const jsonStr = JSON.stringify(exportObj);
-            const blob = await compressJsonStringToClinkBlob(jsonStr);
-            const dlUrl = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = dlUrl;
-            a.download = finalFileName;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
-
-            if (clinkExportPopoverEl && btnClinkExportEl) {
-                setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-            }
-            const prefix = (mode === 'project') ? '📦 Projekt uložený: ' : '🎨 Štýl uložený: ';
-            showClinkToast(`${prefix}${finalFileName} (${formatClinkByteSize(blob.size)})`, 3800);
-        } catch (err) {
-            console.error('Chyba pri exporte .clink:', err);
-            alert('Export súboru .clink sa nepodaril: ' + (err && err.message ? err.message : err));
-        } finally {
-            if (btnClinkDoExportEl) {
-                btnClinkDoExportEl.disabled = false;
-                btnClinkDoExportEl.textContent = '💾 Stiahnuť .clink';
-            }
-        }
-    }
-
-    async function importClinkFile(file) {
-        try {
-            const buf = await file.arrayBuffer();
-            const data = await parseClinkArrayBuffer(buf);
-            const targetViewMode = (data.style && data.style.viewMode === '3d') ? '3d' : '2d';
-
-            if (data.exportType === 'project') {
-                if (!data.track || typeof data.track.rawXml !== 'string' || data.track.rawXml.length < 20) {
-                    throw new Error('Komplexný súbor .clink neobsahuje platné GPX / TCX dáta trasy.');
-                }
-                const loadedOk = loadTrackFromXmlText(data.track.rawXml, data.track.fileName || file.name, data);
-                if (!loadedOk) {
-                    throw new Error('GPX / TCX trasu vnútri súboru .clink sa nepodarilo spracovať.');
-                }
-                if (typeof setViewDimMode === 'function') {
-                    await setViewDimMode(targetViewMode);
-                }
-                if (typeof is3DModeActive === 'function' && is3DModeActive()) {
-                    sync3DCameraControlsUI();
-                    if (typeof sync3DEnvironmentEffects === 'function') sync3DEnvironmentEffects();
-                    if (typeof sync3DRouteStyles === 'function') sync3DRouteStyles();
-                }
-                saveUserSettingsToStorage();
-                syncExportWidgetState();
-                if (typeof mobileCollapseDrawersFn === 'function') mobileCollapseDrawersFn(true);
-                showClinkToast(`📦 Projekt načítaný: ${file.name}`, 3800);
-            } else if (data.exportType === 'style') {
-                stopCurrentAnimation();
-                const safeStyle = sanitizeClinkStyleForApply(data.style);
-                if (safeStyle.lineColorMode === 'power' && originalRawPoints.length > 1 && !hasPwrData) {
-                    safeStyle.lineColorMode = 'solid';
-                }
-                applyUserSettingsObject(safeStyle);
-                if (typeof setViewDimMode === 'function') {
-                    await setViewDimMode(targetViewMode);
-                }
-                if (rawPoints && rawPoints.length > 1) {
-                    renderTrimmedRoutePreview();
-                    if (typeof is3DModeActive === 'function' && is3DModeActive()) {
-                        sync3DCameraControlsUI();
-                        if (typeof sync3DEnvironmentEffects === 'function') sync3DEnvironmentEffects();
-                        if (typeof sync3DRouteStyles === 'function') sync3DRouteStyles();
-                    }
-                }
-                saveUserSettingsToStorage();
-                syncExportWidgetState();
-                if (typeof mobileCollapseDrawersFn === 'function') mobileCollapseDrawersFn(true);
-                showClinkToast(`🎨 Štýl načítaný: ${file.name}`, 3600);
-            } else {
-                throw new Error('Neznámy typ súboru .clink.');
-            }
-        } catch (err) {
-            console.error('Chyba pri importe .clink:', err);
-            alert('Súbor .clink sa nepodarilo načítať: ' + (err && err.message ? err.message : err));
-        }
-    }
-
-    if (btnClinkExportEl && clinkExportPopoverEl) {
-        clinkExportPopoverEl.addEventListener('click', e => e.stopPropagation());
-        btnClinkExportEl.addEventListener('click', e => {
-            e.stopPropagation();
-            closeAllEditorPopoversExcept(clinkExportPopoverEl);
-            const willOpen = !clinkExportPopoverEl.classList.contains('open');
-            if (willOpen) {
-                if (typeof mobileCollapseDrawersFn === 'function') {
-                    mobileCollapseDrawersFn(true);
-                }
-                const hasTrack = Boolean(originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
-                clinkSelectedExportMode = hasTrack ? 'project' : 'style';
-                clinkFilenameUserEdited = false;
-                updateClinkExportPopoverInfo();
-            }
-            setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, willOpen);
-            if (willOpen && !IS_MOBILE_BROWSER && clinkExportFilenameEl) {
-                setTimeout(() => {
-                    clinkExportFilenameEl.focus();
-                    clinkExportFilenameEl.select();
-                }, 20);
-            }
-        });
-        if (btnCloseClinkExportEl) {
-            btnCloseClinkExportEl.addEventListener('click', () => {
-                setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-            });
-        }
-        if (btnClinkModeProjectEl) {
-            btnClinkModeProjectEl.addEventListener('click', () => {
-                if (btnClinkModeProjectEl.disabled) return;
-                clinkSelectedExportMode = 'project';
-                updateClinkExportPopoverInfo();
-            });
-        }
-        if (btnClinkModeStyleEl) {
-            btnClinkModeStyleEl.addEventListener('click', () => {
-                clinkSelectedExportMode = 'style';
-                updateClinkExportPopoverInfo();
-            });
-        }
-        if (clinkExportFilenameEl) {
-            clinkExportFilenameEl.addEventListener('input', () => {
-                clinkFilenameUserEdited = clinkExportFilenameEl.value.trim().length > 0;
-            });
-            clinkExportFilenameEl.addEventListener('keydown', e => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    triggerClinkExportDownload();
-                } else if (e.key === 'Escape') {
-                    e.preventDefault();
-                    setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-                }
-            });
-        }
-        if (btnClinkDoExportEl) {
-            btnClinkDoExportEl.addEventListener('click', () => {
-                triggerClinkExportDownload();
-            });
-        }
-        document.addEventListener('click', e => {
-            if (clinkExportPopoverEl.classList.contains('open')) {
-                const insidePop = clinkExportPopoverEl.contains(e.target);
-                const insideBtn = btnClinkExportEl.contains(e.target);
-                if (!insidePop && !insideBtn) {
-                    setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-                }
-            }
-        });
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && clinkExportPopoverEl.classList.contains('open')) {
-                setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
-            }
-        });
-    }
-
-    function loadTrackFromXmlText(xmlText, sourceFileName, clinkProjectOverride = null) {
+        const reader = new FileReader();
+        reader.onerror = function() { alert('Súbor sa nepodarilo načítať.'); };
+        reader.onload = function(event) {
             const parser = new DOMParser();
-            const xml = parser.parseFromString(xmlText, "text/xml");
+            const xml = parser.parseFromString(event.target.result, "text/xml");
             if (xml.getElementsByTagName('parsererror').length > 0) {
                 alert('Súbor nie je platný GPX/TCX XML. Skontrolujte jeho formát.');
                 return;
             }
-            const trackStorageId = createTrackStorageId(xmlText);
+            const trackStorageId = createTrackStorageId(event.target.result);
 
             // Podpora pre GPX (<trkpt>, <rtept>) aj Garmin TCX (<Trackpoint>) bez ohľadu na XML namespace
             let ptNodes = Array.from(xml.getElementsByTagName('trkpt'));
@@ -15847,121 +14957,6 @@
             if (originalRawPoints.length > 1) {
                 stopCurrentAnimation();
                 lastLoadedXmlDoc = xml;
-                lastLoadedTrackRawText = xmlText;
-                lastLoadedTrackFileName = sourceFileName || 'trasa.gpx';
-
-                if (clinkProjectOverride && clinkProjectOverride.track) {
-                    const tr = clinkProjectOverride.track;
-                    const st = clinkProjectOverride.style || {};
-
-                    if (activityTypeGroupEl && btnActivityIndicatorEl) {
-                        activityTypeGroupEl.classList.remove('group-disabled');
-                        btnActivityIndicatorEl.disabled = false;
-                    }
-                    currentActivityStorageKey = 'gpx_v2_activity_' + trackStorageId;
-                    currentTrackActivity = (tr.activity && ACTIVITY_META[tr.activity])
-                        ? tr.activity
-                        : detectTrackActivityFromData(xml, originalRawPoints);
-                    currentActivityIsManual = Boolean(tr.activityIsManual);
-                    updateActivityIndicatorUI();
-                    saveActivityToStorage();
-
-                    // Povolenie / zablokovanie režimov podľa aktivity a senzorov bez prepisovania používateľových HUD volieb
-                    applyActivityAndSensorRules(false);
-
-                    // Aplikovanie uložených vizuálnych a 2D/3D nastavení (bez prepísania API kľúča, štýlu panela a vlastných predvolených pásiem)
-                    const safeStyle = sanitizeClinkStyleForApply(st);
-                    if (safeStyle.lineColorMode === 'power' && !hasPwrData) {
-                        safeStyle.lineColorMode = 'solid';
-                    }
-                    if (tr.trimStatsMode === 'zero' || tr.trimStatsMode === 'preserve') {
-                        safeStyle.trimStatsMode = tr.trimStatsMode;
-                    }
-                    applyUserSettingsObject(safeStyle);
-
-                    // Obnovenie presných POI bodov vrátane vložených fotografií a 3D špendlíkov
-                    currentGpxStorageKey = 'gpx_v2_pois_' + trackStorageId;
-                    if (Array.isArray(tr.pois)) {
-                        poiItems = tr.pois.map(item => {
-                            const loadedKm = parseKmValue(item.km, true);
-                            const loadedOrigKm = (typeof item.origKm === 'number' && !isNaN(item.origKm))
-                                ? parseKmValue(item.origKm, false)
-                                : Math.max(0, loadedKm);
-                            return {
-                                id: poiNextId++,
-                                km: loadedKm,
-                                origKm: loadedOrigKm,
-                                customKm: Boolean(item.customKm),
-                                customName: Boolean(item.customName),
-                                name: String(item.name || 'Bod záujmu'),
-                                icon: POI_ICONS_SVG[item.icon] ? item.icon : 'mountain',
-                                duration: Math.max(0.5, parseFloat(item.duration) || 4.0),
-                                photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
-                                enabled: item.enabled !== false,
-                                pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
-                                isAuto: Boolean(item.isAuto),
-                                autoType: item.autoType || null,
-                                rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
-                                triggered: false
-                            };
-                        });
-                    } else {
-                        poiItems = analyzeTrackAutoPois(originalRawPoints);
-                    }
-                    sortPoisByKm();
-                    savePoisToStorage(true);
-                    renderPoiList();
-
-                    // Obnovenie presných položiek záverečného súhrnu
-                    currentSummaryStorageKey = 'gpx_v2_summary_' + trackStorageId;
-                    if (Array.isArray(tr.summary)) {
-                        summaryItems = tr.summary.map(item => ({
-                            id: summaryNextId++,
-                            km: parseKmValue(item.km),
-                            name: String(item.name || 'Štatistika jazdy'),
-                            icon: POI_ICONS_SVG[item.icon] ? item.icon : 'distance',
-                            duration: Math.max(0.5, parseFloat(item.duration) || 5.0),
-                            enabled: item.enabled !== false,
-                            isAuto: Boolean(item.isAuto),
-                            autoType: item.autoType || null,
-                            rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
-                            triggered: false
-                        }));
-                    } else {
-                        summaryItems = analyzeTrackSummaryStats(originalRawPoints);
-                    }
-                    saveSummaryToStorage();
-                    renderSummaryList();
-
-                    // Obnovenie orezania trasy
-                    let tsVal = parseFloat(tr.trimStart);
-                    let teVal = parseFloat(tr.trimEnd);
-                    if (!Number.isFinite(tsVal)) tsVal = 0;
-                    if (!Number.isFinite(teVal)) teVal = 100;
-                    tsVal = Math.max(0, Math.min(99.9, Math.round(tsVal * 10) / 10));
-                    teVal = Math.max(tsVal + 0.1, Math.min(100, Math.round(teVal * 10) / 10));
-                    trimStartInput.value = tsVal;
-                    trimEndInput.value = teVal;
-                    lblTrimStart.innerText = Number.isInteger(tsVal) ? tsVal : tsVal.toFixed(1);
-                    lblTrimEnd.innerText = Number.isInteger(teVal) ? teVal : teVal.toFixed(1);
-                    trimStartInput.disabled = false;
-                    trimEndInput.disabled = false;
-
-                    const maxAllocatedPoints = originalRawPoints.length * 4 + 16;
-                    drawnCoordsBuffer = new Float64Array(maxAllocatedPoints * 2);
-                    drawnMercBuffer = new Float64Array(maxAllocatedPoints * 2);
-                    activeMercCoords = new Float64Array(maxAllocatedPoints * 2);
-
-                    document.getElementById('btn-play').disabled = false;
-                    document.getElementById('btn-fullscreen').disabled = false;
-                    if (typeof syncSummary3DOutroUI === 'function') syncSummary3DOutroUI();
-                    if (typeof syncPoi3DPinsUI === 'function') syncPoi3DPinsUI();
-
-                    // Vykreslenie orezanej trasy bez prepísania uložených/upravených POI a súhrnu
-                    applyGpxTrim(true, true);
-                    if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
-                    return true;
-                }
 
                 // Povolenie indikátora aktivity a načítanie uloženej aktivity (alebo automatická detekcia z celej pôvodnej trasy)
                 if (activityTypeGroupEl && btnActivityIndicatorEl) {
@@ -15978,7 +14973,7 @@
                 }
 
                 // Načítanie uložených POI pre tento konkrétny GPX / TCX súbor + automatická analýza najvyššieho bodu a max. rýchlosti
-                const legacyFileKey = 'gpx_pois_' + (sourceFileName || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
+                const legacyFileKey = 'gpx_pois_' + (file.name || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
                 const fileKey = 'gpx_v2_pois_' + trackStorageId;
                 let hadSavedPois = loadPoisFromStorage(fileKey);
                 if (!hadSavedPois) {
@@ -16090,7 +15085,7 @@
                 }
 
                 // Automatické vytvorenie štatistík jazdy v editore SÚHRN pre načítaný GPX / TCX súbor
-                const legacySummaryFileKey = 'gpx_summary_' + (sourceFileName || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
+                const legacySummaryFileKey = 'gpx_summary_' + (file.name || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
                 const summaryFileKey = 'gpx_v2_summary_' + trackStorageId;
                 let hadSavedSummary = loadSummaryFromStorage(summaryFileKey);
                 if (!hadSavedSummary) {
@@ -16164,61 +15159,13 @@
                 applyActivityAndSensorRules(true);
 
                 applyGpxTrim(true);
-                if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
-                return true;
             }
-            return false;
-    }
-
-    // Načítanie a spracovanie GPX / TCX / .CLINK + jednorazová alokácia Float64Array polí
-    document.getElementById('gpx-file').addEventListener('change', async function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const MAX_TRACK_FILE_BYTES = 50 * 1024 * 1024;
-        if (file.size > MAX_TRACK_FILE_BYTES) {
-            alert('Súbor je príliš veľký. Maximálna podporovaná veľkosť je 50 MB.');
-            e.target.value = '';
-            return;
-        }
-
-        const lowerName = String(file.name || '').toLowerCase();
-        if (lowerName.endsWith('.clink')) {
-            await importClinkFile(file);
-            return;
-        }
-        if (!lowerName.endsWith('.gpx') && !lowerName.endsWith('.tcx')) {
-            // Na mobile (iOS/Android bez príponového filtra) overíme typ podľa hlavičky súboru
-            try {
-                const headBuf = await file.slice(0, 512).arrayBuffer();
-                const headBytes = new Uint8Array(headBuf);
-                const isGzipMagic = (headBytes.length >= 2 && headBytes[0] === 0x1f && headBytes[1] === 0x8b);
-                const headText = isGzipMagic ? '' : new TextDecoder('utf-8', { fatal: false }).decode(headBytes).trim();
-                if (isGzipMagic || (headText.startsWith('{') && headText.includes('V3SOFT CartoLinka'))) {
-                    await importClinkFile(file);
-                    return;
-                }
-                if (!headText.includes('<gpx') && !headText.includes('<TrainingCenterDatabase') && !headText.startsWith('<?xml')) {
-                    alert('Nepodporovaný formát súboru. Vyberte súbor .gpx, .tcx alebo .clink.');
-                    e.target.value = '';
-                    return;
-                }
-            } catch (sniffErr) {
-                alert('Súbor sa nepodarilo prečítať. Vyberte platný súbor .gpx, .tcx alebo .clink.');
-                e.target.value = '';
-                return;
-            }
-        }
-
-        const reader = new FileReader();
-        reader.onerror = function() { alert('Súbor sa nepodarilo načítať.'); };
-        reader.onload = function(event) {
-            loadTrackFromXmlText(event.target.result, file.name, null);
         };
         reader.readAsText(file);
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.16, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.143, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -17699,7 +16646,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.16 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.143 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -22475,9 +21422,6 @@
                 ? 'Zastaviť animáciu a zobraziť náhľad celej trasy'
                 : 'Okamžite spustiť animáciu trasy';
         }
-        if (typeof syncExportWidgetState === 'function') {
-            syncExportWidgetState();
-        }
     }
 
     function stopAnimationAndResetToPreview() {
@@ -23979,9 +22923,6 @@
             appContainerEl.classList.remove('glass-mode');
         }
         syncPanelColorPickerUI();
-        if (typeof syncExportWidgetState === 'function') {
-            syncExportWidgetState();
-        }
         map.invalidateSize({ pan: false });
         resizeRouteCanvas();
     }
@@ -24175,7 +23116,6 @@
             }
 
             controls.style.display = 'none';
-            if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
             setTimeout(() => {
                 map.invalidateSize();
                 resizeRouteCanvas();
@@ -24244,7 +23184,6 @@
     const handleFullscreenChange = () => {
         if (!document.fullscreenElement && !document.webkitFullscreenElement && !mobileCleanRecActive) {
             document.getElementById('controls').style.display = 'flex';
-            if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
             if (silentStartTimeout) {
                 clearTimeout(silentStartTimeout);
                 silentStartTimeout = null;
@@ -25259,7 +24198,6 @@
     loadUserSettingsFromStorage();
     bindUserSettingsPersistence();
     updateStorageUsageBadge();
-    if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
     // INICIALIZÁCIA MOBILNÉHO ROZHRANIA (AKORDEÓNOVÉ MENU, NORMAL ŠTÝL, +/- TIAHLA)
@@ -25345,9 +24283,6 @@
         cam3dRadarSizePct = 0;
         cam3dSlopePitchEnabled = false;
         document.querySelectorAll('.pc-only-3d-row, .pc-only-3d-ctrl').forEach(el => el.remove());
-        // Na mobile (iOS Safari / Android) odstránime obmedzenie accept, aby systém nezašedil vlastnú príponu .clink
-        const mobGpxInput = document.getElementById('gpx-file');
-        if (mobGpxInput) mobGpxInput.removeAttribute('accept');
         if (typeof syncSummaryVisualToggleUI === 'function') syncSummaryVisualToggleUI();
 
         // 3D prvky ostávajú zachované aj pre mobilné rozhranie (v sekcii 3. Kamera & Rýchlosť) s mobilným stropom náklonu
@@ -25420,22 +24355,6 @@
         topRow1.appendChild(topRow1Btns);
 
         if (btnResetCache) topRow2.appendChild(btnResetCache);
-
-        // Možnosť A: tlačidlo 💾 EXP priamo v hornej lište mobilného rozhrania vedľa RESET, ▶ a ⛶ 5s
-        if (btnClinkExportEl) {
-            btnClinkExportEl.textContent = '💾 EXP';
-            btnClinkExportEl.style.width = 'auto';
-            topRow2.appendChild(btnClinkExportEl);
-        }
-        if (clinkExportPopoverEl) {
-            document.body.appendChild(clinkExportPopoverEl);
-        }
-        if (clinkStatusToastEl) {
-            document.body.appendChild(clinkStatusToastEl);
-        }
-        if (clinkExportWrapperEl) {
-            clinkExportWrapperEl.remove();
-        }
 
         const btnPlayEl = document.getElementById('btn-play');
         const btnFsEl = document.getElementById('btn-fullscreen');
