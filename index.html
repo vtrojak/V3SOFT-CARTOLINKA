@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.2 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.21 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -4991,7 +4991,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.2 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.21 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5061,7 +5061,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.2 / v2.2M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.21 / v2.21M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5438,7 +5438,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.2</span>
+                <span class="app-version-num">v2.21</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -6445,7 +6445,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.2</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.21</span>
             <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
         </div>
         <div class="help-modal-body">
@@ -6739,7 +6739,7 @@
                 <h3>8. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.2M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.21M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -6784,7 +6784,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.2</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.21</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -15857,7 +15857,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.2M' : 'v2.2',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.21M' : 'v2.21',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -16712,7 +16712,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.2, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.21, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -17496,6 +17496,45 @@
         } catch (err) {}
     }
 
+    // Jednotný skok 3D kamery s automatickou detekciou podpory jumpTo({ elevation }) a plynulým fallbackom setCenterElevation()
+    // Používa sa zhodne v intre, hlavnom lete aj závere -> eliminuje zvislé škubnutie pri prvom prechode z intra
+    function jump3DCameraWithElevation(centerLonLat, zoom, pitch, bearing, eleVal) {
+        if (!map3d) return;
+        const prevCenterEle = (map3dJumpToElevSupport === null && typeof map3d.getCenterElevation === 'function')
+            ? map3d.getCenterElevation()
+            : NaN;
+
+        map3d.jumpTo({
+            center: centerLonLat,
+            zoom: zoom,
+            pitch: pitch,
+            bearing: bearing,
+            elevation: eleVal
+        });
+
+        if (!Number.isFinite(eleVal)) return;
+
+        if (map3dJumpToElevSupport === null) {
+            if (typeof map3d.getCenterElevation === 'function' && typeof map3d.setCenterElevation === 'function') {
+                const afterEle = map3d.getCenterElevation();
+                if (!Number.isFinite(afterEle) || Math.abs(afterEle - eleVal) > 0.25) {
+                    map3dJumpToElevSupport = false;
+                    map3d.setCenterElevation(eleVal);
+                    map3dLastFallbackEle = eleVal;
+                } else if (Number.isFinite(prevCenterEle) && Math.abs(prevCenterEle - eleVal) > 0.5) {
+                    map3dJumpToElevSupport = true;
+                }
+            } else {
+                map3dJumpToElevSupport = true;
+            }
+        } else if (map3dJumpToElevSupport === false && typeof map3d.setCenterElevation === 'function') {
+            if (!Number.isFinite(map3dLastFallbackEle) || Math.abs(eleVal - map3dLastFallbackEle) > 0.35) {
+                map3d.setCenterElevation(eleVal);
+                map3dLastFallbackEle = eleVal;
+            }
+        }
+    }
+
     function safeQuery3DTerrainElevation(lon, lat) {
         if (!map3d || !map3dReady) return null;
         try {
@@ -18210,7 +18249,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.2 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.21 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -19838,6 +19877,44 @@
                             bloomMaxAlpha = (0.54 + 0.24 * neonU) * neonFade;
                             bloomComputed = true;
                         }
+                    } else if (isNeonOn) {
+                        // Predalokácia Bloom a Full-Res FBO (+ jednorazová verifikácia blitFramebuffer) ešte pred rozbehnutím krivky (počas 3D intra),
+                        // aby v prvej snímke po prechode z intra nenastal synchrónny GPU stall a getError() flush
+                        const bloomResScale = IS_MOBILE_BROWSER ? (1.0 / 3.0) : 0.5;
+                        const estBloomW = Math.max(2, Math.min(2048, Math.round((fbW / Math.max(1.0, dpr)) * bloomResScale) | 0));
+                        const estBloomH = Math.max(2, Math.min(2048, Math.round((fbH / Math.max(1.0, dpr)) * bloomResScale) | 0));
+                        const needBloomPrewarm = (!this._bloomReady || this._bloomW !== estBloomW || this._bloomH !== estBloomH);
+                        const wantHwPrewarm = Boolean(hasTerrain && this._isWebGL2 && this._hasStencil && !this._hwBlitBlocked);
+                        const needFullPrewarm = wantHwPrewarm && (!this._fullFboReady || this._fullFboW !== (fbW | 0) || this._fullFboH !== (fbH | 0) || !this._hwBlitVerified);
+
+                        if (needBloomPrewarm || needFullPrewarm) {
+                            prevFbo = glCtx.getParameter(glCtx.FRAMEBUFFER_BINDING);
+                            const prevVp = glCtx.getParameter(glCtx.VIEWPORT);
+                            prevScissor = glCtx.isEnabled(glCtx.SCISSOR_TEST);
+                            vpX = prevVp ? prevVp[0] : 0;
+                            vpY = prevVp ? prevVp[1] : 0;
+                            vpW = (prevVp && prevVp[2] > 0) ? prevVp[2] : fbW;
+                            vpH = (prevVp && prevVp[3] > 0) ? prevVp[3] : fbH;
+                            stateCaptured = true;
+
+                            const preBloomW = Math.max(2, Math.round((vpW / Math.max(1.0, dpr)) * bloomResScale));
+                            const preBloomH = Math.max(2, Math.round((vpH / Math.max(1.0, dpr)) * bloomResScale));
+                            this._ensureBloomFbos(glCtx, preBloomW, preBloomH);
+
+                            if (wantHwPrewarm && vpX === 0 && vpY === 0 && vpW === fbW && vpH === fbH && this._ensureFullResFbos(glCtx, fbW, fbH) && !this._hwBlitVerified) {
+                                glCtx.disable(glCtx.SCISSOR_TEST);
+                                glCtx.bindFramebuffer(glCtx.READ_FRAMEBUFFER, prevFbo);
+                                glCtx.bindFramebuffer(glCtx.DRAW_FRAMEBUFFER, this._bgCopyFbo);
+                                glCtx.blitFramebuffer(0, 0, fbW, fbH, 0, 0, fbW, fbH, glCtx.COLOR_BUFFER_BIT, glCtx.NEAREST);
+                                const blitErr = glCtx.getError();
+                                if (blitErr !== glCtx.NO_ERROR) {
+                                    this._hwBlitBlocked = true;
+                                    this._disposeFullResFbos(glCtx);
+                                } else {
+                                    this._hwBlitVerified = true;
+                                }
+                            }
+                        }
                     }
 
                     // 2. HLAVNÝ FRAMEBUFFER MAPLIBRE (obnova prevFbo iba ak bežal offscreen Bloom)
@@ -21166,7 +21243,6 @@
 
     function sync3DRouteStyles() {
         if (!map3d || !map3dReady) return;
-        set3DAllRouteOpacityTransition(0);
         const neonPctNow = parseNeonPercent(document.getElementById('neon-effect')?.value);
         const isNeon = neonPctNow > 0;
         const neonChanged = (isNeon !== map3dIsNeonOn);
@@ -21207,8 +21283,13 @@
             sync3DHeadMarkerAppearance();
             const cfg3d = get3DCameraSettings();
             if (map3d.getSource('dem-3d')) {
-                map3d.setTerrain({ source: 'dem-3d', exaggeration: cfg3d.exaggeration });
-                if (Math.abs((cfg3d.exaggeration || 1.4) - gl3dLastTerrainExag) > 1e-4) {
+                const curTerrain = (typeof map3d.getTerrain === 'function') ? map3d.getTerrain() : null;
+                const curExag = (curTerrain && typeof curTerrain.exaggeration === 'number') ? curTerrain.exaggeration : NaN;
+                const targetExag = cfg3d.exaggeration || 1.4;
+                if (!curTerrain || curTerrain.source !== 'dem-3d' || !Number.isFinite(curExag) || Math.abs(curExag - targetExag) > 1e-4) {
+                    map3d.setTerrain({ source: 'dem-3d', exaggeration: targetExag });
+                }
+                if (Math.abs(targetExag - gl3dLastTerrainExag) > 1e-4) {
                     refresh3DCustomGlTerrainElevations(true);
                 }
             }
@@ -21217,6 +21298,8 @@
             }
             return;
         }
+
+        set3DAllRouteOpacityTransition(0);
 
         // Ak sme práve prepli z Custom 3D WebGL vrstvy na záložné MapLibre vrstvy (fallback), doplníme ich v náhľade aj počas letu
         if (customGlSwitched && map3dHasRouteLoaded && map3dChunkBounds.length > 0 && !isCometNow) {
@@ -21333,7 +21416,12 @@
 
         const cfg3d = get3DCameraSettings();
         if (map3d.getSource('dem-3d')) {
-            map3d.setTerrain({ source: 'dem-3d', exaggeration: cfg3d.exaggeration });
+            const curTerrain = (typeof map3d.getTerrain === 'function') ? map3d.getTerrain() : null;
+            const curExag = (curTerrain && typeof curTerrain.exaggeration === 'number') ? curTerrain.exaggeration : NaN;
+            const targetExag = cfg3d.exaggeration || 1.4;
+            if (!curTerrain || curTerrain.source !== 'dem-3d' || !Number.isFinite(curExag) || Math.abs(curExag - targetExag) > 1e-4) {
+                map3d.setTerrain({ source: 'dem-3d', exaggeration: targetExag });
+            }
         }
     }
 
@@ -21708,11 +21796,14 @@
         if (cfg3d.cameraMode === 'follow') {
             let initBearing = 0;
             if (cfg3d.orientation === 'heading' && cameraRailPoints.length >= 2) {
-                const lookDist = Math.min(cameraRailPoints[cameraRailPoints.length - 1].cumDist, 0.35);
+                const lookDist = Math.min(cameraRailPoints[cameraRailPoints.length - 1].cumDist, 0.45);
                 const lookPos = findIndexByDistance(cameraRailPoints, lookDist, 0);
-                const lp = cameraRailPoints[Math.min(cameraRailPoints.length - 1, Math.max(1, lookPos.index))];
+                const lp0 = cameraRailPoints[lookPos.index];
+                const lp1 = cameraRailPoints[Math.min(cameraRailPoints.length - 1, lookPos.index + 1)];
+                const lpLat = lp0.lat + (lp1.lat - lp0.lat) * lookPos.frac;
+                const lpLon = lp0.lon + (lp1.lon - lp0.lon) * lookPos.frac;
                 const sideOff = cfg3d.sideAngleDeg || 0;
-                initBearing = (computeGeoBearingDeg(cameraRailPoints[0].lat, cameraRailPoints[0].lon, lp.lat, lp.lon) + sideOff + 360) % 360;
+                initBearing = (computeGeoBearingDeg(cameraRailPoints[0].lat, cameraRailPoints[0].lon, lpLat, lpLon) + sideOff + 360) % 360;
             }
             cam3dBearingDeg = initBearing;
             cam3dPrevBearingDeg = initBearing;
@@ -22121,6 +22212,7 @@
             const qEnd = safeQuery3DTerrainElevation(pose.endLon, pose.endLat);
             startEle = (qStart !== null) ? qStart : (Number.isFinite(curCenterEle) ? curCenterEle : 0);
             endEle = (qEnd !== null) ? qEnd : startEle;
+            map3dLastFallbackEle = NaN;
             set3DCenterClamped(false);
         } else {
             set3DCenterClamped(true);
@@ -22223,17 +22315,7 @@
                     endEle += (freshEndEle - endEle) * Math.min(1.0, stepDt * 3.5);
                 }
                 const curEle = startEle + (endEle - startEle) * alphaPos;
-                map3d.jumpTo({
-                    center: [curLon, curLat],
-                    zoom: curZoom,
-                    pitch: curPitch,
-                    bearing: curBearing,
-                    elevation: curEle
-                });
-                if (map3dJumpToElevSupport === false && typeof map3d.setCenterElevation === 'function' && Math.abs(curEle - map3dLastFallbackEle) > 0.35) {
-                    map3d.setCenterElevation(curEle);
-                    map3dLastFallbackEle = curEle;
-                }
+                jump3DCameraWithElevation([curLon, curLat], curZoom, curPitch, curBearing, curEle);
             } else {
                 map3d.jumpTo({
                     center: [curLon, curLat],
@@ -22623,17 +22705,7 @@
 
         const applyOutroCamera = (centerLonLat, zoom, pitch, bearing, eleVal) => {
             if (has3DTerrain) {
-                map3d.jumpTo({
-                    center: centerLonLat,
-                    zoom: zoom,
-                    pitch: pitch,
-                    bearing: bearing,
-                    elevation: eleVal
-                });
-                if (map3dJumpToElevSupport === false && typeof map3d.setCenterElevation === 'function' && Math.abs(eleVal - map3dLastFallbackEle) > 0.35) {
-                    map3d.setCenterElevation(eleVal);
-                    map3dLastFallbackEle = eleVal;
-                }
+                jump3DCameraWithElevation(centerLonLat, zoom, pitch, bearing, eleVal);
             } else {
                 map3d.jumpTo({
                     center: centerLonLat,
@@ -23167,7 +23239,9 @@
         isAnimating = true;
         isPreviewMode = false;
         updatePlayStopButtonState();
-        syncCanvasStyles();
+        if (!handoffOpts || !is3DModeActive() || !is3DCustomGlActive()) {
+            syncCanvasStyles();
+        }
 
         const milestoneTarget = parseFloat(document.getElementById('milestone-km').value) || 1;
         const cameraMode = document.getElementById('camera-mode').value;
@@ -23514,7 +23588,7 @@
                     if (cam3dPitchSampleAccum >= 0.08) {
                         cam3dPitchSampleAccum = 0;
                         const basePitch = cfg3d.pitch;
-                        const slopeOff = cfg3d.slopePitchEnabled
+                        const slopeOff = (cfg3d.slopePitchEnabled && !intro3DBlendState)
                             ? compute3DForwardSlopePitchOffsetDeg(stepInterpDist, totalDistKm, currentSearchIndex, basePitch)
                             : 0;
                         cam3dTargetPitchDeg = Math.max(0, Math.min(MAP3D_MAX_PITCH, basePitch + slopeOff));
@@ -23856,29 +23930,7 @@
                 if (hasValidLiveCam) {
                     if (useFreeElevation) {
                         set3DCenterClamped(false);
-                        map3d.jumpTo({
-                            center: [finalCamLon, finalCamLat],
-                            zoom: finalCamZoom,
-                            pitch: finalCamPitch,
-                            bearing: finalCamBearing,
-                            elevation: finalCamEle
-                        });
-                        if (map3dJumpToElevSupport === null) {
-                            if (typeof map3d.getCenterElevation === 'function' && typeof map3d.setCenterElevation === 'function') {
-                                if (Math.abs(map3d.getCenterElevation() - finalCamEle) <= 0.25) {
-                                    map3dJumpToElevSupport = true;
-                                } else {
-                                    map3dJumpToElevSupport = false;
-                                    map3d.setCenterElevation(finalCamEle);
-                                    map3dLastFallbackEle = finalCamEle;
-                                }
-                            } else {
-                                map3dJumpToElevSupport = true;
-                            }
-                        } else if (map3dJumpToElevSupport === false && Math.abs(finalCamEle - map3dLastFallbackEle) > 0.35) {
-                            map3d.setCenterElevation(finalCamEle);
-                            map3dLastFallbackEle = finalCamEle;
-                        }
+                        jump3DCameraWithElevation([finalCamLon, finalCamLat], finalCamZoom, finalCamPitch, finalCamBearing, finalCamEle);
                     } else {
                         if (cameraMode !== 'follow') set3DCenterClamped(true);
                         map3d.jumpTo({
