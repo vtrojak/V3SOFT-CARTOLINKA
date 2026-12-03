@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.236 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.237 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -1804,33 +1804,34 @@
             pointer-events: none;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-16px) scale(0.92);
-            transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                        visibility 0.34s,
+            transform: translate3d(0, -24px, 0) scale(0.95);
+            will-change: transform, opacity;
+            transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.48s,
                         background 0.15s ease;
             white-space: nowrap;
         }
         .poi-hud-window.poi-hud-visible {
             opacity: 1;
             visibility: visible;
-            transform: translateY(0) scale(1);
+            transform: translate3d(0, 0, 0) scale(1);
         }
         .poi-hud-window.poi-hud-pulse {
-            animation: poiPopGlow 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+            animation: poiSmoothIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        @keyframes poiPopGlow {
+        @keyframes poiSmoothIn {
             0% {
-                opacity: 0.72;
-                transform: translateY(-12px) scale(0.92);
+                opacity: 0;
+                transform: translate3d(0, -24px, 0) scale(0.95);
             }
-            55% {
+            70% {
                 opacity: 1;
-                transform: translateY(0) scale(1.08);
+                transform: translate3d(0, 2px, 0) scale(1.015);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translate3d(0, 0, 0) scale(1);
             }
         }
         .poi-hud-text-col {
@@ -1894,16 +1895,21 @@
             opacity: 0;
             visibility: hidden;
             box-sizing: border-box;
-            transform: translateY(-14px) scale(0.94);
-            transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                        visibility 0.34s,
+            transform: translate3d(0, -18px, 0) scale(0.96);
+            will-change: transform, opacity;
+            transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.46s,
                         background 0.15s ease;
         }
         .poi-photo-window.poi-photo-visible {
             opacity: 1;
             visibility: visible;
-            transform: translateY(0) scale(1);
+            transform: translate3d(0, 0, 0) scale(1);
+            transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+                        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+                        visibility 0.52s 0.08s,
+                        background 0.15s ease;
         }
         .poi-photo-img {
             display: block;
@@ -3923,7 +3929,111 @@
         #profile-hud.hud-intro-hidden,
         #brand-banner.hud-intro-hidden {
             opacity: 0 !important;
-            transition: opacity 0.55s ease !important;
+            transition: none !important;
+            will-change: transform, opacity;
+        }
+        #hud.hud-intro-hidden.hud-fx-slide,
+        #profile-hud.hud-intro-hidden.hud-fx-slide {
+            transform: translate3d(38px, 0, 0) scale(var(--hud-scale)) !important;
+        }
+        #mini-hud.hud-intro-hidden.hud-fx-slide {
+            transform: translate3d(-50%, 28px, 0) scale(var(--hud-scale)) !important;
+        }
+        #brand-banner.hud-intro-hidden.hud-fx-slide {
+            transform: translate3d(38px, 0, 0) !important;
+        }
+        #brand-banner.hud-intro-hidden.hud-fx-slide-bottom {
+            transform: translate3d(0, 22px, 0) !important;
+        }
+        #hud.hud-fx-entering.hud-fx-slide {
+            animation: hudSideInGlow 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+        #profile-hud.hud-fx-entering.hud-fx-slide {
+            animation: hudSideInGlow 0.66s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+            will-change: transform, opacity;
+        }
+        #mini-hud.hud-fx-entering.hud-fx-slide {
+            animation: hudBottomInGlow 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+        #brand-banner.hud-fx-entering.hud-fx-slide {
+            animation: bannerSideInGlow 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+        #brand-banner.hud-fx-entering.hud-fx-slide-bottom {
+            animation: bannerBottomInGlow 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+        #hud.hud-fx-entering.hud-fx-fade,
+        #mini-hud.hud-fx-entering.hud-fx-fade,
+        #brand-banner.hud-fx-entering.hud-fx-fade {
+            animation: hudFadeInSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: opacity;
+        }
+        #profile-hud.hud-fx-entering.hud-fx-fade {
+            animation: hudFadeInSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+            will-change: opacity;
+        }
+        @keyframes hudSideInGlow {
+            0% {
+                opacity: 0;
+                transform: translate3d(38px, 0, 0) scale(var(--hud-scale));
+            }
+            68% {
+                opacity: 1;
+                transform: translate3d(-3px, 0, 0) scale(var(--hud-scale));
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(var(--hud-scale));
+            }
+        }
+        @keyframes hudBottomInGlow {
+            0% {
+                opacity: 0;
+                transform: translate3d(-50%, 28px, 0) scale(var(--hud-scale));
+            }
+            68% {
+                opacity: 1;
+                transform: translate3d(-50%, -2px, 0) scale(var(--hud-scale));
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(-50%, 0, 0) scale(var(--hud-scale));
+            }
+        }
+        @keyframes bannerSideInGlow {
+            0% {
+                opacity: 0;
+                transform: translate3d(38px, 0, 0);
+            }
+            68% {
+                opacity: 1;
+                transform: translate3d(-3px, 0, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        @keyframes bannerBottomInGlow {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0);
+            }
+            68% {
+                opacity: 1;
+                transform: translate3d(0, -2px, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        @keyframes hudFadeInSmooth {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
         }
 
         /* Prechod mapového podkladu do mierne rozmazanej čiernobielej farebnej palety a postupné zneviditeľnenie vykresľovanej čiary 1s po ukončení animácie */
@@ -4991,7 +5101,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.236 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.237 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5061,7 +5171,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.236 / v2.236M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.237 / v2.237M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5430,7 +5540,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÁ NEPRIESVITNÁ POSÚVATEĽNÁ PC LIŠTA & OVERLAY
-           (v2.236 – LEN PC, MOBILNÁ VERZIA 100 % NEDOTKNUTÁ)
+           (v2.237 – LEN PC, MOBILNÁ VERZIA 100 % NEDOTKNUTÁ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6304,7 +6414,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.236</span>
+                <span class="app-version-num">v2.237</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -6756,11 +6866,11 @@
             </div>
             <div class="control-group">
                 <label>Okno profilu</label>
-                <button id="btn-toggle-profile" type="button" class="btn-toggle" title="Zapnúť alebo vypnúť horné okno s nadmorskou výškou a grafom výškového profilu trasy">⛰️ Profil: ZAP</button>
+                <button id="btn-toggle-profile" type="button" class="btn-toggle" title="Prepína okno profilu: 1 = priplávanie zboku (ako súhrn), 2 = plynulý fade-in, VYP = skryté">⛰️ Profil: 1</button>
             </div>
             <div class="control-group">
                 <label>Okno štatistiky</label>
-                <button id="btn-toggle-hud" type="button" class="btn-toggle" title="Celkovo zapnúť alebo vypnúť zobrazenie telemetrického okna štatistiky jazdy (HUD)">📊 Štatistika: ZAP</button>
+                <button id="btn-toggle-hud" type="button" class="btn-toggle" title="Prepína okno štatistiky (HUD): 1 = priplávanie zboku/zdola (ako súhrn), 2 = plynulý fade-in, VYP = skryté">📊 Štatistika: 1</button>
             </div>
             <div class="control-group" id="hud-mode-group">
                 <label>Typ okna štatistiky</label>
@@ -6918,7 +7028,7 @@
                                         <option value="17">17 s</option>
                                         <option value="18">18 s</option>
                                     </select>
-                                    <button type="button" id="btn-toggle-3d-outro-clean" class="btn-poi-small active-toggle" title="Čistý záver: plynulo vypne neón (0 %), stiahne hrúbku na max. 4 px, zmenší hlavičku na 0 % a pri oddialení / preklopení 3D→2D preleje farbu na jednofarebnú (pri Oblete cieľa zachová pôvodnú farbu čiary)" disabled>✨ Čistý: ZAP</button>
+                                    <button type="button" id="btn-toggle-3d-outro-clean" class="btn-poi-small active-toggle" title="Čistý záver: plynulo vypne neón (0 %), preleje farbu na jednofarebnú, stiahne hrúbku na max. 4 px, zmenší hlavičku na 0 % a pri Kometom chvoste postupne rozbalí celú čiaru trasy" disabled>✨ Čistý: ZAP</button>
                                     <button type="button" id="btn-preview-3d-outro" class="btn-poi-small" title="Okamžite prehrať živý náhľad vybranej 3D záverečnej animácie" disabled>🎬 Náhľad</button>
                                 </div>
                             </div>
@@ -7324,7 +7434,7 @@
 </div>
 
 
-<!-- Plávajúca nepriesvitná posúvateľná PC lišta pre režim Vlastná dráha kamery (v2.236 – len PC, mobil nedotknutý) -->
+<!-- Plávajúca nepriesvitná posúvateľná PC lišta pre režim Vlastná dráha kamery (v2.237 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete lištu kamkoľvek po obrazovke (dvojklik vráti do stredu)">
         <span class="ccam-drag-grip" aria-hidden="true">⋮⋮</span>
@@ -7362,7 +7472,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.236</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.237</span>
             <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
         </div>
         <div class="help-modal-body">
@@ -7542,7 +7652,7 @@
                         <ol>
                             <li>Pre najčistejší letecký efekt bez zmeny veľkosti textových popisov pri priblížení odporúčame <strong>Google Satellite (Čistá)</strong> alebo <strong>Mapy.com Letecká</strong>.</li>
                             <li>Pri vysokých rozlíšeniach a 120/144 Hz záznamoch dáva najvyváženejší pomer hĺbky a výkonu náklon <strong>Pitch 52° – 62°</strong> a <strong>Zoom 14 – 16</strong>.</li>
-                            <li>Na smartfónoch (Android / Apple iOS) beží automaticky úsporný mobilný 3D WebGL profil: natívna 3D WebGL vrstva (krok ~16 m / strop 16 000 vrcholov s mikro-dávkovým doťahovaním lidarových výšok pod 0,75 ms/snímku) s 1/3-rozlíšeným 2-stupňovým hardvérovo zakrývaným Gaussovým Bloomom, <code>mediump</code> optimalizáciou, okamžitým uvoľnením FBO pamäte pri 0 % neóne, automatickým záložným fallbackom, stropom <code>pixelRatio</code> 1,75×, cache 280 dlaždíc proti pádu Safari, prednačítaním do 168 dlaždíc (48 DEM + 120 podklad) a kompaktnými okrajmi 42 px pre orientáciu na výšku.</li>
+                            <li>Na smartfónoch (Android / Apple iOS) beží automaticky úsporný mobilný 3D WebGL profil: natívna 3D WebGL vrstva (krok ~16 m / strop 16 000 vrcholov s mikro-dávkovým doťahovaním lidarových výšok pod 0,45 ms/snímku a predhriatím GPU Bloom pipeline) s 1/3-rozlíšeným 2-stupňovým hardvérovo zakrývaným Gaussovým Bloomom, <code>mediump</code> optimalizáciou, okamžitým uvoľnením FBO pamäte pri 0 % neóne, automatickým záložným fallbackom, stropom <code>pixelRatio</code> 1,75×, cache 280 dlaždíc proti pádu Safari, prednačítaním do 168 dlaždíc (48 DEM + 120 podklad) a kompaktnými okrajmi 42 px pre orientáciu na výšku.</li>
                         </ol>
                     </div>
                 </div>
@@ -7581,16 +7691,19 @@
             <div class="help-section">
                 <h3>7. Okno štatistiky (HUD), Výškový profil, Body záujmu (POI) a Súhrn jazdy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">Okno štatistiky (ZAP / VYP):</span>
-                    Celkovo zapína alebo vypína zobrazenie telemetrického panelu s údajmi o jazde.
+                    <span class="help-item-title">Okno štatistiky (1 / 2 / VYP):</span>
+                    3-polohový prepínač telemetrického panelu s údajmi o jazde (kliknutím rotuje <em>1 → 2 → VYP</em>):
+                    <br>• <strong>1 (predvolený):</strong> Okno pri štarte animácie (aj na prechode z 3D intra) plynulo pripláva z okraja rovnakým efektom ako bočná karta súhrnu (<em>KLASIK HUD</em> zboku zprava, <em>MINI HUD</em> zdola).
+                    <br>• <strong>2:</strong> Plynulé rozsvietenie okna na mieste bez posunu (<em>Fade-in</em>).
+                    <br>• <strong>VYP:</strong> Okno štatistiky je vypnuté.
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">Typ okna štatistiky (KLASIK HUD / MINI HUD):</span>
                     Prepína rozloženie štatistiky medzi bočným vertikálnym panelom vpravo dole (<em>KLASIK HUD</em>) a kompaktnou horizontálnou lištou naspodku v strede (<em>MINI HUD</em> s pevnou šírkou položiek, aby okno pri zmene čísel nikdy „nedýchalo“).
                 </div>
                 <div class="help-item">
-                    <span class="help-item-title">Okno profilu (ZAP / VYP):</span>
-                    Zapína alebo vypína horné pravé okno s nadmorskou výškou a grafom výškového profilu trasy, po ktorom sa počas animácie pohybuje živá bodka.
+                    <span class="help-item-title">Okno profilu (1 / 2 / VYP):</span>
+                    3-polohový prepínač horného pravého okna s nadmorskou výškou a grafom výškového profilu trasy (kliknutím rotuje <em>1 → 2 → VYP</em>: <strong>1</strong> = plynulé priplávanie zboku zprava, <strong>2</strong> = čistý <em>Fade-in</em> na mieste, <strong>VYP</strong> = vypnuté).
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">Body záujmu (POI) – 📍 POI Editor:</span>
@@ -7613,7 +7726,7 @@
                     <br>&nbsp;&nbsp;– <em>Oddialenie + Pomalý oblet:</em> Funguje ako plynulá stúpajúca špirála – kamera sa začne otáčať hneď od štartu oddialenia nad celú trasu a bez zastavenia plynulo prejde do nekonečného pomalého 3D obletu okolo pohoria, kým na boku svieti súhrn (zastavíte tlačidlom <strong>STOP</strong> alebo pohnutím mapy).
                     <br>&nbsp;&nbsp;– <em>Oblet cieľa / vrcholu:</em> Kamera mierne poodstúpi od cieľového bodu a plynulo krúži okolo cieľového vrcholu či chaty popri bočnej karte súhrnu.
                     <br>&nbsp;&nbsp;– <em>Preklopenie do mapy (3D → 2D):</em> Kamera plynulo zrovná náklon na <code>0°</code> a sever na <code>0°</code> s oddialením na celú trasu, čím premení 3D prelet na prehľadnú hornú mapu vedľa karty súhrnu.
-                    <br>&nbsp;&nbsp;– <em>✨ Čistý záver (ZAP / VYP, predvolene ZAP):</em> Pre všetky filmové 3D závery (<em>Oddialenie na celú trasu, Oddialenie + Pomalý oblet, Oblet cieľa / vrcholu, Preklopenie do mapy</em>) priamo na GPU plynulo zmenší hlavičku na <code>0 %</code>, stiahne neón na <code>0 %</code> a zjemní hrúbku čiary na <code>4 px</code> (ak je nastavená už menšia než <code>4 px</code>, ostane zachovaná). Pri celotrasových záveroch (<em>Oddialenie, Oddialenie + Oblet, Preklopenie 3D → 2D</em>) navyše preleje gradient do zvolenej jednofarebnej farby a pri režime <em>Kometí chvost</em> plynulo rozbalí celú trasu dozadu až na štart bez prebliknutia; pri <em>Oblete cieľa / vrcholu</em> ostáva pôvodná farba čiary zachovaná.
+                    <br>&nbsp;&nbsp;– <em>✨ Čistý záver (ZAP / VYP, predvolene ZAP):</em> Pre všetky filmové 3D závery (<em>Oddialenie na celú trasu, Oddialenie + Pomalý oblet, Oblet cieľa / vrcholu, Preklopenie do mapy</em>) priamo na GPU plynulo zmenší hlavičku na <code>0 %</code>, stiahne neón na <code>0 %</code> a zjemní hrúbku čiary na <code>4 px</code> (ak je nastavená už menšia než <code>4 px</code>, ostane zachovaná). Pri všetkých štyroch filmových 3D záveroch (<em>Oddialenie, Oddialenie + Oblet, Oblet cieľa / vrcholu</em> aj <em>Preklopenie 3D → 2D</em>) navyše plynulo preleje gradient do zvolenej jednofarebnej farby a pri režime <em>Kometí chvost</em> postupne rozbalí celú trasu dozadu až na štart bez prebliknutia.
                     <br>&nbsp;&nbsp;– <em>🔍 Priblíženie záveru (-1.5 až +2.0, predvolene 0.0 Auto):</em> Umožňuje ručne doladiť výslednú výšku / oddialenie kamery pri filmovom 3D závere (hodnota <code>0.0</code> používa optimálne bližšie vycentrovanie celej trasy, kladné hodnoty kameru ešte viac priblížia a záporné ju zdvihnú vyššie; posuvník reaguje aj naživo počas prebiehajúceho obletu).
                 </div>
             </div>
@@ -7689,7 +7802,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.236M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.237M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -7734,7 +7847,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.236</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.237</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -7888,6 +8001,8 @@
     let poi3DPinStemHeight = 60;
     let active3DPoiPins = [];
     const poi3DPinsLayerEl = document.getElementById('poi-3d-pins-layer');
+    let poi3DPinsCachedVpW = 0;
+    let poi3DPinsCachedVpH = 0;
     const CLINK_FORMAT_VERSION = 1;
     const clinkExportWrapperEl = document.getElementById('clink-export-wrapper');
     const btnClinkExportEl = document.getElementById('btn-clink-export');
@@ -7903,7 +8018,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.236, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.237, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -8835,9 +8950,13 @@
     let silentStartTimeout = null;
     let isAnimating = false;
     let mobileCollapseDrawersFn = null;
+    let hudDisplayMode = 1; // 0 = VYP, 1 = efekt 1 (zboku / ako súhrn), 2 = efekt 2 (fade)
     let hudEnabled = true;
     let hudMode = 'klasik'; // 'klasik' (KLASIK HUD) alebo 'mini' (MINI HUD)
+    let profileDisplayMode = 1; // 0 = VYP, 1 = efekt 1 (zboku / ako súhrn), 2 = efekt 2 (fade)
     let profileEnabled = true;
+    let hudEntranceRaf = null;
+    let hudEntranceClearTimer = null;
     let hasTimeData = false;
     let hasPwrData = false;
     let hasHrData = false;
@@ -9572,6 +9691,8 @@
 
     // Prispôsobenie rozlíšenia vlastného HTML5 Canvasu podľa rozmerov #map
     function resizeRouteCanvas() {
+        poi3DPinsCachedVpW = 0;
+        poi3DPinsCachedVpH = 0;
         const size = map.getSize();
         canvasDpr = window.devicePixelRatio || 1;
         canvasCssWidth = size.x;
@@ -11814,7 +11935,7 @@
         entry.removeTimerId = setTimeout(() => {
             entry.fadeDone = true;
             pruneFinishedPoiSlots();
-        }, 350);
+        }, 520);
     }
 
     function hidePoiHudImmediate(clear3DPins = true) {
@@ -11826,11 +11947,11 @@
             if (w.photoEl && w.photoEl.parentNode) w.photoEl.parentNode.removeChild(w.photoEl);
         }
         activePoiWindows = [];
-        if (poiHudEl) {
+        if (poiHudEl && poiHudEl.childNodes.length > 0) {
             poiHudEl.innerHTML = '';
         }
         if (clear3DPins) {
-            if (poiPhotoHudEl) {
+            if (poiPhotoHudEl && poiPhotoHudEl.childNodes.length > 0) {
                 poiPhotoHudEl.innerHTML = '';
             }
             if (typeof clearAll3DPoiPinsImmediate === 'function') {
@@ -11911,12 +12032,10 @@
 
             existing.el.classList.add('poi-hud-visible');
             if (typeof existing.el.animate === 'function') {
-                const glowCol = (hudFontColorInputEl && hudFontColorInputEl.value) ? hudFontColorInputEl.value : '#ffffff';
                 existing.el.animate([
-                    { filter: 'brightness(1)', transform: 'translateY(-12px) scale(0.92)' },
-                    { filter: `brightness(1.35) drop-shadow(0 0 14px ${glowCol})`, transform: 'translateY(0) scale(1.08)', offset: 0.55 },
-                    { filter: 'brightness(1)', transform: 'translateY(0) scale(1)' }
-                ], { duration: 650, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' });
+                    { opacity: 0.65, transform: 'translate3d(0, -10px, 0) scale(0.97)' },
+                    { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+                ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
             } else {
                 existing.el.classList.remove('poi-hud-pulse');
                 requestAnimationFrame(() => existing.el.classList.add('poi-hud-pulse'));
@@ -13284,28 +13403,144 @@
         }
     }
 
-    function setHudIntroHidden(hidden) {
+    function clearHudEntranceTimers() {
+        if (hudEntranceRaf) {
+            cancelAnimationFrame(hudEntranceRaf);
+            hudEntranceRaf = null;
+        }
+        if (hudEntranceClearTimer) {
+            clearTimeout(hudEntranceClearTimer);
+            hudEntranceClearTimer = null;
+        }
+    }
+
+    function syncHudEntranceModeClasses() {
+        const hudEl = document.getElementById('hud');
+        const miniHudEl = document.getElementById('mini-hud');
+        const profileHudEl = document.getElementById('profile-hud');
+        const brandBannerEl = document.getElementById('brand-banner');
+        const hudSlide = (hudDisplayMode === 1);
+        const hudFade = (hudDisplayMode === 2);
+        const profSlide = (profileDisplayMode === 1);
+        const profFade = (profileDisplayMode === 2);
+
+        if (hudEl) {
+            hudEl.classList.toggle('hud-fx-slide', hudSlide);
+            hudEl.classList.toggle('hud-fx-fade', hudFade);
+        }
+        if (miniHudEl) {
+            miniHudEl.classList.toggle('hud-fx-slide', hudSlide);
+            miniHudEl.classList.toggle('hud-fx-fade', hudFade);
+        }
+        if (profileHudEl) {
+            profileHudEl.classList.toggle('hud-fx-slide', profSlide);
+            profileHudEl.classList.toggle('hud-fx-fade', profFade);
+        }
+        if (brandBannerEl) {
+            const klasikActive = Boolean(hudEnabled && (hudMode === 'klasik' || IS_MOBILE_BROWSER));
+            const miniActive = Boolean(hudEnabled && hudMode === 'mini' && !IS_MOBILE_BROWSER);
+            const profOnlyActive = Boolean(!hudEnabled && profileEnabled);
+            const anchorMode = (klasikActive || miniActive)
+                ? hudDisplayMode
+                : (profOnlyActive ? profileDisplayMode : 2);
+            const useSlideSide = (anchorMode === 1 && !miniActive);
+            const useSlideBottom = (anchorMode === 1 && miniActive);
+            const useFade = (anchorMode !== 1);
+            brandBannerEl.classList.toggle('hud-fx-slide', useSlideSide);
+            brandBannerEl.classList.toggle('hud-fx-slide-bottom', useSlideBottom);
+            brandBannerEl.classList.toggle('hud-fx-fade', useFade);
+        }
+    }
+
+    function setHudIntroHidden(hidden, playEntrance = false) {
+        clearHudEntranceTimers();
+        syncHudEntranceModeClasses();
         const flag = Boolean(hidden);
         const hudEl = document.getElementById('hud');
         const miniHudEl = document.getElementById('mini-hud');
         const profileHudEl = document.getElementById('profile-hud');
         const brandBannerEl = document.getElementById('brand-banner');
-        if (hudEl) hudEl.classList.toggle('hud-intro-hidden', flag);
-        if (miniHudEl) miniHudEl.classList.toggle('hud-intro-hidden', flag);
-        if (profileHudEl) profileHudEl.classList.toggle('hud-intro-hidden', flag);
-        if (brandBannerEl) brandBannerEl.classList.toggle('hud-intro-hidden', flag);
+        const els = [hudEl, miniHudEl, profileHudEl, brandBannerEl];
+
+        if (flag) {
+            for (let i = 0; i < els.length; i++) {
+                if (!els[i]) continue;
+                els[i].classList.remove('hud-fx-entering');
+                els[i].classList.add('hud-intro-hidden');
+            }
+            return;
+        }
+
+        if (!playEntrance) {
+            for (let i = 0; i < els.length; i++) {
+                if (!els[i]) continue;
+                els[i].classList.remove('hud-intro-hidden', 'hud-fx-entering');
+            }
+            return;
+        }
+
+        // Plynulý hardvérový vstup (efekt 1: zboku/zdola ako súhrn, efekt 2: fade-in) spustený v ďalšej snímke bez záseku prechodu
+        hudEntranceRaf = requestAnimationFrame(() => {
+            hudEntranceRaf = null;
+            syncHudEntranceModeClasses();
+            for (let i = 0; i < els.length; i++) {
+                if (!els[i]) continue;
+                els[i].classList.remove('hud-intro-hidden', 'hud-fade-out', 'hud-fx-entering');
+                els[i].classList.add('hud-fx-entering');
+            }
+            hudEntranceClearTimer = setTimeout(() => {
+                hudEntranceClearTimer = null;
+                for (let i = 0; i < els.length; i++) {
+                    if (els[i]) els[i].classList.remove('hud-fx-entering');
+                }
+            }, 900);
+        });
+    }
+
+    function previewSingleHudWindowEffect(targetKind) {
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || rawPoints.length === 0) return;
+        syncHudEntranceModeClasses();
+        const targets = [];
+        if (targetKind === 'hud' && hudEnabled) {
+            const hEl = (hudMode === 'mini' && !IS_MOBILE_BROWSER) ? document.getElementById('mini-hud') : document.getElementById('hud');
+            if (hEl && hEl.style.display !== 'none') targets.push(hEl);
+            const bEl = document.getElementById('brand-banner');
+            if (bEl && bEl.style.display !== 'none') targets.push(bEl);
+        } else if (targetKind === 'profile' && profileEnabled) {
+            const pEl = document.getElementById('profile-hud');
+            if (pEl && pEl.style.display !== 'none') targets.push(pEl);
+            if (!hudEnabled) {
+                const bEl = document.getElementById('brand-banner');
+                if (bEl && bEl.style.display !== 'none') targets.push(bEl);
+            }
+        }
+        if (targets.length === 0) return;
+        for (let i = 0; i < targets.length; i++) {
+            targets[i].classList.remove('hud-fx-entering', 'hud-intro-hidden', 'hud-fade-out');
+        }
+        requestAnimationFrame(() => {
+            for (let i = 0; i < targets.length; i++) {
+                targets[i].classList.add('hud-fx-entering');
+            }
+            setTimeout(() => {
+                for (let i = 0; i < targets.length; i++) {
+                    targets[i].classList.remove('hud-fx-entering');
+                }
+            }, 880);
+        });
     }
 
     function restoreStandardHudsEffect() {
+        clearHudEntranceTimers();
         const hudEl = document.getElementById('hud');
         const miniHudEl = document.getElementById('mini-hud');
         const profileHudEl = document.getElementById('profile-hud');
         const brandBannerEl = document.getElementById('brand-banner');
         const mapEl = document.getElementById('map');
-        if (hudEl) hudEl.classList.remove('hud-fade-out', 'hud-intro-hidden');
-        if (miniHudEl) miniHudEl.classList.remove('hud-fade-out', 'hud-intro-hidden');
-        if (profileHudEl) profileHudEl.classList.remove('hud-fade-out', 'hud-intro-hidden');
-        if (brandBannerEl) brandBannerEl.classList.remove('hud-fade-out', 'hud-intro-hidden');
+        if (hudEl) hudEl.classList.remove('hud-fade-out', 'hud-intro-hidden', 'hud-fx-entering');
+        if (miniHudEl) miniHudEl.classList.remove('hud-fade-out', 'hud-intro-hidden', 'hud-fx-entering');
+        if (profileHudEl) profileHudEl.classList.remove('hud-fade-out', 'hud-intro-hidden', 'hud-fx-entering');
+        if (brandBannerEl) brandBannerEl.classList.remove('hud-fade-out', 'hud-intro-hidden', 'hud-fx-entering');
         if (mapEl) mapEl.classList.remove('map-end-filter');
         if (routeCanvas) routeCanvas.classList.remove('route-end-fade');
         const map3dEl = document.getElementById('map-3d');
@@ -13314,14 +13549,15 @@
     }
 
     function fadeOutAllActiveWindowsEffect() {
+        clearHudEntranceTimers();
         const hudEl = document.getElementById('hud');
         const miniHudEl = document.getElementById('mini-hud');
         const profileHudEl = document.getElementById('profile-hud');
         const brandBannerEl = document.getElementById('brand-banner');
-        if (hudEl) hudEl.classList.add('hud-fade-out');
-        if (miniHudEl) miniHudEl.classList.add('hud-fade-out');
-        if (profileHudEl) profileHudEl.classList.add('hud-fade-out');
-        if (brandBannerEl) brandBannerEl.classList.add('hud-fade-out');
+        if (hudEl) { hudEl.classList.remove('hud-fx-entering'); hudEl.classList.add('hud-fade-out'); }
+        if (miniHudEl) { miniHudEl.classList.remove('hud-fx-entering'); miniHudEl.classList.add('hud-fade-out'); }
+        if (profileHudEl) { profileHudEl.classList.remove('hud-fx-entering'); profileHudEl.classList.add('hud-fade-out'); }
+        if (brandBannerEl) { brandBannerEl.classList.remove('hud-fx-entering'); brandBannerEl.classList.add('hud-fade-out'); }
 
         // Efektne schováme aj všetky práve zobrazené 2D POI okná, 3D dopravné značky POI a ich fotky
         for (let i = 0; i < activePoiWindows.length; i++) {
@@ -13410,9 +13646,7 @@
             btnToggle3DOutroCleanEl.classList.toggle('inactive', !supportsCleanOutro || !summary3DOutroCleanRoute);
             btnToggle3DOutroCleanEl.title = !supportsCleanOutro
                 ? 'Čistý záver je aktívny len pre filmové 3D závery (Oddialenie, Oddialenie + Oblet, Oblet cieľa / vrcholu, Preklopenie 3D → 2D)'
-                : (summary3DOutroMode === 'summit_orbit'
-                    ? 'Čistý záver (Oblet cieľa / vrcholu): plynulo vypne neón (0 %), stiahne hrúbku na max. 4 px a zmenší hlavičku na 0 %; pôvodná farba čiary ostáva zachovaná'
-                    : 'Čistý záver: počas oddialenia plynulo vypne neón (0 %), preleje farbu na jednofarebnú, stiahne hrúbku na max. 4 px a zmenší hlavičku na 0 %');
+                : 'Čistý záver: plynulo vypne neón (0 %), preleje farbu na jednofarebnú, stiahne hrúbku na max. 4 px, zmenší hlavičku na 0 % a pri Kometom chvoste postupne rozbalí celú čiaru trasy';
         }
         if (summary3DOutroZoomRowEl) {
             summary3DOutroZoomRowEl.classList.toggle('group-disabled', !isScenic);
@@ -15197,6 +15431,9 @@
         if (typeof updateBrandBannerLayout === 'function') {
             updateBrandBannerLayout();
         }
+        if (typeof syncHudEntranceModeClasses === 'function') {
+            syncHudEntranceModeClasses();
+        }
 
         if (typeof updatePoiPhotoPosition === 'function') {
             updatePoiPhotoPosition();
@@ -15995,25 +16232,60 @@
         }
     });
 
-    // Tlačidlo pre celkové zapínanie a vypínanie štatistiky a prepínač KLASIK HUD / MINI HUD
+    // 3-polohové prepínače pre Štatistiku a Profil: 1 (priplávanie zboku ako súhrn) -> 2 (fade-in) -> VYP -> 1
     const btnToggleHud = document.getElementById('btn-toggle-hud');
     const btnHudMode = document.getElementById('btn-hud-mode');
     const hudModeGroup = document.getElementById('hud-mode-group');
+    const btnToggleProfile = document.getElementById('btn-toggle-profile');
+
+    function normalizeHudWindowDisplayMode(rawMode, fallbackBool = true) {
+        if (rawMode === 0 || rawMode === 1 || rawMode === 2) return rawMode;
+        if (rawMode === '0' || rawMode === '1' || rawMode === '2') return parseInt(rawMode, 10);
+        if (typeof fallbackBool === 'boolean') return fallbackBool ? 1 : 0;
+        return 1;
+    }
+
+    function syncHudToggleButtonUI() {
+        hudDisplayMode = normalizeHudWindowDisplayMode(hudDisplayMode, hudEnabled);
+        hudEnabled = (hudDisplayMode !== 0);
+        if (btnToggleHud) {
+            btnToggleHud.innerText = (hudDisplayMode === 0)
+                ? '📊 Štatistika: VYP'
+                : `📊 Štatistika: ${hudDisplayMode}`;
+            btnToggleHud.classList.toggle('inactive', !hudEnabled);
+            btnToggleHud.title = (hudDisplayMode === 1)
+                ? 'Okno štatistiky – Efekt 1: priplávanie zboku/zdola (ako súhrn). Kliknutím prepnete na Efekt 2 (Fade).'
+                : (hudDisplayMode === 2
+                    ? 'Okno štatistiky – Efekt 2: plynulé rozsvietenie na mieste (Fade). Kliknutím okno vypnete (VYP).'
+                    : 'Okno štatistiky je vypnuté (VYP). Kliknutím zapnete Efekt 1 (priplávanie zboku/zdola).');
+        }
+        if (hudModeGroup) hudModeGroup.classList.toggle('group-disabled', !hudEnabled);
+        if (btnHudMode) btnHudMode.disabled = !hudEnabled;
+        if (typeof syncHudEntranceModeClasses === 'function') syncHudEntranceModeClasses();
+    }
+
+    function syncProfileToggleButtonUI() {
+        profileDisplayMode = normalizeHudWindowDisplayMode(profileDisplayMode, profileEnabled);
+        profileEnabled = (profileDisplayMode !== 0);
+        if (btnToggleProfile) {
+            btnToggleProfile.innerText = (profileDisplayMode === 0)
+                ? '⛰️ Profil: VYP'
+                : `⛰️ Profil: ${profileDisplayMode}`;
+            btnToggleProfile.classList.toggle('inactive', !profileEnabled);
+            btnToggleProfile.title = (profileDisplayMode === 1)
+                ? 'Okno profilu – Efekt 1: priplávanie zboku (ako súhrn). Kliknutím prepnete na Efekt 2 (Fade).'
+                : (profileDisplayMode === 2
+                    ? 'Okno profilu – Efekt 2: plynulé rozsvietenie na mieste (Fade). Kliknutím okno vypnete (VYP).'
+                    : 'Okno profilu je vypnuté (VYP). Kliknutím zapnete Efekt 1 (priplávanie zboku).');
+        }
+        if (typeof syncHudEntranceModeClasses === 'function') syncHudEntranceModeClasses();
+    }
 
     btnToggleHud.addEventListener('click', () => {
-        hudEnabled = !hudEnabled;
-        if (hudEnabled) {
-            btnToggleHud.innerText = '📊 Štatistika: ZAP';
-            btnToggleHud.classList.remove('inactive');
-            if (hudModeGroup) hudModeGroup.classList.remove('group-disabled');
-            if (btnHudMode) btnHudMode.disabled = false;
-        } else {
-            btnToggleHud.innerText = '📊 Štatistika: VYP';
-            btnToggleHud.classList.add('inactive');
-            if (hudModeGroup) hudModeGroup.classList.add('group-disabled');
-            if (btnHudMode) btnHudMode.disabled = true;
-        }
+        hudDisplayMode = (hudDisplayMode === 1) ? 2 : (hudDisplayMode === 2 ? 0 : 1);
+        syncHudToggleButtonUI();
         updateHudVisibility();
+        if (hudEnabled) previewSingleHudWindowEffect('hud');
     });
 
     btnHudMode.addEventListener('click', () => {
@@ -16023,21 +16295,15 @@
         } else {
             btnHudMode.innerText = '🎛️ MINI HUD';
         }
+        if (typeof syncHudEntranceModeClasses === 'function') syncHudEntranceModeClasses();
         updateHudVisibility();
     });
 
-    // Tlačidlo pre zapínanie a vypínanie okna profilu hore v strede
-    const btnToggleProfile = document.getElementById('btn-toggle-profile');
     btnToggleProfile.addEventListener('click', () => {
-        profileEnabled = !profileEnabled;
-        if (profileEnabled) {
-            btnToggleProfile.innerText = '⛰️ Profil: ZAP';
-            btnToggleProfile.classList.remove('inactive');
-        } else {
-            btnToggleProfile.innerText = '⛰️ Profil: VYP';
-            btnToggleProfile.classList.add('inactive');
-        }
+        profileDisplayMode = (profileDisplayMode === 1) ? 2 : (profileDisplayMode === 2 ? 0 : 1);
+        syncProfileToggleButtonUI();
         updateHudVisibility();
+        if (profileEnabled) previewSingleHudWindowEffect('profile');
     });
 
     const mapyLogoSizeSelect = document.getElementById('mapy-logo-size');
@@ -16644,7 +16910,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.236):
+    // Analýza prekrytých úsekov trasy (v2.237):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -18002,7 +18268,9 @@
             animTimelapse: document.getElementById('anim-timelapse').value,
             animPointsSpeed: document.getElementById('anim-points-speed').value,
             profileEnabled: Boolean(profileEnabled),
+            profileDisplayMode: profileDisplayMode,
             hudEnabled: Boolean(hudEnabled),
+            hudDisplayMode: hudDisplayMode,
             showDist: Boolean(showDist),
             showEle: Boolean(showEle),
             showSpeed: Boolean(showSpeed),
@@ -18058,7 +18326,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.236M' : 'v2.236',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.237M' : 'v2.237',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -18946,7 +19214,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.236, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.237, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -20529,7 +20797,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.236 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.237 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -21381,8 +21649,8 @@
         const zoomTagNow = Math.max(1, Math.min(25, Math.floor((typeof map3d.getZoom === 'function') ? map3d.getZoom() : 14)));
         const targetDemTag = Math.min(14, zoomTagNow);
         const curGen = gl3dDemTileGen;
-        const maxQueries = IS_MOBILE_BROWSER ? 16 : 28;
-        const timeBudgetMs = IS_MOBILE_BROWSER ? 0.75 : 1.05;
+        const maxQueries = IS_MOBILE_BROWSER ? 10 : 28;
+        const timeBudgetMs = IS_MOBILE_BROWSER ? 0.45 : 1.05;
         const zTol = Math.max(1e-9, gl3dInvEarthCirc * 0.18);
         const tStart = performance.now();
 
@@ -21412,7 +21680,10 @@
                 }
             }
             idx++;
-            if (idx > winHi) idx = winLo;
+            if (idx > winHi) {
+                idx = winLo;
+                break;
+            }
             if (queried >= maxQueries || (queried >= 4 && (queried & 3) === 0 && (performance.now() - tStart) >= timeBudgetMs)) {
                 break;
             }
@@ -21558,6 +21829,7 @@
             _fullFboReady: false,
             _hwBlitBlocked: false,
             _hwBlitVerified: false,
+            _bloomPipelineWarmed: false,
 
             _disposeBloomFbos(glCtx) {
                 try {
@@ -21573,6 +21845,7 @@
                 this._bloomW = 0;
                 this._bloomH = 0;
                 this._bloomReady = false;
+                this._bloomPipelineWarmed = false;
             },
 
             _disposeFullResFbos(glCtx) {
@@ -21589,6 +21862,7 @@
                 this._fullFboW = 0;
                 this._fullFboH = 0;
                 this._fullFboReady = false;
+                this._bloomPipelineWarmed = false;
             },
 
             _createColorTarget(glCtx, w, h, filterMode) {
@@ -22369,8 +22643,8 @@
                             bloomComputed = true;
                         }
                     } else if (isNeonOn) {
-                        // Predalokácia Bloom a Full-Res FBO (+ jednorazová verifikácia blitFramebuffer) ešte pred rozbehnutím krivky (počas 3D intra),
-                        // aby v prvej snímke po prechode z intra nenastal synchrónny GPU stall a getError() flush
+                        // Plná predalokácia Bloom + Full-Res FBO, VRAM zero-init a GPU shader PSO warm-up ešte počas 3D intra / REC čakania,
+                        // aby v 1. snímke po prechode z intra nenastala lazy D3D11/Metal/Adreno kompilácia a 1. spustenie šlo hladko ako 2.
                         const bloomResScale = IS_MOBILE_BROWSER ? (1.0 / 3.0) : 0.5;
                         const estBloomW = Math.max(2, Math.min(2048, Math.round((fbW / Math.max(1.0, dpr)) * bloomResScale) | 0));
                         const estBloomH = Math.max(2, Math.min(2048, Math.round((fbH / Math.max(1.0, dpr)) * bloomResScale) | 0));
@@ -22378,7 +22652,7 @@
                         const wantHwPrewarm = Boolean(hasTerrain && this._isWebGL2 && this._hasStencil && !this._hwBlitBlocked);
                         const needFullPrewarm = wantHwPrewarm && (!this._fullFboReady || this._fullFboW !== (fbW | 0) || this._fullFboH !== (fbH | 0) || !this._hwBlitVerified);
 
-                        if (needBloomPrewarm || needFullPrewarm) {
+                        if (needBloomPrewarm || needFullPrewarm || !this._bloomPipelineWarmed) {
                             prevFbo = glCtx.getParameter(glCtx.FRAMEBUFFER_BINDING);
                             const prevVp = glCtx.getParameter(glCtx.VIEWPORT);
                             prevScissor = glCtx.isEnabled(glCtx.SCISSOR_TEST);
@@ -22390,20 +22664,177 @@
 
                             const preBloomW = Math.max(2, Math.round((vpW / Math.max(1.0, dpr)) * bloomResScale));
                             const preBloomH = Math.max(2, Math.round((vpH / Math.max(1.0, dpr)) * bloomResScale));
-                            this._ensureBloomFbos(glCtx, preBloomW, preBloomH);
+                            const bloomOk = this._ensureBloomFbos(glCtx, preBloomW, preBloomH);
+                            let hwOk = false;
 
-                            if (wantHwPrewarm && vpX === 0 && vpY === 0 && vpW === fbW && vpH === fbH && this._ensureFullResFbos(glCtx, fbW, fbH) && !this._hwBlitVerified) {
-                                glCtx.disable(glCtx.SCISSOR_TEST);
-                                glCtx.bindFramebuffer(glCtx.READ_FRAMEBUFFER, prevFbo);
-                                glCtx.bindFramebuffer(glCtx.DRAW_FRAMEBUFFER, this._bgCopyFbo);
-                                glCtx.blitFramebuffer(0, 0, fbW, fbH, 0, 0, fbW, fbH, glCtx.COLOR_BUFFER_BIT, glCtx.NEAREST);
-                                const blitErr = glCtx.getError();
-                                if (blitErr !== glCtx.NO_ERROR) {
-                                    this._hwBlitBlocked = true;
-                                    this._disposeFullResFbos(glCtx);
+                            if (wantHwPrewarm && vpX === 0 && vpY === 0 && vpW === fbW && vpH === fbH && this._ensureFullResFbos(glCtx, fbW, fbH)) {
+                                if (!this._hwBlitVerified) {
+                                    glCtx.disable(glCtx.SCISSOR_TEST);
+                                    glCtx.bindFramebuffer(glCtx.READ_FRAMEBUFFER, prevFbo);
+                                    glCtx.bindFramebuffer(glCtx.DRAW_FRAMEBUFFER, this._bgCopyFbo);
+                                    glCtx.blitFramebuffer(0, 0, fbW, fbH, 0, 0, fbW, fbH, glCtx.COLOR_BUFFER_BIT, glCtx.NEAREST);
+                                    const blitErr = glCtx.getError();
+                                    if (blitErr !== glCtx.NO_ERROR) {
+                                        this._hwBlitBlocked = true;
+                                        this._disposeFullResFbos(glCtx);
+                                    } else {
+                                        this._hwBlitVerified = true;
+                                        hwOk = true;
+                                    }
                                 } else {
-                                    this._hwBlitVerified = true;
+                                    hwOk = true;
                                 }
+                            }
+
+                            // Jednorazové predhriatie VRAM textúr a GPU PSO shader pipeline bez zásahu do viditeľného obrazu (0×0 scissor na prevFbo)
+                            if (bloomOk && !this._bloomPipelineWarmed) {
+                                glCtx.disable(glCtx.SCISSOR_TEST);
+                                glCtx.disable(glCtx.DEPTH_TEST);
+                                glCtx.disable(glCtx.STENCIL_TEST);
+                                glCtx.disable(glCtx.BLEND);
+                                glCtx.disable(glCtx.CULL_FACE);
+                                glCtx.colorMask(true, true, true, true);
+                                glCtx.depthMask(false);
+                                glCtx.clearColor(0.0, 0.0, 0.0, 0.0);
+
+                                // 1. Inicializácia VRAM pamäte všetkých offscreen FBO (odstráni lazy zero-init v 1. snímke animácie)
+                                glCtx.bindFramebuffer(glCtx.FRAMEBUFFER, this._bloomFboA);
+                                glCtx.viewport(0, 0, this._bloomW, this._bloomH);
+                                glCtx.clear(glCtx.COLOR_BUFFER_BIT);
+                                glCtx.bindFramebuffer(glCtx.FRAMEBUFFER, this._bloomFboB);
+                                glCtx.clear(glCtx.COLOR_BUFFER_BIT);
+                                if (hwOk && this._bloomFullFbo) {
+                                    glCtx.bindFramebuffer(glCtx.FRAMEBUFFER, this._bloomFullFbo);
+                                    glCtx.viewport(0, 0, fbW, fbH);
+                                    glCtx.clear(glCtx.COLOR_BUFFER_BIT);
+                                }
+
+                                // 2. Predhriatie offscreen programov _downProg a _blurProg (1×1 pixel na prázdne FBO)
+                                if (hwOk && this._isWebGL2 && this._downProg && this._vaoDown && this._bloomFullTex) {
+                                    glCtx.bindFramebuffer(glCtx.FRAMEBUFFER, this._bloomFboA);
+                                    glCtx.viewport(0, 0, 1, 1);
+                                    glCtx.useProgram(this._downProg);
+                                    glCtx.bindVertexArray(this._vaoDown);
+                                    glCtx.activeTexture(glCtx.TEXTURE0);
+                                    glCtx.bindTexture(glCtx.TEXTURE_2D, this._bloomFullTex);
+                                    glCtx.uniform1i(this._downLocs.u_tex, 0);
+                                    glCtx.uniform2f(this._downLocs.u_halfTexel, 0.5 / this._bloomW, 0.5 / this._bloomH);
+                                    glCtx.uniform1f(this._downLocs.u_hasAlpha, this._hasCanvasAlpha ? 1.0 : 0.0);
+                                    glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
+                                }
+                                if (this._blurProg && this._bloomTexA) {
+                                    glCtx.bindFramebuffer(glCtx.FRAMEBUFFER, this._bloomFboB);
+                                    glCtx.viewport(0, 0, 1, 1);
+                                    glCtx.useProgram(this._blurProg);
+                                    if (this._isWebGL2) {
+                                        glCtx.bindVertexArray(this._vaoBlur);
+                                    } else {
+                                        glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._quadVbo);
+                                        glCtx.enableVertexAttribArray(this._blurLocs.a_quadPos);
+                                        glCtx.vertexAttribPointer(this._blurLocs.a_quadPos, 2, glCtx.FLOAT, false, 0, 0);
+                                        this._instExt.vertexAttribDivisorANGLE(this._blurLocs.a_quadPos, 0);
+                                    }
+                                    glCtx.activeTexture(glCtx.TEXTURE0);
+                                    glCtx.bindTexture(glCtx.TEXTURE_2D, this._bloomTexA);
+                                    glCtx.uniform1i(this._blurLocs.u_tex, 0);
+                                    glCtx.uniform2f(this._blurLocs.u_texelStep, 1.0 / this._bloomW, 0.0);
+                                    glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
+                                }
+
+                                // 3. Predhriatie PSO stavov na hlavnom prevFbo s 0×0 scissor (0 zmenených pixelov na obrazovke!)
+                                glCtx.bindFramebuffer(glCtx.FRAMEBUFFER, prevFbo);
+                                glCtx.viewport(vpX, vpY, vpW, vpH);
+                                glCtx.enable(glCtx.SCISSOR_TEST);
+                                glCtx.scissor(0, 0, 0, 0);
+
+                                if (hwOk && this._isWebGL2 && this._clearProg && this._vaoClear) {
+                                    glCtx.enable(glCtx.STENCIL_TEST);
+                                    glCtx.stencilFunc(glCtx.EQUAL, 0, 0xFF);
+                                    glCtx.stencilOp(glCtx.KEEP, glCtx.KEEP, glCtx.KEEP);
+                                    glCtx.stencilMask(0x00);
+                                    glCtx.useProgram(this._clearProg);
+                                    glCtx.bindVertexArray(this._vaoClear);
+                                    glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
+                                    glCtx.disable(glCtx.STENCIL_TEST);
+                                    glCtx.stencilMask(0xFF);
+                                }
+
+                                if (this._compProg && this._bloomTexA) {
+                                    const BCw = this._compLocs;
+                                    if (hwOk) {
+                                        glCtx.disable(glCtx.BLEND);
+                                    } else {
+                                        glCtx.enable(glCtx.BLEND);
+                                        glCtx.blendEquation(glCtx.FUNC_ADD);
+                                        glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
+                                    }
+                                    glCtx.useProgram(this._compProg);
+                                    if (this._isWebGL2) {
+                                        glCtx.bindVertexArray(this._vaoComp);
+                                    } else {
+                                        glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._quadVbo);
+                                        glCtx.enableVertexAttribArray(BCw.a_quadPos);
+                                        glCtx.vertexAttribPointer(BCw.a_quadPos, 2, glCtx.FLOAT, false, 0, 0);
+                                        this._instExt.vertexAttribDivisorANGLE(BCw.a_quadPos, 0);
+                                    }
+                                    glCtx.activeTexture(glCtx.TEXTURE0);
+                                    glCtx.bindTexture(glCtx.TEXTURE_2D, this._bloomTexA);
+                                    glCtx.uniform1i(BCw.u_bloomTex, 0);
+                                    glCtx.activeTexture(glCtx.TEXTURE1);
+                                    glCtx.bindTexture(glCtx.TEXTURE_2D, (hwOk && this._bgCopyTex) ? this._bgCopyTex : this._bloomTexA);
+                                    glCtx.uniform1i(BCw.u_bgTex, 1);
+                                    glCtx.uniform1f(BCw.u_useBg, hwOk ? 1.0 : 0.0);
+                                    glCtx.uniform1f(BCw.u_bloomGain, 0.0);
+                                    glCtx.uniform1f(BCw.u_bloomMaxAlpha, 0.0);
+                                    glCtx.uniform1f(BCw.u_opacity, 0.0);
+                                    glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
+                                }
+
+                                if (this._lineProg && drawSegCount > 0) {
+                                    bindLineGeometry();
+                                    setCommonLineUniforms();
+                                    glCtx.uniform2f(L.u_resolution, vpW, vpH);
+                                    glCtx.uniform1f(L.u_lineWidth, lineWidthPx);
+                                    glCtx.uniform1f(L.u_halfSpanExtra, 0.0);
+                                    glCtx.uniform1f(L.u_liftMercZ, liftMercZ);
+                                    glCtx.uniform1f(L.u_depthBias, depthBias);
+                                    glCtx.uniform1f(L.u_passMode, 0.0);
+                                    glCtx.uniform1f(L.u_featherW, 1.0);
+                                    glCtx.uniform1f(L.u_opacity, 0.0);
+                                    if (hasTerrain) {
+                                        glCtx.enable(glCtx.DEPTH_TEST);
+                                        glCtx.depthFunc(glCtx.LEQUAL);
+                                    }
+                                    // PSO 1b (Bloom source + stencil replace)
+                                    if (hwOk) {
+                                        glCtx.disable(glCtx.BLEND);
+                                        glCtx.enable(glCtx.STENCIL_TEST);
+                                        glCtx.stencilFunc(glCtx.ALWAYS, 1, 0xFF);
+                                        glCtx.stencilOp(glCtx.KEEP, glCtx.KEEP, glCtx.REPLACE);
+                                        glCtx.uniform1f(L.u_isBloomSource, 1.0);
+                                        if (this._isWebGL2) {
+                                            glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, 1);
+                                        } else {
+                                            this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, 1);
+                                        }
+                                        glCtx.disable(glCtx.STENCIL_TEST);
+                                    }
+                                    // PSO 2b (Core line + alpha blend)
+                                    glCtx.enable(glCtx.BLEND);
+                                    glCtx.blendEquation(glCtx.FUNC_ADD);
+                                    glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
+                                    glCtx.uniform1f(L.u_isBloomSource, 0.0);
+                                    if (this._isWebGL2) {
+                                        glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, 1);
+                                    } else {
+                                        this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, 1);
+                                    }
+                                    disableWebGl1Instanced();
+                                }
+
+                                glCtx.scissor(vpX, vpY, vpW, vpH);
+                                if (!prevScissor) glCtx.disable(glCtx.SCISSOR_TEST);
+                                this._bloomPipelineWarmed = true;
                             }
                         }
                     }
@@ -22912,8 +23343,12 @@
         }
 
         const nowMs = performance.now();
-        const vpW = poi3DPinsLayerEl.clientWidth || window.innerWidth || 1280;
-        const vpH = poi3DPinsLayerEl.clientHeight || window.innerHeight || 720;
+        if (forceRayCheck || poi3DPinsCachedVpW <= 0 || poi3DPinsCachedVpH <= 0) {
+            poi3DPinsCachedVpW = poi3DPinsLayerEl.clientWidth || window.innerWidth || 1280;
+            poi3DPinsCachedVpH = poi3DPinsLayerEl.clientHeight || window.innerHeight || 720;
+        }
+        const vpW = poi3DPinsCachedVpW;
+        const vpH = poi3DPinsCachedVpH;
 
         for (let i = 0; i < active3DPoiPins.length; i++) {
             const pin = active3DPoiPins[i];
@@ -24472,7 +24907,6 @@
                 });
             } else {
                 intro3DTargetPose = null;
-                setHudIntroHidden(false);
                 const has3DTerrainPrep = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
                 if (initDronePose && has3DTerrainPrep && Number.isFinite(initDronePose.targetEleWorldM)) {
                     set3DCenterClamped(false);
@@ -24501,7 +24935,6 @@
             }
         } else {
             intro3DTargetPose = null;
-            setHudIntroHidden(false);
             cam3dBearingDeg = 0;
             cam3dPrevBearingDeg = 0;
             cam3dBearingVel = 0;
@@ -24966,7 +25399,6 @@
 
             intro3DRaf = null;
             is3DIntroRunning = false;
-            setHudIntroHidden(false);
 
             cam3dBearingDeg = pose.endBearing;
             cam3dPrevBearingDeg = pose.endBearing;
@@ -25118,7 +25550,7 @@
         const hasSideSummary = Array.isArray(activeSummaryList) && activeSummaryList.length > 0;
         const targetPad = compute3DOutroPadding(hasSideSummary);
         const isOrbitMode = (mode === 'pullback_orbit' || mode === 'summit_orbit');
-        const isRevealFullMode = (mode === 'pullback' || mode === 'pullback_orbit' || mode === 'topdown');
+        const isRevealFullMode = (mode === 'pullback' || mode === 'pullback_orbit' || mode === 'summit_orbit' || mode === 'topdown');
         const has3DTerrain = (typeof map3d.getTerrain === 'function') && Boolean(map3d.getTerrain());
 
         let minLon, maxLon, minLat, maxLat;
@@ -25693,17 +26125,14 @@
         const btnPlay = document.getElementById('btn-play');
         if (!btnPlay) return;
         const isStopMode = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning);
-        btnPlay.classList.toggle('is-stop-mode', isStopMode);
-        if (IS_MOBILE_BROWSER) {
-            btnPlay.textContent = isStopMode ? '■' : '▶';
+        const wantText = IS_MOBILE_BROWSER ? (isStopMode ? '■' : '▶') : (isStopMode ? 'STOP' : 'PLAY');
+        const alreadySynced = (btnPlay.classList.contains('is-stop-mode') === isStopMode) && (btnPlay.textContent === wantText);
+        if (!alreadySynced) {
+            btnPlay.classList.toggle('is-stop-mode', isStopMode);
+            btnPlay.textContent = wantText;
             btnPlay.title = isStopMode
                 ? 'Zastaviť animáciu a zobraziť náhľad celej trasy'
-                : 'Spustiť animáciu trasy';
-        } else {
-            btnPlay.textContent = isStopMode ? 'STOP' : 'PLAY';
-            btnPlay.title = isStopMode
-                ? 'Zastaviť animáciu a zobraziť náhľad celej trasy'
-                : 'Okamžite spustiť animáciu trasy';
+                : (IS_MOBILE_BROWSER ? 'Spustiť animáciu trasy' : 'Okamžite spustiť animáciu trasy');
         }
         if (typeof syncExportWidgetState === 'function') {
             syncExportWidgetState();
@@ -25783,6 +26212,9 @@
         updateHudVisibility();
         renderStaticProfile();
         renderProfileDot(0, startAltMeters);
+
+        // Skrytie HUD pred štartom animácie pre plynulý vstup (Efekt 1 zboku/zdola alebo Efekt 2 fade)
+        setHudIntroHidden(true);
 
         // Nastav počiatočný pohľad kamery ešte pred štartom
         if (is3DModeActive()) {
@@ -25895,7 +26327,7 @@
             start3DIntroFlyIn((introHandoff) => startAnimationNow(true, true, introHandoff));
             return;
         }
-        setHudIntroHidden(false);
+        setHudIntroHidden(false, true);
         isAnimating = true;
         isPreviewMode = false;
         updatePlayStopButtonState();
@@ -28140,7 +28572,9 @@
         animTimelapse: '10',
         animPointsSpeed: '10',
         profileEnabled: true,
+        profileDisplayMode: 1,
         hudEnabled: true,
+        hudDisplayMode: 1,
         hudMode: 'klasik',
         showDist: true,
         showEle: true,
@@ -28244,7 +28678,9 @@
                 animTimelapse: document.getElementById('anim-timelapse').value,
                 animPointsSpeed: document.getElementById('anim-points-speed').value,
                 profileEnabled: profileEnabled,
+                profileDisplayMode: profileDisplayMode,
                 hudEnabled: hudEnabled,
+                hudDisplayMode: hudDisplayMode,
                 hudMode: hudMode,
                 showDist: showDist,
                 showEle: showEle,
@@ -28546,18 +28982,14 @@
                 document.getElementById('anim-points-speed').disabled = !isPts;
             }
 
-            // 7. Okno profilu, Okno štatistiky, Typ HUD a Zobrazené údaje
-            if (typeof s.profileEnabled === 'boolean') {
-                profileEnabled = s.profileEnabled;
-                btnToggleProfile.innerText = profileEnabled ? '⛰️ Profil: ZAP' : '⛰️ Profil: VYP';
-                btnToggleProfile.classList.toggle('inactive', !profileEnabled);
+            // 7. Okno profilu, Okno štatistiky (3-polohový prepínač 1 / 2 / VYP), Typ HUD a Zobrazené údaje
+            if (s.profileDisplayMode !== undefined || typeof s.profileEnabled === 'boolean') {
+                profileDisplayMode = normalizeHudWindowDisplayMode(s.profileDisplayMode, s.profileEnabled);
+                syncProfileToggleButtonUI();
             }
-            if (typeof s.hudEnabled === 'boolean') {
-                hudEnabled = s.hudEnabled;
-                btnToggleHud.innerText = hudEnabled ? '📊 Štatistika: ZAP' : '📊 Štatistika: VYP';
-                btnToggleHud.classList.toggle('inactive', !hudEnabled);
-                if (hudModeGroup) hudModeGroup.classList.toggle('group-disabled', !hudEnabled);
-                if (btnHudMode) btnHudMode.disabled = !hudEnabled;
+            if (s.hudDisplayMode !== undefined || typeof s.hudEnabled === 'boolean') {
+                hudDisplayMode = normalizeHudWindowDisplayMode(s.hudDisplayMode, s.hudEnabled);
+                syncHudToggleButtonUI();
             }
             if (s.hudMode === 'klasik' || s.hudMode === 'mini') {
                 hudMode = IS_MOBILE_BROWSER ? 'klasik' : s.hudMode;
@@ -28868,7 +29300,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.236 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.237 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
