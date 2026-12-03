@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.237 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.238 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -2293,6 +2293,25 @@
         .help-api-guide a {
             color: #9bff0a;
             text-decoration: underline;
+        }
+        .help-warning-guide {
+            margin-top: 10px;
+            background: #2b2113;
+            border: 1px solid rgba(255, 179, 0, 0.35);
+            border-left: 4px solid #ffb300;
+            padding: 11px 15px;
+            border-radius: 6px;
+            color: #f5ebd6;
+        }
+        .help-warning-guide h4 {
+            margin: 0 0 5px 0;
+            color: #ffd54f;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .help-warning-guide strong {
+            color: #ffffff;
         }
 
         /* Tlačidlo INFO a modálne okno INFO */
@@ -5101,7 +5120,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.237 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.238 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5171,7 +5190,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.237 / v2.237M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.238 / v2.238M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5540,7 +5559,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÁ NEPRIESVITNÁ POSÚVATEĽNÁ PC LIŠTA & OVERLAY
-           (v2.237 – LEN PC, MOBILNÁ VERZIA 100 % NEDOTKNUTÁ)
+           (v2.238 – LEN PC, MOBILNÁ VERZIA 100 % NEDOTKNUTÁ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6414,7 +6433,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.237</span>
+                <span class="app-version-num">v2.238</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -7434,7 +7453,7 @@
 </div>
 
 
-<!-- Plávajúca nepriesvitná posúvateľná PC lišta pre režim Vlastná dráha kamery (v2.237 – len PC, mobil nedotknutý) -->
+<!-- Plávajúca nepriesvitná posúvateľná PC lišta pre režim Vlastná dráha kamery (v2.238 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete lištu kamkoľvek po obrazovke (dvojklik vráti do stredu)">
         <span class="ccam-drag-grip" aria-hidden="true">⋮⋮</span>
@@ -7472,7 +7491,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.237</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.238</span>
             <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
         </div>
         <div class="help-modal-body">
@@ -7788,6 +7807,10 @@
                 <div class="help-item">
                     <span class="help-item-title">⚪ REC (5s):</span>
                     Skryje horný ovládací panel, prepne mapu na celú obrazovku, nastaví počiatočný pohľad kamery a po tichom odpočte na pozadí (bez rušivých čísel na obrazovke) automaticky spustí animáciu: v 2D presne po <strong>5 sekundách</strong>, v 3D režime po <strong>5 až maximálne 10 sekundách</strong>, počas ktorých na pozadí prednačíta mapové a terénne dlaždice v koridore trasy pre zvolenú úroveň priblíženia (so zamknutým stropom <code>maxzoom</code> a jemným prelínaním bez skokov). Ideálne pre čisté nahrávanie obrazovky (OBS Studio, Nvidia ShadowPlay). Stlačením klávesu <code>Esc</code> sa kedykoľvek vrátite späť do menu.
+                    <div class="help-warning-guide">
+                        <h4>⚠️ Dôležitý tip pred nahrávaním videa (REC)</h4>
+                        Pre dokonale plynulý záznam bez prvotného cuknutia (najmä v 3D režime so štartovacím náletom) odporúčame animáciu po nastavení scény <strong>najprv 1× krátko spustiť cez PLAY</strong> (stačí pár sekúnd po začiatok vykresľovania trasy a potom kliknúť <strong>STOP</strong>). Prehliadač a grafická karta si tým načítajú mapové aj terénne dlaždice, shadery a HUD okná do pamäte – <strong>samotný videozáznam potom urobte až na druhý pokus cez ⚪ REC (5s)</strong>.
+                    </div>
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">💾 EXPORT & Import projektov (.clink – PC & Mobil):</span>
@@ -7802,7 +7825,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.237M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.238M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -7847,7 +7870,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.237</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.238</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -8018,7 +8041,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.237, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.238, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -8956,6 +8979,7 @@
     let profileDisplayMode = 1; // 0 = VYP, 1 = efekt 1 (zboku / ako súhrn), 2 = efekt 2 (fade)
     let profileEnabled = true;
     let hudEntranceRaf = null;
+    let hudEntranceRaf2 = null;
     let hudEntranceClearTimer = null;
     let hasTimeData = false;
     let hasPwrData = false;
@@ -13408,6 +13432,10 @@
             cancelAnimationFrame(hudEntranceRaf);
             hudEntranceRaf = null;
         }
+        if (hudEntranceRaf2) {
+            cancelAnimationFrame(hudEntranceRaf2);
+            hudEntranceRaf2 = null;
+        }
         if (hudEntranceClearTimer) {
             clearTimeout(hudEntranceClearTimer);
             hudEntranceClearTimer = null;
@@ -13479,21 +13507,25 @@
             return;
         }
 
-        // Plynulý hardvérový vstup (efekt 1: zboku/zdola ako súhrn, efekt 2: fade-in) spustený v ďalšej snímke bez záseku prechodu
+        // Plynulý hardvérový vstup (efekt 1: zboku/zdola ako súhrn, efekt 2: fade-in) spustený o 2 snímky neskôr (~30 ms),
+        // čím oddelí prvý beh animačnej slučky od prvej GPU rasterizácie HUD okien bez viditeľného oneskorenia
         hudEntranceRaf = requestAnimationFrame(() => {
             hudEntranceRaf = null;
-            syncHudEntranceModeClasses();
-            for (let i = 0; i < els.length; i++) {
-                if (!els[i]) continue;
-                els[i].classList.remove('hud-intro-hidden', 'hud-fade-out', 'hud-fx-entering');
-                els[i].classList.add('hud-fx-entering');
-            }
-            hudEntranceClearTimer = setTimeout(() => {
-                hudEntranceClearTimer = null;
+            hudEntranceRaf2 = requestAnimationFrame(() => {
+                hudEntranceRaf2 = null;
+                syncHudEntranceModeClasses();
                 for (let i = 0; i < els.length; i++) {
-                    if (els[i]) els[i].classList.remove('hud-fx-entering');
+                    if (!els[i]) continue;
+                    els[i].classList.remove('hud-intro-hidden', 'hud-fade-out', 'hud-fx-entering');
+                    els[i].classList.add('hud-fx-entering');
                 }
-            }, 900);
+                hudEntranceClearTimer = setTimeout(() => {
+                    hudEntranceClearTimer = null;
+                    for (let i = 0; i < els.length; i++) {
+                        if (els[i]) els[i].classList.remove('hud-fx-entering');
+                    }
+                }, 900);
+            });
         });
     }
 
@@ -16910,7 +16942,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.237):
+    // Analýza prekrytých úsekov trasy (v2.238):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -18326,7 +18358,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.237M' : 'v2.237',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.238M' : 'v2.238',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -19214,7 +19246,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.237, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.238, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -19701,6 +19733,52 @@
             })());
         }
         await Promise.all(workers);
+    }
+
+    // Tiché predhriatie 3×3 mapových a DEM dlaždíc okolo štartu počas 3D Intro náletu (aj pri priamom PLAY bez REC)
+    function prewarm3DStartAreaTiles(lat, lon) {
+        if (!is3DModeActive() || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+        const cfg = get3DBasemapConfig();
+        if (!cfg || !cfg.tiles || cfg.tiles.length === 0) return;
+        const zLock = map3dAppliedBasemapMaxZoom || get3DLockedBasemapMaxZoom(cfg);
+        const zDem = Math.min(12, Math.max(9, zLock - 2));
+        const basemapTpl = cfg.tiles[0];
+        const demTpl = TERRAIN_DEM_TILES_MAPTERHORN[0];
+
+        const seen = new Set();
+        const urls = [];
+        const addRing = (tpl, zLvl, radius) => {
+            if (!tpl) return;
+            const nT = Math.pow(2, zLvl);
+            const c = latLonToSlippyTile(lat, lon, zLvl);
+            for (let dx = -radius; dx <= radius; dx++) {
+                for (let dy = -radius; dy <= radius; dy++) {
+                    const tx = ((c.x + dx) % nT + nT) % nT;
+                    const ty = Math.max(0, Math.min(nT - 1, c.y + dy));
+                    const key = `${tpl}|${zLvl}/${tx}/${ty}`;
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        urls.push(expand3DTileUrl(tpl, zLvl, tx, ty));
+                    }
+                }
+            }
+        };
+        addRing(demTpl, zDem, 1);
+        addRing(basemapTpl, zLock, 1);
+
+        let idx = 0;
+        const workerCount = Math.min(IS_MOBILE_BROWSER ? 4 : 6, urls.length);
+        for (let w = 0; w < workerCount; w++) {
+            (async () => {
+                while (idx < urls.length) {
+                    const u = urls[idx++];
+                    try {
+                        const res = await fetch(u, { mode: 'cors', credentials: 'omit' });
+                        if (res && res.ok) await res.arrayBuffer();
+                    } catch (e) {}
+                }
+            })();
+        }
     }
 
     function sync3DTileCacheBuffer() {
@@ -20797,7 +20875,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.237 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.238 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -21709,7 +21787,7 @@
         const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
         const exagChanged = Math.abs(exag - gl3dLastTerrainExag) > 1e-4;
         if (is3DOutroRunning && !forceAll && !exagChanged) return;
-        if (isAnimating && !forceAll && !exagChanged) {
+        if ((isAnimating || is3DIntroRunning) && !forceAll && !exagChanged) {
             gl3dDemTileGen = ((gl3dDemTileGen + 1) & 0xFFFF) || 1;
             return;
         }
@@ -23102,7 +23180,7 @@
         if (!e || !e.sourceId || !map3d || !map3dReady) return;
         if (e.sourceDataType === 'metadata' || e.sourceDataType === 'visibility') return;
         if (e.sourceId === 'dem-3d') {
-            if (isAnimating && !isPreviewMode && !is3DOutroRunning) {
+            if ((isAnimating || is3DIntroRunning) && !isPreviewMode && !is3DOutroRunning) {
                 gl3dDemTileGen = ((gl3dDemTileGen + 1) & 0xFFFF) || 1;
             } else {
                 refresh3DCustomGlTerrainElevations(false);
@@ -25291,8 +25369,15 @@
         let lastFrameMs = null;
         let elapsedSec = 0;
 
+        if (gl3dDemRefreshTrailingTimer) {
+            clearTimeout(gl3dDemRefreshTrailingTimer);
+            gl3dDemRefreshTrailingTimer = null;
+        }
         is3DIntroRunning = true;
         updatePlayStopButtonState();
+        if (typeof prewarm3DStartAreaTiles === 'function') {
+            prewarm3DStartAreaTiles(pose.endLat, pose.endLon);
+        }
 
         const stepIntro = (nowMs) => {
             if (!is3DIntroRunning || !is3DModeActive() || !map3d) {
@@ -25387,6 +25472,9 @@
                 });
             }
 
+            if (has3DTerrain && typeof step3DCustomGlTerrainElevationSlice === 'function') {
+                step3DCustomGlTerrainElevationSlice();
+            }
             if (typeof map3d.triggerRepaint === 'function') {
                 map3d.triggerRepaint();
             }
@@ -25399,6 +25487,10 @@
 
             intro3DRaf = null;
             is3DIntroRunning = false;
+            if (gl3dDemRefreshTrailingTimer) {
+                clearTimeout(gl3dDemRefreshTrailingTimer);
+                gl3dDemRefreshTrailingTimer = null;
+            }
 
             cam3dBearingDeg = pose.endBearing;
             cam3dPrevBearingDeg = pose.endBearing;
@@ -29300,7 +29392,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.237 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.238 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
