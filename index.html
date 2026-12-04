@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.245 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.247 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -193,7 +193,7 @@
             body:not(.is-mobile-browser) #neon-effect { width: 52px !important; }
             body:not(.is-mobile-browser) #line-smooth { width: 78px !important; }
             body:not(.is-mobile-browser) #trail-mode { width: 90px !important; }
-            body:not(.is-mobile-browser) #comet-length { width: 52px !important; }
+            body:not(.is-mobile-browser) #comet-length { width: 58px !important; }
             body:not(.is-mobile-browser) #camera-mode { width: 94px !important; }
             body:not(.is-mobile-browser) #camera-zoom { width: 48px !important; }
             body:not(.is-mobile-browser) #btn-view-3d { min-width: 36px; padding: 0 7px; }
@@ -254,7 +254,7 @@
             body:not(.is-mobile-browser) #neon-effect { width: 46px !important; }
             body:not(.is-mobile-browser) #line-smooth { width: 72px !important; }
             body:not(.is-mobile-browser) #trail-mode { width: 82px !important; }
-            body:not(.is-mobile-browser) #comet-length { width: 48px !important; }
+            body:not(.is-mobile-browser) #comet-length { width: 54px !important; }
             body:not(.is-mobile-browser) #camera-mode { width: 86px !important; }
             body:not(.is-mobile-browser) #camera-zoom { width: 44px !important; }
             body:not(.is-mobile-browser) .paired-controls-row { gap: 3px; }
@@ -1481,7 +1481,7 @@
                         0 0 12px rgba(66, 165, 245, 0.65) !important;
         }
         body:not(.is-mobile-browser) #poi-editor-panel {
-            width: 825px;
+            width: 860px;
         }
         .poi-3d-pins-bar {
             display: flex;
@@ -1589,7 +1589,7 @@
         }
         .poi-add-form {
             display: grid;
-            grid-template-columns: 74px 1fr 132px 48px 36px auto;
+            grid-template-columns: 74px 1fr 132px 48px 36px 36px auto;
             gap: 8px;
             align-items: end;
             background: #252525;
@@ -1695,7 +1695,7 @@
         }
         .poi-row-item {
             display: grid;
-            grid-template-columns: 50px 70px minmax(185px, 1fr) 128px 46px 68px 32px 32px 32px 32px;
+            grid-template-columns: 50px 70px minmax(175px, 1fr) 124px 46px 66px 30px 32px 32px 32px 32px;
             gap: 6px;
             align-items: center;
             background: #262626;
@@ -2213,7 +2213,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 20px;
             background: #242424;
             border-bottom: 1px solid #383838;
         }
@@ -2224,6 +2226,78 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
+        .help-modal-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .help-mode-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px;
+            height: 30px;
+            border-radius: 7px;
+            background: #14171c;
+            border: 1px solid #4a5565;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .help-mode-toggle:hover {
+            background: #1a1f27;
+            border-color: #6b7a90;
+        }
+        .help-mode-opt {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 24px;
+            padding: 0 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            color: #8c96a6;
+            transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+            user-select: none;
+        }
+        .help-mode-toggle.mode-pro .opt-pro {
+            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+        }
+        .help-mode-toggle.mode-hobby .opt-hobby {
+            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+        }
+        .help-hobby-intro {
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: rgba(67, 160, 71, 0.14);
+            border: 1px solid rgba(129, 199, 132, 0.42);
+            border-left: 4px solid #66bb6a;
+            color: #e8f5e9;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .help-hobby-intro strong {
+            color: #a5d6a7;
+        }
+        .help-hobby-steps {
+            margin: 4px 0 0 0;
+            padding-left: 20px;
+        }
+        .help-hobby-steps li {
+            margin-bottom: 6px;
+        }
+        .help-hobby-steps li:last-child {
+            margin-bottom: 0;
+        }
         #btn-close-help {
             background: #c62828;
             padding: 6px 14px;
@@ -2232,6 +2306,17 @@
         }
         #btn-close-help:hover {
             background: #e53935;
+        }
+        body.is-mobile-browser .help-modal-header {
+            padding: 12px 14px;
+            gap: 8px;
+        }
+        body.is-mobile-browser .help-modal-title {
+            font-size: 13.5px;
+        }
+        body.is-mobile-browser .help-modal-body {
+            padding: 14px 14px;
+            font-size: 13px;
         }
         .help-modal-body {
             padding: 20px 24px;
@@ -4824,7 +4909,10 @@
         }
         body.is-mobile-browser .poi-add-form > .poi-field-col:nth-child(2) {
             grid-column: 1 / -1 !important;
-            order: -1 !important;
+            order: -2 !important;
+        }
+        body.is-mobile-browser .poi-add-form > .poi-field-col:nth-child(3) {
+            grid-column: 1 / -1 !important;
         }
         body.is-mobile-browser .summary-add-form > .poi-field-col:nth-child(1) {
             grid-column: 1 / -1 !important;
@@ -4922,7 +5010,7 @@
             min-width: 0;
         }
         .mob-card-row-2.mob-poi-meta-grid {
-            grid-template-columns: 58px minmax(0, 1fr) 44px 56px 34px;
+            grid-template-columns: 54px minmax(0, 1fr) 40px 52px 30px 34px;
         }
         .mob-card-row-2.mob-sum-meta-grid {
             grid-template-columns: minmax(0, 1fr) 74px;
@@ -5120,7 +5208,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.245 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.247 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5190,7 +5278,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.245 / v2.245M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.247 / v2.247M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5232,26 +5320,29 @@
             transition: opacity 0.55s ease, transform 0.55s ease;
         }
         .poi-3d-sign {
-            background: #ffffff;
+            background: var(--poi-3d-sign-bg, #ffffff);
             padding: 3px;
             border-radius: 8px;
             box-shadow: 0 5px 16px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(0, 0, 0, 0.24);
             box-sizing: border-box;
+            width: max-content;
+            max-width: 500px;
         }
         .poi-3d-sign-inner {
-            border: 2px solid #111111;
+            border: 2px solid var(--poi-3d-sign-fg, #111111);
             border-radius: 5px;
             padding: calc(var(--poi-3d-font-size, 28px) * 0.22) calc(var(--poi-3d-font-size, 28px) * 0.34);
             display: flex;
             align-items: center;
             gap: calc(var(--poi-3d-font-size, 28px) * 0.26);
             box-sizing: border-box;
-            background: #ffffff;
+            background: var(--poi-3d-sign-bg, #ffffff);
+            max-width: 100%;
         }
         .poi-3d-sign-icon {
             width: calc(var(--poi-3d-font-size, 28px) * 1.05);
             height: calc(var(--poi-3d-font-size, 28px) * 1.05);
-            color: #111111;
+            color: var(--poi-3d-sign-fg, #111111);
             flex-shrink: 0;
             display: flex;
             align-items: center;
@@ -5268,23 +5359,24 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
+            min-width: 0;
         }
         .poi-3d-sign-title {
             font-family: 'Segoe UI', 'Arial', sans-serif;
             font-size: var(--poi-3d-font-size, 28px);
             font-weight: 800;
-            color: #111111;
+            color: var(--poi-3d-sign-fg, #111111);
             line-height: 1.12;
             white-space: pre-line;
             word-break: normal;
             overflow-wrap: break-word;
-            max-width: calc(var(--poi-3d-font-size, 28px) * 13.0);
+            max-width: 100%;
         }
         .poi-3d-sign-ele {
             font-family: 'Segoe UI', 'Arial', sans-serif;
             font-size: calc(var(--poi-3d-font-size, 28px) * 0.62);
             font-weight: 400;
-            color: #111111;
+            color: var(--poi-3d-sign-fg, #111111);
             line-height: 1.15;
             margin-top: calc(var(--poi-3d-font-size, 28px) * 0.14);
             white-space: nowrap;
@@ -5559,7 +5651,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÝ ZVISLÝ 2/3-STĹPCOVÝ PC PANEL & OVERLAY
-           (v2.245 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
+           (v2.247 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6445,7 +6537,7 @@
         }
 
         /* =========================================================================
-           INTERAKTÍVNE POI PRIAMO V MAPE (v2.245 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
+           INTERAKTÍVNE POI PRIAMO V MAPE (v2.247 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
            ========================================================================= */
         body.is-mobile-browser #btn-map-poi-mode,
         body.is-mobile-browser #btn-map-poi-topdown,
@@ -6954,7 +7046,7 @@
         }
 
 
-        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.245) */
+        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.247) */
         #btn-toggle-poi-slope-win,
         #poi-map-inline-editor .pmap-ed-slope-win {
             background: linear-gradient(180deg, #00838f 0%, #005662 100%);
@@ -7107,6 +7199,43 @@
             font-size: 14px !important;
         }
 
+
+        /* Color picker farby 3D tabule pre jednotlivé POI (v2.247) */
+        #poi-input-pin-color,
+        .poi-row-color-input,
+        #poi-map-inline-editor .pmap-ed-pin-color {
+            width: 30px !important;
+            min-width: 30px !important;
+            height: 28px !important;
+            padding: 2px !important;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: #2b2b2b;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        #poi-input-pin-color {
+            width: 36px !important;
+            min-width: 36px !important;
+            height: 30px !important;
+        }
+        .poi-row-color-input:disabled,
+        #poi-map-inline-editor .pmap-ed-pin-color:disabled {
+            opacity: 0.36;
+            cursor: not-allowed;
+        }
+        body.is-mobile-browser #poi-input-pin-color {
+            width: 100% !important;
+            height: 36px !important;
+            padding: 3px !important;
+        }
+        body.is-mobile-browser .poi-list-wrap .mob-card-row-2 .poi-row-color-input {
+            width: 30px !important;
+            min-width: 30px !important;
+            height: 32px !important;
+            padding: 2px !important;
+        }
+
     </style>
 </head>
 <body>
@@ -7117,7 +7246,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.245</span>
+                <span class="app-version-num">v2.247</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -7426,12 +7555,18 @@
             </div>
             <div class="control-group group-disabled" id="comet-length-group">
                 <label>Kométa</label>
-                <select id="comet-length" style="width: 56px;" title="Dĺžka miznúceho chvosta kométy za vodiacou hlavičkou (1 km až 5 km)" disabled>
+                <select id="comet-length" style="width: 62px;" title="Dĺžka miznúceho chvosta kométy za vodiacou hlavičkou (1 km až 50 km)" disabled>
                     <option value="1">1 km</option>
                     <option value="2">2 km</option>
                     <option value="3" selected>3 km</option>
                     <option value="4">4 km</option>
                     <option value="5">5 km</option>
+                    <option value="7">7 km</option>
+                    <option value="10">10 km</option>
+                    <option value="15">15 km</option>
+                    <option value="20">20 km</option>
+                    <option value="25">25 km</option>
+                    <option value="50">50 km</option>
                 </select>
             </div>
             <div class="control-group">
@@ -7681,6 +7816,10 @@
                             <div class="poi-field-col">
                                 <label>Čas (sek)</label>
                                 <input type="number" id="poi-input-duration" step="0.5" min="0.5" max="60" value="4.0" title="Dĺžka zobrazenia banera nového bodu záujmu v sekundách (0.5 – 60 s)">
+                            </div>
+                            <div class="poi-field-col">
+                                <label>Farba</label>
+                                <input type="color" id="poi-input-pin-color" value="#ffffff" title="Farba 3D dopravnej tabule pre nový bod záujmu (predvolene biela; farba písma, ikony a rámika sa automaticky prispôsobí kontrastu)">
                             </div>
                             <div class="poi-field-col">
                                 <label>Foto</label>
@@ -8150,7 +8289,7 @@
 </div>
 
 
-<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.245 – len PC, mobil nedotknutý) -->
+<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.247 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete panel kamkoľvek po obrazovke (dvojklik vráti k ľavému okraju)">
         <div class="ccam-title-row">
@@ -8195,10 +8334,17 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.245</span>
-            <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.247</span>
+            <div class="help-modal-header-actions">
+                <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
+                    <span class="help-mode-opt opt-pro">PRO</span>
+                    <span class="help-mode-opt opt-hobby">HOBBY</span>
+                </button>
+                <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
+            </div>
         </div>
-        <div class="help-modal-body">
+        <div class="help-modal-body" id="help-modal-body">
+            <div id="help-content-pro">
             <div class="help-section">
                 <h3>1. Načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
@@ -8292,12 +8438,12 @@
                     Plynulý posuvník ovládajúci intenzitu a šírku rozptylu svetelnej neónovej žiary okolo čiary trasy v 2D aj v 3D režime. Hodnota <em>0%</em> neón úplne vypne (nulová záťaž GPU), nižšie hodnoty (<em>20% – 45%</em>) vytvoria jemnú auru pri čiare a vyššie hodnoty (<em>60% – 100%</em>) rozlejú mäkký svetelný „obláčik“ široko do okolia. V jednofarebnom režime žiari vo zvolenej farbe čiary, v režimoch <em>Sklon (%)</em>, <em>Rýchlosť (km/h)</em>, <em>Tempo (min/km)</em>, <em>Tep (hr/min)</em> a <em>Výkon (W)</em> každý úsek trasy svieti presne tou farbou gradientu, akú má samotná čiara v danom mieste.
                 </div>
                 <div class="help-item">
-                    <span class="help-item-title">Stopa čiary & Dĺžka kométy (1 km – 5 km):</span>
+                    <span class="help-item-title">Stopa čiary & Dĺžka kométy (1 km – 50 km):</span>
                     Určuje spôsob vykresľovania prejdenej trasy a ošetrenie prekrytých úsekov v 2D aj v 3D režime:
                     <br>• <em>Celá trasa:</em> Čiara zostáva vykreslená od štartu až po aktuálnu polohu presne podľa GPS.
                     <br>• <em>Celá (dvojkoľajka):</em> Automaticky rozpozná prekryté obojsmerné alebo dvojkolové úseky, monotónne vyrovná GPS rozptyl na spoločnú os a pre každý úsek samo zvolí ľavú alebo pravú stranu podľa smeru nájazdu a výjazdu (bez zbytočného kríženia v Y-križovatkách). Na 180° otočkách vytvorí plynulý polkruhový U-oblúčik, v 3D chráni bočne posunutú koľaj proti zarezávaniu do strmého svahu a hlavičku presne zarovnáva na aktívny pruh. Ak má trasa súvislý <strong>3. a ďalší prejazd dlhší než 450 m</strong> (napr. 3-kolové preteky), táto voľba sa automaticky zablokuje a prepne na <em>Celá (prepísať)</em>; krátke zastávky či otočky pod 450 m dvojkoľajku neblokujú.
                     <br>• <em>Celá (prepísať):</em> Vyrovná opakované prejazdy na spoločnú os a v momente, keď hlavička prechádza rovnakým úsekom znova, staršiu stopu (vrátane neónu) plynulo zhasne a čisto nahradí novšou farbou bez zdvojovania či presvitania. Obe voľby (<em>Celá (dvojkoľajka)</em> aj <em>Celá (prepísať)</em>) sú aktívne iba vtedy, ak načítaná (alebo orezaná) trasa skutočne obsahuje prekryté úseky – inak sa automaticky zneaktívnia a prepnú na <em>Celá trasa</em>.
-                    <br>• <em>Kometí chvost:</em> Za vodiacou bodkou sa vykresľuje len postupne miznúca a zužujúca sa stopa zvolenej dĺžky (<em>1 km až 5 km</em>), a to bez viditeľných bodiek v spojoch segmentov v jednofarebnom aj trojfarebnom režime.
+                    <br>• <em>Kometí chvost:</em> Za vodiacou bodkou sa vykresľuje len postupne miznúca a zužujúca sa stopa zvolenej dĺžky (<em>1, 2, 3, 4, 5, 7, 10, 15, 20, 25 alebo 50 km</em>), a to bez viditeľných bodiek v spojoch segmentov v jednofarebnom aj trojfarebnom režime.
                 </div>
             </div>
 
@@ -8361,7 +8507,7 @@
                     <span class="help-item-title">3D čiara, viacfarebný gradient, neón a vodiaca hlavička:</span>
                     3D režim plne podporuje všetky mapové podklady (vrátane stmavenia topografických máp a Chroma Key plátien) aj všetkých 6 režimov farbenia čiary (<em>Jednofarebná, Sklon %, Rýchlosť km/h, Tempo min/km, Tep hr/min, Výkon W</em>):
                     <br>• <em>Natívna 3D WebGL vrstva na PC aj mobile (0× <code>setData()</code> počas letu):</em> Na počítači aj výkonných smartfónoch sa zahustená 3D trasa nahrá do pamäte grafickej karty (GPU VBO) len 1× pred štartom a vykresľuje sa vlastným 3D WebGL shaderom priamo na lidarovom teréne v plných natívnych FPS (vrátane hĺbkového testu za kopcami a automatického záložného fallbacku). Počas letu odpadá práca GeoJSON Web Workera aj prepekanie terénnych textúr – všetkých 6 režimov farbenia sa počíta priamo na pixeli na GPU bez farebných skokov a blikania.
-                    <br>• <em>Hladký 3D neón (GPU Gaussov Bloom 0% – 100%) & Kometí chvost bez bodiek v spojoch:</em> Podporuje režim <em>Celá trasa</em> aj zužujúci sa <em>Kometí chvost (1 – 5 km)</em>. Neón sa vykresľuje cez offscreen GPU buffer so separabilným Gaussovým rozmazaním (Bloom), hardvérovým hĺbkovým testom zdroja svetla priamo voči 3D terénu ešte pred rozmazaním (100 % presný zákryt za kopcami zhodný s čiarou a hlavičkou), perspektívnym útlmom do diaľky, mäkkým exponenciálnym tone-mappingom proti prepáleniu hustých serpentín a čistým fullscreen prenosom bez deformácie profilom kopca (na PC 1/2 rozlíšenie a 2–3 kroky, na mobile úsporný 1/3 profil s 2 krokmi, <code>mediump</code> optimalizáciou a okamžitým uvoľnením VRAM pri <em>0%</em>).
+                    <br>• <em>Hladký 3D neón (GPU Gaussov Bloom 0% – 100%) & Kometí chvost bez bodiek v spojoch:</em> Podporuje režim <em>Celá trasa</em> aj zužujúci sa <em>Kometí chvost (1 – 50 km)</em>. Neón sa vykresľuje cez offscreen GPU buffer so separabilným Gaussovým rozmazaním (Bloom), hardvérovým hĺbkovým testom zdroja svetla priamo voči 3D terénu ešte pred rozmazaním (100 % presný zákryt za kopcami zhodný s čiarou a hlavičkou), perspektívnym útlmom do diaľky, mäkkým exponenciálnym tone-mappingom proti prepáleniu hustých serpentín a čistým fullscreen prenosom bez deformácie profilom kopca (na PC 1/2 rozlíšenie a 2–3 kroky, na mobile úsporný 1/3 profil s 2 krokmi, <code>mediump</code> optimalizáciou a okamžitým uvoľnením VRAM pri <em>0%</em>).
                     <br>• <em>Synchrónna 3D vodiaca hlavička:</em> Na PC aj na mobile sa vodiaca hlavička vykresľuje priamo v tej istej 3D WebGL snímke na špičke čiary s nulovým oneskorením, skutočným zákrytom za kopcami a plynulou zmenou farby obrysu podľa zvolenej metriky.
                     <br>• <em>Výšková stabilizácia 3D kamery:</em> Počas sledovania trasy kamera priestorovo vyhladzuje výšku terénu pozdĺž trasy, takže obraz nekmitá ani nad ostrými jarčekmi a nerovnosťami reliéfu.
                 </div>
@@ -8435,7 +8581,7 @@
                     <br>• <strong>Vlastné POI body:</strong> Vo formulári môžete kedykoľvek zadať <strong>Kilometer (km)</strong> na 2 desatinné miesta, <strong>Názov bodu</strong> (napr. vrchol, chata, hrad), vybrať tematickú <strong>Ikonu</strong>, zadať <strong>Čas (sek)</strong> zobrazenia banera a priradiť <strong>Fotografiu (📷)</strong> (obrázok sa automaticky skomprimuje a uloží do pamäte prehliadača k danému súboru).
                     <br>• Pri prejazde trasy cez zadaný kilometer sa hore v strede plynulo vysunie informačný baner s názvom, kilometrom a nadmorskou výškou, a ak má bod priradenú fotografiu, zobrazí sa aj náhľad fotografie (pod banerom v režime KLASIK HUD alebo vpravo pod výškovým profilom v režime MINI HUD).
                     <br>• V zozname pridaných bodov môžete jednotlivé POI zapínať/vypínať (<em>ZAP/VYP</em>), upravovať ich hodnoty, meniť/mazať fotku (tlačidlo 🖼️ alebo krížik ✕), okamžite vyskúšať ich zobrazenie na mape (👁️) alebo ich vymazať (✕ / <em>🗑️ Vymazať všetky</em>).
-                    <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, 3D režim):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>) a naživo doladiť veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) aj výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> bielou dopravnou tabuľou s čiernym rámikom, piktogramom, zalomeným tučným názvom a netučnou nadmorskou výškou (uprednostní ručne napísanú výšku v názve, inak použije GPS výšku). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
+                    <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, 3D režim):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>) a naživo doladiť veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) aj výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> dopravnou tabuľou na bielej nožičke s piktogramom, tučným názvom a netučnou nadmorskou výškou v riadku pod ním (uprednostní ručne napísanú výšku v názve, inak použije GPS výšku). Tabuľa má pevnú maximálnu šírku <strong>500 px</strong> nezávisle od veľkosti písma (pri kratšom texte sa plynulo zúži bez prázdneho priestoru a pri menšom písme zmestí viac znakov do 1 riadku). Pre každý bod môžete cez výber farby (v <em>POI Editore</em> aj v plávajúcom riadku na mape) nastaviť <strong>vlastnú farbu tabule</strong> (predvolene biela) s automatickým kontrastným písmom, ikonou a rámikom (uloží sa aj do projektov <code>.clink</code>). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
                     <br>• <strong>Pridávanie a úprava POI priamo v mape (📍 POI / 🗺️ Pridať v mape – len PC):</strong> Plávajúcim tlačidlom <strong>📍 POI</strong> vľavo dole vedľa <em>EXPORT</em> (alebo tlačidlom <strong>🗺️ Pridať v mape</strong> v hlavičke <em>POI Editora</em>, ktoré v 3D zrovná pohľad zhora) zapnete interaktívny režim na mape. Klik blízko čiary bod pricvakne priamo na trasu s predvyplneným kilometrom; klik ďalej od čiary vytvorí <strong>POI mimo trasy</strong> s prerušovaným lasom napojeným na <strong>posuvný spúšťací uzlík na trase</strong> (určuje presný kilometer, kedy sa bod v animácii zobrazí – v 3D so zapnutým <em>3D PIN</em> vyrastie tabuľa priamo na kliknutom mieste mimo trasy s jeho lidarovou výškou). Odomknutý uzol možno ľavým ťahaním plynulo posúvať po trase aj odtiahnuť mimo nej. <strong>Farby koliesok:</strong> <em>čierny stred + biela ikona</em> = 2D horný banner, <em>biely stred + čierna ikona</em> = 3D PIN (biela tabuľa); <em>oranžový okraj</em> = automatický POI, <em>biely okraj</em> = vlastný POI, <em>sivý okraj</em> = zamknutý proti posunu (ikonka zámku vpravo hore), <em>prerušovaný okraj</em> = vypnutý (<code>VYP</code>). Štítok pod uzlom mení čas zobrazenia priamo na mieste a kliknutie na koliesko rozbalí plávajúci riadok editora pre daný bod. Umiestnenie mimo trasy sa ukladá aj do projektov <code>.clink</code> (a plnohodnotne sa prehrá aj na mobile).<br>• <strong>Manuálne POI so sklonom (📐) & okno výpočtu 50 m / 100 m:</strong> V hlavičke <em>POI Editora</em>, priamo v plávajúcom riadku úprav na mape vedľa tlačidla <strong>📐</strong> (<code>50m / 100m</code>) aj na mobile v spodnej časti karty <em>Zoznam</em> prepínač <strong>📐 Sklon: 50m / 100m</strong> (predvolene <strong>50 m</strong>) určuje dĺžku úseku s jemným 3-bodovým vyhladením výšky pre automatické <em>Najprudšie stúpanie</em>, prehľad Min/Max sklonu aj manuálne sklonové body. Kliknutím na tlačidlo <strong>📐</strong> pri ľubovoľnom bode (v <em>POI Editore</em> aj v plávajúcom riadku na mape) aplikácia zmeria presný sklon trasy (stúpania aj zjazdy v %) v danom mieste a doplní ho do názvu; pri ťahaní takéhoto uzla po trase na mape sa percento sklonu <strong>prepočítava naživo</strong> (pravý klik na <strong>📐</strong> živý prepočet vypne). Vedľajší prepínač <strong>📏 Úsek: ZAP/VYP</strong> (v plávajúcom riadku na mape <code>/50m</code> alebo <code>/100m</code>) umožňuje doplniť do názvu sklonových POI aj údaj o dĺžke meraného úseku (napr. <em>Stúpanie (14.2 % / 50 m)</em>) bez vplyvu na zobrazenie reálnej nadmorskej výšky na 3D značke.
                 </div>
                 <div class="help-item">
@@ -8530,7 +8676,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.245M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.247M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -8560,6 +8706,109 @@
                     </div>
                 </div>
             </div>
+            </div>
+            <div id="help-content-hobby" style="display: none;">
+                <div class="help-hobby-intro">
+                    <strong>🌱 Režim HOBBY (rýchly návod pre začiatočníkov):</strong> Stručný prehľad toho najdôležitejšieho bez zložitých technických pojmov. Ak chcete detailný popis každej funkcie, prepnite v hlavičke hore späť na <strong>PRO</strong>.
+                </div>
+
+                <div class="help-section">
+                    <h3>🚀 1. Ako začať v 4 krokoch</h3>
+                    <ol class="help-hobby-steps">
+                        <li><strong>Nahrajte trasu:</strong> Kliknite na <strong>GPX / TCX / CLINK</strong> a vyberte záznam z hodiniek, cyklopočítača alebo uložený projekt <code>.clink</code>.</li>
+                        <li><strong>Vyberte mapu a štýl čiary:</strong> Zvoľte mapový podklad (napr. satelitná alebo turistická mapa), farbu a hrúbku čiary.</li>
+                        <li><strong>Vyskúšajte prehranie:</strong> Stlačte <strong>PLAY</strong> (na mobile <strong>▶</strong>) a pozrite si animáciu. Tlačidlom <strong>STOP</strong> ju kedykoľvek zastavíte.</li>
+                        <li><strong>Nahrajte čisté video:</strong> Kliknite na <strong>⚪ REC (5s)</strong> (na mobile <strong>⛶ 5s</strong>) – menu zmizne a po tichom odpočte sa animácia spustí na celej obrazovke.</li>
+                    </ol>
+                </div>
+
+                <div class="help-section">
+                    <h3>🗺️ 2. Mapa a orezanie trasy</h3>
+                    <div class="help-item">
+                        <span class="help-item-title">Orezanie začiatku a konca:</span>
+                        Dvojicou posuvníkov jednoducho odrežete nechcený začiatok alebo koniec záznamu (napr. cestu z domu). Voľba <strong>Hodnoty pri orezaní</strong> určuje, či kilometre začnú od <code>0 km</code> alebo pôjdu od pôvodného čísla.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Mapové podklady a stmavenie:</span>
+                        Vyberte si satelitnú mapu, turistickú mapu alebo jednofarebné pozadie (čierne / zelené / modré / červené) na vloženie do videa. Pri svetlých turistických mapách použite <strong>Stmavenie</strong>, aby čiara trasy pekne vynikla.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Mapy.com (bezplatný kľúč):</span>
+                        Pre turistickú a leteckú mapu od Mapy.com stačí získať bezplatný API kľúč na <a href="https://developer.mapy.com/" target="_blank" rel="noopener noreferrer" style="color: #9bff0a; text-decoration: underline;">developer.mapy.com</a> (prihlásenie účtom Seznam → vytvoriť projekt → vygenerovať kľúč) a vložiť ho do poľa <strong>Mapy.com API Kľúč</strong>. Prehliadač si ho zapamätá.
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🎨 3. Vzhľad čiary a chvost kométy</h3>
+                    <div class="help-item">
+                        <span class="help-item-title">Aktivita a farbenie trasy:</span>
+                        Aplikácia sama rozpozná aktivitu (<em>Turistika, Beh, MTB, Road, Moto</em>) a podľa nej pripraví údaje. Čiara môže byť <strong>Jednofarebná</strong> alebo sa môže sama zafarbovať podľa <strong>Sklonu, Rýchlosti, Tempa, Tepu či Výkonu</strong> (hranice farieb doladíte v <strong>⚙️ Config</strong>).
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Hrúbka, Hlavička, Vyhladenie a Neón:</span>
+                        Doladíte šírku čiary, veľkosť bodky vpredu (<code>0 %</code> ju skryje), zjemnenie roztrasenej GPS čiary aj svetelnú neónovú žiaru okolo trasy.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Stopa čiary a Kometí chvost:</span>
+                        <br>• <em>Celá trasa:</em> Zostáva nakreslená od štartu po aktuálny bod.
+                        <br>• <em>Celá (dvojkoľajka) / (prepísať):</em> Ak idete po rovnakom úseku tam aj späť, čiary sa buď vykreslia pekne vedľa seba, alebo novšia stopa čisto prepíše staršiu.
+                        <br>• <em>Kometí chvost:</em> Za hlavičkou zostáva len postupne miznúci chvost s voliteľnou dĺžkou <strong>1, 2, 3, 4, 5, 7, 10, 15, 20, 25 alebo 50 km</strong> (kratšie chvosty na detailné výlety, 10 – 50 km na dlhé trasy).
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🎥 4. Kamera, rýchlosť a 3D prelet</h3>
+                    <div class="help-item">
+                        <span class="help-item-title">Pohyb kamery a priblíženie:</span>
+                        <strong>Sledovať čiaru</strong> plynulo letí za trasou (priblíženie upravíte posuvníkom <strong>Zoom</strong>). <strong>Celá trasa</strong> ukáže celý výlet naraz bez posúvania mapy.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Rýchlosť animácie:</span>
+                        Najjednoduchší je režim <strong>Presná dĺžka (sek)</strong> – zadáte napr. <code>60</code> a celý výlet sa prehrá presne za minútu. Na výber je aj pevná rýchlosť (km/s) alebo zrýchlený reálny čas.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Prepnutie do 3D (tlačidlo 2D / 3D):</span>
+                        Jedným kliknutím zapnete skutočný 3D pohľad s kopcami a dolinami (funguje na PC aj na mobile). V okne <strong>🏔️ 3D</strong> (na mobile v 5. karte <strong>5. 🏔️ 3D Expert</strong>) si upravíte náklon kamery, výšku kopcov, otáčanie v zákrutách, náladu oblohy (<em>Deň / Zlatá hodinka / Nočný neón</em>), úvodný nálet na štart aj radarový krúžok okolo hlavičky.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Vlastná dráha kamery (len na počítači):</span>
+                        Prepnutím <strong>Kamera → Vlastná dráha</strong> si môžete sami naklikať kadiaľ kamera poletí – buď ako po <strong>🛤️ Koľajnici</strong>, alebo ako <strong>🚁 3D Dron</strong> vo zvolenej výške, ktorý stále mieri na trasu. Najrýchlejší spôsob je kliknúť na <strong>📥 Prevziať</strong> a upraviť si pár hotových bodov myšou.
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>📍 5. Štatistiky, body záujmu (POI) a záverečný súhrn</h3>
+                    <div class="help-item">
+                        <span class="help-item-title">Okno štatistiky a výškový profil:</span>
+                        Tlačidlami <strong>📊 Štatistika</strong> a <strong>⛰️ Profil</strong> volíte, ako sa okná zobrazia (<code>1</code> = priplávanie, <code>2</code> = jemné rozsvietenie, <code>VYP</code> = skryté). Malými tlačidlami (<em>KM, M, KM/H, TEMPO, W, TEP, SKLON, ČAS, °C</em>) zapnete presne tie údaje, ktoré chcete vidieť.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Body záujmu (📍 POI Editor):</span>
+                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (vrcholy, chaty, hrady) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> vľavo dole. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule na bielej nožičke</strong> – cez výber farby môžete každej tabuli nastaviť vlastnú farbu.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Záverečný súhrn (📋 SÚHRN):</span>
+                        Na konci animácie sa zobrazí prehľadná karta s výsledkami celej trasy (na želanie aj druhé okno <strong>🗺️ Profil &amp; Silueta</strong>). V 3D režime si môžete vybrať filmové zakončenie (napr. <em>Oddialenie na celú trasu</em> alebo <em>Pomalý oblet</em>) a hneď si ho pozrieť cez <strong>🎬 Náhľad</strong>.
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>💾 6. Ukladanie (.clink), mobil a tip pre video</h3>
+                    <div class="help-item">
+                        <span class="help-item-title">Export a zdieľanie (.clink):</span>
+                        Tlačidlom <strong>💾 EXPORT</strong> (na mobile <strong>💾 EXP</strong>) uložíte buď <strong>📦 Komplexný projekt</strong> (celú trasu, fotky, body záujmu aj nastavenia do jedného súboru), alebo <strong>🎨 Len štýl</strong> (vzhľad mapy a čiary pre ďalšie trasy). Súbor <code>.clink</code> otvoríte rovnako na PC aj v mobile cez <em>GPX / TCX / CLINK</em>.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Pamäť (RESET) a mobilné ovládanie:</span>
+                        Tlačidlo <strong>RESET</strong> ukazuje zaplnenie pamäte prehliadača a umožní vrátiť pôvodné nastavenia alebo vymazať staré uložené trasy. Na mobile sú všetky nastavenia prehľadne zbalené v 5 kartách a posuvníky majú tlačidlá <code>−</code> / <code>+</code> pre pohodlné ťukanie prstom.
+                    </div>
+                    <div class="help-warning-guide">
+                        <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
+                        1. Pred nahrávaním cez <strong>⚪ REC (5s)</strong> v 3D režime nechajte dobehnúť krátke úvodné 3-sekundové zahriatie (alebo raz na chvíľu stlačte <strong>PLAY → STOP</strong>), aby sa mapa vopred načítala.<br>
+                        2. Ak nahrávate video na počítači (napr. v OBS Studio), nastavte vo Windows obnovovaciu frekvenciu monitora na rovnaké číslo (alebo dvojnásobok) ako má vaše video: pre <strong>50 fps</strong> zvoľte <strong>50 Hz / 100 Hz</strong>, pre <strong>60 fps</strong> zvoľte <strong>60 Hz / 120 Hz</strong>.
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -8575,7 +8824,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.245</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.247</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -8748,7 +8997,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.245, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.247, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -11376,6 +11625,7 @@
     const poiInputName = document.getElementById('poi-input-name');
     const poiInputIcon = document.getElementById('poi-input-icon');
     const poiInputDuration = document.getElementById('poi-input-duration');
+    const poiInputPinColor = document.getElementById('poi-input-pin-color');
     const poiInputPhoto = document.getElementById('poi-input-photo');
     const btnPoiFormPhoto = document.getElementById('btn-poi-form-photo');
     const poiFormPhotoClear = document.getElementById('poi-form-photo-clear');
@@ -11636,6 +11886,18 @@
                         ? '3D PIN ZAP: v 3D režime zobrazí dopravnú značku na teréne (nahradí horný 2D baner)'
                         : '3D PIN VYP: aj v 3D režime zobrazí klasický horný 2D baner'));
         });
+        const colorInputs = poiListContainer.querySelectorAll('.poi-row-color-input');
+        colorInputs.forEach(inp => {
+            const isOn = inp.dataset.pin3d === '1';
+            inp.disabled = !(pinsActive && isOn);
+            inp.title = !active3d
+                ? 'Farba 3D tabule je aktívna iba v 3D režime'
+                : (!poi3DPinsEnabled
+                    ? 'Hlavný prepínač 3D špendlíkov je vypnutý'
+                    : (!isOn
+                        ? 'Zapnite 3D PIN na tomto bode pre nastavenie farby 3D tabule'
+                        : 'Farba 3D dopravnej tabule (písmo, ikona a rámik sa automaticky prispôsobia kontrastu)'));
+        });
     }
 
     function syncPoi3DPinsUI() {
@@ -11879,6 +12141,7 @@
                 photoData: p.photoData || null,
                 enabled: p.enabled,
                 pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
+                pinColor: normalizePoiPinColor(p.pinColor),
                 isAuto: Boolean(p.isAuto),
                 autoType: p.autoType || null,
                 rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
@@ -11924,6 +12187,7 @@
                     photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
                     enabled: item.enabled !== false,
                     pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
+                    pinColor: normalizePoiPinColor(item.pinColor),
                     isAuto: Boolean(item.isAuto),
                     autoType: item.autoType || null,
                     rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
@@ -12710,6 +12974,46 @@
 
     let poi3DMeasureCtx = null;
 
+    const POI_3D_SIGN_MAX_WIDTH_PX = 500;
+
+    function normalizePoiPinColor(val) {
+        if (typeof val === 'string') {
+            const trimmed = val.trim();
+            if (/^#[0-9a-f]{6}$/i.test(trimmed)) return trimmed.toLowerCase();
+            if (/^#[0-9a-f]{3}$/i.test(trimmed)) {
+                const r = trimmed[1], g = trimmed[2], b = trimmed[3];
+                return `#${r}${r}${g}${g}${b}${b}`.toLowerCase();
+            }
+        }
+        return '#ffffff';
+    }
+
+    // Automatická voľba kontrastnej farby písma, ikony a vnútorného rámika podľa jasu pozadia 3D tabule (WCAG luminancia)
+    function get3DPoiContrastFgColor(hexBg) {
+        const hex = normalizePoiPinColor(hexBg);
+        const toLin = c => {
+            const s = c / 255;
+            return (s <= 0.03928) ? (s / 12.92) : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        const lum = 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+        return (lum >= 0.32) ? '#111111' : '#ffffff';
+    }
+
+    function apply3DPoiSignColorsToEl(pinRootEl, poi) {
+        if (!pinRootEl) return;
+        const signEl = pinRootEl.classList.contains('poi-3d-sign')
+            ? pinRootEl
+            : pinRootEl.querySelector('.poi-3d-sign');
+        if (!signEl) return;
+        const bg = normalizePoiPinColor(poi && poi.pinColor);
+        const fg = get3DPoiContrastFgColor(bg);
+        signEl.style.setProperty('--poi-3d-sign-bg', bg);
+        signEl.style.setProperty('--poi-3d-sign-fg', fg);
+    }
+
     // Zviaže čísla s jednotkami (%, m, km/h, °C, min...) a krátke zátvorkové údaje pevnými medzerami (\u00A0),
     // aby sa číslo a percento/jednotka nikdy nerozdelili do dvoch riadkov
     function protect3DPoiAtomicGroups(str) {
@@ -12737,7 +13041,9 @@
         const rawText = String(rawTitle || '').trim().replace(/[ \t\r\n]+/g, ' ');
         if (!rawText) return '';
         const fs = clampPoi3DPinFontSize(fontSizePx || poi3DPinFontSize);
-        const maxW = fs * 11.0;
+        // Pevný strop šírky 3D tabule 500 px nezávisle od veľkosti písma: odpočítame okraje, rámik, ikonu a medzeru
+        const nonTextChromePx = 10 + fs * 1.99 + 8;
+        const maxW = Math.max(120, POI_3D_SIGN_MAX_WIDTH_PX - nonTextChromePx);
 
         if (!poi3DMeasureCtx) {
             try {
@@ -12762,15 +13068,14 @@
         if (trailingMetricMatch) {
             const prefixRaw = trailingMetricMatch[1].trim();
             const metricInnerRaw = trailingMetricMatch[2].trim();
-            const hasSlopeSpan = /%\s*(?:\/|na)\s*\d+\s*m$/i.test(metricInnerRaw);
             const protectedFull = protect3DPoiAtomicGroups(rawText);
             const metricLine = protect3DPoiAtomicGroups(metricInnerRaw).replace(/ +/g, '\u00A0');
 
-            // Ak je bez dĺžky úseku (/ 50 m) a celý názov sa pohodlne zmestí do 1 riadku, ponecháme ho v 1 riadku (s pevnými medzerami)
-            if (!hasSlopeSpan && measure(protectedFull) <= maxW) {
+            // Ak sa celý názov vrátane údaja (aj s / 50 m alebo / 100 m) zmestí do 1 riadku v rámci max 500 px, necháme všetko v 1 riadku
+            if (measure(protectedFull) <= maxW) {
                 return protectedFull;
             }
-            // Inak (obsahuje / 50 m alebo / 100 m, alebo sa nevojde na 1 riadok): hore logický názov, dole čisto údaj
+            // Ak sa do 1 riadku nezmestí: hore logický názov, dole čisto metrický údaj (číslo + %/jednotka vždy spolu)
             const formattedPrefix = formatBalanced3DPoiTitle(prefixRaw, fs);
             return formattedPrefix ? `${formattedPrefix}\n${metricLine}` : metricLine;
         }
@@ -12877,6 +13182,7 @@
             for (let i = 0; i < active3DPoiPins.length; i++) {
                 const pin = active3DPoiPins[i];
                 if (!pin || !pin.el) continue;
+                apply3DPoiSignColorsToEl(pin.el, pin.poi);
                 if (pin.rawTitle) {
                     const tEl = pin.el.querySelector('.poi-3d-sign-title');
                     if (tEl) {
@@ -13360,6 +13666,31 @@
                 });
             }
 
+            // 5c. Farba 3D tabule pre daný POI (color picker)
+            const inputPinColor = document.createElement('input');
+            inputPinColor.type = 'color';
+            inputPinColor.className = 'poi-row-color-input';
+            inputPinColor.value = normalizePoiPinColor(poi.pinColor);
+            inputPinColor.dataset.pin3d = poi.pin3d ? '1' : '0';
+            const rowPinColorActive = ((typeof is3DModeActive === 'function') && is3DModeActive() && poi3DPinsEnabled && Boolean(poi.pin3d));
+            inputPinColor.disabled = !rowPinColorActive;
+            inputPinColor.title = rowPinColorActive
+                ? 'Farba 3D dopravnej tabule (písmo, ikona a rámik sa automaticky prispôsobia kontrastu)'
+                : 'Farba 3D tabule je aktívna v 3D režime pri zapnutom 3D PIN na tomto bode';
+            inputPinColor.addEventListener('input', () => {
+                poi.pinColor = normalizePoiPinColor(inputPinColor.value);
+                if (typeof syncActive3DPoiPinStyles === 'function') syncActive3DPoiPinStyles();
+                if (!IS_MOBILE_BROWSER && poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                    const edCol = poiMapInlineEditorEl.querySelector('.pmap-ed-pin-color');
+                    if (edCol && edCol.value !== poi.pinColor) edCol.value = poi.pinColor;
+                }
+            });
+            inputPinColor.addEventListener('change', () => {
+                poi.pinColor = normalizePoiPinColor(inputPinColor.value);
+                savePoisToStorage();
+                if (typeof syncActive3DPoiPinStyles === 'function') syncActive3DPoiPinStyles();
+            });
+
                         // 6. Skrytý file input a tlačidlo pre fotografiu (🖼️)
             const rowFileInput = document.createElement('input');
             rowFileInput.type = 'file';
@@ -13529,6 +13860,7 @@
                 rowBot.appendChild(makeMiniField('IKONA', selectIcon));
                 rowBot.appendChild(makeMiniField('SEK', inputDur));
                 if (btnPin3D) rowBot.appendChild(makeMiniField('3D', btnPin3D));
+                rowBot.appendChild(makeMiniField('FARBA', inputPinColor));
                 rowBot.appendChild(makeMiniField('FOTO', btnPhoto, rowFileInput));
 
                 row.appendChild(rowTop);
@@ -13540,6 +13872,7 @@
                 row.appendChild(selectIcon);
                 row.appendChild(inputDur);
                 if (btnPin3D) row.appendChild(btnPin3D);
+                row.appendChild(inputPinColor);
                 row.appendChild(btnSlope);
                 row.appendChild(rowFileInput);
                 row.appendChild(btnPhoto);
@@ -13577,6 +13910,7 @@
             photoData: pendingFormPhotoData || null,
             enabled: true,
             pin3d: true,
+            pinColor: normalizePoiPinColor(poiInputPinColor ? poiInputPinColor.value : '#ffffff'),
             triggered: false
         };
         poiItems.push(newPoi);
@@ -18021,7 +18355,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.245):
+    // Analýza prekrytých úsekov trasy (v2.247):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -19442,7 +19776,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.245M' : 'v2.245',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.247M' : 'v2.247',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -19468,6 +19802,7 @@
                     photoData: p.photoData || null,
                     enabled: p.enabled !== false,
                     pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
+                    pinColor: normalizePoiPinColor(p.pinColor),
                     isAuto: Boolean(p.isAuto),
                     autoType: p.autoType || null,
                     rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
@@ -19993,6 +20328,7 @@
                                 photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
                                 enabled: item.enabled !== false,
                                 pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
+                                pinColor: normalizePoiPinColor(item.pinColor),
                                 isAuto: Boolean(item.isAuto),
                                 autoType: item.autoType || null,
                                 rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
@@ -20341,7 +20677,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.245, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.247, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -21970,7 +22306,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.245 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.247 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -24720,6 +25056,7 @@
             const titleEl = existing.el.querySelector('.poi-3d-sign-title');
             const eleEl = existing.el.querySelector('.poi-3d-sign-ele');
             existing.rawTitle = parsed.title;
+            apply3DPoiSignColorsToEl(existing.el, poi);
             if (iconEl) iconEl.innerHTML = svgMarkup;
             if (titleEl) titleEl.textContent = formatBalanced3DPoiTitle(parsed.title, poi3DPinFontSize);
             if (eleEl) {
@@ -24786,6 +25123,7 @@
 
         const signEl = document.createElement('div');
         signEl.className = 'poi-3d-sign';
+        apply3DPoiSignColorsToEl(signEl, poi);
 
         const signInnerEl = document.createElement('div');
         signInnerEl.className = 'poi-3d-sign-inner';
@@ -29830,12 +30168,54 @@
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
 
-    // Obsluha modálneho okna HELP
+    // Obsluha modálneho okna HELP (vrátane prepínača PRO / HOBBY)
+    const HELP_MODE_STORAGE_KEY = 'cartolinka_help_mode';
     const btnHelp = document.getElementById('btn-help');
     const helpModalOverlay = document.getElementById('help-modal-overlay');
     const btnCloseHelp = document.getElementById('btn-close-help');
+    const btnHelpMode = document.getElementById('btn-help-mode');
+    const helpModalBody = document.getElementById('help-modal-body');
+    const helpContentPro = document.getElementById('help-content-pro');
+    const helpContentHobby = document.getElementById('help-content-hobby');
+    let currentHelpMode = 'pro';
+
+    function applyHelpModalMode(mode, persist = true) {
+        const isHobby = (mode === 'hobby');
+        currentHelpMode = isHobby ? 'hobby' : 'pro';
+        if (helpContentPro) helpContentPro.style.display = isHobby ? 'none' : '';
+        if (helpContentHobby) helpContentHobby.style.display = isHobby ? '' : 'none';
+        if (btnHelpMode) {
+            btnHelpMode.classList.toggle('mode-pro', !isHobby);
+            btnHelpMode.classList.toggle('mode-hobby', isHobby);
+            btnHelpMode.setAttribute('aria-pressed', isHobby ? 'true' : 'false');
+            btnHelpMode.title = isHobby
+                ? 'Aktuálny režim: HOBBY (krátky návod pre začiatočníkov) • Kliknutím prepnete na podrobný návod PRO'
+                : 'Aktuálny režim: PRO (podrobný technický návod) • Kliknutím prepnete na skrátený návod HOBBY';
+        }
+        if (helpModalBody) helpModalBody.scrollTop = 0;
+        if (persist) {
+            try {
+                localStorage.setItem(HELP_MODE_STORAGE_KEY, currentHelpMode);
+            } catch (err) {}
+        }
+    }
+
+    try {
+        const savedHelpMode = localStorage.getItem(HELP_MODE_STORAGE_KEY);
+        if (savedHelpMode === 'hobby' || savedHelpMode === 'pro') {
+            currentHelpMode = savedHelpMode;
+        }
+    } catch (err) {}
+    applyHelpModalMode(currentHelpMode, false);
+
+    if (btnHelpMode) {
+        btnHelpMode.addEventListener('click', () => {
+            applyHelpModalMode(currentHelpMode === 'hobby' ? 'pro' : 'hobby', true);
+        });
+    }
 
     btnHelp.addEventListener('click', () => {
+        if (helpModalBody) helpModalBody.scrollTop = 0;
         helpModalOverlay.classList.add('open');
     });
 
@@ -30407,7 +30787,10 @@
                 cachedNeonOn = nPct > 0;
             }
             if (s.cometLength !== undefined) {
-                document.getElementById('comet-length').value = s.cometLength;
+                const validCometLens = ['1', '2', '3', '4', '5', '7', '10', '15', '20', '25', '50'];
+                const nextComet = validCometLens.includes(String(s.cometLength)) ? String(s.cometLength) : '3';
+                document.getElementById('comet-length').value = nextComet;
+                cachedCometLengthKm = parseFloat(nextComet) || 3.0;
             }
             if (s.trailMode !== undefined) {
                 const trailEl = document.getElementById('trail-mode');
@@ -30883,7 +31266,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.245 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.247 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
@@ -34489,7 +34872,7 @@
 
 
     // =========================================================================
-    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.245 – LEN PC)
+    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.247 – LEN PC)
     // - Tlačidlo 📍 POI vľavo dole vedľa EXPORT + 🗺️ Pridať v mape v POI Editore
     // - Klik blízko trasy (<=26 px) pricvakne POI na trasu; klik ďalej vytvorí
     //   POI mimo trasy s prerušovaným lasom na posuvný spúšťací uzlík na trase
@@ -34824,10 +35207,34 @@
                 : (poi.pin3d
                     ? '3D PIN ZAP (biely stred s čiernou ikonou = biela 3D tabuľa na teréne)'
                     : '3D PIN VYP (čierny stred s bielou ikonou = horný 2D banner)'));
+        const inpPinColor = document.createElement('input');
+        inpPinColor.type = 'color';
+        inpPinColor.className = 'pmap-ed-pin-color';
+        inpPinColor.value = normalizePoiPinColor(poi.pinColor);
+        const syncInlinePinColorState = () => {
+            const on = Boolean(pinsActive && poi.pin3d);
+            inpPinColor.disabled = !on;
+            inpPinColor.title = on
+                ? 'Farba 3D dopravnej tabule (písmo, ikona a rámik sa automaticky prispôsobia kontrastu)'
+                : 'Farba 3D tabule je aktívna v 3D režime pri zapnutom 3D PIN';
+        };
+        syncInlinePinColorState();
+        inpPinColor.addEventListener('input', () => {
+            poi.pinColor = normalizePoiPinColor(inpPinColor.value);
+            if (typeof syncActive3DPoiPinStyles === 'function') syncActive3DPoiPinStyles();
+        });
+        inpPinColor.addEventListener('change', () => {
+            poi.pinColor = normalizePoiPinColor(inpPinColor.value);
+            savePoisToStorage();
+            renderPoiList();
+            if (typeof syncActive3DPoiPinStyles === 'function') syncActive3DPoiPinStyles();
+        });
+
         btnPin3D.addEventListener('click', () => {
             poi.pin3d = !poi.pin3d;
             btnPin3D.textContent = poi.pin3d ? '3D ZAP' : '3D VYP';
             btnPin3D.classList.toggle('inactive', !poi.pin3d || !pinsActive);
+            syncInlinePinColorState();
             savePoisToStorage();
             renderPoiList();
         });
@@ -34984,6 +35391,7 @@
         poiMapInlineEditorEl.appendChild(inpKm);
         poiMapInlineEditorEl.appendChild(inpDur);
         poiMapInlineEditorEl.appendChild(btnPin3D);
+        poiMapInlineEditorEl.appendChild(inpPinColor);
         poiMapInlineEditorEl.appendChild(btnSlope);
         poiMapInlineEditorEl.appendChild(btnSlopeWin);
         poiMapInlineEditorEl.appendChild(btnSlopeSpan);
