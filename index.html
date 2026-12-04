@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.238 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.245 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -1481,7 +1481,7 @@
                         0 0 12px rgba(66, 165, 245, 0.65) !important;
         }
         body:not(.is-mobile-browser) #poi-editor-panel {
-            width: 785px;
+            width: 825px;
         }
         .poi-3d-pins-bar {
             display: flex;
@@ -1695,7 +1695,7 @@
         }
         .poi-row-item {
             display: grid;
-            grid-template-columns: 50px 70px minmax(185px, 1fr) 128px 46px 68px 32px 32px 32px;
+            grid-template-columns: 50px 70px minmax(185px, 1fr) 128px 46px 68px 32px 32px 32px 32px;
             gap: 6px;
             align-items: center;
             background: #262626;
@@ -5120,7 +5120,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.238 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.245 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5190,7 +5190,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.238 / v2.238M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.245 / v2.245M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5278,7 +5278,7 @@
             white-space: pre-line;
             word-break: normal;
             overflow-wrap: break-word;
-            max-width: calc(var(--poi-3d-font-size, 28px) * 11.5);
+            max-width: calc(var(--poi-3d-font-size, 28px) * 13.0);
         }
         .poi-3d-sign-ele {
             font-family: 'Segoe UI', 'Arial', sans-serif;
@@ -5558,8 +5558,8 @@
         }
 
         /* =========================================================================
-           VLASTNÁ DRÁHA KAMERY – FIXNÁ NEPRIESVITNÁ POSÚVATEĽNÁ PC LIŠTA & OVERLAY
-           (v2.238 – LEN PC, MOBILNÁ VERZIA 100 % NEDOTKNUTÁ)
+           VLASTNÁ DRÁHA KAMERY – FIXNÝ ZVISLÝ 2/3-STĹPCOVÝ PC PANEL & OVERLAY
+           (v2.245 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -5567,27 +5567,26 @@
         }
         body:not(.is-mobile-browser) #custom-cam-bar {
             position: fixed;
-            top: 150px;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 260px;
+            left: 20px;
+            transform: none;
             z-index: 9650;
             display: none;
-            align-items: center;
-            flex-wrap: nowrap;
-            justify-content: flex-start;
+            flex-direction: column;
+            align-items: stretch;
             gap: 8px;
-            width: max-content;
-            max-width: calc(100vw - 16px);
-            padding: 7px 12px;
-            border-radius: 10px;
+            width: 266px;
+            min-width: 266px;
+            max-width: 266px;
+            padding: 10px;
+            border-radius: 11px;
             background: var(--normal-panel-bg, #222222);
             border: 1px solid var(--normal-panel-border, #555555);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(0, 0, 0, 0.45);
             color: #ffffff;
             user-select: none;
             box-sizing: border-box;
             cursor: grab;
-            white-space: nowrap;
             transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         body:not(.is-mobile-browser) #custom-cam-bar.ccam-visible {
@@ -5598,7 +5597,7 @@
         }
         body:not(.is-mobile-browser) #custom-cam-bar.is-dragging {
             cursor: grabbing !important;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(0, 229, 255, 0.55);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.94), 0 0 0 1.5px rgba(0, 229, 255, 0.65);
         }
         #custom-cam-bar > *,
         #custom-cam-bar button,
@@ -5607,12 +5606,36 @@
             box-sizing: border-box;
         }
         .ccam-title-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            width: 100%;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            cursor: grab;
+        }
+        .ccam-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            width: 100%;
+        }
+        .ccam-title-left {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding-right: 9px;
-            border-right: 1px solid rgba(255, 255, 255, 0.18);
-            cursor: grab;
+            gap: 6px;
+            min-width: 0;
+        }
+        .ccam-drag-hint {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.42);
+            pointer-events: none;
+            white-space: nowrap;
         }
         #custom-cam-bar.is-dragging .ccam-title-wrap {
             cursor: grabbing;
@@ -5625,33 +5648,31 @@
             font-size: 13px;
             line-height: 1;
             letter-spacing: -2px;
-            color: rgba(255, 255, 255, 0.52);
+            color: rgba(255, 255, 255, 0.55);
             pointer-events: none;
         }
         .ccam-title {
             display: inline-block;
-            width: auto;
             font-size: 11px;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.55px;
             color: #00e5ff;
             white-space: nowrap;
             overflow: visible;
         }
         .ccam-stats-badge {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            min-width: 128px;
-            width: auto;
+            width: 100%;
             height: 22px;
             font-size: 10.5px;
             font-weight: 800;
-            padding: 0 6px;
-            border-radius: 999px;
-            background: rgba(0, 229, 255, 0.14);
-            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 0 8px;
+            border-radius: 6px;
+            background: rgba(0, 229, 255, 0.13);
+            border: 1px solid rgba(0, 229, 255, 0.34);
             color: #9ef3ff;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
@@ -5660,42 +5681,54 @@
             box-sizing: border-box;
         }
         .ccam-submode-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
         }
         .ccam-sep {
-            width: 1px;
-            height: 22px;
-            background: rgba(255, 255, 255, 0.18);
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.14);
             flex-shrink: 0;
         }
+        .ccam-sliders-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            width: 100%;
+        }
         .ccam-slider-field {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 10.5px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 3px;
+            width: 100%;
+            font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.25px;
+            letter-spacing: 0.35px;
             color: #d8dee9;
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
             transition: opacity 0.2s ease;
             cursor: grab;
         }
-        .ccam-slider-field > span {
-            display: inline-block;
-            text-align: left;
-            white-space: nowrap;
+        .ccam-slider-hdr {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+            width: 100%;
+            line-height: 1.15;
         }
-        #ccam-roundness-wrap > span {
-            min-width: 92px;
-            width: auto;
-        }
-        #ccam-drone-alt-wrap > span {
-            min-width: 104px;
-            width: auto;
+        .ccam-slider-val {
+            color: #00e5ff;
+            font-weight: 900;
+            font-size: 10.5px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            text-transform: none;
         }
         .ccam-slider-field.group-disabled {
             opacity: 0.42;
@@ -5704,17 +5737,23 @@
             pointer-events: none;
         }
         .ccam-slider-field input[type="range"] {
-            width: 64px;
+            width: 100%;
+            height: 18px;
             margin: 0;
             cursor: pointer;
         }
         #custom-cam-bar button {
+            width: 100%;
+            min-width: 0;
             height: 28px;
             padding: 0 5px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             border-radius: 6px;
             justify-content: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             background: linear-gradient(180deg, #3c424d 0%, #272b33 100%);
             border: 1px solid #525b6a;
             border-bottom-color: #191c22;
@@ -5724,19 +5763,21 @@
             cursor: pointer;
             transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, transform 0.1s;
         }
-        #btn-ccam-mode-rail { width: 88px; }
-        #btn-ccam-mode-drone { width: 86px; }
-        #btn-ccam-ghost { width: 72px; }
-        #btn-ccam-adopt { width: 84px; }
-        #btn-ccam-links { width: 72px; }
-        #btn-ccam-topdown { width: 98px; }
-        #btn-ccam-undo { width: 66px; }
-        #btn-ccam-clear { width: 78px; }
-        #btn-ccam-edit-toggle { width: 82px; }
         .ccam-ghost-group {
-            display: inline-flex;
-            align-items: center;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 5px;
+            width: 100%;
+        }
+        .ccam-ghost-group button {
+            font-size: 10px !important;
+            padding: 0 3px !important;
+        }
+        .ccam-actions-group {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
         }
         #custom-cam-bar button.ccam-btn-ghost-on {
             background: linear-gradient(180deg, #9c27b0 0%, #6a1b9a 100%);
@@ -5773,29 +5814,6 @@
             border-color: var(--retro-bright);
             color: var(--retro-bright);
             box-shadow: 0 0 12px var(--retro-glow-65);
-        }
-        @media (max-width: 1580px) {
-            body:not(.is-mobile-browser) #custom-cam-bar {
-                gap: 5px;
-                padding: 6px 8px;
-            }
-            .ccam-title-wrap { gap: 5px; padding-right: 6px; }
-            .ccam-title { width: auto; font-size: 10px; }
-            .ccam-stats-badge { min-width: 110px; width: auto; font-size: 9.5px; }
-            #ccam-roundness-wrap > span { min-width: 82px; width: auto; font-size: 9.5px; }
-            #ccam-drone-alt-wrap > span { min-width: 94px; width: auto; font-size: 9.5px; }
-            .ccam-slider-field input[type="range"] { width: 52px; }
-            #custom-cam-bar button { font-size: 10px; padding: 0 3px; }
-            .ccam-submode-group, .ccam-ghost-group, .ccam-actions-group { gap: 4px; }
-            #btn-ccam-mode-rail { width: 78px; }
-            #btn-ccam-mode-drone { width: 76px; }
-            #btn-ccam-ghost { width: 64px; }
-            #btn-ccam-adopt { width: 76px; }
-            #btn-ccam-links { width: 64px; }
-            #btn-ccam-topdown { width: 88px; }
-            #btn-ccam-undo { width: 58px; }
-            #btn-ccam-clear { width: 70px; }
-            #btn-ccam-edit-toggle { width: 74px; }
         }
         #custom-cam-bar button:hover:not(:disabled) {
             background: linear-gradient(180deg, #4b5260 0%, #323741 100%);
@@ -5834,13 +5852,8 @@
         #custom-cam-bar button.ccam-btn-danger:hover:not(:disabled) {
             background: linear-gradient(180deg, #ef5350 0%, #c62828 100%);
         }
-        .ccam-actions-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
 
-        /* Téma SKLO pre lištu Vlastná dráha: 100 % NEPRIESVITNÉ pozadie (čitateľná aj po presunutí nad ovládací panel) */
+        /* Téma SKLO pre panel Vlastná dráha: 100 % NEPRIESVITNÉ pozadie (čitateľný aj nad mapou či ovládacím panelom) */
         body:not(.is-mobile-browser) #custom-cam-bar.glass-theme {
             background: var(--ccam-glass-solid-bg, #12161c);
             backdrop-filter: none;
@@ -5852,6 +5865,9 @@
         #custom-cam-bar.glass-theme .ccam-slider-field {
             color: #ffffff;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+        }
+        #custom-cam-bar.glass-theme .ccam-slider-val {
+            color: #9bff0a;
         }
         #custom-cam-bar.glass-theme .ccam-stats-badge {
             background: #222b36;
@@ -5891,7 +5907,7 @@
             box-shadow: none;
         }
 
-        /* Téma RETRO pre lištu Vlastná dráha (100 % nepriesvitná) */
+        /* Téma RETRO pre panel Vlastná dráha (100 % nepriesvitný) */
         body:not(.is-mobile-browser) #custom-cam-bar.retro-theme {
             background: var(--retro-bg-panel);
             border-color: var(--retro-border);
@@ -5899,9 +5915,10 @@
             color: var(--retro-main);
         }
         #custom-cam-bar.retro-theme .ccam-title-wrap {
-            border-right-color: var(--retro-border-dark);
+            border-bottom-color: var(--retro-border-dark);
         }
-        #custom-cam-bar.retro-theme .ccam-drag-grip {
+        #custom-cam-bar.retro-theme .ccam-drag-grip,
+        #custom-cam-bar.retro-theme .ccam-drag-hint {
             color: var(--retro-muted);
         }
         #custom-cam-bar.retro-theme .ccam-sep {
@@ -5911,6 +5928,9 @@
         #custom-cam-bar.retro-theme .ccam-slider-field {
             color: var(--retro-main);
             text-shadow: 0 0 6px var(--retro-glow-45);
+        }
+        #custom-cam-bar.retro-theme .ccam-slider-val {
+            color: var(--retro-bright);
         }
         #custom-cam-bar.retro-theme .ccam-stats-badge {
             background: var(--retro-bg-input);
@@ -6423,6 +6443,670 @@
             cursor: default;
             opacity: 0.82;
         }
+
+        /* =========================================================================
+           INTERAKTÍVNE POI PRIAMO V MAPE (v2.245 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
+           ========================================================================= */
+        body.is-mobile-browser #btn-map-poi-mode,
+        body.is-mobile-browser #btn-map-poi-topdown,
+        body.is-mobile-browser #btn-poi-add-on-map,
+        body.is-mobile-browser #poi-map-overlay,
+        body.is-mobile-browser #poi-map-inline-editor {
+            display: none !important;
+        }
+        #btn-poi-add-on-map {
+            background: linear-gradient(180deg, #00897b 0%, #00695c 100%);
+            border: 1px solid #26a69a;
+            border-bottom-color: #003d33;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        #btn-poi-add-on-map:hover:not(:disabled) {
+            background: linear-gradient(180deg, #009688 0%, #00796b 100%);
+        }
+        #btn-poi-add-on-map:disabled {
+            background: #424242;
+            border-color: #555;
+            color: #999;
+            opacity: 0.6;
+        }
+        #btn-map-poi-mode,
+        #btn-map-poi-topdown {
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.45px;
+            gap: 6px;
+            justify-content: center;
+            background: linear-gradient(180deg, #8e24aa 0%, #6a1b9a 100%);
+            border: 1px solid #ba68c8;
+            border-bottom-color: #38006b;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 4px 12px rgba(0, 0, 0, 0.55),
+                        0 0 10px rgba(171, 71, 188, 0.40);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s, border-color 0.2s, opacity 0.2s;
+        }
+        #btn-map-poi-mode:hover:not(:disabled),
+        #btn-map-poi-topdown:hover:not(:disabled) {
+            background: linear-gradient(180deg, #9c27b0 0%, #7b1fa2 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                        0 4px 14px rgba(0, 0, 0, 0.65),
+                        0 0 14px rgba(186, 104, 200, 0.65);
+        }
+        #btn-map-poi-mode.active {
+            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
+            border-color: #81c784;
+            border-bottom-color: #1b5e20;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                        0 4px 14px rgba(0, 0, 0, 0.65),
+                        0 0 16px rgba(102, 187, 106, 0.78);
+        }
+        #btn-map-poi-topdown {
+            display: none;
+            background: linear-gradient(180deg, #3c424d 0%, #272b33 100%);
+            border-color: #525b6a;
+            border-bottom-color: #191c22;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.55);
+        }
+        #btn-map-poi-topdown.visible {
+            display: inline-flex;
+        }
+        #btn-map-poi-topdown.active {
+            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
+            border-color: #4dd0e1;
+            border-bottom-color: #004d40;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 14px rgba(0, 229, 255, 0.55);
+        }
+        #btn-map-poi-mode:disabled {
+            background: linear-gradient(180deg, #4a4a4a 0%, #323232 100%);
+            border-color: #555;
+            border-bottom-color: #222;
+            color: #999;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            text-shadow: none;
+            opacity: 0.62;
+        }
+        #clink-export-wrapper.glass-theme #btn-map-poi-mode:not(.active):not(:disabled),
+        #clink-export-wrapper.glass-theme #btn-map-poi-topdown:not(.active) {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.12) 100%);
+            backdrop-filter: blur(8px) saturate(130%);
+            -webkit-backdrop-filter: blur(8px) saturate(130%);
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            border-bottom-color: rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.60), 0 4px 12px rgba(0, 0, 0, 0.38);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.82);
+        }
+        #clink-export-wrapper.retro-theme #btn-map-poi-mode,
+        #clink-export-wrapper.retro-theme #btn-map-poi-topdown {
+            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%);
+            color: var(--retro-main);
+            border: 1px solid var(--retro-border);
+            border-bottom-color: var(--retro-btn-btm);
+            box-shadow: inset 0 1px 0 var(--retro-glow-28), 0 2px 5px rgba(0, 0, 0, 0.8), 0 0 8px var(--retro-glow-32);
+            text-shadow: 0 0 6px var(--retro-glow-65);
+        }
+        #clink-export-wrapper.retro-theme #btn-map-poi-mode.active,
+        #clink-export-wrapper.retro-theme #btn-map-poi-topdown.active {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            color: var(--retro-bright);
+            border-color: var(--retro-bright);
+            box-shadow: 0 0 12px var(--retro-glow-65);
+        }
+
+        body:not(.is-mobile-browser) #poi-map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 8250;
+            pointer-events: none;
+            overflow: hidden;
+            display: none;
+        }
+        body:not(.is-mobile-browser) #poi-map-overlay.pmap-visible {
+            display: block;
+        }
+        #app-container.glass-mode #map-container:not(:fullscreen):not(:-webkit-full-screen) #poi-map-overlay {
+            top: calc(-1 * var(--controls-height, 0px));
+            height: calc(100% + var(--controls-height, 0px));
+        }
+        #poi-map-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .pmap-lasso-casing {
+            stroke: rgba(0, 0, 0, 0.65);
+            stroke-width: 4.0px;
+            stroke-dasharray: 6 5;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+        .pmap-lasso-line {
+            stroke: rgba(255, 255, 255, 0.90);
+            stroke-width: 2.0px;
+            stroke-dasharray: 6 5;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+        .pmap-lasso-line.pmap-lasso-auto {
+            stroke: rgba(255, 167, 38, 0.92);
+        }
+        .pmap-lasso-line.pmap-lasso-locked {
+            stroke: rgba(158, 168, 182, 0.85);
+        }
+        .pmap-lasso-line.pmap-lasso-active {
+            stroke: #00e5ff !important;
+            stroke-width: 2.8px;
+        }
+        #poi-map-nodes-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .pmap-node-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+            will-change: transform;
+            z-index: 2;
+        }
+        .pmap-node-wrap.pmap-node-selected {
+            z-index: 8;
+        }
+        .pmap-node-wrap.pmap-node-dragging {
+            z-index: 10;
+        }
+        .pmap-node-circle {
+            position: absolute;
+            left: -17px;
+            top: -17px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border-width: 3px;
+            border-style: solid;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(0, 0, 0, 0.55);
+            transition: box-shadow 0.14s ease, opacity 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+        }
+        .pmap-node-circle svg {
+            width: 17px;
+            height: 17px;
+            display: block;
+            fill: currentColor;
+            pointer-events: none;
+        }
+        /* Stred + ikona: čierny stred s bielou ikonou = 2D banner, biely stred s čiernou ikonou = 3D PIN (biela tabuľa) */
+        .pmap-node-circle.pmap-disp-banner {
+            background: #121212;
+            color: #ffffff;
+        }
+        .pmap-node-circle.pmap-disp-3dpin {
+            background: #ffffff;
+            color: #111111;
+        }
+        /* Okraje (prstence): oranžová = auto, biela = vlastný, sivá = zamknutý */
+        .pmap-node-circle.pmap-ring-auto {
+            border-color: #ff9800;
+        }
+        .pmap-node-circle.pmap-ring-custom {
+            border-color: #ffffff;
+        }
+        .pmap-node-circle.pmap-ring-custom.pmap-disp-3dpin {
+            box-shadow: inset 0 0 0 2px #111111, 0 3px 10px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(0, 0, 0, 0.65);
+        }
+        .pmap-node-circle.pmap-ring-locked {
+            border-color: #8a929e;
+            cursor: pointer;
+        }
+        .pmap-node-circle.pmap-ring-locked.pmap-disp-3dpin {
+            box-shadow: inset 0 0 0 1.5px #111111, 0 3px 10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.55);
+        }
+        .pmap-node-circle.pmap-node-disabled {
+            border-style: dashed;
+            opacity: 0.48;
+        }
+        .pmap-node-circle:hover {
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.62), 0 4px 12px rgba(0, 0, 0, 0.88);
+        }
+        .pmap-node-circle.pmap-ring-custom.pmap-disp-3dpin:hover {
+            box-shadow: inset 0 0 0 2px #111111, 0 0 0 3px rgba(0, 229, 255, 0.72), 0 4px 12px rgba(0, 0, 0, 0.88);
+        }
+        .pmap-node-wrap.pmap-node-selected .pmap-node-circle {
+            box-shadow: 0 0 0 3.5px #00e5ff, 0 5px 15px rgba(0, 0, 0, 0.92) !important;
+        }
+        .pmap-node-wrap.pmap-node-selected .pmap-node-circle.pmap-ring-custom.pmap-disp-3dpin {
+            box-shadow: inset 0 0 0 2px #111111, 0 0 0 3.5px #00e5ff, 0 5px 15px rgba(0, 0, 0, 0.92) !important;
+        }
+        .pmap-node-wrap.pmap-node-dragging .pmap-node-circle {
+            cursor: grabbing !important;
+        }
+        /* Malý zámok pri uzle (vpravo hore na kruhu) */
+        .pmap-lock-btn {
+            position: absolute;
+            left: 10px;
+            top: -21px;
+            width: 17px;
+            height: 17px;
+            padding: 0;
+            margin: 0;
+            border-radius: 50%;
+            background: rgba(18, 22, 28, 0.92);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            color: #e2e8f0;
+            font-size: 9px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.78);
+            z-index: 3;
+            opacity: 0.92;
+            transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+        }
+        .pmap-lock-btn:hover {
+            background: #2c3645;
+            border-color: #ffffff;
+            transform: scale(1.1);
+        }
+        .pmap-lock-btn.is-locked {
+            background: #606975;
+            border-color: #d0d7e2;
+            color: #ffffff;
+        }
+        /* Malý štítok trvania pod uzlom (klik = priama úprava sekúnd) */
+        .pmap-dur-pill {
+            position: absolute;
+            left: 0;
+            top: 20px;
+            transform: translateX(-50%);
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: rgba(14, 18, 24, 0.90);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 9.5px;
+            font-weight: 800;
+            line-height: 16px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.80);
+            user-select: none;
+            z-index: 3;
+            box-sizing: border-box;
+            transition: border-color 0.14s ease, background 0.14s ease;
+        }
+        .pmap-dur-pill:hover {
+            background: #233040;
+            border-color: #00e5ff;
+            color: #ffffff;
+        }
+        .pmap-dur-pill.pmap-dur-editing {
+            height: 22px;
+            padding: 0 3px;
+            border-color: #00e5ff;
+            background: #121820;
+            z-index: 12;
+        }
+        .pmap-dur-input {
+            width: 38px !important;
+            height: 16px !important;
+            padding: 0 2px !important;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 3px !important;
+            background: rgba(255, 255, 255, 0.16) !important;
+            color: #ffffff !important;
+            font-size: 10px !important;
+            font-weight: 800 !important;
+            text-align: center !important;
+            font-variant-numeric: tabular-nums;
+            outline: none !important;
+        }
+        .pmap-dur-input::-webkit-outer-spin-button,
+        .pmap-dur-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        /* Posuvný spúšťací uzlík na trase pre POI mimo trasy */
+        .pmap-trigger-dot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 16px;
+            height: 16px;
+            margin-left: -8px;
+            margin-top: -8px;
+            border-radius: 50%;
+            background: #141a22;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.55);
+            pointer-events: auto;
+            cursor: grab;
+            will-change: transform;
+            z-index: 3;
+            box-sizing: border-box;
+            transition: border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+        .pmap-trigger-dot.pmap-trig-auto {
+            border-color: #ff9800;
+        }
+        .pmap-trigger-dot.pmap-trig-locked {
+            border-color: #8a929e;
+            cursor: default;
+        }
+        .pmap-trigger-dot:hover,
+        .pmap-trigger-dot.pmap-trig-active {
+            border-color: #00e5ff !important;
+            background: #00796b;
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.52), 0 3px 9px rgba(0, 0, 0, 0.90);
+            z-index: 6;
+        }
+        .pmap-trigger-dot.pmap-trig-dragging {
+            cursor: grabbing !important;
+            z-index: 10 !important;
+        }
+        .pmap-trigger-km-tag {
+            position: absolute;
+            bottom: calc(100% + 5px);
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(12, 16, 22, 0.94);
+            border: 1px solid rgba(0, 229, 255, 0.75);
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+            pointer-events: none;
+            display: none;
+        }
+        .pmap-trigger-dot:hover .pmap-trigger-km-tag,
+        .pmap-trigger-dot.pmap-trig-active .pmap-trigger-km-tag,
+        .pmap-trigger-dot.pmap-trig-dragging .pmap-trigger-km-tag {
+            display: block;
+        }
+        /* Kurzor mapy v aktívnom režime POI na mape */
+        body.pmap-editing-active:not(.is-mobile-browser) #map,
+        body.pmap-editing-active:not(.is-mobile-browser) #map-3d .maplibregl-canvas {
+            cursor: crosshair !important;
+        }
+        body.pmap-dragging-node:not(.is-mobile-browser),
+        body.pmap-dragging-node:not(.is-mobile-browser) * {
+            cursor: grabbing !important;
+        }
+        /* Plávajúci riadok priameho editora vybraného POI nad mapou */
+        body:not(.is-mobile-browser) #poi-map-inline-editor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 9660;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--normal-panel-bg, #202020);
+            border: 1px solid rgba(0, 229, 255, 0.55);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(0, 0, 0, 0.55);
+            color: #ffffff;
+            pointer-events: auto;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+        body:not(.is-mobile-browser) #poi-map-inline-editor.open {
+            display: flex;
+        }
+        body:not(.is-mobile-browser) #poi-map-inline-editor.glass-theme {
+            background: var(--ccam-glass-solid-bg, #12161c);
+            border-color: rgba(255, 255, 255, 0.48);
+        }
+        body:not(.is-mobile-browser) #poi-map-inline-editor.retro-theme {
+            background: var(--retro-bg-panel);
+            border-color: var(--retro-border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.95), 0 0 16px var(--retro-glow-32);
+            color: var(--retro-main);
+        }
+        #poi-map-inline-editor input,
+        #poi-map-inline-editor select {
+            height: 28px;
+            padding: 3px 6px;
+            font-size: 11.5px;
+            box-sizing: border-box;
+        }
+        #poi-map-inline-editor .pmap-ed-name {
+            width: 195px;
+        }
+        #poi-map-inline-editor .pmap-ed-icon {
+            width: 126px;
+        }
+        #poi-map-inline-editor .pmap-ed-km {
+            width: 66px;
+            font-variant-numeric: tabular-nums;
+        }
+        #poi-map-inline-editor .pmap-ed-dur {
+            width: 48px;
+            font-variant-numeric: tabular-nums;
+        }
+        #poi-map-inline-editor .pmap-ed-tag {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.16);
+            border: 1px solid rgba(0, 229, 255, 0.40);
+            color: #7eeeff;
+            user-select: none;
+        }
+        #poi-map-inline-editor .pmap-ed-tag.is-offroute {
+            background: rgba(255, 152, 0, 0.18);
+            border-color: rgba(255, 167, 38, 0.55);
+            color: #ffcc80;
+        }
+        #poi-map-inline-editor button {
+            height: 28px;
+            padding: 0 7px;
+            font-size: 11px;
+            border-radius: 5px;
+            justify-content: center;
+        }
+        #poi-map-inline-editor .pmap-ed-close {
+            background: #424242;
+            border: 1px solid #555;
+            width: 28px;
+            padding: 0;
+        }
+        #poi-map-inline-editor .pmap-ed-close:hover {
+            background: #555;
+        }
+
+
+        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.245) */
+        #btn-toggle-poi-slope-win,
+        #poi-map-inline-editor .pmap-ed-slope-win {
+            background: linear-gradient(180deg, #00838f 0%, #005662 100%);
+            border: 1px solid #26c6da;
+            border-bottom-color: #00363a;
+            color: #ffffff;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        #btn-toggle-poi-slope-win:hover:not(:disabled),
+        #poi-map-inline-editor .pmap-ed-slope-win:hover:not(:disabled) {
+            background: linear-gradient(180deg, #0097a7 0%, #006978 100%);
+        }
+        #btn-toggle-poi-slope-win.slope-win-100,
+        #poi-map-inline-editor .pmap-ed-slope-win.slope-win-100 {
+            background: linear-gradient(180deg, #546e7a 0%, #37474f 100%);
+            border-color: #90a4ae;
+            border-bottom-color: #263238;
+        }
+        #poi-map-inline-editor .pmap-ed-slope-win {
+            width: 44px;
+            min-width: 44px;
+            padding: 0 4px;
+            font-size: 10.5px;
+        }
+        #poi-map-inline-editor.retro-theme .pmap-ed-slope-win {
+            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%);
+            border-color: var(--retro-border);
+            border-bottom-color: var(--retro-btn-btm);
+            color: var(--retro-main);
+            text-shadow: 0 0 6px var(--retro-glow-65);
+        }
+        #poi-map-inline-editor.retro-theme .pmap-ed-slope-win.slope-win-100 {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            border-color: var(--retro-bright);
+            color: var(--retro-bright);
+        }
+        #poi-map-inline-editor.retro-theme .btn-poi-slope-calc.has-slope {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%) !important;
+            border-color: var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-65) !important;
+        }
+        #btn-toggle-poi-slope-span,
+        #poi-map-inline-editor .pmap-ed-slope-span {
+            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
+            border: 1px solid #81c784;
+            border-bottom-color: #1b5e20;
+            color: #ffffff;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        #btn-toggle-poi-slope-span:hover:not(:disabled),
+        #poi-map-inline-editor .pmap-ed-slope-span:hover:not(:disabled) {
+            background: linear-gradient(180deg, #4caf50 0%, #388e3c 100%);
+        }
+        #btn-toggle-poi-slope-span.inactive,
+        #poi-map-inline-editor .pmap-ed-slope-span.inactive {
+            background: linear-gradient(180deg, #444850 0%, #2e3138 100%);
+            border-color: #5a606c;
+            border-bottom-color: #1c1e22;
+            color: #a8b0bc;
+            text-shadow: none;
+            box-shadow: none;
+        }
+        #btn-toggle-poi-slope-span.inactive:hover:not(:disabled),
+        #poi-map-inline-editor .pmap-ed-slope-span.inactive:hover:not(:disabled) {
+            background: linear-gradient(180deg, #525761 0%, #3a3e47 100%);
+            color: #e2e8f0;
+        }
+        #poi-map-inline-editor .pmap-ed-slope-span {
+            width: 48px;
+            min-width: 48px;
+            padding: 0 4px;
+            font-size: 10.5px;
+        }
+        #controls.retro-theme #btn-toggle-poi-slope-span:not(.inactive),
+        #poi-map-inline-editor.retro-theme .pmap-ed-slope-span:not(.inactive) {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            border-color: var(--retro-bright);
+            color: var(--retro-bright);
+            box-shadow: 0 0 10px var(--retro-glow-65);
+        }
+        #controls.retro-theme #btn-toggle-poi-slope-span.inactive,
+        #poi-map-inline-editor.retro-theme .pmap-ed-slope-span.inactive {
+            background: linear-gradient(180deg, var(--retro-btn-dis-top) 0%, var(--retro-btn-dis-btm) 100%);
+            border-color: var(--retro-border-dim);
+            color: var(--retro-dim);
+            box-shadow: none;
+            text-shadow: none;
+        }
+        #controls.glass-theme #btn-toggle-poi-slope-span.inactive {
+            background: linear-gradient(180deg, rgba(15, 20, 28, 0.28) 0%, rgba(10, 14, 20, 0.18) 100%);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.55);
+            box-shadow: none;
+        }
+        .mob-poi-slope-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            width: 100%;
+        }
+        .btn-poi-slope-calc.has-slope {
+            background: linear-gradient(180deg, #ef6c00 0%, #bf360c 100%) !important;
+            border: 1px solid #ffcc80 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 8px rgba(255, 152, 0, 0.55);
+        }
+        .btn-poi-slope-calc.has-slope:hover:not(:disabled) {
+            background: linear-gradient(180deg, #fb8c00 0%, #d84315 100%) !important;
+        }
+        #controls.retro-theme .btn-poi-slope-calc.has-slope {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%) !important;
+            border-color: var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-65) !important;
+        }
+        .pmap-live-slope-tag {
+            position: absolute;
+            left: 0;
+            top: -42px;
+            transform: translateX(-50%);
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(14, 18, 26, 0.95);
+            border: 1.5px solid #ffab00;
+            color: #ffe082;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.90);
+            pointer-events: none;
+            display: none;
+            z-index: 14;
+        }
+        .pmap-node-wrap.pmap-node-dragging .pmap-live-slope-tag.has-live-text {
+            display: block;
+        }
+        body.is-mobile-browser .poi-list-wrap .mob-card-row-1 .btn-poi-slope-calc {
+            width: 34px !important;
+            min-width: 34px !important;
+            height: 34px !important;
+            padding: 0 !important;
+            flex-shrink: 0;
+            font-size: 14px !important;
+        }
+
     </style>
 </head>
 <body>
@@ -6433,7 +7117,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.238</span>
+                <span class="app-version-num">v2.245</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -6941,6 +7625,9 @@
                         <div class="poi-editor-header">
                             <span class="poi-editor-title">📍 Editor bodov záujmu</span>
                             <div class="poi-editor-actions">
+                                <button type="button" id="btn-toggle-poi-slope-win" class="btn-poi-small" title="Prepína dĺžku meraného úseku pre automatické Najprudšie stúpanie aj manuálne POI so sklonom (50 m = ostré stojky, 100 m = vyhladenejší priemer)">📐 Sklon: 50m</button>
+                                <button type="button" id="btn-toggle-poi-slope-span" class="btn-poi-small inactive" title="Zobraziť alebo skryť dĺžku meraného úseku (napr. / 50 m alebo / 100 m) v názve sklonových POI a automatického Najprudšieho stúpania">📏 Úsek: VYP</button>
+                                <button type="button" id="btn-poi-add-on-map" class="btn-poi-small" title="Zavrie tento editor a aktivuje vkladanie a presúvanie POI priamo kliknutím do mapy (v 3D zrovná pohľad zhora)" disabled>🗺️ Pridať v mape</button>
                                 <button type="button" id="btn-clear-pois" class="btn-poi-small btn-poi-clear" title="Vymazať všetky body záujmu">🗑️ Vymazať všetky</button>
                                 <button type="button" id="btn-close-poi-editor" class="btn-poi-small" title="Zavrieť editor">✕ Zavrieť</button>
                             </div>
@@ -7163,6 +7850,14 @@
             </svg>
             <div id="custom-cam-markers-layer"></div>
         </div>
+        <!-- Interaktívna PC vrstva pre vkladanie a presúvanie POI priamo v mape (len PC) -->
+        <div id="poi-map-overlay" aria-hidden="true">
+            <svg id="poi-map-svg" xmlns="http://www.w3.org/2000/svg">
+                <g id="pmap-svg-lassos-group"></g>
+            </svg>
+            <div id="poi-map-nodes-layer"></div>
+        </div>
+        <div id="poi-map-inline-editor" role="dialog" aria-modal="false" aria-label="Rýchla úprava bodu záujmu na mape"></div>
         <!-- Povinné atribútovanie pre podklady Mapy.com (zelené logo + copyright vľavo hore) -->
         <div id="mapy-attribution">
             <a href="https://mapy.com/" target="_blank" rel="noopener noreferrer" class="mapy-logo-link" title="Otvoriť Mapy.com">
@@ -7179,6 +7874,8 @@
         <!-- Tlačidlo EXPORT (.clink): na PC plávajúce vľavo dole, na mobile presunuté do hornej lišty (💾 EXP) -->
         <div id="clink-export-wrapper" class="glass-theme above-google-attr">
             <button type="button" id="btn-clink-export" aria-expanded="false" aria-controls="clink-export-popover" aria-haspopup="dialog" title="Exportovať aktuálnu scénu ako komplexný projekt (.clink s trasou, fotkami a nastaveniami) alebo ako prenosný štýl (.clink)">💾 EXPORT</button>
+            <button type="button" id="btn-map-poi-mode" aria-pressed="false" title="Zapnúť / vypnúť interaktívne pridávanie a presúvanie bodov záujmu (POI) priamo v mape (len PC)" disabled>📍 POI</button>
+            <button type="button" id="btn-map-poi-topdown" aria-pressed="false" title="Dočasne zrovnať 3D mapu na kolmý pohľad zhora (0°) pre presné umiestňovanie POI bodov">🧭 Zhora (0°)</button>
             <div id="clink-export-popover" role="dialog" aria-modal="false" aria-label="Export projektu alebo štýlu CartoLinka">
                 <div class="clink-popover-header">
                     <span class="clink-popover-title">💾 Export (.clink)</span>
@@ -7453,11 +8150,16 @@
 </div>
 
 
-<!-- Plávajúca nepriesvitná posúvateľná PC lišta pre režim Vlastná dráha kamery (v2.238 – len PC, mobil nedotknutý) -->
+<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.245 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
-    <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete lištu kamkoľvek po obrazovke (dvojklik vráti do stredu)">
-        <span class="ccam-drag-grip" aria-hidden="true">⋮⋮</span>
-        <span class="ccam-title">🎥 Vlastná dráha</span>
+    <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete panel kamkoľvek po obrazovke (dvojklik vráti k ľavému okraju)">
+        <div class="ccam-title-row">
+            <span class="ccam-title-left">
+                <span class="ccam-drag-grip" aria-hidden="true">⋮⋮</span>
+                <span class="ccam-title">🎥 Vlastná dráha</span>
+            </span>
+            <span class="ccam-drag-hint" aria-hidden="true">posun ✥</span>
+        </div>
         <span class="ccam-stats-badge" id="ccam-stats-badge" title="Počet bodov a dĺžka vyhladenej dráhy kamery">0 bodov</span>
     </div>
     <div class="ccam-submode-group">
@@ -7465,14 +8167,16 @@
         <button type="button" id="btn-ccam-mode-drone" title="Možnosť B (len 3D): dron letí po naklikanej dráhe vo zvolenej výške nad terénom a objektív neustále mieri na hlavičku trasy" disabled>🚁 3D Dron</button>
     </div>
     <span class="ccam-sep" aria-hidden="true"></span>
-    <label class="ccam-slider-field" id="ccam-roundness-wrap" title="Miera zaoblenia rohov medzi úsečkami do plynulých Bézierových oblúčikov (0 % = ostré zlomy, 100 % = maximálne plynulé oblúky)">
-        <span>Oblúky (<span id="lbl-ccam-roundness">50</span>%)</span>
-        <input type="range" id="ccam-roundness" min="0" max="100" step="5" value="50">
-    </label>
-    <label class="ccam-slider-field group-disabled" id="ccam-drone-alt-wrap" title="Globálna výška letu 3D dronu nad terénom v metroch (50 m – 2000 m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)">
-        <span>Výška (<span id="lbl-ccam-drone-alt">250</span> m)</span>
-        <input type="range" id="ccam-drone-alt" min="50" max="2000" step="25" value="250" disabled>
-    </label>
+    <div class="ccam-sliders-stack">
+        <label class="ccam-slider-field" id="ccam-roundness-wrap" title="Miera zaoblenia rohov medzi úsečkami do plynulých Bézierových oblúčikov (0 % = ostré zlomy, 100 % = maximálne plynulé oblúky)">
+            <span class="ccam-slider-hdr"><span>Oblúky</span><span class="ccam-slider-val"><span id="lbl-ccam-roundness">50</span>%</span></span>
+            <input type="range" id="ccam-roundness" min="0" max="100" step="5" value="50">
+        </label>
+        <label class="ccam-slider-field group-disabled" id="ccam-drone-alt-wrap" title="Globálna výška letu 3D dronu nad terénom v metroch (50 m – 2000 m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)">
+            <span class="ccam-slider-hdr"><span>Výška dronu</span><span class="ccam-slider-val"><span id="lbl-ccam-drone-alt">250</span> m</span></span>
+            <input type="range" id="ccam-drone-alt" min="50" max="2000" step="25" value="250" disabled>
+        </label>
+    </div>
     <span class="ccam-sep" aria-hidden="true"></span>
     <div class="ccam-ghost-group">
         <button type="button" id="btn-ccam-ghost" class="ccam-btn-ghost-on" title="Zobraziť alebo skryť polopriehľadnú referenčnú (Ghost) dráhu automatickej kamery Sledovať čiaru (v 3D Drone zobrazuje polohu kamery vo vzduchu)">👻 Ghost</button>
@@ -7491,7 +8195,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.238</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.245</span>
             <button type="button" id="btn-close-help" title="Zavrieť nápovedu (Esc)">✕ Zavrieť</button>
         </div>
         <div class="help-modal-body">
@@ -7636,7 +8340,7 @@
                 <h3>5. 3D Prelet terénom a 3D Kamera (PC & Mobil)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Prepínač Režim (2D / 3D) a načítanie na vyžiadanie:</span>
-                    Aplikácia sa predvolene vždy spúšťa v ostrom <strong>2D</strong> režime (Leaflet + WebGL). Až po kliknutí na tlačidlo <strong>2D → 3D</strong> (na PC v 2. riadku vedľa posuvníka <em>Zoom</em>, na mobile v 3. sekcii <em>3. 🎥 Kamera & Rýchlosť</em>) sa na pozadí jednorazovo načíta 3D engine <em>MapLibre GL JS</em> a scéna sa prepne na 3D lidarový terén (otvorené výškové dlaždice <em>Mapterhorn</em>) so zvoleným mapovým podkladom a atmosférickým horizontom. Ak zostanete v 2D, 3D knižnica sa vôbec nesťahuje a nezaťažuje pamäť.
+                    Aplikácia sa predvolene vždy spúšťa v ostrom <strong>2D</strong> režime (Leaflet + WebGL). Až po kliknutí na tlačidlo <strong>2D → 3D</strong> (na PC v 2. riadku vedľa posuvníka <em>Zoom</em>, na mobile v 3. sekcii <em>3. 🎥 Kamera & Rýchlosť</em>) sa na pozadí jednorazovo načíta 3D engine <em>MapLibre GL JS</em> a scéna sa prepne na 3D lidarový terén (otvorené výškové dlaždice <em>Mapterhorn</em>) so zvoleným mapovým podkladom a atmosférickým horizontom. Ak zostanete v 2D, 3D knižnica sa vôbec nesťahuje a nezaťažuje pamäť. Po prvom načítaní trasy v 3D režime (alebo prepnutí na 3D) sa automaticky spustí krátke <strong>~3-sekundové zahrievacie 3D demo</strong> (zlet ku štartu → kúsok čiary → návrat na celú trasu), ktoré na PC aj mobile vopred zahreje shadery, terénne aj mapové dlaždice a HUD vrstvy v pamäti – akýmkoľvek dotykom mapy či kliknutím do ovládacieho panela sa okamžite preruší.
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">🏔️ 3D Prelet & Kamera (PC okno 🏔️ 3D / mobilná karta 5. 🏔️ 3D Expert):</span>
@@ -7681,7 +8385,7 @@
                 <h3>6. Vlastná dráha kamery – 🛤️ Koľajnica & 🚁 3D Dron (len PC)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Plávajúca lišta 🎥 Vlastná dráha a kreslenie bodov:</span>
-                    Po prepnutí <em>Kamera → Vlastná dráha</em> (dostupné iba na PC; mobilné rozhranie ostáva nedotknuté) sa zobrazí nepriehľadná, myšou voľne posúvateľná lišta (dvojklik na úchyt ju vráti do stredu). Klikaním ľavým tlačidlom myši do 2D aj 3D mapy pridávate očíslované body <strong>1, 2, 3…N</strong>, ktoré možno ľavým ťahaním presúvať, cez medzibody <strong>+</strong> rozdeliť, pravým klikom zmazať alebo vrátiť cez <strong>↩️ Späť</strong> (<code>Ctrl+Z</code>). Posuvník <strong>Oblúky (0 % – 100 %)</strong> plynulo zaobľuje ostré zlomy do Bézierových oblúčikov, tlačidlo <strong>🧭 Zhora (0°)</strong> dočasne zrovná 3D mapu pre presné klikanie a <strong>✅ Hotovo / ✏️ Upraviť</strong> zamkne alebo odomkne úpravy. Počas <em>PLAY</em> / <em>REC</em> lišta aj všetky vodiace čiary automaticky zmiznú.
+                    Po prepnutí <em>Kamera → Vlastná dráha</em> (dostupné iba na PC; mobilné rozhranie ostáva nedotknuté) sa pri ľavom okraji zobrazí kompaktný nepriehľadný zvislý panel s fixným rozložením (možno ho myšou ľubovoľne presúvať po obrazovke; dvojklik na hlavičku ho vráti k ľavému okraju). Klikaním ľavým tlačidlom myši do 2D aj 3D mapy pridávate očíslované body <strong>1, 2, 3…N</strong>, ktoré možno ľavým ťahaním presúvať, cez medzibody <strong>+</strong> rozdeliť, pravým klikom zmazať alebo vrátiť cez <strong>↩️ Späť</strong> (<code>Ctrl+Z</code>). Posuvník <strong>Oblúky (0 % – 100 %)</strong> plynulo zaobľuje ostré zlomy do Bézierových oblúčikov, tlačidlo <strong>🧭 Zhora (0°)</strong> dočasne zrovná 3D mapu pre presné klikanie a <strong>✅ Hotovo / ✏️ Upraviť</strong> zamkne alebo odomkne úpravy. Počas <em>PLAY</em> / <em>REC</em> lišta aj všetky vodiace čiary automaticky zmiznú.
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">Dva režimy letu a 3D dráha vo vzduchu:</span>
@@ -7727,11 +8431,12 @@
                 <div class="help-item">
                     <span class="help-item-title">Body záujmu (POI) – 📍 POI Editor:</span>
                     Otvára rozbaľovací (a na PC myšou presúvateľný) editor bodov záujmu na trase:
-                    <br>• <strong>Automaticky detegované POI (oranžové riadky):</strong> Po nahratí GPX / TCX súboru aplikácia automaticky analyzuje trasu a vytvorí body záujmu pre <em>Najvyšší bod</em>, <em>Najnižší bod</em>, <em>Najprudšie stúpanie (na 100 m úseku v %)</em>, <em>Max. rýchlosť</em>, každú <em>Prestávku (≥ 10 minút)</em>, <em>Max. / Min. teplotu (z úseku ≥ 15 minút pohybu)</em> a naimportuje prípadné uložené Waypointy / CoursePoints zo súboru. Pri orezaní trasy posuvníkmi sa tieto automatické body samy prepočítajú.
+                    <br>• <strong>Automaticky detegované POI (oranžové riadky):</strong> Po nahratí GPX / TCX súboru aplikácia automaticky analyzuje trasu a vytvorí body záujmu pre <em>Najvyšší bod</em>, <em>Najnižší bod</em>, <em>Najprudšie stúpanie (v zvolenom 50 m alebo 100 m okne v %)</em>, <em>Max. rýchlosť</em>, každú <em>Prestávku (≥ 10 minút)</em>, <em>Max. / Min. teplotu (z úseku ≥ 15 minút pohybu)</em> a naimportuje prípadné uložené Waypointy / CoursePoints zo súboru. Pri orezaní trasy posuvníkmi sa tieto automatické body samy prepočítajú.
                     <br>• <strong>Vlastné POI body:</strong> Vo formulári môžete kedykoľvek zadať <strong>Kilometer (km)</strong> na 2 desatinné miesta, <strong>Názov bodu</strong> (napr. vrchol, chata, hrad), vybrať tematickú <strong>Ikonu</strong>, zadať <strong>Čas (sek)</strong> zobrazenia banera a priradiť <strong>Fotografiu (📷)</strong> (obrázok sa automaticky skomprimuje a uloží do pamäte prehliadača k danému súboru).
                     <br>• Pri prejazde trasy cez zadaný kilometer sa hore v strede plynulo vysunie informačný baner s názvom, kilometrom a nadmorskou výškou, a ak má bod priradenú fotografiu, zobrazí sa aj náhľad fotografie (pod banerom v režime KLASIK HUD alebo vpravo pod výškovým profilom v režime MINI HUD).
                     <br>• V zozname pridaných bodov môžete jednotlivé POI zapínať/vypínať (<em>ZAP/VYP</em>), upravovať ich hodnoty, meniť/mazať fotku (tlačidlo 🖼️ alebo krížik ✕), okamžite vyskúšať ich zobrazenie na mape (👁️) alebo ich vymazať (✕ / <em>🗑️ Vymazať všetky</em>).
                     <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, 3D režim):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>) a naživo doladiť veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) aj výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> bielou dopravnou tabuľou s čiernym rámikom, piktogramom, zalomeným tučným názvom a netučnou nadmorskou výškou (uprednostní ručne napísanú výšku v názve, inak použije GPS výšku). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
+                    <br>• <strong>Pridávanie a úprava POI priamo v mape (📍 POI / 🗺️ Pridať v mape – len PC):</strong> Plávajúcim tlačidlom <strong>📍 POI</strong> vľavo dole vedľa <em>EXPORT</em> (alebo tlačidlom <strong>🗺️ Pridať v mape</strong> v hlavičke <em>POI Editora</em>, ktoré v 3D zrovná pohľad zhora) zapnete interaktívny režim na mape. Klik blízko čiary bod pricvakne priamo na trasu s predvyplneným kilometrom; klik ďalej od čiary vytvorí <strong>POI mimo trasy</strong> s prerušovaným lasom napojeným na <strong>posuvný spúšťací uzlík na trase</strong> (určuje presný kilometer, kedy sa bod v animácii zobrazí – v 3D so zapnutým <em>3D PIN</em> vyrastie tabuľa priamo na kliknutom mieste mimo trasy s jeho lidarovou výškou). Odomknutý uzol možno ľavým ťahaním plynulo posúvať po trase aj odtiahnuť mimo nej. <strong>Farby koliesok:</strong> <em>čierny stred + biela ikona</em> = 2D horný banner, <em>biely stred + čierna ikona</em> = 3D PIN (biela tabuľa); <em>oranžový okraj</em> = automatický POI, <em>biely okraj</em> = vlastný POI, <em>sivý okraj</em> = zamknutý proti posunu (ikonka zámku vpravo hore), <em>prerušovaný okraj</em> = vypnutý (<code>VYP</code>). Štítok pod uzlom mení čas zobrazenia priamo na mieste a kliknutie na koliesko rozbalí plávajúci riadok editora pre daný bod. Umiestnenie mimo trasy sa ukladá aj do projektov <code>.clink</code> (a plnohodnotne sa prehrá aj na mobile).<br>• <strong>Manuálne POI so sklonom (📐) & okno výpočtu 50 m / 100 m:</strong> V hlavičke <em>POI Editora</em>, priamo v plávajúcom riadku úprav na mape vedľa tlačidla <strong>📐</strong> (<code>50m / 100m</code>) aj na mobile v spodnej časti karty <em>Zoznam</em> prepínač <strong>📐 Sklon: 50m / 100m</strong> (predvolene <strong>50 m</strong>) určuje dĺžku úseku s jemným 3-bodovým vyhladením výšky pre automatické <em>Najprudšie stúpanie</em>, prehľad Min/Max sklonu aj manuálne sklonové body. Kliknutím na tlačidlo <strong>📐</strong> pri ľubovoľnom bode (v <em>POI Editore</em> aj v plávajúcom riadku na mape) aplikácia zmeria presný sklon trasy (stúpania aj zjazdy v %) v danom mieste a doplní ho do názvu; pri ťahaní takéhoto uzla po trase na mape sa percento sklonu <strong>prepočítava naživo</strong> (pravý klik na <strong>📐</strong> živý prepočet vypne). Vedľajší prepínač <strong>📏 Úsek: ZAP/VYP</strong> (v plávajúcom riadku na mape <code>/50m</code> alebo <code>/100m</code>) umožňuje doplniť do názvu sklonových POI aj údaj o dĺžke meraného úseku (napr. <em>Stúpanie (14.2 % / 50 m)</em>) bez vplyvu na zobrazenie reálnej nadmorskej výšky na 3D značke.
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">Súhrn jazdy – 📋 SÚHRN:</span>
@@ -7809,7 +8514,7 @@
                     Skryje horný ovládací panel, prepne mapu na celú obrazovku, nastaví počiatočný pohľad kamery a po tichom odpočte na pozadí (bez rušivých čísel na obrazovke) automaticky spustí animáciu: v 2D presne po <strong>5 sekundách</strong>, v 3D režime po <strong>5 až maximálne 10 sekundách</strong>, počas ktorých na pozadí prednačíta mapové a terénne dlaždice v koridore trasy pre zvolenú úroveň priblíženia (so zamknutým stropom <code>maxzoom</code> a jemným prelínaním bez skokov). Ideálne pre čisté nahrávanie obrazovky (OBS Studio, Nvidia ShadowPlay). Stlačením klávesu <code>Esc</code> sa kedykoľvek vrátite späť do menu.
                     <div class="help-warning-guide">
                         <h4>⚠️ Dôležitý tip pred nahrávaním videa (REC)</h4>
-                        Pre dokonale plynulý záznam bez prvotného cuknutia (najmä v 3D režime so štartovacím náletom) odporúčame animáciu po nastavení scény <strong>najprv 1× krátko spustiť cez PLAY</strong> (stačí pár sekúnd po začiatok vykresľovania trasy a potom kliknúť <strong>STOP</strong>). Prehliadač a grafická karta si tým načítajú mapové aj terénne dlaždice, shadery a HUD okná do pamäte – <strong>samotný videozáznam potom urobte až na druhý pokus cez ⚪ REC (5s)</strong>.
+                        Po načítaní 3D trasy nechajte dobehnúť krátke <strong>automatické 3-sekundové zahrievacie demo</strong>. Ak ste po načítaní výrazne zmenili zoom, mapový podklad alebo efekty a chcete mať istotu 100 % plynulého záznamu bez prvotného cuknutia, odporúčame animáciu pred samotným nahrávaním ešte <strong>1× krátko spustiť cez PLAY</strong> (pár sekúnd po začiatok vykresľovania trasy, potom kliknúť <strong>STOP</strong>) a <strong>ostré nahrávanie spustiť až cez ⚪ REC (5s)</strong>.
                     </div>
                 </div>
                 <div class="help-item">
@@ -7825,7 +8530,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.238M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.245M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -7870,7 +8575,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.238</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.245</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -8022,6 +8727,8 @@
     let poi3DPinsEnabled = true;
     let poi3DPinFontSize = 28;
     let poi3DPinStemHeight = 60;
+    let poiSlopeWindowM = 50;
+    let poiSlopeShowSpan = false;
     let active3DPoiPins = [];
     const poi3DPinsLayerEl = document.getElementById('poi-3d-pins-layer');
     let poi3DPinsCachedVpW = 0;
@@ -8041,7 +8748,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.238, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.245, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -8151,6 +8858,11 @@
     let is3DOutroRunning = false;
     let intro3DRaf = null;
     let is3DIntroRunning = false;
+    let is3DWarmupDemoRunning = false;
+    let warmup3DDemoRaf = null;
+    let warmup3DDemoDelayTimer = null;
+    let warmup3DDemoTrackSeq = 0;
+    let warmup3DDemoCompletedSeq = 0;
     let intro3DTargetPose = null;
     let intro3DBlendState = null;
     let outro3DPreBlendState = null;
@@ -10113,6 +10825,9 @@
         if (!IS_MOBILE_BROWSER && typeof renderCustomCamOverlayPositions === 'function') {
             renderCustomCamOverlayPositions();
         }
+        if (!IS_MOBILE_BROWSER && typeof renderPoiMapOverlayPositions === 'function') {
+            renderPoiMapOverlayPositions();
+        }
     });
     window.addEventListener('resize', resizeRouteCanvas);
 
@@ -10675,6 +11390,233 @@
     const poi3DStemFieldEl = document.getElementById('poi-3d-stem-field');
     const poi3DStemHeightInputEl = document.getElementById('poi-3d-stem-height');
     const lblPoi3DStemEl = document.getElementById('lbl-poi-3d-stem');
+    const btnMapPoiModeEl = document.getElementById('btn-map-poi-mode');
+    const btnMapPoiTopDownEl = document.getElementById('btn-map-poi-topdown');
+    const btnTogglePoiSlopeWinEl = document.getElementById('btn-toggle-poi-slope-win');
+    const btnTogglePoiSlopeSpanEl = document.getElementById('btn-toggle-poi-slope-span');
+    const btnPoiAddOnMapEl = document.getElementById('btn-poi-add-on-map');
+    const poiMapOverlayEl = document.getElementById('poi-map-overlay');
+    const pmapSvgLassosGroupEl = document.getElementById('pmap-svg-lassos-group');
+    const poiMapNodesLayerEl = document.getElementById('poi-map-nodes-layer');
+    const poiMapInlineEditorEl = document.getElementById('poi-map-inline-editor');
+    let poiMapEditMode = false;
+    let poiMapSelectedId = null;
+    let poiMapEditingDurId = null;
+    let poiMapDraggingPoiId = null;
+    let poiMapDraggingTriggerId = null;
+    let poiMapSuppressClickUntilMs = 0;
+    let poiMapTopDownActive = false;
+    let poiMapSaved3DPose = null;
+    let poiMapNodeMap = new Map();
+
+
+    function clampPoiSlopeWindowM(val) {
+        return (Number(val) === 100) ? 100 : 50;
+    }
+
+    // Jemné 3-bodové vyhladenie nadmorskej výšky (0.25 / 0.50 / 0.25) na potlačenie 1m GPS šumu pri 50 m okne
+    function getSmoothedTrackEleArray(pts) {
+        const n = pts ? pts.length : 0;
+        const out = new Float64Array(n);
+        if (n === 0) return out;
+        for (let i = 0; i < n; i++) {
+            const e = (typeof pts[i].ele === 'number' && !isNaN(pts[i].ele)) ? pts[i].ele : NaN;
+            out[i] = e;
+        }
+        if (n < 3) return out;
+        const sm = new Float64Array(n);
+        sm[0] = out[0];
+        sm[n - 1] = out[n - 1];
+        for (let i = 1; i < n - 1; i++) {
+            const a = out[i - 1], b = out[i], c = out[i + 1];
+            if (Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(c)) {
+                sm[i] = 0.25 * a + 0.50 * b + 0.25 * c;
+            } else {
+                sm[i] = b;
+            }
+        }
+        return sm;
+    }
+
+    function getInterpolatedSmoothedEleAtRelKm(pts, smEle, relKm, useOrigDist = false) {
+        const n = pts ? pts.length : 0;
+        if (n < 2) return null;
+        const dAt = idx => useOrigDist ? (pts[idx].origCumDist || 0) : (pts[idx].cumDist || 0);
+        const total = dAt(n - 1);
+        const target = Math.max(0, Math.min(total, relKm));
+        let lo = 0, hi = n - 1;
+        while (lo + 1 < hi) {
+            const mid = (lo + hi) >> 1;
+            if (dAt(mid) <= target) lo = mid;
+            else hi = mid;
+        }
+        const d0 = dAt(lo), d1 = dAt(hi);
+        const e0 = smEle[lo], e1 = smEle[hi];
+        if (!Number.isFinite(e0) || !Number.isFinite(e1)) return null;
+        const f = (d1 > d0) ? (target - d0) / (d1 - d0) : 0;
+        return e0 + (e1 - e0) * f;
+    }
+
+    // Výpočet sklonu (%) okolo zadaného kilometra na trase v symetrickom okne (50 m alebo 100 m)
+    function computeTrackSlopeAtDisplayedKm(displayedKm, windowMeters = poiSlopeWindowM) {
+        const pts = (rawPoints && rawPoints.length >= 2)
+            ? rawPoints
+            : ((activePoints && activePoints.length >= 2) ? activePoints : null);
+        if (!pts || pts.length < 2) return null;
+
+        const mode = document.getElementById('trim-stats-mode') ? document.getElementById('trim-stats-mode').value : 'preserve';
+        const totalDistKm = pts[pts.length - 1].cumDist || 0;
+        if (totalDistKm < 0.015) return null;
+
+        const winM = clampPoiSlopeWindowM(windowMeters);
+        const winKm = Math.min(totalDistKm, winM / 1000);
+        const halfKm = winKm * 0.5;
+        const relKm = Math.max(0, Math.min(totalDistKm, (mode === 'preserve') ? (displayedKm - trimOffsetDist) : displayedKm));
+
+        let dStart = relKm - halfKm;
+        let dEnd = relKm + halfKm;
+        if (dStart < 0) {
+            dEnd = Math.min(totalDistKm, dEnd - dStart);
+            dStart = 0;
+        }
+        if (dEnd > totalDistKm) {
+            dStart = Math.max(0, dStart - (dEnd - totalDistKm));
+            dEnd = totalDistKm;
+        }
+        const spanM = (dEnd - dStart) * 1000;
+        if (spanM < 15) return null;
+
+        const smEle = getSmoothedTrackEleArray(pts);
+        const eStart = getInterpolatedSmoothedEleAtRelKm(pts, smEle, dStart, false);
+        const eEnd = getInterpolatedSmoothedEleAtRelKm(pts, smEle, dEnd, false);
+        if (eStart === null || eEnd === null) return null;
+
+        let gradePct = ((eEnd - eStart) / spanM) * 100;
+        if (!Number.isFinite(gradePct)) return null;
+        gradePct = Math.max(-60, Math.min(60, gradePct));
+        return { gradePct: Math.round(gradePct * 10) / 10, spanM: Math.round(spanM) };
+    }
+
+    function formatSlopeParenText(gradePct, windowM = poiSlopeWindowM, includeSpan = poiSlopeShowSpan) {
+        const gStr = (Math.round(gradePct * 10) / 10).toFixed(1);
+        if (includeSpan) {
+            return `(${gStr} % / ${clampPoiSlopeWindowM(windowM)} m)`;
+        }
+        return `(${gStr} %)`;
+    }
+
+    function formatPoiNameWithSlope(poi, gradePct) {
+        const gVal = Math.round(gradePct * 10) / 10;
+        const parenTxt = formatSlopeParenText(gVal, poiSlopeWindowM, poiSlopeShowSpan);
+        const curName = String((poi && poi.name) ? poi.name : '').trim();
+        const isGeneric = !curName ||
+            /^Bod\s*[\d(]/i.test(curName) ||
+            /^Bod\s+záujmu$/i.test(curName) ||
+            /^(?:Stúpanie|Klesanie|Sklon)\s*\(\s*[+-]?\d+(?:[.,]\d+)?\s*%(?:\s*(?:\/|na)\s*\d+\s*m)?\s*\)$/i.test(curName);
+
+        if (isGeneric) {
+            if (gVal >= 0.5) return `Stúpanie ${parenTxt}`;
+            if (gVal <= -0.5) return `Klesanie ${parenTxt}`;
+            return `Sklon ${parenTxt}`;
+        }
+        const pctRegex = /\(\s*[+-]?\d+(?:[.,]\d+)?\s*%(?:\s*(?:\/|na)\s*\d+\s*m)?\s*\)/;
+        if (pctRegex.test(curName)) {
+            return curName.replace(pctRegex, parenTxt);
+        }
+        return `${curName} ${parenTxt}`;
+    }
+
+    function applySlopeMeasurementToPoi(poi, allowIconAutoSet = true) {
+        if (!poi) return null;
+        const res = computeTrackSlopeAtDisplayedKm(poi.km, poiSlopeWindowM);
+        if (!res) return null;
+        poi.isSlopePoi = true;
+        poi.name = formatPoiNameWithSlope(poi, res.gradePct);
+        if (allowIconAutoSet && (!poi.icon || poi.icon === 'mountain' || poi.icon === 'pin' || poi.icon === 'steep_climb')) {
+            poi.icon = 'steep_climb';
+        }
+        return res;
+    }
+
+    function syncPoiSlopeWindowUI() {
+        poiSlopeWindowM = clampPoiSlopeWindowM(poiSlopeWindowM);
+        poiSlopeShowSpan = Boolean(poiSlopeShowSpan);
+        if (btnTogglePoiSlopeWinEl) {
+            btnTogglePoiSlopeWinEl.textContent = `📐 Sklon: ${poiSlopeWindowM}m`;
+            btnTogglePoiSlopeWinEl.classList.toggle('slope-win-100', poiSlopeWindowM === 100);
+            btnTogglePoiSlopeWinEl.title = `Meraný úsek pre sklon POI: ${poiSlopeWindowM} m (kliknutím prepnete medzi 50 m a 100 m – okamžite prepočíta Najprudšie stúpanie aj manuálne POI so sklonom)`;
+        }
+        if (btnTogglePoiSlopeSpanEl) {
+            btnTogglePoiSlopeSpanEl.textContent = poiSlopeShowSpan ? '📏 Úsek: ZAP' : '📏 Úsek: VYP';
+            btnTogglePoiSlopeSpanEl.classList.toggle('inactive', !poiSlopeShowSpan);
+            btnTogglePoiSlopeSpanEl.title = poiSlopeShowSpan
+                ? `Zobrazovať dĺžku úseku v názve (/ ${poiSlopeWindowM} m): ZAP • Kliknutím vypnete`
+                : `Zobrazovať dĺžku úseku v názve (napr. / ${poiSlopeWindowM} m): VYP • Kliknutím zapnete`;
+        }
+        if (!IS_MOBILE_BROWSER && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+            const edSlopeWin = poiMapInlineEditorEl.querySelector('.pmap-ed-slope-win');
+            if (edSlopeWin) {
+                edSlopeWin.textContent = `${poiSlopeWindowM}m`;
+                edSlopeWin.classList.toggle('slope-win-100', poiSlopeWindowM === 100);
+                edSlopeWin.title = `Dĺžka úseku pre výpočet sklonu: ${poiSlopeWindowM} m (kliknutím prepnete 50 m / 100 m a hneď prepočítate sklonové POI)`;
+            }
+            const edSlopeSpan = poiMapInlineEditorEl.querySelector('.pmap-ed-slope-span');
+            if (edSlopeSpan) {
+                edSlopeSpan.textContent = `/${poiSlopeWindowM}m`;
+                edSlopeSpan.classList.toggle('inactive', !poiSlopeShowSpan);
+                edSlopeSpan.title = poiSlopeShowSpan
+                    ? `Zobraziť dĺžku úseku v názve (/ ${poiSlopeWindowM} m): ZAP • Kliknutím vypnete`
+                    : `Zobraziť dĺžku úseku v názve (/ ${poiSlopeWindowM} m): VYP • Kliknutím zapnete`;
+            }
+            const edSlopeBtn = poiMapInlineEditorEl.querySelector('.btn-poi-slope-calc');
+            if (edSlopeBtn) {
+                const isOn = edSlopeBtn.classList.contains('has-slope');
+                edSlopeBtn.title = isOn
+                    ? `Živý sklon ZAP (${poiSlopeWindowM} m okno) • Pri ťahaní uzla po trase sa % prepočítava naživo • Pravý klik = vypnúť`
+                    : `Vypočítať sklon trasy (%) na tomto mieste (${poiSlopeWindowM} m okno) a zapnúť živý prepočet pri presúvaní uzla`;
+            }
+        }
+    }
+
+    function recalculatePoisForSlopeWindow() {
+        if (!rawPoints || rawPoints.length < 2) return;
+        const freshAuto = analyzeTrackAutoPois(rawPoints);
+        const freshSteep = freshAuto.find(f => f.autoType === 'steepest_climb');
+        let changed = false;
+
+        for (let i = 0; i < poiItems.length; i++) {
+            const p = poiItems[i];
+            if (p.isAuto && p.autoType === 'steepest_climb' && freshSteep) {
+                if (!p.customKm) {
+                    p.km = freshSteep.km;
+                    p.origKm = freshSteep.origKm;
+                }
+                if (!p.customName) {
+                    p.name = freshSteep.name;
+                }
+                changed = true;
+            } else if (p.isSlopePoi) {
+                const res = computeTrackSlopeAtDisplayedKm(p.km, poiSlopeWindowM);
+                if (res) {
+                    p.name = formatPoiNameWithSlope(p, res.gradePct);
+                    changed = true;
+                }
+            }
+        }
+
+        if (changed) {
+            sortPoisByKm();
+            savePoisToStorage(true);
+            renderPoiList();
+            if (!IS_MOBILE_BROWSER && poiMapSelectedId !== null && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                const selPoi = poiItems.find(item => item.id === poiMapSelectedId);
+                if (selPoi) openPoiMapInlineEditor(selPoi, false);
+            }
+        }
+        if (typeof updateGradConfigMeasuredStats === 'function') {
+            updateGradConfigMeasuredStats();
+        }
+    }
 
     function syncPoi3DPinRowButtonsUI() {
         if (!poiListContainer) return;
@@ -10735,9 +11677,27 @@
 
         syncPoi3DPinRowButtonsUI();
         if (typeof syncActive3DPoiPinStyles === 'function') syncActive3DPoiPinStyles();
+        if (!IS_MOBILE_BROWSER && typeof syncPoiMapOverlayUI === 'function') syncPoiMapOverlayUI();
     }
 
     {
+        if (btnTogglePoiSlopeWinEl) {
+            btnTogglePoiSlopeWinEl.addEventListener('click', () => {
+                poiSlopeWindowM = (poiSlopeWindowM === 50) ? 100 : 50;
+                syncPoiSlopeWindowUI();
+                recalculatePoisForSlopeWindow();
+                if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+            });
+        }
+        if (btnTogglePoiSlopeSpanEl) {
+            btnTogglePoiSlopeSpanEl.addEventListener('click', () => {
+                poiSlopeShowSpan = !poiSlopeShowSpan;
+                syncPoiSlopeWindowUI();
+                recalculatePoisForSlopeWindow();
+                if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+            });
+        }
+        syncPoiSlopeWindowUI();
         if (btnTogglePoi3DPinsEl) {
             btnTogglePoi3DPinsEl.addEventListener('click', () => {
                 poi3DPinsEnabled = !poi3DPinsEnabled;
@@ -10921,7 +11881,12 @@
                 pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                 isAuto: Boolean(p.isAuto),
                 autoType: p.autoType || null,
-                rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null
+                rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
+                offRoute: Boolean(p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)),
+                lat: (p.offRoute && Number.isFinite(p.lat)) ? Math.round(p.lat * 1e6) / 1e6 : null,
+                lon: (p.offRoute && Number.isFinite(p.lon)) ? Math.round(p.lon * 1e6) / 1e6 : null,
+                locked: Boolean(p.locked),
+                isSlopePoi: Boolean(p.isSlopePoi)
             }));
             localStorage.setItem(currentGpxStorageKey, JSON.stringify(serializable));
             if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
@@ -10962,6 +11927,11 @@
                     isAuto: Boolean(item.isAuto),
                     autoType: item.autoType || null,
                     rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
+                    offRoute: Boolean(item.offRoute && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lon))),
+                    lat: (item.offRoute && Number.isFinite(Number(item.lat))) ? Number(item.lat) : null,
+                    lon: (item.offRoute && Number.isFinite(Number(item.lon))) ? Number(item.lon) : null,
+                    locked: Boolean(item.locked),
+                    isSlopePoi: Boolean(item.isSlopePoi),
                     triggered: false
                 };
             });
@@ -11191,16 +12161,19 @@
             });
         }
 
-        // 3. Najprudšie stúpanie na 100 m (sklon v %) počítané v okne 100 m (0.10 km)
+        // 3. Najprudšie stúpanie (sklon v %) počítané v zvolenom okne (50 m alebo 100 m) s jemným 3-bodovým vyhladením výšky
+        const slopeWinM = clampPoiSlopeWindowM(poiSlopeWindowM);
+        const slopeWinKm = slopeWinM / 1000;
         const totalDist = ptRelDist(points[points.length - 1]);
-        if (totalDist >= 0.10) {
+        if (totalDist >= slopeWinKm) {
+            const smEleArr = getSmoothedTrackEleArray(points);
             let maxGradePct = -Infinity;
             let bestClimbKm = 0;
             let climbFwdIdx = 0;
 
             for (let i = 0; i < points.length - 1; i++) {
                 const startDist = ptRelDist(points[i]);
-                const targetEndDist = startDist + 0.10;
+                const targetEndDist = startDist + slopeWinKm;
                 if (targetEndDist > totalDist) break;
 
                 if (climbFwdIdx < i) climbFwdIdx = i;
@@ -11214,25 +12187,27 @@
                 const d1 = ptRelDist(p1);
                 if (d1 < targetEndDist) continue;
 
-                const frac = (d1 > d0) ? (targetEndDist - d0) / (d1 - d0) : 0;
-                const endEle = (p0.ele || 0) + ((p1.ele || 0) - (p0.ele || 0)) * frac;
-                const startEle = points[i].ele || 0;
-                const deltaEleMeters = endEle - startEle;
-                // Sklon v % na 100 m úseku = (deltaEleMeters / 100) * 100 = deltaEleMeters %
-                const gradePct = deltaEleMeters;
+                const e0 = smEleArr[climbFwdIdx];
+                const e1 = smEleArr[Math.min(points.length - 1, climbFwdIdx + 1)];
+                const startEle = smEleArr[i];
+                if (!Number.isFinite(e0) || !Number.isFinite(e1) || !Number.isFinite(startEle)) continue;
 
-                if (gradePct > maxGradePct && gradePct <= 50) {
+                const frac = (d1 > d0) ? (targetEndDist - d0) / (d1 - d0) : 0;
+                const endEle = e0 + (e1 - e0) * frac;
+                const deltaEleMeters = endEle - startEle;
+                const gradePct = (deltaEleMeters / slopeWinM) * 100;
+
+                if (gradePct > maxGradePct && gradePct <= 55) {
                     maxGradePct = gradePct;
-                    bestClimbKm = startDist + 0.05;
+                    bestClimbKm = startDist + slopeWinKm * 0.5;
                 }
             }
 
             if (maxGradePct > 0.5 && isFinite(maxGradePct)) {
-                const gradeFormatted = Math.round(maxGradePct * 10) / 10;
                 result.push({
                     id: poiNextId++,
                     ...toPoiKm(bestClimbKm),
-                    name: `Najprudšie stúpanie (${gradeFormatted} %)`,
+                    name: `Najprudšie stúpanie ${formatSlopeParenText(maxGradePct, slopeWinM, poiSlopeShowSpan)}`,
                     icon: 'steep_climb',
                     duration: 4.0,
                     photoData: null,
@@ -11539,6 +12514,10 @@
             }
             // Fallback pre manuálne POI, ručne posunuté (customKm) POI a automatické POI, ktoré sa po orezaní ocitli mimo rozsahu trasy
             p.km = Math.round(((mode === 'preserve') ? p.origKm : (p.origKm - trimOffsetDist)) * 100) / 100;
+            if (p.isSlopePoi) {
+                const slopeRes = computeTrackSlopeAtDisplayedKm(p.km, poiSlopeWindowM);
+                if (slopeRes) p.name = formatPoiNameWithSlope(p, slopeRes.gradePct);
+            }
         }
 
         sortPoisByKm();
@@ -11687,7 +12666,12 @@
     // Prioritné vytiahnutie ručne zadanej výšky z názvu POI (napr. "Lysá hora (1323 m)"), inak GPS výška z trasy
     function parsePoiTitleAndElevation(poi, gpsEle) {
         const rawName = String((poi && poi.name) ? poi.name : 'Bod záujmu').trim();
-        let cleaned = rawName;
+        const slopeTokens = [];
+        let cleaned = rawName.replace(/\(\s*[+-]?\d+(?:[.,]\d+)?\s*%(?:\s*(?:\/|na)\s*\d+\s*m)?\s*\)/gi, m => {
+            const idx = slopeTokens.length;
+            slopeTokens.push(m);
+            return ` __SLOPE_TOK_${idx}__ `;
+        });
         let manualEle = null;
 
         const mParen = cleaned.match(/\(\s*(\d{1,2}\s\d{3}|\d{2,4})\s*m(?:\s*n\.?\s*m\.?)?\s*\)/i);
@@ -11702,6 +12686,9 @@
             }
         }
 
+        for (let i = 0; i < slopeTokens.length; i++) {
+            cleaned = cleaned.replace(`__SLOPE_TOK_${i}__`, slopeTokens[i]);
+        }
         cleaned = cleaned.replace(/\s{2,}/g, ' ').replace(/^[\s,\-–—]+|[\s,\-–—]+$/g, '');
         if (!cleaned) cleaned = rawName;
 
@@ -11723,10 +12710,32 @@
 
     let poi3DMeasureCtx = null;
 
-    // Presné vyvážené zalamovanie viacslovných názvov pre 3D dopravné tabule bez zbytočných bočných medzier
+    // Zviaže čísla s jednotkami (%, m, km/h, °C, min...) a krátke zátvorkové údaje pevnými medzerami (\u00A0),
+    // aby sa číslo a percento/jednotka nikdy nerozdelili do dvoch riadkov
+    function protect3DPoiAtomicGroups(str) {
+        let out = String(str || '').trim().replace(/[ \t\r\n]+/g, ' ');
+        if (!out) return '';
+        const NBSP = '\u00A0';
+
+        // 1. Zátvorkové metrické výrazy napr. (12.1 % / 50 m), (14.2 %), (64 km/h), (28 °C), (12 min)
+        out = out.replace(/\(\s*[+-]?\d+(?:[.,]\d+)?\s*(?:%(?:\s*(?:\/|na)\s*\d+\s*m)?|km\/h|min\/km|°C|°|bpm|km|m|W|min|s|h)\s*\)/gi, m => {
+            return m.replace(/\s+/g, NBSP);
+        });
+        // 2. Voľný zápis sklonu s dĺžkou úseku bez zátvoriek: napr. 12.1 % / 50 m
+        out = out.replace(/([+-]?\d+(?:[.,]\d+)?)\s*%\s*(\/|na)\s*(\d+)\s*m(?=$|[\s,.;:)!?])/gi, (_, g, sep, d) => {
+            return `${g}${NBSP}%${NBSP}${sep}${NBSP}${d}${NBSP}m`;
+        });
+        // 3. Akékoľvek číslo + jednotka / znak (nikdy nerozdeliť napr. "12.1" a "%", "50" a "m", "64" a "km/h")
+        out = out.replace(/([+-]?\d+(?:[.,]\d+)?)[ \t]+(%|km\/h|min\/km|°C|°|bpm|km|m|W|min|s|h)(?=$|[\s,.;:)!?])/gi, (_, num, unit) => {
+            return `${num}${NBSP}${unit}`;
+        });
+        return out;
+    }
+
+    // Presné logické a vyvážené zalamovanie názvov pre 3D dopravné tabule (čísla + %/jednotky vždy spolu)
     function formatBalanced3DPoiTitle(rawTitle, fontSizePx) {
-        const text = String(rawTitle || '').trim();
-        if (!text) return '';
+        const rawText = String(rawTitle || '').trim().replace(/[ \t\r\n]+/g, ' ');
+        if (!rawText) return '';
         const fs = clampPoi3DPinFontSize(fontSizePx || poi3DPinFontSize);
         const maxW = fs * 11.0;
 
@@ -11748,10 +12757,30 @@
             poi3DMeasureCtx.font = `800 ${fs}px 'Segoe UI', 'Arial', sans-serif`;
         }
 
+        // Logické oddelenie názvu a koncového metrického údaja v zátvorke (napr. "Stúpanie (12.1 % / 50 m)" alebo "Najprudšie stúpanie (14.2 %)")
+        const trailingMetricMatch = rawText.match(/^(.*\S)\s+\(\s*([+-]?\d+(?:[.,]\d+)?\s*(?:%(?:\s*(?:\/|na)\s*\d+\s*m)?|km\/h|min\/km|°C|°|bpm|km|m|W|min|s|h))\s*\)$/i);
+        if (trailingMetricMatch) {
+            const prefixRaw = trailingMetricMatch[1].trim();
+            const metricInnerRaw = trailingMetricMatch[2].trim();
+            const hasSlopeSpan = /%\s*(?:\/|na)\s*\d+\s*m$/i.test(metricInnerRaw);
+            const protectedFull = protect3DPoiAtomicGroups(rawText);
+            const metricLine = protect3DPoiAtomicGroups(metricInnerRaw).replace(/ +/g, '\u00A0');
+
+            // Ak je bez dĺžky úseku (/ 50 m) a celý názov sa pohodlne zmestí do 1 riadku, ponecháme ho v 1 riadku (s pevnými medzerami)
+            if (!hasSlopeSpan && measure(protectedFull) <= maxW) {
+                return protectedFull;
+            }
+            // Inak (obsahuje / 50 m alebo / 100 m, alebo sa nevojde na 1 riadok): hore logický názov, dole čisto údaj
+            const formattedPrefix = formatBalanced3DPoiTitle(prefixRaw, fs);
+            return formattedPrefix ? `${formattedPrefix}\n${metricLine}` : metricLine;
+        }
+
+        const text = protect3DPoiAtomicGroups(rawText);
         const totalW = measure(text);
         if (totalW <= maxW) return text;
 
-        const words = text.split(/\s+/).filter(Boolean);
+        // Rozdeľujeme IBA na bežných medzerách (nie na \u00A0), aby zviazané čísla a jednotky ostali vždy spolu
+        const words = text.split(/ +/).filter(Boolean);
         const n = words.length;
         if (n <= 1) return text;
 
@@ -12195,6 +13224,9 @@
                 renderStaticProfile();
                 renderProfileDot(lastProfileProgress, lastProfileEle);
             }
+            if (!IS_MOBILE_BROWSER && typeof syncPoiMapOverlayUI === 'function') {
+                syncPoiMapOverlayUI(true);
+            }
             return;
         }
 
@@ -12236,6 +13268,9 @@
                 poi.km = parseKmValue(inputKm.value, true);
                 poi.origKm = Math.max(0, Math.round(((mode === 'preserve') ? poi.km : (poi.km + trimOffsetDist)) * 100) / 100);
                 poi.customKm = true;
+                if (poi.isSlopePoi) {
+                    applySlopeMeasurementToPoi(poi, false);
+                }
                 inputKm.value = poi.km.toFixed(2);
                 sortPoisByKm();
                 savePoisToStorage();
@@ -12408,6 +13443,38 @@
                 }
             });
 
+            // 6b. Tlačidlo výpočtu sklonu v tomto mieste (📐 %) – PC aj Mobil
+            const btnSlope = document.createElement('button');
+            btnSlope.type = 'button';
+            btnSlope.className = 'btn-poi-icon-action btn-poi-slope-calc' + (poi.isSlopePoi ? ' has-slope' : '');
+            btnSlope.innerText = '📐';
+            btnSlope.title = poi.isSlopePoi
+                ? `Živý sklon zapnutý (${poiSlopeWindowM} m okno) • Klik = prepočítať sklon • Pravý klik = vypnúť živý prepočet`
+                : `Vypočítať sklon trasy (%) na tomto kilometri (${poiSlopeWindowM} m okno) a doplniť do názvu POI`;
+            btnSlope.addEventListener('click', e => {
+                if (e.shiftKey && poi.isSlopePoi) {
+                    poi.isSlopePoi = false;
+                    savePoisToStorage();
+                    renderPoiList();
+                    return;
+                }
+                const res = applySlopeMeasurementToPoi(poi, true);
+                if (!res) {
+                    alert('Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.');
+                    return;
+                }
+                savePoisToStorage();
+                renderPoiList();
+            });
+            btnSlope.addEventListener('contextmenu', e => {
+                if (poi.isSlopePoi) {
+                    e.preventDefault();
+                    poi.isSlopePoi = false;
+                    savePoisToStorage();
+                    renderPoiList();
+                }
+            });
+
             // 7. Tlačidlo živého náhľadu na mape (iba v PC režime)
             let btnPreview = null;
             if (!IS_MOBILE_BROWSER) {
@@ -12442,6 +13509,7 @@
                 rowTop.className = 'mob-card-row-1';
                 rowTop.appendChild(btnToggle);
                 rowTop.appendChild(inputName);
+                rowTop.appendChild(btnSlope);
                 rowTop.appendChild(btnDel);
 
                 const rowBot = document.createElement('div');
@@ -12472,6 +13540,7 @@
                 row.appendChild(selectIcon);
                 row.appendChild(inputDur);
                 if (btnPin3D) row.appendChild(btnPin3D);
+                row.appendChild(btnSlope);
                 row.appendChild(rowFileInput);
                 row.appendChild(btnPhoto);
                 if (btnPreview) row.appendChild(btnPreview);
@@ -12483,6 +13552,9 @@
         if (profileEnabled && rawPoints.length > 1) {
             renderStaticProfile();
             renderProfileDot(lastProfileProgress, lastProfileEle);
+        }
+        if (!IS_MOBILE_BROWSER && typeof syncPoiMapOverlayUI === 'function') {
+            syncPoiMapOverlayUI(true);
         }
     }
 
@@ -15642,12 +16714,15 @@
             let minSlopeVal = Infinity;
             let maxSlopeVal = -Infinity;
 
-            // Výpočet sklonu na 100 m úseku (zhodný s metodikou pre POI najprudšie stúpanie / klesanie)
-            if (totalDistKm >= 0.10) {
+            // Výpočet sklonu v zvolenom okne (50 m alebo 100 m – zhodný s POI metodikou)
+            const statsWinM = clampPoiSlopeWindowM(poiSlopeWindowM);
+            const statsWinKm = statsWinM / 1000;
+            if (totalDistKm >= statsWinKm) {
+                const smEleStats = getSmoothedTrackEleArray(pts);
                 let climbFwdIdx = 0;
                 for (let i = 0; i < pts.length - 1; i++) {
                     const startDist = ptDist(pts[i]);
-                    const targetEndDist = startDist + 0.10;
+                    const targetEndDist = startDist + statsWinKm;
                     if (targetEndDist > totalDistKm) break;
 
                     if (climbFwdIdx < i) climbFwdIdx = i;
@@ -15660,11 +16735,15 @@
                     const d1 = ptDist(p1);
                     if (d1 < targetEndDist) continue;
 
+                    const e0 = smEleStats[climbFwdIdx];
+                    const e1 = smEleStats[Math.min(pts.length - 1, climbFwdIdx + 1)];
+                    const startEle = smEleStats[i];
+                    if (!Number.isFinite(e0) || !Number.isFinite(e1) || !Number.isFinite(startEle)) continue;
+
                     const frac = (d1 > d0) ? (targetEndDist - d0) / (d1 - d0) : 0;
-                    const endEle = (p0.ele || 0) + ((p1.ele || 0) - (p0.ele || 0)) * frac;
-                    const startEle = pts[i].ele || 0;
-                    const gradePct = endEle - startEle;
-                    if (gradePct >= -50 && gradePct <= 50) {
+                    const endEle = e0 + (e1 - e0) * frac;
+                    const gradePct = ((endEle - startEle) / statsWinM) * 100;
+                    if (gradePct >= -55 && gradePct <= 55) {
                         if (gradePct < minSlopeVal) minSlopeVal = gradePct;
                         if (gradePct > maxSlopeVal) maxSlopeVal = gradePct;
                     }
@@ -16942,7 +18021,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.238):
+    // Analýza prekrytých úsekov trasy (v2.245):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -18255,6 +19334,9 @@
         if (typeof syncCustomCamBarUI === 'function') {
             syncCustomCamBarUI();
         }
+        if (typeof syncPoiMapOverlayUI === 'function') {
+            syncPoiMapOverlayUI();
+        }
         if (clinkExportPopoverEl && clinkExportPopoverEl.classList.contains('open')) {
             updateClinkExportPopoverInfo();
         }
@@ -18321,7 +19403,9 @@
             summary3DOutroZoomOffset: summary3DOutroZoomOffset,
             poi3DPinsEnabled: Boolean(poi3DPinsEnabled),
             poi3DPinFontSize: poi3DPinFontSize,
-            poi3DPinStemHeight: poi3DPinStemHeight
+            poi3DPinStemHeight: poi3DPinStemHeight,
+            poiSlopeWindowM: clampPoiSlopeWindowM(poiSlopeWindowM),
+            poiSlopeShowSpan: Boolean(poiSlopeShowSpan)
         };
         // Displejové PC-only parametre ukladáme iba pri exporte z PC, aby mobilný export na PC neprepísal mierku HUD, MINI HUD a Buffer
         if (!IS_MOBILE_BROWSER) {
@@ -18358,7 +19442,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.238M' : 'v2.238',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.245M' : 'v2.245',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -18386,7 +19470,12 @@
                     pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                     isAuto: Boolean(p.isAuto),
                     autoType: p.autoType || null,
-                    rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null
+                    rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
+                    offRoute: Boolean(p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)),
+                    lat: (p.offRoute && Number.isFinite(p.lat)) ? Math.round(p.lat * 1e6) / 1e6 : null,
+                    lon: (p.offRoute && Number.isFinite(p.lon)) ? Math.round(p.lon * 1e6) / 1e6 : null,
+                    locked: Boolean(p.locked),
+                    isSlopePoi: Boolean(p.isSlopePoi)
                 })),
                 summary: summaryItems.map(s => ({
                     km: s.km,
@@ -18850,6 +19939,7 @@
                 lastLoadedXmlDoc = xml;
                 lastLoadedTrackRawText = xmlText;
                 lastLoadedTrackFileName = sourceFileName || 'trasa.gpx';
+                warmup3DDemoTrackSeq++;
 
                 if (clinkProjectOverride && clinkProjectOverride.track) {
                     const tr = clinkProjectOverride.track;
@@ -18906,6 +19996,11 @@
                                 isAuto: Boolean(item.isAuto),
                                 autoType: item.autoType || null,
                                 rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
+                                offRoute: Boolean(item.offRoute && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lon))),
+                                lat: (item.offRoute && Number.isFinite(Number(item.lat))) ? Number(item.lat) : null,
+                                lon: (item.offRoute && Number.isFinite(Number(item.lon))) ? Number(item.lon) : null,
+                                locked: Boolean(item.locked),
+                                isSlopePoi: Boolean(item.isSlopePoi),
                                 triggered: false
                             };
                         });
@@ -19246,7 +20341,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.238, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.245, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -20875,7 +21970,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.238 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.245 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -21787,7 +22882,7 @@
         const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
         const exagChanged = Math.abs(exag - gl3dLastTerrainExag) > 1e-4;
         if (is3DOutroRunning && !forceAll && !exagChanged) return;
-        if ((isAnimating || is3DIntroRunning) && !forceAll && !exagChanged) {
+        if ((isAnimating || is3DIntroRunning || is3DWarmupDemoRunning) && !forceAll && !exagChanged) {
             gl3dDemTileGen = ((gl3dDemTileGen + 1) & 0xFFFF) || 1;
             return;
         }
@@ -23114,7 +24209,7 @@
                             const radarMultNow = (cached3DCamSettings.radarSizePct > 0)
                                 ? (cached3DCamSettings.radarSizePct / 50.0)
                                 : 0.0;
-                            const radarActiveNow = (radarMultNow > 0.005 && (isAnimating || is3DIntroRunning || radarPreviewActive || (is3DOutroRunning && headScaleMult > 0.25)));
+                            const radarActiveNow = (radarMultNow > 0.005 && (isAnimating || is3DIntroRunning || is3DWarmupDemoRunning || radarPreviewActive || (is3DOutroRunning && headScaleMult > 0.25)));
                             const pulsePhase = radarActiveNow ? ((nowRadarMs % 1600) / 1600) : 0.0;
 
                             const headRadarScaleNow = radarActiveNow ? (1.0 + 1.8 * radarMultNow) : 1.0;
@@ -23180,7 +24275,7 @@
         if (!e || !e.sourceId || !map3d || !map3dReady) return;
         if (e.sourceDataType === 'metadata' || e.sourceDataType === 'visibility') return;
         if (e.sourceId === 'dem-3d') {
-            if ((isAnimating || is3DIntroRunning) && !isPreviewMode && !is3DOutroRunning) {
+            if ((isAnimating || is3DIntroRunning || is3DWarmupDemoRunning) && !isPreviewMode && !is3DOutroRunning) {
                 gl3dDemTileGen = ((gl3dDemTileGen + 1) & 0xFFFF) || 1;
             } else {
                 refresh3DCustomGlTerrainElevations(false);
@@ -23561,17 +24656,26 @@
     function show3DPoiPin(poi, nowMs = null, isPreview = false) {
         if (!poi || !poi3DPinsLayerEl || !is3DModeActive() || !map3d || !map3dReady) return false;
         const trackPt = getInterpolatedTrackPointAtDisplayedKm(poi.km);
-        if (!trackPt || !Number.isFinite(trackPt.lat) || !Number.isFinite(trackPt.lon)) return false;
+        const isOffRoute = Boolean(poi.offRoute && Number.isFinite(poi.lat) && Number.isFinite(poi.lon));
+        const pinLat = isOffRoute ? poi.lat : (trackPt ? trackPt.lat : NaN);
+        const pinLon = isOffRoute ? poi.lon : (trackPt ? trackPt.lon : NaN);
+        if (!Number.isFinite(pinLat) || !Number.isFinite(pinLon)) return false;
 
         syncActive3DPoiPinStyles();
 
+        const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const demEle = hasTerrain ? safeQuery3DTerrainElevation(pinLon, pinLat) : null;
+        const cfg3dNow = get3DCameraSettings();
+        const exagNow = Math.max(1.0, cfg3dNow.exaggeration || 1.4);
+        const effectiveGpsEle = (isOffRoute && demEle !== null)
+            ? (demEle / exagNow)
+            : (trackPt && typeof trackPt.ele === 'number' && Number.isFinite(trackPt.ele) ? trackPt.ele : null);
+
         const svgMarkup = POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain;
-        const parsed = parsePoiTitleAndElevation(poi, trackPt.ele);
+        const parsed = parsePoiTitleAndElevation(poi, effectiveGpsEle);
         const durMs = Math.max(500, (parseFloat(poi.duration) || 4.0) * 1000);
         const effDurMs = isPreview ? Math.max(4000, durMs) : durMs;
         const key = poi.id || (poi.km + '_' + poi.name);
-        const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
-        const demEle = hasTerrain ? safeQuery3DTerrainElevation(trackPt.lon, trackPt.lat) : null;
 
         // Ak už tento konkrétny špendlík existuje a nezhasína, aktualizujeme ho a predĺžime jeho čas
         let existing = null;
@@ -23585,14 +24689,14 @@
         const ensurePreviewInViewport = () => {
             if (!isPreview || isAnimating || is3DOutroRunning || !map3d) return;
             try {
-                const pt = map3d.project([trackPt.lon, trackPt.lat]);
+                const pt = map3d.project([pinLon, pinLat]);
                 const w = poi3DPinsLayerEl.clientWidth || window.innerWidth || 1280;
                 const h = poi3DPinsLayerEl.clientHeight || window.innerHeight || 720;
                 const inSafeView = pt && Number.isFinite(pt.x) && Number.isFinite(pt.y) &&
                     pt.x >= 90 && pt.x <= w - 90 && pt.y >= 140 && pt.y <= h - 60;
                 if (!inSafeView && typeof map3d.easeTo === 'function') {
                     map3d.easeTo({
-                        center: [trackPt.lon, trackPt.lat],
+                        center: [pinLon, pinLat],
                         duration: 550
                     });
                 }
@@ -23601,11 +24705,11 @@
 
         if (existing) {
             existing.poi = poi;
-            existing.lat = trackPt.lat;
-            existing.lon = trackPt.lon;
-            existing.mercX = lonToMerc0X(trackPt.lon) / 256.0;
-            existing.mercY = latToMerc0Y(trackPt.lat) / 256.0;
-            existing.gpsEle = (typeof trackPt.ele === 'number' && Number.isFinite(trackPt.ele)) ? trackPt.ele : 0;
+            existing.lat = pinLat;
+            existing.lon = pinLon;
+            existing.mercX = lonToMerc0X(pinLon) / 256.0;
+            existing.mercY = latToMerc0Y(pinLat) / 256.0;
+            existing.gpsEle = (typeof effectiveGpsEle === 'number' && Number.isFinite(effectiveGpsEle)) ? effectiveGpsEle : 0;
             if (demEle !== null) {
                 existing.groundEle = demEle;
                 existing.demResolved = true;
@@ -23746,11 +24850,11 @@
             rawTitle: parsed.title,
             el: pinEl,
             photoEl: photoWinEl,
-            lat: trackPt.lat,
-            lon: trackPt.lon,
-            mercX: lonToMerc0X(trackPt.lon) / 256.0,
-            mercY: latToMerc0Y(trackPt.lat) / 256.0,
-            gpsEle: (typeof trackPt.ele === 'number' && Number.isFinite(trackPt.ele)) ? trackPt.ele : 0,
+            lat: pinLat,
+            lon: pinLon,
+            mercX: lonToMerc0X(pinLon) / 256.0,
+            mercY: latToMerc0Y(pinLat) / 256.0,
+            gpsEle: (typeof effectiveGpsEle === 'number' && Number.isFinite(effectiveGpsEle)) ? effectiveGpsEle : 0,
             groundEle: (demEle !== null) ? demEle : 0,
             demResolved: (demEle !== null),
             lastX: -9999,
@@ -24124,21 +25228,32 @@
             if (!IS_MOBILE_BROWSER && typeof renderCustomCamOverlayPositions === 'function') {
                 renderCustomCamOverlayPositions();
             }
+            if (!IS_MOBILE_BROWSER && typeof renderPoiMapOverlayPositions === 'function') {
+                renderPoiMapOverlayPositions();
+            }
         });
         if (!IS_MOBILE_BROWSER) {
             map3d.on('click', e => {
+                if (typeof handlePoiMap3DClick === 'function' && handlePoiMap3DClick(e)) {
+                    return;
+                }
                 if (typeof handleCustomCam3DMapClick === 'function') {
                     handleCustomCam3DMapClick(e);
                 }
             });
         }
         const onUser3DInteract = () => {
+            if ((is3DWarmupDemoRunning || warmup3DDemoDelayTimer) && typeof stop3DWarmupDemo === 'function') {
+                stop3DWarmupDemo(true, false);
+            }
             if (is3DOutroRunning && typeof stop3DOutroSequence === 'function') {
                 stop3DOutroSequence(false, false);
             }
         };
         map3d.on('dragstart', onUser3DInteract);
         map3d.on('wheel', onUser3DInteract);
+        map3d.on('mousedown', onUser3DInteract);
+        map3d.on('touchstart', onUser3DInteract);
 
         // Ošetrenie straty a obnovenia WebGL kontextu (reset GPU ovládača / prepnutie karty)
         map3d.on('webglcontextlost', () => {
@@ -24668,6 +25783,18 @@
                 map3d.triggerRepaint();
             }
         }
+        if (
+            showFullPreview &&
+            !isAnimating &&
+            !is3DIntroRunning &&
+            !is3DOutroRunning &&
+            !is3DWarmupDemoRunning &&
+            warmup3DDemoTrackSeq > 0 &&
+            warmup3DDemoCompletedSeq !== warmup3DDemoTrackSeq &&
+            typeof schedule3DWarmupDemoIfNeeded === 'function'
+        ) {
+            schedule3DWarmupDemoIfNeeded();
+        }
     }
 
     function update3DRouteProgress(targetIntIndex, headLat, headLon, interpDistKm, nowMs = performance.now(), isFinalFrame = false, smoothedDtSec = 1 / 60) {
@@ -25105,6 +26232,18 @@
             makeEditorPopoverDraggable(panel3DConfig);
             panel3DConfig.addEventListener('click', e => e.stopPropagation());
         }
+        const controlsForDemoCancel = document.getElementById('controls');
+        if (controlsForDemoCancel) {
+            controlsForDemoCancel.addEventListener('pointerdown', (ev) => {
+                if (!is3DWarmupDemoRunning && !warmup3DDemoDelayTimer) return;
+                if (ev && ev.target && typeof ev.target.closest === 'function' && ev.target.closest('#btn-play, #btn-fullscreen, #btn-view-3d')) {
+                    return;
+                }
+                if (typeof stop3DWarmupDemo === 'function') {
+                    stop3DWarmupDemo(true, true);
+                }
+            }, true);
+        }
         if (btnView3D) {
             btnView3D.addEventListener('click', () => {
                 setViewDimMode(currentViewMode === '3d' ? '2d' : '3d');
@@ -25537,6 +26676,344 @@
         };
 
         intro3DRaf = requestAnimationFrame(stepIntro);
+        return true;
+    }
+
+    // =========================================================================
+    // AUTOMATICKÉ ~3,2 s 3D ZAHRIEVACIE DEMO PO NAČÍTANÍ TRASY (PC & MOBIL)
+    // Krátky zlet k 0. km -> reálne vykreslenie úvodu čiary (Bloom + DEM + HUD)
+    // -> plynulý návrat na celú trasu. Nezávislé od nastavení Intro/Outro,
+    // spúšťa sa striktne 1× na trasu a okamžite sa preruší prvým dotykom/klikom.
+    // =========================================================================
+    function restore3DWarmupDemoPreviewHud() {
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return;
+        const firstPt = pts[0];
+        const lastPt = pts[pts.length - 1];
+        setHudText('dist', getDisplayDist(lastPt.cumDist || 0).toFixed(1));
+        setHudText('ele', Math.round(getDisplayEle(lastPt.cumEle || 0)));
+        if (typeof setProfileEleText === 'function') {
+            setProfileEleText(Math.round(firstPt.ele || 0));
+        }
+        if (typeof renderProfileDot === 'function') {
+            renderProfileDot(0, firstPt.ele || 0, true);
+        }
+    }
+
+    function stop3DWarmupDemo(restorePreview = true, refitBounds = false) {
+        const hadTimer = Boolean(warmup3DDemoDelayTimer);
+        if (warmup3DDemoDelayTimer) {
+            clearTimeout(warmup3DDemoDelayTimer);
+            warmup3DDemoDelayTimer = null;
+        }
+        const wasRunning = Boolean(is3DWarmupDemoRunning || warmup3DDemoRaf !== null);
+        if (warmup3DDemoRaf !== null) {
+            cancelAnimationFrame(warmup3DDemoRaf);
+            warmup3DDemoRaf = null;
+        }
+        is3DWarmupDemoRunning = false;
+
+        if (!wasRunning && !hadTimer) return;
+
+        // Zaznamenáme ako vybavené pre aktuálnu trasu, aby sa po prerušení používateľom už nespúšťalo znova
+        if (warmup3DDemoTrackSeq > 0) {
+            warmup3DDemoCompletedSeq = warmup3DDemoTrackSeq;
+        }
+        if (gl3dDemRefreshTrailingTimer) {
+            clearTimeout(gl3dDemRefreshTrailingTimer);
+            gl3dDemRefreshTrailingTimer = null;
+        }
+        reset3DOutroVisualOverrides();
+
+        if (!restorePreview) return;
+
+        isPreviewMode = true;
+        if (typeof restoreStandardHudsEffect === 'function') {
+            restoreStandardHudsEffect();
+        }
+        restore3DWarmupDemoPreviewHud();
+        if (!IS_MOBILE_BROWSER && typeof syncPoiMapOverlayUI === 'function') syncPoiMapOverlayUI();
+
+        if (is3DModeActive() && map3d && map3dReady) {
+            set3DCenterClamped(true);
+            if (gl3dVertCount >= 2) {
+                gl3dHeadDistKm = gl3dDists[gl3dVertCount - 1] || 0;
+                gl3dHeadSearchIdx = Math.max(0, gl3dVertCount - 2);
+                gl3dCometSearchIdx = 0;
+            }
+            const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+            if (pts && pts.length >= 2) {
+                const endPt = pts[pts.length - 1];
+                map3dHeadLon = endPt.lon;
+                map3dHeadLat = endPt.lat;
+                if (map3dPointMetrics && map3dPointMetrics.length > 0) {
+                    map3dHeadMetricVal = map3dPointMetrics[map3dPointMetrics.length - 1];
+                }
+                if (refitBounds) {
+                    fit3DBoundsToPoints(pts);
+                } else {
+                    refresh3DCustomGlTerrainElevations(false);
+                    sync3DHeadMarkerScreenPos();
+                    if (typeof map3d.triggerRepaint === 'function') {
+                        map3d.triggerRepaint();
+                    }
+                }
+            }
+        }
+    }
+
+    function schedule3DWarmupDemoIfNeeded() {
+        if (!is3DModeActive() || !map3d || !map3dReady) return;
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return;
+        if (warmup3DDemoTrackSeq <= 0 || warmup3DDemoCompletedSeq === warmup3DDemoTrackSeq) return;
+        if (typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive()) return;
+
+        if (warmup3DDemoDelayTimer) {
+            clearTimeout(warmup3DDemoDelayTimer);
+            warmup3DDemoDelayTimer = null;
+        }
+        const scheduledSeq = warmup3DDemoTrackSeq;
+        warmup3DDemoDelayTimer = setTimeout(() => {
+            warmup3DDemoDelayTimer = null;
+            if (scheduledSeq !== warmup3DDemoTrackSeq || warmup3DDemoCompletedSeq === warmup3DDemoTrackSeq) return;
+            if (!is3DModeActive() || !map3d || !map3dReady) return;
+            if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return;
+            if (typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive()) return;
+            start3DWarmupDemo();
+        }, 420);
+    }
+
+    function start3DWarmupDemo() {
+        if (!is3DModeActive() || !map3d || !map3dReady) return false;
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return false;
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return false;
+
+        warmup3DDemoCompletedSeq = warmup3DDemoTrackSeq;
+
+        const cfg3d = get3DCameraSettings(true);
+        refreshHotSettingsCache();
+        const has3DTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const useCustomGl = is3DCustomGlActive() && gl3dVertCount >= 2;
+        const totalDistKm = Math.max(0.05, pts[pts.length - 1].cumDist || 0.05);
+
+        // Východiskový prehľadový pohľad (z aktuálneho fitBounds)
+        const ovCenter = map3d.getCenter();
+        const ovLon = ovCenter ? ovCenter.lng : (cam3dStaticCenter ? cam3dStaticCenter[0] : pts[0].lon);
+        const ovLat = ovCenter ? ovCenter.lat : (cam3dStaticCenter ? cam3dStaticCenter[1] : pts[0].lat);
+        const ovZoom = Number.isFinite(map3d.getZoom()) ? map3d.getZoom() : (cam3dStaticZoom || 12);
+        const ovPitch = Number.isFinite(map3d.getPitch()) ? map3d.getPitch() : cfg3d.pitch;
+        const ovBearing = Number.isFinite(map3d.getBearing()) ? map3d.getBearing() : 0;
+
+        // Cieľový pohľad pri štarte na cieľovom 3D zoome (vynúti predhriatie zLock dlaždíc a z12 DEM)
+        const startPt = pts[0];
+        const targetZoomSlider = parseInt(document.getElementById('camera-zoom')?.value || '14') || 14;
+        const closeZoom = Math.max(ovZoom + 0.6, Math.max(8, Math.min(17.0, targetZoomSlider - 0.8)));
+        const closePitch = Math.min(MAP3D_MAX_PITCH, Math.max(46, Math.min(64, cfg3d.pitch || 58)));
+
+        const lookDistKm = Math.min(totalDistKm * 0.5, 0.22);
+        const lookPos = findIndexByDistance(pts, lookDistKm, 0);
+        const lp0 = pts[lookPos.index];
+        const lp1 = pts[Math.min(pts.length - 1, lookPos.index + 1)];
+        const lkLat = lp0.lat + (lp1.lat - lp0.lat) * lookPos.frac;
+        const lkLon = lp0.lon + (lp1.lon - lp0.lon) * lookPos.frac;
+        const closeBearing = (computeGeoBearingDeg(startPt.lat, startPt.lon, lkLat, lkLon) + (cfg3d.sideAngleDeg || 0) + 360) % 360;
+
+        // Krátky úsek na reálne vykreslenie čiary, Bloom FBO, MSAA blitFramebuffer aj radaru (~0,18 – 1,5 km)
+        const demoDrawDistKm = Math.min(totalDistKm, Math.max(0.18, Math.min(1.5, totalDistKm * 0.045)));
+
+        const ovMx = lonToMerc0X(ovLon);
+        const ovMy = latToMerc0Y(ovLat);
+        const stMx = lonToMerc0X(startPt.lon);
+        const stMy = latToMerc0Y(startPt.lat);
+        const invScaleOv = Math.pow(2, -ovZoom);
+        const invScaleClose = Math.pow(2, -closeZoom);
+
+        let ovEle = 0;
+        let startEle = 0;
+        if (has3DTerrain) {
+            const qOv = safeQuery3DTerrainElevation(ovLon, ovLat);
+            const qSt = safeQuery3DTerrainElevation(startPt.lon, startPt.lat);
+            const curCenterEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
+            ovEle = (qOv !== null) ? qOv : (Number.isFinite(curCenterEle) ? curCenterEle : (startPt.ele || 0));
+            startEle = (qSt !== null) ? qSt : (Number.isFinite(startPt.ele) ? startPt.ele * (cfg3d.exaggeration || 1.0) : ovEle);
+            map3dLastFallbackEle = NaN;
+            set3DCenterClamped(false);
+        } else {
+            set3DCenterClamped(true);
+        }
+
+        if (typeof prewarm3DStartAreaTiles === 'function') {
+            prewarm3DStartAreaTiles(startPt.lat, startPt.lon);
+        }
+
+        if (gl3dDemRefreshTrailingTimer) {
+            clearTimeout(gl3dDemRefreshTrailingTimer);
+            gl3dDemRefreshTrailingTimer = null;
+        }
+
+        is3DWarmupDemoRunning = true;
+        isPreviewMode = false;
+        if (!IS_MOBILE_BROWSER && typeof syncPoiMapOverlayUI === 'function') syncPoiMapOverlayUI();
+        reset3DOutroVisualOverrides();
+        if (useCustomGl) {
+            gl3dHeadDistKm = 0;
+            gl3dHeadSearchIdx = 0;
+            gl3dCometSearchIdx = 0;
+        }
+        setHudIntroHidden(true);
+
+        const PHASE1_SEC = 1.05; // plynulý zlet k štartu
+        const PHASE2_SEC = 0.95; // živý úsek čiary + neón + vstup HUD
+        const PHASE3_SEC = 1.20; // návrat späť do celého prehľadu trasy
+        const TOTAL_SEC = PHASE1_SEC + PHASE2_SEC + PHASE3_SEC;
+
+        let lastFrameMs = null;
+        let elapsedSec = 0;
+        let hudRevealed = false;
+        let searchIdx = 0;
+        let phase2EndMx = stMx;
+        let phase2EndMy = stMy;
+        let phase2EndEle = startEle;
+        let phase2EndBearing = closeBearing;
+
+        const applyDemoCamera = (lon, lat, zoom, pitch, bearing, eleVal) => {
+            if (has3DTerrain) {
+                jump3DCameraWithElevation([lon, lat], zoom, pitch, bearing, eleVal);
+            } else {
+                map3d.jumpTo({ center: [lon, lat], zoom, pitch, bearing });
+            }
+        };
+
+        const stepDemo = (nowMs) => {
+            if (!is3DWarmupDemoRunning || !is3DModeActive() || !map3d) {
+                warmup3DDemoRaf = null;
+                return;
+            }
+            if (lastFrameMs === null) {
+                lastFrameMs = nowMs;
+            } else {
+                const rawDt = (nowMs - lastFrameMs) / 1000;
+                lastFrameMs = nowMs;
+                elapsedSec += Math.min(0.05, Math.max(0.002, rawDt));
+            }
+
+            if (elapsedSec >= TOTAL_SEC) {
+                applyDemoCamera(ovLon, ovLat, ovZoom, ovPitch, ovBearing, ovEle);
+                stop3DWarmupDemo(true, false);
+                return;
+            }
+
+            if (elapsedSec < PHASE1_SEC) {
+                // Fáza 1: Zlet z prehľadu nad štart (od 0,78 s už spúšťame kreslenie čiary a vstup HUD)
+                const u1 = Math.min(1.0, elapsedSec / PHASE1_SEC);
+                const e1 = ease3DIntroCurve(u1);
+                const curZoom = ovZoom + (closeZoom - ovZoom) * e1;
+                const useSc = Math.abs(closeZoom - ovZoom) > 0.05 && Math.abs(invScaleClose - invScaleOv) > 1e-12;
+                const aPos = useSc
+                    ? Math.max(0.0, Math.min(1.0, (Math.pow(2, -curZoom) - invScaleOv) / (invScaleClose - invScaleOv)))
+                    : e1;
+                const curMx = ovMx + (stMx - ovMx) * aPos;
+                const curMy = ovMy + (stMy - ovMy) * aPos;
+                const curLon = merc0XToLon(curMx);
+                const curLat = merc0YToLat(Math.max(0.001, Math.min(255.999, curMy)));
+                const curPitch = ovPitch + (closePitch - ovPitch) * e1;
+                const bDelta = normalize3DAngleDeltaDeg(ovBearing, closeBearing);
+                const curBearing = (ovBearing + bDelta * e1 + 360) % 360;
+
+                if (has3DTerrain) {
+                    const freshSt = safeQuery3DTerrainElevation(startPt.lon, startPt.lat);
+                    if (freshSt !== null) {
+                        startEle += (freshSt - startEle) * 0.25;
+                    }
+                }
+                const curEle = ovEle + (startEle - ovEle) * aPos;
+
+                if (elapsedSec >= 0.78) {
+                    const leadU = Math.min(1.0, (elapsedSec - 0.78) / (PHASE1_SEC - 0.78));
+                    const dKm = demoDrawDistKm * 0.16 * leadU;
+                    if (useCustomGl) gl3dHeadDistKm = dKm;
+                    if (!hudRevealed && elapsedSec >= 0.82) {
+                        hudRevealed = true;
+                        setHudIntroHidden(false, true);
+                    }
+                }
+                applyDemoCamera(curLon, curLat, curZoom, curPitch, curBearing, curEle);
+            } else if (elapsedSec < PHASE1_SEC + PHASE2_SEC) {
+                // Fáza 2: Živé vykreslenie začiatku trasy + reálny Bloom + DEM mikro-dávka + HUD
+                if (!hudRevealed) {
+                    hudRevealed = true;
+                    setHudIntroHidden(false, true);
+                }
+                const u2 = Math.min(1.0, (elapsedSec - PHASE1_SEC) / PHASE2_SEC);
+                const e2 = u2 * (1.15 - 0.15 * u2); // svižný plynulý rozbeh bez zastavenia
+                const dKm = demoDrawDistKm * (0.16 + 0.84 * Math.min(1.0, e2));
+                const pos = findIndexByDistance(pts, dKm, searchIdx);
+                searchIdx = pos.index;
+                const p0 = pts[pos.index];
+                const p1 = pts[Math.min(pts.length - 1, pos.index + 1)];
+                const hLat = p0.lat + (p1.lat - p0.lat) * pos.frac;
+                const hLon = p0.lon + (p1.lon - p0.lon) * pos.frac;
+                const hEle = (p0.ele || 0) + ((p1.ele || 0) - (p0.ele || 0)) * pos.frac;
+                const hCumEle = (p0.cumEle || 0) + ((p1.cumEle || 0) - (p0.cumEle || 0)) * pos.frac;
+
+                if (useCustomGl) gl3dHeadDistKm = dKm;
+                map3dHeadLon = hLon;
+                map3dHeadLat = hLat;
+                setHudText('dist', getDisplayDist(dKm).toFixed(1));
+                setHudText('ele', Math.round(getDisplayEle(hCumEle)));
+                if (typeof setProfileEleText === 'function') setProfileEleText(Math.round(hEle));
+                if (typeof renderProfileDot === 'function') renderProfileDot(Math.min(1, dKm / totalDistKm), hEle);
+
+                const curMx = lonToMerc0X(hLon);
+                const curMy = latToMerc0Y(hLat);
+                if (has3DTerrain) {
+                    const qH = safeQuery3DTerrainElevation(hLon, hLat);
+                    if (qH !== null) startEle += (qH - startEle) * 0.22;
+                }
+                const curBearing = (closeBearing + 7.5 * u2 + 360) % 360;
+                phase2EndMx = curMx;
+                phase2EndMy = curMy;
+                phase2EndEle = startEle;
+                phase2EndBearing = curBearing;
+
+                applyDemoCamera(hLon, hLat, closeZoom, closePitch, curBearing, startEle);
+            } else {
+                // Fáza 3: Plynulý návrat do celého prehľadu trasy s postupným rozbalením celej čiary
+                const u3 = Math.min(1.0, (elapsedSec - PHASE1_SEC - PHASE2_SEC) / PHASE3_SEC);
+                const e3 = ease3DIntroCurve(u3);
+                const curZoom = closeZoom + (ovZoom - closeZoom) * e3;
+                const useSc = Math.abs(ovZoom - closeZoom) > 0.05 && Math.abs(invScaleOv - invScaleClose) > 1e-12;
+                const aPos = useSc
+                    ? Math.max(0.0, Math.min(1.0, (Math.pow(2, -curZoom) - invScaleClose) / (invScaleOv - invScaleClose)))
+                    : e3;
+                const curMx = phase2EndMx + (ovMx - phase2EndMx) * aPos;
+                const curMy = phase2EndMy + (ovMy - phase2EndMy) * aPos;
+                const curLon = merc0XToLon(curMx);
+                const curLat = merc0YToLat(Math.max(0.001, Math.min(255.999, curMy)));
+                const curPitch = closePitch + (ovPitch - closePitch) * e3;
+                const bDelta = normalize3DAngleDeltaDeg(phase2EndBearing, ovBearing);
+                const curBearing = (phase2EndBearing + bDelta * e3 + 360) % 360;
+                const curEle = phase2EndEle + (ovEle - phase2EndEle) * aPos;
+
+                if (useCustomGl) {
+                    gl3dOutroForceFullRoute = true;
+                    const revealEase = u3 * u3 * (3.0 - 2.0 * u3);
+                    gl3dHeadDistKm = demoDrawDistKm + Math.max(0.0, totalDistKm - demoDrawDistKm) * revealEase;
+                }
+                applyDemoCamera(curLon, curLat, curZoom, curPitch, curBearing, curEle);
+            }
+
+            if (has3DTerrain && typeof step3DCustomGlTerrainElevationSlice === 'function') {
+                step3DCustomGlTerrainElevationSlice();
+            }
+            if (typeof map3d.triggerRepaint === 'function') {
+                map3d.triggerRepaint();
+            }
+            warmup3DDemoRaf = requestAnimationFrame(stepDemo);
+        };
+
+        warmup3DDemoRaf = requestAnimationFrame(stepDemo);
         return true;
     }
 
@@ -26176,6 +27653,9 @@
         }
         if (typeof cancel3DRecPrewarm === 'function') {
             cancel3DRecPrewarm();
+        }
+        if (typeof stop3DWarmupDemo === 'function') {
+            stop3DWarmupDemo(false, false);
         }
         if (typeof stop3DIntroFlyIn === 'function') {
             stop3DIntroFlyIn(true);
@@ -28695,6 +30175,8 @@
         poi3DPinsEnabled: true,
         poi3DPinFontSize: 28,
         poi3DPinStemHeight: 60,
+        poiSlopeWindowM: 50,
+        poiSlopeShowSpan: false,
         customCamSubMode: 'rail',
         customCamRoundness: 50,
         customCamDroneAlt: 250,
@@ -28801,6 +30283,8 @@
                 poi3DPinsEnabled: poi3DPinsEnabled,
                 poi3DPinFontSize: poi3DPinFontSize,
                 poi3DPinStemHeight: poi3DPinStemHeight,
+                poiSlopeWindowM: clampPoiSlopeWindowM(poiSlopeWindowM),
+                poiSlopeShowSpan: Boolean(poiSlopeShowSpan),
                 customCamSubMode: (customCamState.subMode === 'drone') ? 'drone' : 'rail',
                 customCamRoundness: customCamState.roundnessPct,
                 customCamDroneAlt: customCamState.droneAltitudeM,
@@ -29227,6 +30711,13 @@
                     ? clampPoi3DPinStemHeight(s.poi3DPinStemHeight)
                     : 60;
             }
+            if (s.poiSlopeWindowM !== undefined) {
+                poiSlopeWindowM = clampPoiSlopeWindowM(s.poiSlopeWindowM);
+            }
+            if (typeof s.poiSlopeShowSpan === 'boolean') {
+                poiSlopeShowSpan = s.poiSlopeShowSpan;
+            }
+            if (typeof syncPoiSlopeWindowUI === 'function') syncPoiSlopeWindowUI();
             if (s.customCamSubMode === 'rail' || s.customCamSubMode === 'drone') {
                 customCamState.subMode = s.customCamSubMode;
             }
@@ -29392,7 +30883,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.238 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.245 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
@@ -32633,15 +34124,34 @@
 
     function syncCustomCamBarPosition() {
         if (IS_MOBILE_BROWSER || !customCamBarEl || !customCamBarEl.classList.contains('ccam-visible')) return;
-        const barW = customCamBarEl.offsetWidth || 980;
-        const barH = customCamBarEl.offsetHeight || 44;
+        const barW = customCamBarEl.offsetWidth || 266;
+        const barH = customCamBarEl.offsetHeight || 308;
         const maxLeft = Math.max(4, window.innerWidth - barW - 4);
         const maxTop = Math.max(4, window.innerHeight - barH - 4);
 
         if (!customCamBarPos.userDragged) {
             const ctrlRect = (controlsEl && controlsEl.style.display !== 'none') ? controlsEl.getBoundingClientRect() : null;
-            const defTop = Math.min(maxTop, Math.max(8, Math.round((ctrlRect ? ctrlRect.bottom : 0) + 10)));
-            const defLeft = Math.max(4, Math.min(maxLeft, Math.round((window.innerWidth - barW) * 0.5)));
+            let minSafeTop = Math.round((ctrlRect ? ctrlRect.bottom : 0) + 14);
+            const mapyEl = document.getElementById('mapy-attribution');
+            if (mapyEl && mapyEl.style.display !== 'none' && !document.body.classList.contains('mapy-logo-hidden')) {
+                const mr = mapyEl.getBoundingClientRect();
+                if (mr.width > 0 && mr.height > 0) {
+                    minSafeTop = Math.max(minSafeTop, Math.round(mr.bottom + 14));
+                }
+            }
+            let maxSafeBottom = window.innerHeight - 16;
+            if (clinkExportWrapperEl && !clinkExportWrapperEl.classList.contains('clink-hidden')) {
+                const er = clinkExportWrapperEl.getBoundingClientRect();
+                if (er.height > 0) {
+                    maxSafeBottom = Math.min(maxSafeBottom, Math.round(er.top - 14));
+                }
+            }
+            const freeH = maxSafeBottom - minSafeTop;
+            const idealTop = (freeH > barH)
+                ? Math.round(minSafeTop + (freeH - barH) * 0.42)
+                : Math.min(minSafeTop, Math.max(8, maxSafeBottom - barH));
+            const defTop = Math.max(8, Math.min(maxTop, idealTop));
+            const defLeft = Math.max(4, Math.min(maxLeft, 20));
             customCamBarEl.classList.add('ccam-dragged');
             customCamBarEl.style.left = defLeft + 'px';
             customCamBarEl.style.top = defTop + 'px';
@@ -32689,8 +34199,8 @@
 
         window.addEventListener('mousemove', e => {
             if (!isDragging) return;
-            const barW = customCamBarEl.offsetWidth || 980;
-            const barH = customCamBarEl.offsetHeight || 44;
+            const barW = customCamBarEl.offsetWidth || 266;
+            const barH = customCamBarEl.offsetHeight || 308;
             const maxLeft = Math.max(4, window.innerWidth - barW - 4);
             const maxTop = Math.max(4, window.innerHeight - barH - 4);
             const newLeft = Math.max(4, Math.min(maxLeft, startLeft + (e.clientX - startMouseX)));
@@ -32709,7 +34219,7 @@
             ccamSuppressMapClickUntilMs = performance.now() + 140;
         });
 
-        // Dvojklik na úchyt / názov vráti lištu do pôvodného stredu pod ovládacím panelom
+        // Dvojklik na hlavičku vráti zvislý panel do predvolenej polohy pri ľavom okraji
         const titleWrap = customCamBarEl.querySelector('.ccam-title-wrap');
         if (titleWrap) {
             titleWrap.addEventListener('dblclick', e => {
@@ -32968,10 +34478,1099 @@
             btnCcamEditToggleEl.addEventListener('click', () => {
                 clearEndStateIfEditingCustomCam();
                 customCamState.isEditing = !customCamState.isEditing;
+                if (customCamState.isEditing && typeof setPoiMapEditMode === 'function') {
+                    setPoiMapEditMode(false, false);
+                }
                 syncCustomCamBarUI();
             });
         }
         syncCustomCamBarUI();
+    }
+
+
+    // =========================================================================
+    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.245 – LEN PC)
+    // - Tlačidlo 📍 POI vľavo dole vedľa EXPORT + 🗺️ Pridať v mape v POI Editore
+    // - Klik blízko trasy (<=26 px) pricvakne POI na trasu; klik ďalej vytvorí
+    //   POI mimo trasy s prerušovaným lasom na posuvný spúšťací uzlík na trase
+    // - Voľný presun odomknutých uzlov po trase aj mimo nej (magnetické laso)
+    // - Farby uzlov: čierny stred + biela ikona = 2D banner, biely stred + čierna
+    //   ikona = 3D PIN; okraj: oranžový = auto, biely = vlastný, sivý = zamknutý,
+    //   prerušovaný = VYP; zámok + klikacie trvanie pri uzle + plávajúci editor
+    // =========================================================================
+    function isPoiMapOverlayAllowedNow() {
+        if (IS_MOBILE_BROWSER) return false;
+        if (!poiMapEditMode) return false;
+        if (!rawPoints || rawPoints.length < 2) return false;
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return false;
+        const ctrlEl = document.getElementById('controls');
+        if (ctrlEl && ctrlEl.style.display === 'none') return false;
+        if (document.fullscreenElement || document.webkitFullscreenElement) return false;
+        return true;
+    }
+
+    function exitPoiMapTopDown3D(restorePose = true) {
+        if (!poiMapTopDownActive) {
+            poiMapSaved3DPose = null;
+            return;
+        }
+        const saved = poiMapSaved3DPose;
+        poiMapTopDownActive = false;
+        poiMapSaved3DPose = null;
+        if (restorePose && saved && is3DModeActive() && map3d && map3dReady) {
+            try {
+                map3d.easeTo({
+                    pitch: Number.isFinite(saved.pitch) ? saved.pitch : get3DCameraSettings().pitch,
+                    bearing: Number.isFinite(saved.bearing) ? saved.bearing : 0,
+                    duration: 380
+                });
+            } catch (e) {}
+        }
+    }
+
+    function enterPoiMapTopDown3D() {
+        if (IS_MOBILE_BROWSER || !is3DModeActive() || !map3d || !map3dReady) return;
+        if (poiMapTopDownActive) return;
+        const curPitch = map3d.getPitch();
+        const curBearing = map3d.getBearing();
+        if (curPitch <= 2 && Math.abs(curBearing) <= 2) return;
+        poiMapSaved3DPose = { pitch: curPitch, bearing: curBearing };
+        poiMapTopDownActive = true;
+        try {
+            map3d.easeTo({ pitch: 0, bearing: 0, duration: 380 });
+        } catch (e) {}
+    }
+
+    function setPoiMapEditMode(enabled, autoTopDown3D = false) {
+        if (IS_MOBILE_BROWSER) return;
+        const hasTrack = Boolean(rawPoints && rawPoints.length > 1);
+        const nextOn = Boolean(enabled && hasTrack);
+        if (poiMapEditMode === nextOn) {
+            if (nextOn && autoTopDown3D && is3DModeActive()) {
+                enterPoiMapTopDown3D();
+            }
+            syncPoiMapOverlayUI(true);
+            return;
+        }
+        poiMapEditMode = nextOn;
+        if (poiMapEditMode) {
+            if (typeof stop3DWarmupDemo === 'function' && (is3DWarmupDemoRunning || warmup3DDemoDelayTimer)) {
+                stop3DWarmupDemo(true, false);
+            }
+            if (typeof isCustomCamEditActive === 'function' && isCustomCamEditActive()) {
+                customCamState.isEditing = false;
+                if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+            }
+            if (autoTopDown3D && is3DModeActive()) {
+                enterPoiMapTopDown3D();
+            }
+        } else {
+            closePoiMapInlineEditor();
+            poiMapEditingDurId = null;
+            exitPoiMapTopDown3D(true);
+        }
+        syncPoiMapOverlayUI(true);
+    }
+
+    // Nájde najbližší bod na aktívnej trase k zadanej geo polohe (a obrazovkovú vzdialenosť v px)
+    function findNearestActiveRoutePointToGeo(lat, lon) {
+        const pts = (activePoints && activePoints.length > 1) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return null;
+        const targetMx = lonToMerc0X(lon);
+        const targetMy = latToMerc0Y(lat);
+        let bestDistSq = Infinity;
+        let bestSegIdx = 0;
+        let bestFrac = 0;
+
+        for (let i = 0; i < pts.length - 1; i++) {
+            const a = pts[i];
+            const b = pts[i + 1];
+            const ax = lonToMerc0X(a.lon);
+            const ay = latToMerc0Y(a.lat);
+            const bx = lonToMerc0X(b.lon);
+            const by = latToMerc0Y(b.lat);
+            const dx = bx - ax;
+            const dy = by - ay;
+            const lenSq = dx * dx + dy * dy;
+            let t = 0;
+            if (lenSq > 1e-18) {
+                t = ((targetMx - ax) * dx + (targetMy - ay) * dy) / lenSq;
+                if (t < 0) t = 0;
+                else if (t > 1) t = 1;
+            }
+            const px = ax + dx * t;
+            const py = ay + dy * t;
+            const dSq = (targetMx - px) * (targetMx - px) + (targetMy - py) * (targetMy - py);
+            if (dSq < bestDistSq) {
+                bestDistSq = dSq;
+                bestSegIdx = i;
+                bestFrac = t;
+            }
+        }
+
+        const p0 = pts[bestSegIdx];
+        const p1 = pts[bestSegIdx + 1];
+        const rLat = p0.lat + (p1.lat - p0.lat) * bestFrac;
+        const rLon = p0.lon + (p1.lon - p0.lon) * bestFrac;
+        const relKm = (p0.cumDist || 0) + ((p1.cumDist || 0) - (p0.cumDist || 0)) * bestFrac;
+        const dispKm = Math.round(getDisplayDist(relKm) * 100) / 100;
+        const origKm = Math.max(0, Math.round((relKm + trimOffsetDist) * 100) / 100);
+
+        let screenDistPx = Infinity;
+        const cam3dCtx = is3DModeActive() ? getCustomCam3DCameraRayContext() : null;
+        const spClick = projectCustomCamGeoPoint(lat, lon, cam3dCtx);
+        const spRoute = projectCustomCamGeoPoint(rLat, rLon, cam3dCtx);
+        if (spClick && spRoute) {
+            screenDistPx = Math.hypot(spClick.x - spRoute.x, spClick.y - spRoute.y);
+        }
+
+        return { lat: rLat, lon: rLon, relKm, dispKm, origKm, screenDistPx };
+    }
+
+    function getPoiTriggerGeoPoint(poi) {
+        if (!poi) return null;
+        return getInterpolatedTrackPointAtDisplayedKm(poi.km);
+    }
+
+    function getPoiDisplayGeoPoint(poi) {
+        if (!poi) return null;
+        if (poi.offRoute && Number.isFinite(poi.lat) && Number.isFinite(poi.lon)) {
+            return { lat: poi.lat, lon: poi.lon, offRoute: true };
+        }
+        const tp = getInterpolatedTrackPointAtDisplayedKm(poi.km);
+        if (!tp) return null;
+        return { lat: tp.lat, lon: tp.lon, offRoute: false };
+    }
+
+    function formatPoiDurPillText(dur) {
+        const v = Math.max(0.5, Math.round((parseFloat(dur) || 4.0) * 10) / 10);
+        return (Number.isInteger(v) ? String(v) : v.toFixed(1)) + 's';
+    }
+
+    function closePoiMapInlineEditor() {
+        poiMapSelectedId = null;
+        if (poiMapInlineEditorEl) {
+            poiMapInlineEditorEl.classList.remove('open');
+            poiMapInlineEditorEl.innerHTML = '';
+        }
+        updatePoiMapSelectionClasses();
+    }
+
+    function updatePoiMapSelectionClasses() {
+        poiMapNodeMap.forEach((refs, id) => {
+            const isSel = (id === poiMapSelectedId);
+            if (refs.wrapEl) refs.wrapEl.classList.toggle('pmap-node-selected', isSel);
+            if (refs.trigEl) refs.trigEl.classList.toggle('pmap-trig-active', isSel || id === poiMapDraggingTriggerId);
+            if (refs.lassoLineEl) refs.lassoLineEl.classList.toggle('pmap-lasso-active', isSel || id === poiMapDraggingPoiId || id === poiMapDraggingTriggerId);
+        });
+    }
+
+    function positionPoiMapInlineEditorForPoi(poi) {
+        if (!poiMapInlineEditorEl || !poiMapInlineEditorEl.classList.contains('open') || !poi) return;
+        const containerEl = document.getElementById('map-container');
+        if (!containerEl) return;
+        const geo = getPoiDisplayGeoPoint(poi);
+        if (!geo) return;
+        const cam3dCtx = is3DModeActive() ? getCustomCam3DCameraRayContext() : null;
+        const pt = projectCustomCamGeoPoint(geo.lat, geo.lon, cam3dCtx);
+        if (!pt) return;
+
+        const isGlass = appContainerEl && appContainerEl.classList.contains('glass-mode') && !(document.fullscreenElement || document.webkitFullscreenElement);
+        const ctrlH = isGlass ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--controls-height')) || 0) : 0;
+        const anchorX = pt.x;
+        const anchorY = pt.y - ctrlH;
+
+        const cW = containerEl.clientWidth || window.innerWidth || 1280;
+        const cH = containerEl.clientHeight || window.innerHeight || 720;
+        const edW = poiMapInlineEditorEl.offsetWidth || 720;
+        const edH = poiMapInlineEditorEl.offsetHeight || 46;
+
+        let left = Math.round(anchorX - edW * 0.5);
+        let top = Math.round(anchorY - edH - 28);
+        if (top < 12) top = Math.round(anchorY + 46);
+        left = Math.max(12, Math.min(cW - edW - 12, left));
+        top = Math.max(12, Math.min(cH - edH - 58, top));
+
+        poiMapInlineEditorEl.style.left = `${left}px`;
+        poiMapInlineEditorEl.style.top = `${top}px`;
+    }
+
+    function openPoiMapInlineEditor(poi, focusName = false) {
+        if (IS_MOBILE_BROWSER || !poiMapInlineEditorEl || !poi) return;
+        poiMapSelectedId = poi.id;
+        poiMapEditingDurId = null;
+
+        const ctrlEl = document.getElementById('controls');
+        poiMapInlineEditorEl.classList.toggle('glass-theme', Boolean(ctrlEl && ctrlEl.classList.contains('glass-theme')));
+        poiMapInlineEditorEl.classList.toggle('retro-theme', Boolean(ctrlEl && ctrlEl.classList.contains('retro-theme')));
+        poiMapInlineEditorEl.innerHTML = '';
+
+        const locTag = document.createElement('span');
+        locTag.className = 'pmap-ed-tag' + (poi.offRoute ? ' is-offroute' : '');
+        locTag.textContent = poi.offRoute ? 'Mimo trasy' : 'Na trase';
+        locTag.title = poi.offRoute
+            ? 'Bod leží mimo trasy – na trase je pripojený spúšťacím uzlíkom (lasom)'
+            : 'Bod je pricvaknutý priamo na trase (odtiahnutím ho posuniete mimo trasu)';
+
+        const btnEn = document.createElement('button');
+        btnEn.type = 'button';
+        btnEn.className = 'btn-poi-row-toggle' + (poi.enabled ? '' : ' inactive');
+        btnEn.textContent = poi.enabled ? 'ZAP' : 'VYP';
+        btnEn.title = 'Zapnúť / vypnúť zobrazenie tohto POI počas animácie';
+        btnEn.addEventListener('click', () => {
+            poi.enabled = !poi.enabled;
+            btnEn.textContent = poi.enabled ? 'ZAP' : 'VYP';
+            btnEn.classList.toggle('inactive', !poi.enabled);
+            savePoisToStorage();
+            renderPoiList();
+        });
+
+        const inpName = document.createElement('input');
+        inpName.type = 'text';
+        inpName.className = 'pmap-ed-name';
+        inpName.value = poi.name || '';
+        inpName.placeholder = 'Názov POI (napr. Hrad 650 m)';
+        inpName.title = 'Upraviť názov bodu záujmu';
+        let nmT = null;
+        inpName.addEventListener('input', () => {
+            poi.name = inpName.value;
+            poi.customName = true;
+            if (nmT) clearTimeout(nmT);
+            nmT = setTimeout(() => {
+                savePoisToStorage();
+                renderPoiList();
+            }, 260);
+        });
+        inpName.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                poi.name = inpName.value.trim() || poi.name || 'Bod záujmu';
+                poi.customName = true;
+                savePoisToStorage();
+                renderPoiList();
+                closePoiMapInlineEditor();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                closePoiMapInlineEditor();
+            }
+        });
+
+        const selIcon = document.createElement('select');
+        selIcon.className = 'pmap-ed-icon';
+        selIcon.title = 'Vybrať ikonu bodu záujmu';
+        POI_ICON_OPTIONS.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt.value;
+            o.textContent = opt.label;
+            if (opt.value === poi.icon) o.selected = true;
+            selIcon.appendChild(o);
+        });
+        selIcon.addEventListener('change', () => {
+            poi.icon = selIcon.value;
+            savePoisToStorage();
+            renderPoiList();
+        });
+
+        const inpKm = document.createElement('input');
+        inpKm.type = 'number';
+        inpKm.className = 'pmap-ed-km';
+        inpKm.step = '0.01';
+        inpKm.min = '-9999';
+        inpKm.max = '9999';
+        inpKm.value = poi.km.toFixed(2);
+        inpKm.title = poi.offRoute ? 'Kilometer spúšťacieho uzlíka na trase' : 'Kilometer bodu na trase';
+        inpKm.addEventListener('change', () => {
+            const mode = document.getElementById('trim-stats-mode').value;
+            poi.km = parseKmValue(inpKm.value, true);
+            poi.origKm = Math.max(0, Math.round(((mode === 'preserve') ? poi.km : (poi.km + trimOffsetDist)) * 100) / 100);
+            poi.customKm = true;
+            if (poi.isSlopePoi) {
+                const sr = applySlopeMeasurementToPoi(poi, false);
+                if (sr) inpName.value = poi.name;
+            }
+            inpKm.value = poi.km.toFixed(2);
+            sortPoisByKm();
+            savePoisToStorage();
+            renderPoiList();
+        });
+
+        const inpDur = document.createElement('input');
+        inpDur.type = 'number';
+        inpDur.className = 'pmap-ed-dur';
+        inpDur.step = '0.5';
+        inpDur.min = '0.5';
+        inpDur.max = '60';
+        inpDur.value = (parseFloat(poi.duration) || 4.0).toFixed(1);
+        inpDur.title = 'Čas zobrazenia POI v sekundách';
+        inpDur.addEventListener('change', () => {
+            poi.duration = Math.max(0.5, Math.min(60, parseFloat(inpDur.value) || 4.0));
+            inpDur.value = poi.duration.toFixed(1);
+            savePoisToStorage();
+            renderPoiList();
+        });
+
+        if (typeof poi.pin3d !== 'boolean') poi.pin3d = getDefaultPoi3DPinState(poi);
+        const active3d = is3DModeActive();
+        const pinsActive = active3d && poi3DPinsEnabled;
+        const btnPin3D = document.createElement('button');
+        btnPin3D.type = 'button';
+        btnPin3D.className = 'btn-poi-row-3dpin' + ((poi.pin3d && pinsActive) ? '' : ' inactive');
+        btnPin3D.disabled = !pinsActive;
+        btnPin3D.textContent = poi.pin3d ? '3D ZAP' : '3D VYP';
+        btnPin3D.title = !active3d
+            ? '3D PIN je aktívny len v 3D režime (v 2D sa zobrazuje čierny stred = horný 2D banner)'
+            : (!poi3DPinsEnabled
+                ? 'Hlavný prepínač 3D špendlíkov v POI Editore je vypnutý'
+                : (poi.pin3d
+                    ? '3D PIN ZAP (biely stred s čiernou ikonou = biela 3D tabuľa na teréne)'
+                    : '3D PIN VYP (čierny stred s bielou ikonou = horný 2D banner)'));
+        btnPin3D.addEventListener('click', () => {
+            poi.pin3d = !poi.pin3d;
+            btnPin3D.textContent = poi.pin3d ? '3D ZAP' : '3D VYP';
+            btnPin3D.classList.toggle('inactive', !poi.pin3d || !pinsActive);
+            savePoisToStorage();
+            renderPoiList();
+        });
+
+        const btnSlope = document.createElement('button');
+        btnSlope.type = 'button';
+        btnSlope.className = 'btn-poi-icon-action btn-poi-slope-calc' + (poi.isSlopePoi ? ' has-slope' : '');
+        btnSlope.textContent = '📐';
+        btnSlope.title = poi.isSlopePoi
+            ? `Živý sklon ZAP (${poiSlopeWindowM} m okno) • Pri ťahaní uzla po trase sa % prepočítava naživo • Pravý klik = vypnúť`
+            : `Vypočítať sklon trasy (%) na tomto mieste (${poiSlopeWindowM} m okno) a zapnúť živý prepočet pri presúvaní uzla`;
+        btnSlope.addEventListener('click', e => {
+            if (e.shiftKey && poi.isSlopePoi) {
+                poi.isSlopePoi = false;
+                btnSlope.classList.remove('has-slope');
+                savePoisToStorage();
+                renderPoiList();
+                return;
+            }
+            const res = applySlopeMeasurementToPoi(poi, true);
+            if (!res) {
+                alert('Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.');
+                return;
+            }
+            inpName.value = poi.name;
+            selIcon.value = poi.icon;
+            btnSlope.classList.add('has-slope');
+            savePoisToStorage();
+            renderPoiList();
+        });
+        btnSlope.addEventListener('contextmenu', e => {
+            if (poi.isSlopePoi) {
+                e.preventDefault();
+                poi.isSlopePoi = false;
+                btnSlope.classList.remove('has-slope');
+                savePoisToStorage();
+                renderPoiList();
+            }
+        });
+
+        const btnSlopeWin = document.createElement('button');
+        btnSlopeWin.type = 'button';
+        btnSlopeWin.className = 'pmap-ed-slope-win' + (poiSlopeWindowM === 100 ? ' slope-win-100' : '');
+        btnSlopeWin.textContent = `${clampPoiSlopeWindowM(poiSlopeWindowM)}m`;
+        btnSlopeWin.title = `Dĺžka úseku pre výpočet sklonu: ${clampPoiSlopeWindowM(poiSlopeWindowM)} m (kliknutím prepnete 50 m / 100 m a hneď prepočítate sklonové POI)`;
+        btnSlopeWin.addEventListener('click', () => {
+            poiSlopeWindowM = (poiSlopeWindowM === 50) ? 100 : 50;
+            syncPoiSlopeWindowUI();
+            recalculatePoisForSlopeWindow();
+            if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+        });
+
+        const btnSlopeSpan = document.createElement('button');
+        btnSlopeSpan.type = 'button';
+        btnSlopeSpan.className = 'pmap-ed-slope-span' + (poiSlopeShowSpan ? '' : ' inactive');
+        btnSlopeSpan.textContent = `/${clampPoiSlopeWindowM(poiSlopeWindowM)}m`;
+        btnSlopeSpan.title = poiSlopeShowSpan
+            ? `Zobraziť dĺžku úseku v názve (/ ${clampPoiSlopeWindowM(poiSlopeWindowM)} m): ZAP • Kliknutím vypnete`
+            : `Zobraziť dĺžku úseku v názve (/ ${clampPoiSlopeWindowM(poiSlopeWindowM)} m): VYP • Kliknutím zapnete`;
+        btnSlopeSpan.addEventListener('click', () => {
+            poiSlopeShowSpan = !poiSlopeShowSpan;
+            syncPoiSlopeWindowUI();
+            recalculatePoisForSlopeWindow();
+            if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+        });
+
+        const btnLock = document.createElement('button');
+        btnLock.type = 'button';
+        btnLock.className = 'btn-poi-icon-action';
+        btnLock.textContent = poi.locked ? '🔒' : '🔓';
+        btnLock.title = poi.locked ? 'Odomknúť uzol pre posúvanie myšou' : 'Zamknúť uzol proti nechcenému posunutiu (sivý okraj)';
+        btnLock.addEventListener('click', () => {
+            poi.locked = !poi.locked;
+            btnLock.textContent = poi.locked ? '🔒' : '🔓';
+            savePoisToStorage();
+            syncPoiMapOverlayUI(true);
+        });
+
+        const fileInp = document.createElement('input');
+        fileInp.type = 'file';
+        fileInp.accept = 'image/*';
+        fileInp.className = 'poi-file-input-hidden';
+        const btnPhoto = document.createElement('button');
+        btnPhoto.type = 'button';
+        btnPhoto.className = 'btn-poi-icon-action' + (poi.photoData ? ' has-photo' : '');
+        btnPhoto.title = poi.photoData ? 'Fotografia priradená (klik = zmeniť, ✕ = zmazať)' : 'Priradiť fotografiu k tomuto POI';
+        btnPhoto.appendChild(document.createTextNode('🖼️'));
+        const clearBadge = document.createElement('span');
+        clearBadge.className = 'poi-photo-clear-badge';
+        clearBadge.textContent = '✕';
+        clearBadge.title = 'Odstrániť fotografiu';
+        clearBadge.addEventListener('click', e => {
+            e.stopPropagation();
+            poi.photoData = null;
+            btnPhoto.classList.remove('has-photo');
+            savePoisToStorage();
+            renderPoiList();
+        });
+        btnPhoto.appendChild(clearBadge);
+        btnPhoto.addEventListener('click', e => {
+            if (e.target === clearBadge) return;
+            fileInp.click();
+        });
+        fileInp.addEventListener('change', async e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const prev = poi.photoData || null;
+            try {
+                poi.photoData = await compressPoiImage(file);
+                if (!savePoisToStorage()) poi.photoData = prev;
+                btnPhoto.classList.toggle('has-photo', Boolean(poi.photoData));
+                renderPoiList();
+            } catch (err) {
+                alert('Nepodarilo sa spracovať fotografiu: ' + (err.message || err));
+            }
+        });
+
+        const btnPrev = document.createElement('button');
+        btnPrev.type = 'button';
+        btnPrev.className = 'btn-poi-icon-action';
+        btnPrev.textContent = '👁️';
+        btnPrev.title = 'Živý náhľad tohto POI (2D banner alebo 3D tabuľa)';
+        btnPrev.addEventListener('click', () => {
+            if (shouldUse3DPoiPin(poi) && typeof show3DPoiPin === 'function') {
+                show3DPoiPin(poi, null, true);
+            } else {
+                showPoiBanner(poi, null, true);
+            }
+        });
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-poi-icon-action btn-poi-delete';
+        btnDel.textContent = '🗑️';
+        btnDel.title = 'Vymazať tento bod záujmu';
+        btnDel.addEventListener('click', () => {
+            poiItems = poiItems.filter(item => item.id !== poi.id);
+            closePoiMapInlineEditor();
+            savePoisToStorage();
+            renderPoiList();
+        });
+
+        const btnClose = document.createElement('button');
+        btnClose.type = 'button';
+        btnClose.className = 'pmap-ed-close';
+        btnClose.textContent = '✕';
+        btnClose.title = 'Zavrieť riadok úprav (Esc)';
+        btnClose.addEventListener('click', () => closePoiMapInlineEditor());
+
+        poiMapInlineEditorEl.appendChild(locTag);
+        poiMapInlineEditorEl.appendChild(btnEn);
+        poiMapInlineEditorEl.appendChild(inpName);
+        poiMapInlineEditorEl.appendChild(selIcon);
+        poiMapInlineEditorEl.appendChild(inpKm);
+        poiMapInlineEditorEl.appendChild(inpDur);
+        poiMapInlineEditorEl.appendChild(btnPin3D);
+        poiMapInlineEditorEl.appendChild(btnSlope);
+        poiMapInlineEditorEl.appendChild(btnSlopeWin);
+        poiMapInlineEditorEl.appendChild(btnSlopeSpan);
+        poiMapInlineEditorEl.appendChild(btnLock);
+        poiMapInlineEditorEl.appendChild(fileInp);
+        poiMapInlineEditorEl.appendChild(btnPhoto);
+        poiMapInlineEditorEl.appendChild(btnPrev);
+        poiMapInlineEditorEl.appendChild(btnDel);
+        poiMapInlineEditorEl.appendChild(btnClose);
+
+        poiMapInlineEditorEl.classList.add('open');
+        updatePoiMapSelectionClasses();
+        positionPoiMapInlineEditorForPoi(poi);
+
+        if (focusName) {
+            setTimeout(() => {
+                inpName.focus();
+                inpName.select();
+            }, 0);
+        }
+    }
+
+    function openPoiMapDurationInlineEdit(poi, durEl) {
+        if (!poi || !durEl) return;
+        poiMapEditingDurId = poi.id;
+        durEl.classList.add('pmap-dur-editing');
+        durEl.innerHTML = '';
+
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = 'pmap-dur-input';
+        inp.step = '0.5';
+        inp.min = '0.5';
+        inp.max = '60';
+        inp.value = (parseFloat(poi.duration) || 4.0).toFixed(1);
+
+        let closed = false;
+        const finish = (commit) => {
+            if (closed) return;
+            closed = true;
+            if (commit) {
+                const v = parseFloat(inp.value);
+                if (Number.isFinite(v) && v >= 0.5) {
+                    poi.duration = Math.max(0.5, Math.min(60, Math.round(v * 10) / 10));
+                    savePoisToStorage();
+                    renderPoiList();
+                }
+            }
+            poiMapEditingDurId = null;
+            durEl.classList.remove('pmap-dur-editing');
+            durEl.textContent = formatPoiDurPillText(poi.duration);
+            if (poiMapSelectedId === poi.id && poiMapInlineEditorEl) {
+                const edDur = poiMapInlineEditorEl.querySelector('.pmap-ed-dur');
+                if (edDur) edDur.value = (parseFloat(poi.duration) || 4.0).toFixed(1);
+            }
+        };
+
+        inp.addEventListener('keydown', e => {
+            e.stopPropagation();
+            if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+            else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+        });
+        inp.addEventListener('blur', () => finish(true));
+        inp.addEventListener('mousedown', e => e.stopPropagation());
+        inp.addEventListener('click', e => e.stopPropagation());
+
+        durEl.appendChild(inp);
+        setTimeout(() => { inp.focus(); inp.select(); }, 0);
+    }
+
+    function beginPoiMapNodeInteraction(poi, startEvent) {
+        if (IS_MOBILE_BROWSER || !isPoiMapOverlayAllowedNow() || !poi) return;
+        if (startEvent.button !== 0) return;
+        startEvent.stopPropagation();
+        startEvent.preventDefault();
+
+        const startX = startEvent.clientX;
+        const startY = startEvent.clientY;
+        const wasLocked = Boolean(poi.locked);
+        let dragStarted = false;
+        const refs = poiMapNodeMap.get(poi.id);
+
+        const disableMapDrag = () => {
+            if (is3DModeActive() && map3d && map3d.dragPan && typeof map3d.dragPan.disable === 'function') {
+                map3d.dragPan.disable();
+            } else if (!is3DModeActive() && map && map.dragging) {
+                map.dragging.disable();
+            }
+        };
+        const enableMapDrag = () => {
+            if (map && map.dragging && typeof map.dragging.enable === 'function') map.dragging.enable();
+            if (map3d && map3d.dragPan && typeof map3d.dragPan.enable === 'function') map3d.dragPan.enable();
+        };
+
+        const onMove = (ev) => {
+            if (wasLocked) return;
+            const distPx = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+            if (!dragStarted) {
+                if (distPx < 5) return;
+                dragStarted = true;
+                poiMapDraggingPoiId = poi.id;
+                document.body.classList.add('pmap-dragging-node');
+                if (refs && refs.wrapEl) refs.wrapEl.classList.add('pmap-node-dragging');
+                disableMapDrag();
+                updatePoiMapSelectionClasses();
+            }
+            const geo = unprojectClientXYToGeo(ev.clientX, ev.clientY);
+            if (!geo) return;
+            const nearest = findNearestActiveRoutePointToGeo(geo.lat, geo.lon);
+            const snapThreshPx = poi.offRoute ? 18 : 26;
+
+            if (nearest && nearest.screenDistPx <= snapThreshPx) {
+                poi.offRoute = false;
+                poi.lat = null;
+                poi.lon = null;
+                poi.km = nearest.dispKm;
+                poi.origKm = nearest.origKm;
+                poi.customKm = true;
+            } else {
+                if (!poi.offRoute && nearest) {
+                    poi.km = nearest.dispKm;
+                    poi.origKm = nearest.origKm;
+                    poi.customKm = true;
+                }
+                poi.offRoute = true;
+                poi.lat = geo.lat;
+                poi.lon = geo.lon;
+            }
+            let liveSlopeRes = null;
+            if (poi.isSlopePoi) {
+                liveSlopeRes = computeTrackSlopeAtDisplayedKm(poi.km, poiSlopeWindowM);
+                if (liveSlopeRes) {
+                    poi.name = formatPoiNameWithSlope(poi, liveSlopeRes.gradePct);
+                }
+            }
+            if (refs && refs.liveSlopeTagEl) {
+                if (liveSlopeRes) {
+                    const spanSuffix = poiSlopeShowSpan ? ` / ${poiSlopeWindowM} m` : '';
+                    refs.liveSlopeTagEl.textContent = `${liveSlopeRes.gradePct.toFixed(1)} %${spanSuffix} • ${poi.km.toFixed(2)} km`;
+                    refs.liveSlopeTagEl.classList.add('has-live-text');
+                } else {
+                    refs.liveSlopeTagEl.textContent = `${poi.km.toFixed(2)} km`;
+                    refs.liveSlopeTagEl.classList.add('has-live-text');
+                }
+            }
+            renderPoiMapOverlayPositions();
+            if (poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                const kmInp = poiMapInlineEditorEl.querySelector('.pmap-ed-km');
+                if (kmInp) kmInp.value = poi.km.toFixed(2);
+                if (liveSlopeRes) {
+                    const nameInp = poiMapInlineEditorEl.querySelector('.pmap-ed-name');
+                    if (nameInp) nameInp.value = poi.name;
+                }
+                const locTag = poiMapInlineEditorEl.querySelector('.pmap-ed-tag');
+                if (locTag) {
+                    locTag.textContent = poi.offRoute ? 'Mimo trasy' : 'Na trase';
+                    locTag.classList.toggle('is-offroute', Boolean(poi.offRoute));
+                }
+                positionPoiMapInlineEditorForPoi(poi);
+            }
+        };
+
+        const onUp = () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            if (dragStarted) {
+                if (refs && refs.wrapEl) refs.wrapEl.classList.remove('pmap-node-dragging');
+                if (refs && refs.liveSlopeTagEl) refs.liveSlopeTagEl.classList.remove('has-live-text');
+                poiMapDraggingPoiId = null;
+                document.body.classList.remove('pmap-dragging-node');
+                poiMapSuppressClickUntilMs = performance.now() + 200;
+                enableMapDrag();
+                sortPoisByKm();
+                savePoisToStorage();
+                renderPoiList();
+            } else {
+                poiMapSuppressClickUntilMs = performance.now() + 180;
+                if (poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                    closePoiMapInlineEditor();
+                } else {
+                    openPoiMapInlineEditor(poi, false);
+                }
+            }
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
+    function beginPoiMapTriggerDrag(poi, startEvent) {
+        if (IS_MOBILE_BROWSER || !isPoiMapOverlayAllowedNow() || !poi || poi.locked) return;
+        if (startEvent.button !== 0) return;
+        startEvent.stopPropagation();
+        startEvent.preventDefault();
+
+        poiMapDraggingTriggerId = poi.id;
+        document.body.classList.add('pmap-dragging-node');
+        const refs = poiMapNodeMap.get(poi.id);
+        if (refs && refs.trigEl) refs.trigEl.classList.add('pmap-trig-dragging');
+        updatePoiMapSelectionClasses();
+
+        if (is3DModeActive() && map3d && map3d.dragPan && typeof map3d.dragPan.disable === 'function') {
+            map3d.dragPan.disable();
+        } else if (!is3DModeActive() && map && map.dragging) {
+            map.dragging.disable();
+        }
+
+        const onMove = (ev) => {
+            if (poiMapDraggingTriggerId !== poi.id) return;
+            const geo = unprojectClientXYToGeo(ev.clientX, ev.clientY);
+            if (!geo) return;
+            const nearest = findNearestActiveRoutePointToGeo(geo.lat, geo.lon);
+            if (!nearest) return;
+            poi.km = nearest.dispKm;
+            poi.origKm = nearest.origKm;
+            poi.customKm = true;
+            let trigSlopeRes = null;
+            if (poi.isSlopePoi) {
+                trigSlopeRes = computeTrackSlopeAtDisplayedKm(poi.km, poiSlopeWindowM);
+                if (trigSlopeRes) {
+                    poi.name = formatPoiNameWithSlope(poi, trigSlopeRes.gradePct);
+                }
+            }
+            renderPoiMapOverlayPositions();
+            if (poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                const kmInp = poiMapInlineEditorEl.querySelector('.pmap-ed-km');
+                if (kmInp) kmInp.value = poi.km.toFixed(2);
+                if (trigSlopeRes) {
+                    const nameInp = poiMapInlineEditorEl.querySelector('.pmap-ed-name');
+                    if (nameInp) nameInp.value = poi.name;
+                }
+            }
+        };
+
+        const onUp = () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            if (refs && refs.trigEl) refs.trigEl.classList.remove('pmap-trig-dragging');
+            poiMapDraggingTriggerId = null;
+            document.body.classList.remove('pmap-dragging-node');
+            poiMapSuppressClickUntilMs = performance.now() + 200;
+            if (map && map.dragging && typeof map.dragging.enable === 'function') map.dragging.enable();
+            if (map3d && map3d.dragPan && typeof map3d.dragPan.enable === 'function') map3d.dragPan.enable();
+            sortPoisByKm();
+            savePoisToStorage();
+            renderPoiList();
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
+    function applyPoiMapNodeVisualClasses(poi, refs) {
+        if (!poi || !refs) return;
+        const use3DPin = shouldUse3DPoiPin(poi);
+        const isLocked = Boolean(poi.locked);
+        const isAuto = Boolean(poi.isAuto);
+        const isDisabled = !poi.enabled;
+
+        refs.circleEl.className = 'pmap-node-circle ' +
+            (use3DPin ? 'pmap-disp-3dpin ' : 'pmap-disp-banner ') +
+            (isLocked ? 'pmap-ring-locked' : (isAuto ? 'pmap-ring-auto' : 'pmap-ring-custom')) +
+            (isDisabled ? ' pmap-node-disabled' : '');
+        const svgMarkup = POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain;
+        if (refs.circleEl.dataset.iconKey !== poi.icon) {
+            refs.circleEl.innerHTML = svgMarkup;
+            refs.circleEl.dataset.iconKey = poi.icon || 'mountain';
+        }
+        const dispModeLabel = use3DPin ? '3D PIN (biela tabuľa)' : '2D horný banner';
+        const stateLabel = isLocked ? 'Zamknutý' : (isAuto ? 'Automatický POI' : 'Vlastný POI');
+        refs.circleEl.title = `${poi.name || 'POI'} (${poi.km.toFixed(2)} km)\n${stateLabel} • ${dispModeLabel}` +
+            (isLocked ? '\nKlik = upraviť (odomknite zámkom pre posun)' : '\nKlik = upraviť • Ľavým ťahaním presunúť po trase alebo mimo nej');
+
+        refs.lockEl.textContent = isLocked ? '🔒' : '🔓';
+        refs.lockEl.classList.toggle('is-locked', isLocked);
+        refs.lockEl.title = isLocked ? 'Zamknuté proti posunutiu (klik = odomknúť)' : 'Odomknuté (klik = zamknúť pozíciu)';
+
+        if (poiMapEditingDurId !== poi.id) {
+            refs.durEl.textContent = formatPoiDurPillText(poi.duration);
+        }
+        refs.trigEl.classList.toggle('pmap-trig-auto', isAuto && !isLocked);
+        refs.trigEl.classList.toggle('pmap-trig-locked', isLocked);
+        refs.lassoLineEl.classList.toggle('pmap-lasso-auto', isAuto && !isLocked);
+        refs.lassoLineEl.classList.toggle('pmap-lasso-locked', isLocked);
+    }
+
+    function rebuildPoiMapNodeElements() {
+        if (!poiMapNodesLayerEl || !pmapSvgLassosGroupEl) return;
+        poiMapNodesLayerEl.innerHTML = '';
+        pmapSvgLassosGroupEl.innerHTML = '';
+        poiMapNodeMap.clear();
+        const svgNs = 'http://www.w3.org/2000/svg';
+
+        for (let i = 0; i < poiItems.length; i++) {
+            const poi = poiItems[i];
+            const lassoCasingEl = document.createElementNS(svgNs, 'line');
+            lassoCasingEl.setAttribute('class', 'pmap-lasso-casing');
+            lassoCasingEl.style.display = 'none';
+            pmapSvgLassosGroupEl.appendChild(lassoCasingEl);
+
+            const lassoLineEl = document.createElementNS(svgNs, 'line');
+            lassoLineEl.setAttribute('class', 'pmap-lasso-line');
+            lassoLineEl.style.display = 'none';
+            pmapSvgLassosGroupEl.appendChild(lassoLineEl);
+
+            const trigEl = document.createElement('div');
+            trigEl.className = 'pmap-trigger-dot';
+            trigEl.style.display = 'none';
+            trigEl.title = 'Spúšťací uzlík na trase (ťahaním po čiare nastavíte kilometer zobrazenia POI)';
+            const trigTagEl = document.createElement('span');
+            trigTagEl.className = 'pmap-trigger-km-tag';
+            trigEl.appendChild(trigTagEl);
+            trigEl.addEventListener('mousedown', ev => beginPoiMapTriggerDrag(poi, ev));
+            trigEl.addEventListener('click', ev => ev.stopPropagation());
+            poiMapNodesLayerEl.appendChild(trigEl);
+
+            const wrapEl = document.createElement('div');
+            wrapEl.className = 'pmap-node-wrap';
+            wrapEl.style.display = 'none';
+
+            const circleEl = document.createElement('div');
+            circleEl.className = 'pmap-node-circle';
+            circleEl.addEventListener('mousedown', ev => beginPoiMapNodeInteraction(poi, ev));
+            circleEl.addEventListener('click', ev => ev.stopPropagation());
+
+            const lockEl = document.createElement('button');
+            lockEl.type = 'button';
+            lockEl.className = 'pmap-lock-btn';
+            lockEl.addEventListener('mousedown', ev => ev.stopPropagation());
+            lockEl.addEventListener('click', ev => {
+                ev.stopPropagation();
+                poiMapSuppressClickUntilMs = performance.now() + 180;
+                poi.locked = !poi.locked;
+                savePoisToStorage();
+                applyPoiMapNodeVisualClasses(poi, poiMapNodeMap.get(poi.id));
+                if (poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                    openPoiMapInlineEditor(poi, false);
+                }
+            });
+
+            const durEl = document.createElement('div');
+            durEl.className = 'pmap-dur-pill';
+            durEl.title = 'Dĺžka zobrazenia POI (klik = priama úprava • koliesko = ±0,5 s)';
+            durEl.addEventListener('mousedown', ev => ev.stopPropagation());
+            durEl.addEventListener('click', ev => {
+                ev.stopPropagation();
+                poiMapSuppressClickUntilMs = performance.now() + 180;
+                openPoiMapDurationInlineEdit(poi, durEl);
+            });
+            durEl.addEventListener('wheel', ev => {
+                ev.preventDefault();
+                ev.stopPropagation();
+                const delta = (ev.deltaY < 0) ? 0.5 : -0.5;
+                poi.duration = Math.max(0.5, Math.min(60, Math.round(((parseFloat(poi.duration) || 4.0) + delta) * 10) / 10));
+                durEl.textContent = formatPoiDurPillText(poi.duration);
+                savePoisToStorage();
+                renderPoiList();
+            }, { passive: false });
+
+            const liveSlopeTagEl = document.createElement('span');
+            liveSlopeTagEl.className = 'pmap-live-slope-tag';
+
+            wrapEl.appendChild(circleEl);
+            wrapEl.appendChild(lockEl);
+            wrapEl.appendChild(durEl);
+            wrapEl.appendChild(liveSlopeTagEl);
+            poiMapNodesLayerEl.appendChild(wrapEl);
+
+            const refs = { wrapEl, circleEl, lockEl, durEl, liveSlopeTagEl, trigEl, trigTagEl, lassoCasingEl, lassoLineEl };
+            poiMapNodeMap.set(poi.id, refs);
+            applyPoiMapNodeVisualClasses(poi, refs);
+        }
+        updatePoiMapSelectionClasses();
+    }
+
+    function renderPoiMapOverlayPositions() {
+        if (IS_MOBILE_BROWSER || !poiMapOverlayEl) return;
+        const show = isPoiMapOverlayAllowedNow();
+        poiMapOverlayEl.classList.toggle('pmap-visible', show);
+        document.body.classList.toggle('pmap-editing-active', show);
+        if (!show) {
+            if (poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                poiMapInlineEditorEl.classList.remove('open');
+            }
+            return;
+        }
+
+        if (poiMapNodeMap.size !== poiItems.length) {
+            rebuildPoiMapNodeElements();
+        }
+        const is3D = is3DModeActive();
+        const cam3dCtx = is3D ? getCustomCam3DCameraRayContext() : null;
+        const ovW = poiMapOverlayEl.clientWidth || window.innerWidth || 1280;
+        const ovH = poiMapOverlayEl.clientHeight || window.innerHeight || 720;
+
+        let selectedPoiObj = null;
+        for (let i = 0; i < poiItems.length; i++) {
+            const poi = poiItems[i];
+            const refs = poiMapNodeMap.get(poi.id);
+            if (!refs) continue;
+            if (poi.id === poiMapSelectedId) selectedPoiObj = poi;
+
+            const dispGeo = getPoiDisplayGeoPoint(poi);
+            const pNode = dispGeo ? projectCustomCamGeoPoint(dispGeo.lat, dispGeo.lon, cam3dCtx) : null;
+            const nodeInView = Boolean(pNode && pNode.x >= -70 && pNode.x <= ovW + 70 && pNode.y >= -70 && pNode.y <= ovH + 70);
+
+            if (!nodeInView) {
+                refs.wrapEl.style.display = 'none';
+            } else {
+                refs.wrapEl.style.display = 'block';
+                refs.wrapEl.style.transform = `translate3d(${pNode.x.toFixed(1)}px, ${pNode.y.toFixed(1)}px, 0)`;
+            }
+
+            if (poi.offRoute) {
+                const trigGeo = getPoiTriggerGeoPoint(poi);
+                const pTrig = trigGeo ? projectCustomCamGeoPoint(trigGeo.lat, trigGeo.lon, cam3dCtx) : null;
+                const trigInView = Boolean(pTrig && pTrig.x >= -70 && pTrig.x <= ovW + 70 && pTrig.y >= -70 && pTrig.y <= ovH + 70);
+
+                if (trigInView) {
+                    refs.trigEl.style.display = 'block';
+                    refs.trigEl.style.transform = `translate3d(${pTrig.x.toFixed(1)}px, ${pTrig.y.toFixed(1)}px, 0)`;
+                    refs.trigTagEl.textContent = `${poi.km.toFixed(2)} km`;
+                } else {
+                    refs.trigEl.style.display = 'none';
+                }
+
+                if (pNode && pTrig && (nodeInView || trigInView)) {
+                    const x1 = pNode.x.toFixed(1), y1 = pNode.y.toFixed(1);
+                    const x2 = pTrig.x.toFixed(1), y2 = pTrig.y.toFixed(1);
+                    refs.lassoCasingEl.setAttribute('x1', x1);
+                    refs.lassoCasingEl.setAttribute('y1', y1);
+                    refs.lassoCasingEl.setAttribute('x2', x2);
+                    refs.lassoCasingEl.setAttribute('y2', y2);
+                    refs.lassoCasingEl.style.display = '';
+                    refs.lassoLineEl.setAttribute('x1', x1);
+                    refs.lassoLineEl.setAttribute('y1', y1);
+                    refs.lassoLineEl.setAttribute('x2', x2);
+                    refs.lassoLineEl.setAttribute('y2', y2);
+                    refs.lassoLineEl.style.display = '';
+                } else {
+                    refs.lassoCasingEl.style.display = 'none';
+                    refs.lassoLineEl.style.display = 'none';
+                }
+            } else {
+                refs.trigEl.style.display = 'none';
+                refs.lassoCasingEl.style.display = 'none';
+                refs.lassoLineEl.style.display = 'none';
+            }
+        }
+
+        if (selectedPoiObj && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+            positionPoiMapInlineEditorForPoi(selectedPoiObj);
+        }
+    }
+
+    function syncPoiMapOverlayUI(rebuildNodes = false) {
+        if (IS_MOBILE_BROWSER) return;
+        const hasTrack = Boolean(rawPoints && rawPoints.length > 1);
+        const busy = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning);
+        if (!hasTrack && poiMapEditMode) {
+            poiMapEditMode = false;
+            closePoiMapInlineEditor();
+            exitPoiMapTopDown3D(false);
+        }
+        if (btnPoiAddOnMapEl) {
+            btnPoiAddOnMapEl.disabled = !hasTrack || busy;
+        }
+        if (btnMapPoiModeEl) {
+            btnMapPoiModeEl.disabled = !hasTrack || busy;
+            btnMapPoiModeEl.classList.toggle('active', Boolean(poiMapEditMode && hasTrack && !busy));
+            btnMapPoiModeEl.setAttribute('aria-pressed', String(Boolean(poiMapEditMode && hasTrack)));
+            btnMapPoiModeEl.textContent = (poiMapEditMode && hasTrack) ? '📍 POI: ZAP' : '📍 POI';
+        }
+        const showTopDownBtn = Boolean(poiMapEditMode && hasTrack && !busy && is3DModeActive());
+        if (btnMapPoiTopDownEl) {
+            btnMapPoiTopDownEl.classList.toggle('visible', showTopDownBtn);
+            btnMapPoiTopDownEl.classList.toggle('active', Boolean(showTopDownBtn && poiMapTopDownActive));
+            btnMapPoiTopDownEl.setAttribute('aria-pressed', String(Boolean(showTopDownBtn && poiMapTopDownActive)));
+        }
+        if (poiMapSelectedId !== null && !poiItems.some(p => p.id === poiMapSelectedId)) {
+            closePoiMapInlineEditor();
+        }
+        if (rebuildNodes || poiMapNodeMap.size !== poiItems.length) {
+            rebuildPoiMapNodeElements();
+        } else {
+            for (let i = 0; i < poiItems.length; i++) {
+                const refs = poiMapNodeMap.get(poiItems[i].id);
+                if (refs) applyPoiMapNodeVisualClasses(poiItems[i], refs);
+            }
+        }
+        renderPoiMapOverlayPositions();
+    }
+
+    function addPoiByMapClickAtGeo(lat, lon) {
+        if (IS_MOBILE_BROWSER || !isPoiMapOverlayAllowedNow()) return;
+        const nearest = findNearestActiveRoutePointToGeo(lat, lon);
+        if (!nearest) return;
+        const isOffRoute = (nearest.screenDistPx > 26);
+
+        const newPoi = {
+            id: poiNextId++,
+            km: nearest.dispKm,
+            origKm: nearest.origKm,
+            customKm: true,
+            customName: false,
+            name: isOffRoute ? `Bod (${nearest.dispKm.toFixed(2)} km)` : `Bod ${nearest.dispKm.toFixed(2)} km`,
+            icon: isOffRoute ? 'pin' : 'mountain',
+            duration: 4.0,
+            photoData: null,
+            enabled: true,
+            pin3d: true,
+            isAuto: false,
+            autoType: null,
+            rawTempC: null,
+            offRoute: isOffRoute,
+            lat: isOffRoute ? lat : null,
+            lon: isOffRoute ? lon : null,
+            locked: false,
+            triggered: false
+        };
+        poiItems.push(newPoi);
+        sortPoisByKm();
+        savePoisToStorage();
+        renderPoiList();
+        openPoiMapInlineEditor(newPoi, true);
+    }
+
+    function handlePoiMap2DClick(e) {
+        if (IS_MOBILE_BROWSER || is3DModeActive()) return;
+        if (!isPoiMapOverlayAllowedNow()) return;
+        if (performance.now() < poiMapSuppressClickUntilMs) return;
+        if (!e || !e.latlng) return;
+        addPoiByMapClickAtGeo(e.latlng.lat, e.latlng.lng);
+    }
+
+    function handlePoiMap3DClick(e) {
+        if (IS_MOBILE_BROWSER || !is3DModeActive()) return false;
+        if (!isPoiMapOverlayAllowedNow()) return false;
+        if (performance.now() < poiMapSuppressClickUntilMs) return true;
+        if (!e || !e.lngLat) return false;
+        if (e.originalEvent && e.originalEvent.button !== 0) return false;
+        addPoiByMapClickAtGeo(e.lngLat.lat, e.lngLat.lng);
+        return true;
+    }
+
+    if (!IS_MOBILE_BROWSER) {
+        map.on('click', handlePoiMap2DClick);
+        if (btnMapPoiModeEl) {
+            btnMapPoiModeEl.addEventListener('click', e => {
+                e.stopPropagation();
+                setPoiMapEditMode(!poiMapEditMode, false);
+            });
+        }
+        if (btnPoiAddOnMapEl) {
+            btnPoiAddOnMapEl.addEventListener('click', e => {
+                e.stopPropagation();
+                if (poiEditorPanel && btnPoiEditor) {
+                    setEditorPopoverOpenState(poiEditorPanel, btnPoiEditor, false);
+                }
+                setPoiMapEditMode(true, true);
+            });
+        }
+        if (btnMapPoiTopDownEl) {
+            btnMapPoiTopDownEl.addEventListener('click', e => {
+                e.stopPropagation();
+                if (!is3DModeActive() || !map3d || !map3dReady) return;
+                if (poiMapTopDownActive) {
+                    exitPoiMapTopDown3D(true);
+                } else {
+                    enterPoiMapTopDown3D();
+                }
+                syncPoiMapOverlayUI();
+            });
+        }
+        if (poiMapInlineEditorEl) {
+            poiMapInlineEditorEl.addEventListener('mousedown', e => e.stopPropagation());
+            poiMapInlineEditorEl.addEventListener('click', e => e.stopPropagation());
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && poiMapEditMode) {
+                if (poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                    closePoiMapInlineEditor();
+                } else {
+                    setPoiMapEditMode(false, false);
+                }
+            }
+        });
     }
 
     // =========================================================================
@@ -32987,6 +35586,10 @@
         if (customCamOverlayEl) {
             customCamOverlayEl.remove();
         }
+        ['btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor'].forEach(rmId => {
+            const rmEl = document.getElementById(rmId);
+            if (rmEl) rmEl.remove();
+        });
         if (typeof syncMobileCustomCamOption === 'function') {
             syncMobileCustomCamOption();
         }
@@ -33388,6 +35991,13 @@
             const poiAddFormEl = poiEditorPanel.querySelector('.poi-add-form');
             const poiFooter = document.createElement('div');
             poiFooter.className = 'mob-modal-list-footer';
+            if (btnTogglePoiSlopeWinEl || btnTogglePoiSlopeSpanEl) {
+                const mobSlopeRow = document.createElement('div');
+                mobSlopeRow.className = 'mob-poi-slope-row';
+                if (btnTogglePoiSlopeWinEl) mobSlopeRow.appendChild(btnTogglePoiSlopeWinEl);
+                if (btnTogglePoiSlopeSpanEl) mobSlopeRow.appendChild(btnTogglePoiSlopeSpanEl);
+                poiFooter.appendChild(mobSlopeRow);
+            }
             if (btnClearPois) poiFooter.appendChild(btnClearPois);
 
             window.__mobSwitchPoiTab = setupMobileTabbedModal(poiEditorPanel, btnClosePoiEditor, [
