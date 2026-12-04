@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.247 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.248 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -5208,7 +5208,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.247 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.248 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5278,7 +5278,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.247 / v2.247M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.248 / v2.248M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5651,7 +5651,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÝ ZVISLÝ 2/3-STĹPCOVÝ PC PANEL & OVERLAY
-           (v2.247 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
+           (v2.248 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6537,7 +6537,7 @@
         }
 
         /* =========================================================================
-           INTERAKTÍVNE POI PRIAMO V MAPE (v2.247 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
+           INTERAKTÍVNE POI PRIAMO V MAPE (v2.248 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
            ========================================================================= */
         body.is-mobile-browser #btn-map-poi-mode,
         body.is-mobile-browser #btn-map-poi-topdown,
@@ -7046,7 +7046,7 @@
         }
 
 
-        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.247) */
+        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.248) */
         #btn-toggle-poi-slope-win,
         #poi-map-inline-editor .pmap-ed-slope-win {
             background: linear-gradient(180deg, #00838f 0%, #005662 100%);
@@ -7200,7 +7200,7 @@
         }
 
 
-        /* Color picker farby 3D tabule pre jednotlivé POI (v2.247) */
+        /* Color picker farby 3D tabule pre jednotlivé POI (v2.248) */
         #poi-input-pin-color,
         .poi-row-color-input,
         #poi-map-inline-editor .pmap-ed-pin-color {
@@ -7236,6 +7236,31 @@
             padding: 2px !important;
         }
 
+
+        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.248 – PC & Mobil) */
+        #warmup-3d-input-shield {
+            position: fixed;
+            inset: 0;
+            z-index: 30000;
+            display: none;
+            background: transparent;
+            pointer-events: all;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: wait;
+        }
+        body.warmup-3d-locked #warmup-3d-input-shield {
+            display: block;
+        }
+        body.warmup-3d-locked #controls,
+        body.warmup-3d-locked #clink-export-wrapper,
+        body.warmup-3d-locked #custom-cam-bar,
+        body.warmup-3d-locked #poi-map-inline-editor {
+            opacity: 0.55;
+            pointer-events: none !important;
+        }
+
     </style>
 </head>
 <body>
@@ -7246,7 +7271,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.247</span>
+                <span class="app-version-num">v2.248</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -8289,7 +8314,7 @@
 </div>
 
 
-<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.247 – len PC, mobil nedotknutý) -->
+<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.248 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete panel kamkoľvek po obrazovke (dvojklik vráti k ľavému okraju)">
         <div class="ccam-title-row">
@@ -8334,7 +8359,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.247</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.248</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -8486,7 +8511,7 @@
                 <h3>5. 3D Prelet terénom a 3D Kamera (PC & Mobil)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Prepínač Režim (2D / 3D) a načítanie na vyžiadanie:</span>
-                    Aplikácia sa predvolene vždy spúšťa v ostrom <strong>2D</strong> režime (Leaflet + WebGL). Až po kliknutí na tlačidlo <strong>2D → 3D</strong> (na PC v 2. riadku vedľa posuvníka <em>Zoom</em>, na mobile v 3. sekcii <em>3. 🎥 Kamera & Rýchlosť</em>) sa na pozadí jednorazovo načíta 3D engine <em>MapLibre GL JS</em> a scéna sa prepne na 3D lidarový terén (otvorené výškové dlaždice <em>Mapterhorn</em>) so zvoleným mapovým podkladom a atmosférickým horizontom. Ak zostanete v 2D, 3D knižnica sa vôbec nesťahuje a nezaťažuje pamäť. Po prvom načítaní trasy v 3D režime (alebo prepnutí na 3D) sa automaticky spustí krátke <strong>~3-sekundové zahrievacie 3D demo</strong> (zlet ku štartu → kúsok čiary → návrat na celú trasu), ktoré na PC aj mobile vopred zahreje shadery, terénne aj mapové dlaždice a HUD vrstvy v pamäti – akýmkoľvek dotykom mapy či kliknutím do ovládacieho panela sa okamžite preruší.
+                    Aplikácia sa predvolene vždy spúšťa v ostrom <strong>2D</strong> režime (Leaflet + WebGL). Až po kliknutí na tlačidlo <strong>2D → 3D</strong> (na PC v 2. riadku vedľa posuvníka <em>Zoom</em>, na mobile v 3. sekcii <em>3. 🎥 Kamera & Rýchlosť</em>) sa na pozadí jednorazovo načíta 3D engine <em>MapLibre GL JS</em> a scéna sa prepne na 3D lidarový terén (otvorené výškové dlaždice <em>Mapterhorn</em>) so zvoleným mapovým podkladom a atmosférickým horizontom. Ak zostanete v 2D, 3D knižnica sa vôbec nesťahuje a nezaťažuje pamäť. Pri každom prepnutí do 3D režimu s načítanou trasou (alebo pri načítaní trasy v 3D) sa automaticky spustí krátke <strong>~3-sekundové zahrievacie 3D demo</strong> (zlet ku štartu → kúsok čiary → návrat na celú trasu), ktoré na PC aj mobile vopred zahreje shadery, terénne aj mapové dlaždice a HUD vrstvy v pamäti. Demo prebehne vždy celé bez možnosti prerušenia – počas jeho trvania aplikácia ignoruje všetky vstupy (myš, dotyk aj klávesnicu) a ovládacie prvky sa sprístupnia hneď po jeho dokončení.
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">🏔️ 3D Prelet & Kamera (PC okno 🏔️ 3D / mobilná karta 5. 🏔️ 3D Expert):</span>
@@ -8660,7 +8685,7 @@
                     Skryje horný ovládací panel, prepne mapu na celú obrazovku, nastaví počiatočný pohľad kamery a po tichom odpočte na pozadí (bez rušivých čísel na obrazovke) automaticky spustí animáciu: v 2D presne po <strong>5 sekundách</strong>, v 3D režime po <strong>5 až maximálne 10 sekundách</strong>, počas ktorých na pozadí prednačíta mapové a terénne dlaždice v koridore trasy pre zvolenú úroveň priblíženia (so zamknutým stropom <code>maxzoom</code> a jemným prelínaním bez skokov). Ideálne pre čisté nahrávanie obrazovky (OBS Studio, Nvidia ShadowPlay). Stlačením klávesu <code>Esc</code> sa kedykoľvek vrátite späť do menu.
                     <div class="help-warning-guide">
                         <h4>⚠️ Dôležitý tip pred nahrávaním videa (REC)</h4>
-                        Po načítaní 3D trasy nechajte dobehnúť krátke <strong>automatické 3-sekundové zahrievacie demo</strong>. Ak ste po načítaní výrazne zmenili zoom, mapový podklad alebo efekty a chcete mať istotu 100 % plynulého záznamu bez prvotného cuknutia, odporúčame animáciu pred samotným nahrávaním ešte <strong>1× krátko spustiť cez PLAY</strong> (pár sekúnd po začiatok vykresľovania trasy, potom kliknúť <strong>STOP</strong>) a <strong>ostré nahrávanie spustiť až cez ⚪ REC (5s)</strong>.
+                        Pri každom prepnutí do 3D režimu sa samo spustí krátke <strong>automatické 3-sekundové zahrievacie demo</strong> (počas ktorého sú ovládacie prvky uzamknuté) a vopred pripraví terén aj shadery. Ak ste po ňom výrazne zmenili zoom, mapový podklad alebo efekty a chcete mať istotu 100 % plynulého záznamu bez prvotného cuknutia, odporúčame animáciu pred samotným nahrávaním ešte <strong>1× krátko spustiť cez PLAY</strong> (pár sekúnd po začiatok vykresľovania trasy, potom kliknúť <strong>STOP</strong>) a <strong>ostré nahrávanie spustiť až cez ⚪ REC (5s)</strong>.
                     </div>
                 </div>
                 <div class="help-item">
@@ -8676,7 +8701,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.247M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.248M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -8804,7 +8829,7 @@
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
-                        1. Pred nahrávaním cez <strong>⚪ REC (5s)</strong> v 3D režime nechajte dobehnúť krátke úvodné 3-sekundové zahriatie (alebo raz na chvíľu stlačte <strong>PLAY → STOP</strong>), aby sa mapa vopred načítala.<br>
+                        1. Pri každom prepnutí do <strong>3D</strong> prebehne krátke automatické 3-sekundové zahriatie mapy (počas neho sú ovládacie prvky na chvíľu uzamknuté a nereagujú na kliknutie ani dotyk – hneď potom sa odomknú). Ak neskôr zmeníte zoom alebo mapu, pred <strong>⚪ REC (5s)</strong> raz na chvíľu stlačte <strong>PLAY → STOP</strong>.<br>
                         2. Ak nahrávate video na počítači (napr. v OBS Studio), nastavte vo Windows obnovovaciu frekvenciu monitora na rovnaké číslo (alebo dvojnásobok) ako má vaše video: pre <strong>50 fps</strong> zvoľte <strong>50 Hz / 100 Hz</strong>, pre <strong>60 fps</strong> zvoľte <strong>60 Hz / 120 Hz</strong>.
                     </div>
                 </div>
@@ -8824,7 +8849,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.247</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.248</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -8872,6 +8897,7 @@
 </div>
 
 <div id="hckd-overlay" aria-hidden="true">HCKD</div>
+<div id="warmup-3d-input-shield" aria-hidden="true"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -8997,7 +9023,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.247, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.248, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -9108,6 +9134,8 @@
     let intro3DRaf = null;
     let is3DIntroRunning = false;
     let is3DWarmupDemoRunning = false;
+    let is3DWarmupInputLocked = false;
+    let warmup3DLockWatchdogTimer = null;
     let warmup3DDemoRaf = null;
     let warmup3DDemoDelayTimer = null;
     let warmup3DDemoTrackSeq = 0;
@@ -18355,7 +18383,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.247):
+    // Analýza prekrytých úsekov trasy (v2.248):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -19776,7 +19804,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.247M' : 'v2.247',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.248M' : 'v2.248',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -20677,7 +20705,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.247, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.248, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -22306,7 +22334,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.247 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.248 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -25581,8 +25609,8 @@
             });
         }
         const onUser3DInteract = () => {
-            if ((is3DWarmupDemoRunning || warmup3DDemoDelayTimer) && typeof stop3DWarmupDemo === 'function') {
-                stop3DWarmupDemo(true, false);
+            if (is3DWarmupInputLocked || is3DWarmupDemoRunning || warmup3DDemoDelayTimer) {
+                return;
             }
             if (is3DOutroRunning && typeof stop3DOutroSequence === 'function') {
                 stop3DOutroSequence(false, false);
@@ -26495,6 +26523,15 @@
         stopCurrentAnimation();
 
         if (nextMode === '3d') {
+            const hasTrackForDemo = Boolean(rawPoints && rawPoints.length > 1);
+            if (hasTrackForDemo) {
+                warmup3DDemoTrackSeq++;
+                map3dPendingFitBounds = true;
+                if (typeof set3DWarmupInputLock === 'function') {
+                    set3DWarmupInputLock(true, 14000);
+                }
+            }
+
             if (typeof window.maplibregl === 'undefined') {
                 if (btnView3D) {
                     btnView3D.disabled = true;
@@ -26503,6 +26540,9 @@
                 try {
                     await loadMapLibreOnDemand();
                 } catch (err) {
+                    if (typeof set3DWarmupInputLock === 'function') {
+                        set3DWarmupInputLock(false);
+                    }
                     if (btnView3D) {
                         btnView3D.disabled = false;
                     }
@@ -26522,17 +26562,24 @@
             if (!init3DMapIfNeeded()) {
                 currentViewMode = '2d';
                 document.body.classList.remove('mode-3d-active');
+                if (typeof set3DWarmupInputLock === 'function') {
+                    set3DWarmupInputLock(false);
+                }
                 sync3DCameraControlsUI();
                 alert('3D engine (MapLibre GL JS) nie je dostupný.');
                 return;
             }
             setTimeout(() => {
+                if (!is3DModeActive()) {
+                    if (typeof set3DWarmupInputLock === 'function') set3DWarmupInputLock(false);
+                    return;
+                }
                 if (map3d) {
                     map3d.resize();
                     sync3DTileCacheBuffer();
                     if (map3dAppliedBasemapKey !== get3DBasemapKey()) {
-                        map3dPendingFitBounds = true;
                         sync3DBasemapStyle();
+                        map3dPendingFitBounds = true;
                         return;
                     }
                     ensure3DStyleReadyNow();
@@ -26540,6 +26587,8 @@
                 if (rawPoints && rawPoints.length > 1) {
                     const pts = (activePoints && activePoints.length > 1) ? activePoints : rawPoints;
                     uploadRouteTo3D(pts, true, true);
+                } else if (typeof set3DWarmupInputLock === 'function') {
+                    set3DWarmupInputLock(false);
                 }
             }, 60);
         } else {
@@ -26569,18 +26618,6 @@
         if (panel3DConfig) {
             makeEditorPopoverDraggable(panel3DConfig);
             panel3DConfig.addEventListener('click', e => e.stopPropagation());
-        }
-        const controlsForDemoCancel = document.getElementById('controls');
-        if (controlsForDemoCancel) {
-            controlsForDemoCancel.addEventListener('pointerdown', (ev) => {
-                if (!is3DWarmupDemoRunning && !warmup3DDemoDelayTimer) return;
-                if (ev && ev.target && typeof ev.target.closest === 'function' && ev.target.closest('#btn-play, #btn-fullscreen, #btn-view-3d')) {
-                    return;
-                }
-                if (typeof stop3DWarmupDemo === 'function') {
-                    stop3DWarmupDemo(true, true);
-                }
-            }, true);
         }
         if (btnView3D) {
             btnView3D.addEventListener('click', () => {
@@ -27018,11 +27055,75 @@
     }
 
     // =========================================================================
-    // AUTOMATICKÉ ~3,2 s 3D ZAHRIEVACIE DEMO PO NAČÍTANÍ TRASY (PC & MOBIL)
-    // Krátky zlet k 0. km -> reálne vykreslenie úvodu čiary (Bloom + DEM + HUD)
-    // -> plynulý návrat na celú trasu. Nezávislé od nastavení Intro/Outro,
-    // spúšťa sa striktne 1× na trasu a okamžite sa preruší prvým dotykom/klikom.
+    // AUTOMATICKÉ ~3,2 s NEPRERUŠITEĽNÉ 3D ZAHRIEVACIE DEMO (PC & MOBIL)
+    // Pri každom prepnutí do 3D (alebo načítaní trasy v 3D) prebehne celé demo
+    // (zlet k 0. km -> úsek čiary + Bloom + DEM + HUD -> návrat na celú trasu).
+    // Počas dema sú všetky užívateľské vstupy (myš, dotyk, klávesnica) blokované
+    // a ovládacie prvky sa sprístupnia až po jeho dokončení.
     // =========================================================================
+    const WARMUP_3D_BLOCKED_EVENTS = [
+        'keydown', 'keyup', 'keypress',
+        'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu', 'wheel',
+        'pointerdown', 'pointerup', 'pointermove',
+        'touchstart', 'touchmove', 'touchend', 'touchcancel'
+    ];
+
+    function blockInputDuring3DWarmup(e) {
+        if (!is3DWarmupInputLocked) return;
+        if (e) {
+            if (typeof e.preventDefault === 'function') e.preventDefault();
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+            if (typeof e.stopPropagation === 'function') e.stopPropagation();
+        }
+    }
+
+    WARMUP_3D_BLOCKED_EVENTS.forEach(evtName => {
+        window.addEventListener(evtName, blockInputDuring3DWarmup, { capture: true, passive: false });
+    });
+
+    function arm3DWarmupLockWatchdog(maxDurationMs = 14000) {
+        if (warmup3DLockWatchdogTimer) {
+            clearTimeout(warmup3DLockWatchdogTimer);
+            warmup3DLockWatchdogTimer = null;
+        }
+        const safeMs = Math.max(4000, Number(maxDurationMs) || 14000);
+        warmup3DLockWatchdogTimer = setTimeout(() => {
+            warmup3DLockWatchdogTimer = null;
+            if (!is3DWarmupInputLocked) return;
+            if (document.hidden) {
+                arm3DWarmupLockWatchdog(6000);
+                return;
+            }
+            if (is3DWarmupDemoRunning || warmup3DDemoDelayTimer) {
+                stop3DWarmupDemo(true, false);
+            } else {
+                set3DWarmupInputLock(false);
+            }
+        }, safeMs);
+    }
+
+    function set3DWarmupInputLock(locked, maxDurationMs = 14000) {
+        const nextLocked = Boolean(locked);
+        is3DWarmupInputLocked = nextLocked;
+        document.body.classList.toggle('warmup-3d-locked', nextLocked);
+        if (nextLocked) {
+            try {
+                if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                    document.activeElement.blur();
+                }
+            } catch (err) {}
+            if (typeof closeAllEditorPopoversExcept === 'function') {
+                closeAllEditorPopoversExcept(null);
+            }
+            if (typeof mobileCollapseDrawersFn === 'function') {
+                mobileCollapseDrawersFn(true);
+            }
+            arm3DWarmupLockWatchdog(maxDurationMs);
+        } else if (warmup3DLockWatchdogTimer) {
+            clearTimeout(warmup3DLockWatchdogTimer);
+            warmup3DLockWatchdogTimer = null;
+        }
+    }
     function restore3DWarmupDemoPreviewHud() {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
         if (!pts || pts.length < 2) return;
@@ -27050,6 +27151,7 @@
             warmup3DDemoRaf = null;
         }
         is3DWarmupDemoRunning = false;
+        set3DWarmupInputLock(false);
 
         if (!wasRunning && !hadTimer) return;
 
@@ -27101,10 +27203,18 @@
     }
 
     function schedule3DWarmupDemoIfNeeded() {
+        if (typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive()) {
+            set3DWarmupInputLock(false);
+            return;
+        }
         if (!is3DModeActive() || !map3d || !map3dReady) return;
         if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return;
-        if (warmup3DDemoTrackSeq <= 0 || warmup3DDemoCompletedSeq === warmup3DDemoTrackSeq) return;
-        if (typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive()) return;
+        if (warmup3DDemoTrackSeq <= 0 || warmup3DDemoCompletedSeq === warmup3DDemoTrackSeq) {
+            set3DWarmupInputLock(false);
+            return;
+        }
+
+        set3DWarmupInputLock(true, 10000);
 
         if (warmup3DDemoDelayTimer) {
             clearTimeout(warmup3DDemoDelayTimer);
@@ -27113,21 +27223,39 @@
         const scheduledSeq = warmup3DDemoTrackSeq;
         warmup3DDemoDelayTimer = setTimeout(() => {
             warmup3DDemoDelayTimer = null;
-            if (scheduledSeq !== warmup3DDemoTrackSeq || warmup3DDemoCompletedSeq === warmup3DDemoTrackSeq) return;
-            if (!is3DModeActive() || !map3d || !map3dReady) return;
-            if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return;
-            if (typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive()) return;
-            start3DWarmupDemo();
+            if (
+                scheduledSeq !== warmup3DDemoTrackSeq ||
+                warmup3DDemoCompletedSeq === warmup3DDemoTrackSeq ||
+                !is3DModeActive() || !map3d || !map3dReady ||
+                isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning ||
+                (typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive())
+            ) {
+                if (!is3DWarmupDemoRunning) set3DWarmupInputLock(false);
+                return;
+            }
+            if (!start3DWarmupDemo()) {
+                set3DWarmupInputLock(false);
+            }
         }, 420);
     }
 
     function start3DWarmupDemo() {
-        if (!is3DModeActive() || !map3d || !map3dReady) return false;
-        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return false;
+        if (!is3DModeActive() || !map3d || !map3dReady) {
+            set3DWarmupInputLock(false);
+            return false;
+        }
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) {
+            if (!is3DWarmupDemoRunning) set3DWarmupInputLock(false);
+            return false;
+        }
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
-        if (!pts || pts.length < 2) return false;
+        if (!pts || pts.length < 2) {
+            set3DWarmupInputLock(false);
+            return false;
+        }
 
         warmup3DDemoCompletedSeq = warmup3DDemoTrackSeq;
+        set3DWarmupInputLock(true, 9000);
 
         const cfg3d = get3DCameraSettings(true);
         refreshHotSettingsCache();
@@ -27226,6 +27354,8 @@
         const stepDemo = (nowMs) => {
             if (!is3DWarmupDemoRunning || !is3DModeActive() || !map3d) {
                 warmup3DDemoRaf = null;
+                is3DWarmupDemoRunning = false;
+                set3DWarmupInputLock(false);
                 return;
             }
             if (lastFrameMs === null) {
@@ -31266,7 +31396,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.247 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.248 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
@@ -34872,7 +35002,7 @@
 
 
     // =========================================================================
-    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.247 – LEN PC)
+    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.248 – LEN PC)
     // - Tlačidlo 📍 POI vľavo dole vedľa EXPORT + 🗺️ Pridať v mape v POI Editore
     // - Klik blízko trasy (<=26 px) pricvakne POI na trasu; klik ďalej vytvorí
     //   POI mimo trasy s prerušovaným lasom na posuvný spúšťací uzlík na trase
@@ -34937,8 +35067,9 @@
         }
         poiMapEditMode = nextOn;
         if (poiMapEditMode) {
-            if (typeof stop3DWarmupDemo === 'function' && (is3DWarmupDemoRunning || warmup3DDemoDelayTimer)) {
-                stop3DWarmupDemo(true, false);
+            if (is3DWarmupInputLocked || is3DWarmupDemoRunning || warmup3DDemoDelayTimer) {
+                poiMapEditMode = false;
+                return;
             }
             if (typeof isCustomCamEditActive === 'function' && isCustomCamEditActive()) {
                 customCamState.isEditing = false;
