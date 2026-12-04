@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.252 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.254 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -221,6 +221,8 @@
             body:not(.is-mobile-browser) #btn-poi-editor { width: 126px; padding: 6px 8px; }
             body:not(.is-mobile-browser) #btn-summary-editor { width: 120px; padding: 6px 8px; }
             body:not(.is-mobile-browser) .btn-mini-toggle { padding: 4px 6px; font-size: 10.5px; }
+            body:not(.is-mobile-browser) #controls.panel-collapsed #controls-row-1 { min-height: 45px; }
+            body:not(.is-mobile-browser) #collapsed-bar-actions { gap: 6px; }
         }
         @media (max-width: 1420px) {
             body:not(.is-mobile-browser) #controls {
@@ -286,6 +288,9 @@
             body:not(.is-mobile-browser) #btn-reset-cache { padding: 0 8px; font-size: 10.5px; }
             body:not(.is-mobile-browser) #btn-play { width: 56px; padding: 8px 6px; }
             body:not(.is-mobile-browser) #btn-fullscreen { width: 88px; padding: 8px 6px; }
+            body:not(.is-mobile-browser) #btn-toggle-panel-collapse { width: 88px; min-width: 88px; max-width: 88px; padding: 0 5px; font-size: 10.5px; }
+            body:not(.is-mobile-browser) #controls.panel-collapsed #controls-row-1 { min-height: 44px; }
+            body:not(.is-mobile-browser) #collapsed-bar-actions { gap: 5px; }
         }
         @media (max-width: 1220px) {
             body:not(.is-mobile-browser) .controls-row,
@@ -1921,7 +1926,7 @@
             border-radius: 8px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
         }
-        /* PC 3-zónové umiestnenie a škálovanie fotografií POI (v2.252 – mobil ostáva nezmenený) */
+        /* PC 3-zónové umiestnenie a škálovanie fotografií POI (v2.254 – mobil ostáva nezmenený) */
         body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc {
             inset: 0;
             width: auto !important;
@@ -5638,7 +5643,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.252 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.254 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5708,7 +5713,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.252 / v2.252M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.254 / v2.254M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -6081,7 +6086,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÝ ZVISLÝ 2/3-STĹPCOVÝ PC PANEL & OVERLAY
-           (v2.252 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
+           (v2.254 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6967,7 +6972,7 @@
         }
 
         /* =========================================================================
-           INTERAKTÍVNE POI PRIAMO V MAPE (v2.252 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
+           INTERAKTÍVNE POI PRIAMO V MAPE (v2.254 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
            ========================================================================= */
         body.is-mobile-browser #btn-map-poi-mode,
         body.is-mobile-browser #btn-map-poi-topdown,
@@ -7476,7 +7481,7 @@
         }
 
 
-        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.252) */
+        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.254) */
         #btn-toggle-poi-slope-win,
         #poi-map-inline-editor .pmap-ed-slope-win {
             background: linear-gradient(180deg, #00838f 0%, #005662 100%);
@@ -7630,7 +7635,7 @@
         }
 
 
-        /* Color picker farby 3D tabule pre jednotlivé POI (v2.252) */
+        /* Color picker farby 3D tabule pre jednotlivé POI (v2.254) */
         #poi-input-pin-color,
         .poi-row-color-input,
         #poi-map-inline-editor .pmap-ed-pin-color {
@@ -7667,7 +7672,7 @@
         }
 
 
-        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.252 – PC & Mobil) */
+        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.254 – PC & Mobil) */
         #warmup-3d-input-shield {
             position: fixed;
             inset: 0;
@@ -7691,6 +7696,97 @@
             pointer-events: none !important;
         }
 
+
+        /* Zbaľovanie horného ovládacieho panela do 1 riadku na PC (v2.254 – fixná poloha nad REC) */
+        body.is-mobile-browser #btn-toggle-panel-collapse,
+        body.is-mobile-browser #collapsed-bar-actions {
+            display: none !important;
+        }
+        body:not(.is-mobile-browser) #collapsed-bar-actions {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        body:not(.is-mobile-browser) #controls.panel-collapsed #collapsed-bar-actions {
+            display: flex;
+        }
+        body:not(.is-mobile-browser) #controls.panel-collapsed #btn-toggle-panel-collapse {
+            margin-left: 0;
+        }
+        body:not(.is-mobile-browser) #btn-toggle-panel-collapse {
+            margin-left: auto;
+            width: 96px;
+            min-width: 96px;
+            max-width: 96px;
+            height: 34px;
+            padding: 0 8px;
+            gap: 4px;
+            justify-content: center;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            font-size: 11.5px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            background: linear-gradient(180deg, #546e7a 0%, #37474f 100%);
+            border: 1px solid #78909c;
+            border-bottom-color: #263238;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 3px 5px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+            transition: background 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.1s;
+        }
+        body:not(.is-mobile-browser) #btn-toggle-panel-collapse:hover:not(:disabled) {
+            background: linear-gradient(180deg, #607d8b 0%, #455a64 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                        0 3px 6px rgba(0, 0, 0, 0.55),
+                        0 0 12px rgba(120, 144, 156, 0.55);
+        }
+        body:not(.is-mobile-browser) #btn-toggle-panel-collapse.is-collapsed {
+            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
+            border-color: #4dd0e1;
+            border-bottom-color: #004d40;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38),
+                        0 3px 6px rgba(0, 0, 0, 0.55),
+                        0 0 12px rgba(0, 229, 255, 0.52);
+        }
+        body:not(.is-mobile-browser) #btn-toggle-panel-collapse.is-collapsed:hover:not(:disabled) {
+            background: linear-gradient(180deg, #26c6da 0%, #00897b 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48),
+                        0 3px 7px rgba(0, 0, 0, 0.6),
+                        0 0 16px rgba(38, 198, 218, 0.72);
+        }
+        body:not(.is-mobile-browser) #btn-toggle-panel-collapse:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+        body:not(.is-mobile-browser) #controls.glass-theme #btn-toggle-panel-collapse.is-collapsed {
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.44) 0%, rgba(0, 150, 136, 0.28) 100%);
+            border-color: rgba(128, 240, 255, 0.88);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.82),
+                        0 3px 10px rgba(0, 0, 0, 0.42),
+                        0 0 14px rgba(0, 229, 255, 0.48);
+        }
+        body:not(.is-mobile-browser) #controls.retro-theme #btn-toggle-panel-collapse.is-collapsed {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            color: var(--retro-bright);
+            border-color: var(--retro-bright);
+            box-shadow: 0 0 12px var(--retro-glow-65);
+        }
+        body:not(.is-mobile-browser) #controls.panel-collapsed {
+            gap: 0;
+        }
+        body:not(.is-mobile-browser) #controls.panel-collapsed #controls-row-1 {
+            min-height: 46px;
+            flex-wrap: nowrap;
+        }
+        body:not(.is-mobile-browser) #controls.panel-collapsed #controls-row-1 > .control-group,
+        body:not(.is-mobile-browser) #controls.panel-collapsed > .controls-row:not(#controls-row-1) {
+            display: none !important;
+        }
+
     </style>
 </head>
 <body>
@@ -7698,10 +7794,10 @@
 <div id="app-container" class="glass-mode">
     <div id="controls" class="glass-theme">
         <!-- 1. RIADOK -->
-        <div class="controls-row">
+        <div class="controls-row" id="controls-row-1">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.252</span>
+                <span class="app-version-num">v2.254</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -7760,6 +7856,8 @@
                     <option value="64">4K (64px)</option>
                 </select>
             </div>
+            <div id="collapsed-bar-actions" class="collapsed-bar-actions"></div>
+            <button id="btn-toggle-panel-collapse" type="button" aria-expanded="true" title="Zbaliť horný ovládací panel do jedného riadku (viac priestoru pre mapu, dron a POI)">▲ Zbaliť</button>
         </div>
 
         <!-- 2. RIADOK -->
@@ -8744,7 +8842,7 @@
 </div>
 
 
-<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.252 – len PC, mobil nedotknutý) -->
+<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.254 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete panel kamkoľvek po obrazovke (dvojklik vráti k ľavému okraju)">
         <div class="ccam-title-row">
@@ -8789,7 +8887,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.252</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.254</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -9111,6 +9209,7 @@
                     <br>• <em>NORMAL:</em> Klasický nepriehľadný tmavý štúdiový panel s vysokým kontrastom.
                     <br>• <em>RETRO:</em> Štýl 80s monochromatického terminálu s neónovým podsvietením.
                     <br>• <em>Tlačidlo 🎨 Farba:</em> Otvára výber vlastného farebného odtieňa ovládacieho panela zvlášť pre aktuálne zvolený štýl (SKLO, NORMAL alebo RETRO) s možnosťou kedykoľvek sa vrátiť k pôvodnému odtieňu tlačidlom <strong>↺ Pôvodné</strong>.
+                    <br>• <em>Tlačidlo ▲ Zbaliť / ▼ Rozbaliť (vpravo hore nad REC):</em> Jedným kliknutím zbalí celý horný ovládací panel do jediného úzkeho riadku (zostane názov aplikácie, <em>INFO</em>, <em>HELP</em> vľavo a <em>PLAY/STOP</em>, <em>⚪ REC (5s)</em> a <em>▼ Rozbaliť</em> vpravo na pôvodnom mieste), čím uvoľní maximum plochy mapy pre pohodlné klikanie bodov dronu a POI bez nutnosti rozbaľovať panel pred prehratím alebo záznamom.
                 </div>
                 <div class="help-item">
                     <span class="help-item-title">PLAY / STOP (na mobile ▶ / ■):</span>
@@ -9137,7 +9236,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.252M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.254M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -9316,7 +9415,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Vlastná dráha kamery (len na počítači):</span>
-                        Prepnutím <strong>Kamera → Vlastná dráha</strong> si môžete sami naklikať kadiaľ kamera poletí – buď ako po <strong>🛤️ Koľajnici</strong>, alebo ako <strong>🚁 3D Dron</strong> vo zvolenej výške, ktorý stále mieri na trasu. Najrýchlejší spôsob je kliknúť na <strong>📥 Prevziať</strong> a upraviť si pár hotových bodov myšou.
+                        Prepnutím <strong>Kamera → Vlastná dráha</strong> si môžete sami naklikať kadiaľ kamera poletí – buď ako po <strong>🛤️ Koľajnici</strong>, alebo ako <strong>🚁 3D Dron</strong> vo zvolenej výške, ktorý stále mieri na trasu. Najrýchlejší spôsob je kliknúť na <strong>📥 Prevziať</strong> a upraviť si pár hotových bodov myšou. Pre viac miesta na mape pri práci s dronom alebo POI môžete celý horný panel kedykoľvek zbaliť tlačidlom <strong>▲ Zbaliť</strong> vpravo hore (v zbalenej lište zostanú poruke aj tlačidlá <strong>PLAY/STOP</strong> a <strong>REC</strong>).
                     </div>
                 </div>
 
@@ -9379,7 +9478,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.252</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.254</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -9585,7 +9684,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.252, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.254, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -13842,7 +13941,7 @@
 
     // =========================================================================
     // PC 3-ZÓNOVÉ UMIESTNENIE, ŠKÁLOVANIE (20–100 %, PREDVOLENE 40 %) A OCHRANA
-    // PROTI PREKRYTIU S KLASIK HUD (v2.252 – MOBIL OSTÁVA 100 % NEZMENENÝ)
+    // PROTI PREKRYTIU S KLASIK HUD (v2.254 – MOBIL OSTÁVA 100 % NEZMENENÝ)
     // =========================================================================
     let pcPhotoZones = null; // { banner, profile, center }
     let pcPhotoConfigState = null; // { poi, isFormDraft, anchorEl, fileInputEl, previewWinEl }
@@ -19642,7 +19741,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.252):
+    // Analýza prekrytých úsekov trasy (v2.254):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -21063,7 +21162,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.252M' : 'v2.252',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.254M' : 'v2.254',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -21968,7 +22067,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.252, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.254, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -23597,7 +23696,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.252 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.254 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -31275,6 +31374,77 @@
         controlsResizeObserver.observe(controlsEl);
     }
 
+    // Zbalenie / rozbalenie horného ovládacieho panela na PC do jedného riadku (viac miesta pre dron a POI)
+    const btnTogglePanelCollapse = document.getElementById('btn-toggle-panel-collapse');
+    const collapsedBarActionsEl = document.getElementById('collapsed-bar-actions');
+    const controlsRowRightEl = controlsEl ? controlsEl.querySelector('.controls-row-right') : null;
+    let isControlsPanelCollapsed = false;
+
+    function syncAfterControlsCollapseChange() {
+        if (typeof syncGlassModeLayout === 'function') {
+            syncGlassModeLayout();
+        }
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof map3d !== 'undefined' && map3d) {
+            try { map3d.resize(); } catch (err) {}
+            if (typeof sync3DHeadMarkerScreenPos === 'function') sync3DHeadMarkerScreenPos();
+            if (typeof syncActive3DPoiPinsScreenPos === 'function') syncActive3DPoiPinsScreenPos(false);
+            if (typeof map3d.triggerRepaint === 'function') map3d.triggerRepaint();
+        }
+        if (!IS_MOBILE_BROWSER && typeof syncCustomCamBarPosition === 'function') {
+            syncCustomCamBarPosition();
+        }
+        if (!IS_MOBILE_BROWSER && typeof renderCustomCamOverlayPositions === 'function') {
+            renderCustomCamOverlayPositions();
+        }
+        if (!IS_MOBILE_BROWSER && typeof renderPoiMapOverlayPositions === 'function') {
+            renderPoiMapOverlayPositions();
+        }
+        if (typeof updateBrandBannerLayout === 'function') {
+            updateBrandBannerLayout();
+        }
+        if (typeof updatePoiPhotoPosition === 'function') {
+            updatePoiPhotoPosition();
+        }
+    }
+
+    function setControlsPanelCollapsed(collapsed) {
+        if (IS_MOBILE_BROWSER || !controlsEl) return;
+        const nextCollapsed = Boolean(collapsed);
+        if (isControlsPanelCollapsed === nextCollapsed) return;
+        isControlsPanelCollapsed = nextCollapsed;
+        if (nextCollapsed && typeof closeAllEditorPopoversExcept === 'function') {
+            closeAllEditorPopoversExcept(null);
+        }
+        const btnPlayEl = document.getElementById('btn-play');
+        const btnFullscreenEl = document.getElementById('btn-fullscreen');
+        if (nextCollapsed && collapsedBarActionsEl) {
+            if (btnPlayEl) collapsedBarActionsEl.appendChild(btnPlayEl);
+            if (btnFullscreenEl) collapsedBarActionsEl.appendChild(btnFullscreenEl);
+        } else if (!nextCollapsed && controlsRowRightEl) {
+            if (btnPlayEl) controlsRowRightEl.appendChild(btnPlayEl);
+            if (btnFullscreenEl) controlsRowRightEl.appendChild(btnFullscreenEl);
+        }
+        controlsEl.classList.toggle('panel-collapsed', nextCollapsed);
+        if (btnTogglePanelCollapse) {
+            btnTogglePanelCollapse.classList.toggle('is-collapsed', nextCollapsed);
+            btnTogglePanelCollapse.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+            btnTogglePanelCollapse.textContent = nextCollapsed ? '▼ Rozbaliť' : '▲ Zbaliť';
+            btnTogglePanelCollapse.title = nextCollapsed
+                ? 'Rozbaliť celý horný ovládací panel do pôvodného stavu'
+                : 'Zbaliť horný ovládací panel do jedného riadku (viac priestoru pre mapu, dron a POI)';
+        }
+        syncAfterControlsCollapseChange();
+        requestAnimationFrame(() => {
+            syncAfterControlsCollapseChange();
+        });
+    }
+
+    if (btnTogglePanelCollapse && !IS_MOBILE_BROWSER) {
+        btnTogglePanelCollapse.addEventListener('click', () => {
+            setControlsPanelCollapsed(!isControlsPanelCollapsed);
+        });
+    }
+
     btnStyle.addEventListener('click', () => {
         if (currentPanelStyle === 'glass') {
             currentPanelStyle = 'normal';
@@ -31538,6 +31708,9 @@
                 restore3DRouteOpacity();
             }
             setTimeout(() => {
+                if (!IS_MOBILE_BROWSER && typeof syncGlassModeLayout === 'function') {
+                    syncGlassModeLayout();
+                }
                 map.invalidateSize();
                 resizeRouteCanvas();
                 if (typeof is3DModeActive === 'function' && is3DModeActive() && map3d) {
@@ -32673,7 +32846,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.252 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.254 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
@@ -36279,7 +36452,7 @@
 
 
     // =========================================================================
-    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.252 – LEN PC)
+    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.254 – LEN PC)
     // - Tlačidlo 📍 POI vľavo dole vedľa EXPORT + 🗺️ Pridať v mape v POI Editore
     // - Klik blízko trasy (<=26 px) pricvakne POI na trasu; klik ďalej vytvorí
     //   POI mimo trasy s prerušovaným lasom na posuvný spúšťací uzlík na trase
@@ -37412,7 +37585,7 @@
         if (customCamOverlayEl) {
             customCamOverlayEl.remove();
         }
-        ['btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor'].forEach(rmId => {
+        ['collapsed-bar-actions', 'btn-toggle-panel-collapse', 'btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor'].forEach(rmId => {
             const rmEl = document.getElementById(rmId);
             if (rmEl) rmEl.remove();
         });
