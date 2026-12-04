@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.248 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.252 (WebGL GPU & 3D Engine)</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -1921,6 +1921,305 @@
             border-radius: 8px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
         }
+        /* PC 3-zónové umiestnenie a škálovanie fotografií POI (v2.252 – mobil ostáva nezmenený) */
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc {
+            inset: 0;
+            width: auto !important;
+            max-width: none !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            transform: none !important;
+            display: block;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .poi-photo-zone {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+            box-sizing: border-box;
+            max-width: calc(100% - 40px);
+        }
+        .poi-photo-zone-banner {
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            align-items: center;
+        }
+        .poi-photo-zone-profile {
+            right: 40px;
+            left: auto;
+            top: 20px;
+            align-items: flex-end;
+        }
+        .poi-photo-zone-center {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            align-items: center;
+            justify-content: center;
+        }
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-window {
+            width: auto;
+            flex: 0 0 auto;
+        }
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-profile .poi-photo-window {
+            transform-origin: top right;
+        }
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-banner .poi-photo-window {
+            transform-origin: top center;
+        }
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-center .poi-photo-window {
+            transform-origin: center center;
+            transform: scale(0.92);
+        }
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-center .poi-photo-window.poi-photo-visible {
+            transform: scale(1);
+        }
+        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-img {
+            max-height: none;
+            object-fit: contain;
+        }
+
+        /* Plávajúce PC mini-okno nastavenia fotografie POI (pozícia + veľkosť v %) */
+        body.is-mobile-browser #poi-photo-config-popover {
+            display: none !important;
+        }
+        #poi-photo-config-popover {
+            position: fixed;
+            top: 120px;
+            left: 120px;
+            width: 304px;
+            max-width: 92vw;
+            background: var(--normal-panel-bg, #202020);
+            border: 1px solid rgba(0, 229, 255, 0.55);
+            border-radius: 11px;
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.90), 0 0 0 1px rgba(0, 0, 0, 0.55);
+            padding: 12px;
+            z-index: 10090;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            color: #ffffff;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        #poi-photo-config-popover.open {
+            display: flex;
+        }
+        #poi-photo-config-popover.glass-theme {
+            background: var(--ccam-glass-solid-bg, #12161c);
+            border-color: rgba(255, 255, 255, 0.48);
+        }
+        #poi-photo-config-popover.retro-theme {
+            background: var(--retro-bg-panel);
+            border-color: var(--retro-border);
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.95), 0 0 18px var(--retro-glow-32);
+            color: var(--retro-main);
+        }
+        .pphoto-cfg-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .pphoto-cfg-title {
+            font-size: 11.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #00e5ff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-cfg-title {
+            color: var(--retro-main);
+        }
+        .pphoto-cfg-close {
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            justify-content: center;
+            font-size: 11px;
+            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
+            border: 1px solid #ff5252;
+            border-bottom-color: #8e0000;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .pphoto-cfg-thumb-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 7px;
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-cfg-thumb-row {
+            background: var(--retro-bg-card);
+            border-color: var(--retro-border-dark);
+        }
+        .pphoto-cfg-thumb {
+            width: 78px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
+        }
+        .pphoto-cfg-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        .pphoto-cfg-poi-name {
+            font-weight: 800;
+            color: #ffffff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-cfg-poi-name {
+            color: var(--retro-bright);
+        }
+        .pphoto-cfg-dim-badge {
+            font-size: 10px;
+            color: #9ef3ff;
+            font-variant-numeric: tabular-nums;
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-cfg-dim-badge {
+            color: var(--retro-muted);
+        }
+        .pphoto-cfg-sec-lbl {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: #aaaaaa;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-cfg-sec-lbl {
+            color: var(--retro-main);
+        }
+        .pphoto-cfg-pos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .pphoto-pos-btn {
+            height: 30px;
+            padding: 0 7px;
+            font-size: 11px;
+            font-weight: 800;
+            justify-content: center;
+            background: linear-gradient(180deg, #3c424d 0%, #272b33 100%);
+            border: 1px solid #525b6a;
+            border-bottom-color: #191c22;
+            color: #dde3ec;
+            border-radius: 6px;
+        }
+        .pphoto-pos-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #4b5260 0%, #323741 100%);
+            color: #ffffff;
+        }
+        .pphoto-pos-btn.selected {
+            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
+            border-color: #4dd0e1;
+            border-bottom-color: #004d40;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.42);
+        }
+        .pphoto-pos-btn:disabled {
+            background: #23262b;
+            border-color: #363a42;
+            color: #777e8a;
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-pos-btn {
+            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%);
+            border-color: var(--retro-border);
+            color: var(--retro-main);
+        }
+        #poi-photo-config-popover.retro-theme .pphoto-pos-btn.selected {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            border-color: var(--retro-bright);
+            color: var(--retro-bright);
+            box-shadow: 0 0 10px var(--retro-glow-55);
+        }
+        .pphoto-cfg-scale-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .pphoto-cfg-scale-val {
+            color: #9bff0a;
+            font-weight: 900;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+        }
+        #pphoto-cfg-scale-slider {
+            width: 100%;
+            margin: 0;
+        }
+        .pphoto-cfg-warn {
+            display: none;
+            font-size: 10.5px;
+            line-height: 1.35;
+            color: #ffd54f;
+            background: rgba(255, 179, 0, 0.12);
+            border: 1px solid rgba(255, 179, 0, 0.35);
+            border-radius: 6px;
+            padding: 5px 8px;
+        }
+        .pphoto-cfg-warn.visible {
+            display: block;
+        }
+        .pphoto-cfg-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 6px;
+            padding-top: 2px;
+        }
+        .pphoto-cfg-replace-btn {
+            height: 30px;
+            font-size: 11px;
+            justify-content: center;
+            background: linear-gradient(180deg, #1976d2 0%, #0d47a1 100%);
+            border: 1px solid #42a5f5;
+            border-bottom-color: #082e6b;
+            color: #ffffff;
+        }
+        .pphoto-cfg-replace-btn:hover {
+            background: linear-gradient(180deg, #2196f3 0%, #1565c0 100%);
+        }
+        .pphoto-cfg-delete-btn {
+            height: 30px;
+            padding: 0 10px;
+            font-size: 11px;
+            justify-content: center;
+            background: linear-gradient(180deg, #d32f2f 0%, #9a0007 100%);
+            border: 1px solid #ef5350;
+            border-bottom-color: #6a0000;
+            color: #ffffff;
+        }
+        .pphoto-cfg-delete-btn:hover {
+            background: linear-gradient(180deg, #ef5350 0%, #c62828 100%);
+        }
 
         /* Stats HUD (bez blur efektu, iba škálovateľná priehľadnosť) */
         #hud {
@@ -2398,6 +2697,135 @@
         .help-warning-guide strong {
             color: #ffffff;
         }
+        /* Horný riadok s tlačidlom VIDEO NÁVOD v okne HELP (PC aj mobil bez rozhodenia hlavičky) */
+        .help-video-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 0 18px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .btn-help-video {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 210px;
+            max-width: 100%;
+            height: 38px;
+            padding: 0 22px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
+            border: 1px solid #ff5252;
+            border-bottom-color: #8e0000;
+            color: #ffffff !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 4px 14px rgba(229, 57, 53, 0.55);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+        }
+        .btn-help-video:hover:not(:disabled):not(.is-disabled) {
+            background: linear-gradient(180deg, #ff4569 0%, #d32f2f 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                        0 5px 18px rgba(255, 23, 68, 0.72);
+        }
+        .btn-help-video:active:not(:disabled):not(.is-disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+        .btn-help-video:disabled,
+        .btn-help-video.is-disabled {
+            background: linear-gradient(180deg, #525252 0%, #3a3a3a 100%) !important;
+            border: 1px solid #5a5a5a !important;
+            border-bottom-color: #262626 !important;
+            color: #b0b0b0 !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 5px rgba(0, 0, 0, 0.5) !important;
+            text-shadow: none !important;
+            cursor: not-allowed !important;
+            opacity: 0.72;
+        }
+        body.is-mobile-browser .help-video-bar {
+            margin-bottom: 14px;
+        }
+        body.is-mobile-browser .btn-help-video {
+            width: 100%;
+            min-width: 0;
+            height: 38px;
+            font-size: 13px;
+        }
+
+        /* Responzívne tabuľky odporúčanej PC a mobilnej zostavy v okne HELP */
+        .help-specs-subtitle {
+            margin: 12px 0 6px 0;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #00e5ff;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+        }
+        .help-specs-subtitle:first-of-type {
+            margin-top: 2px;
+        }
+        .help-specs-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 12px;
+            border-radius: 7px;
+            border: 1px solid #3a3a3a;
+        }
+        .help-specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            line-height: 1.45;
+            background: #1c1c1c;
+        }
+        .help-specs-table th,
+        .help-specs-table td {
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #303030;
+        }
+        .help-specs-table tr:last-child td {
+            border-bottom: none;
+        }
+        .help-specs-table th {
+            background: #2b2b2b;
+            color: #9bff0a;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .help-specs-table td:first-child {
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            width: 18%;
+        }
+        .help-specs-table td {
+            color: #dcdcdc;
+        }
+        body.is-mobile-browser .help-specs-table {
+            font-size: 11.5px;
+        }
+        body.is-mobile-browser .help-specs-table th,
+        body.is-mobile-browser .help-specs-table td {
+            padding: 6px 7px;
+        }
+        body.is-mobile-browser .help-specs-table td:first-child {
+            white-space: normal;
+            width: 24%;
+        }
 
         /* Tlačidlo INFO a modálne okno INFO */
         #btn-info {
@@ -2486,8 +2914,10 @@
         }
         .info-yt-label {
             margin-top: 10px;
-            font-size: 13.5px;
+            font-size: 13px;
+            line-height: 1.45;
             color: #cccccc;
+            max-width: 340px;
         }
         .btn-yt-link {
             margin-top: 6px;
@@ -5208,7 +5638,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.248 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.252 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5278,7 +5708,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.248 / v2.248M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.252 / v2.252M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -5651,7 +6081,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÝ ZVISLÝ 2/3-STĹPCOVÝ PC PANEL & OVERLAY
-           (v2.248 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
+           (v2.252 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6537,7 +6967,7 @@
         }
 
         /* =========================================================================
-           INTERAKTÍVNE POI PRIAMO V MAPE (v2.248 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
+           INTERAKTÍVNE POI PRIAMO V MAPE (v2.252 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
            ========================================================================= */
         body.is-mobile-browser #btn-map-poi-mode,
         body.is-mobile-browser #btn-map-poi-topdown,
@@ -7046,7 +7476,7 @@
         }
 
 
-        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.248) */
+        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.252) */
         #btn-toggle-poi-slope-win,
         #poi-map-inline-editor .pmap-ed-slope-win {
             background: linear-gradient(180deg, #00838f 0%, #005662 100%);
@@ -7200,7 +7630,7 @@
         }
 
 
-        /* Color picker farby 3D tabule pre jednotlivé POI (v2.248) */
+        /* Color picker farby 3D tabule pre jednotlivé POI (v2.252) */
         #poi-input-pin-color,
         .poi-row-color-input,
         #poi-map-inline-editor .pmap-ed-pin-color {
@@ -7237,7 +7667,7 @@
         }
 
 
-        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.248 – PC & Mobil) */
+        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.252 – PC & Mobil) */
         #warmup-3d-input-shield {
             position: fixed;
             inset: 0;
@@ -7271,7 +7701,7 @@
         <div class="controls-row">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.248</span>
+                <span class="app-version-num">v2.252</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -8314,7 +8744,7 @@
 </div>
 
 
-<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.248 – len PC, mobil nedotknutý) -->
+<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.252 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete panel kamkoľvek po obrazovke (dvojklik vráti k ľavému okraju)">
         <div class="ccam-title-row">
@@ -8359,7 +8789,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.248</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.252</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -8369,6 +8799,12 @@
             </div>
         </div>
         <div class="help-modal-body" id="help-modal-body">
+            <div class="help-video-bar">
+                <button type="button" id="btn-help-video" class="btn-help-video is-disabled" disabled title="Video návod na YouTube bude čoskoro doplnený">
+                    <span class="btn-yt-play-icon" aria-hidden="true">▶</span>
+                    <span>VIDEO NÁVOD</span>
+                </button>
+            </div>
             <div id="help-content-pro">
             <div class="help-section">
                 <h3>1. Načítanie súboru a orezanie trasy</h3>
@@ -8604,7 +9040,7 @@
                     Otvára rozbaľovací (a na PC myšou presúvateľný) editor bodov záujmu na trase:
                     <br>• <strong>Automaticky detegované POI (oranžové riadky):</strong> Po nahratí GPX / TCX súboru aplikácia automaticky analyzuje trasu a vytvorí body záujmu pre <em>Najvyšší bod</em>, <em>Najnižší bod</em>, <em>Najprudšie stúpanie (v zvolenom 50 m alebo 100 m okne v %)</em>, <em>Max. rýchlosť</em>, každú <em>Prestávku (≥ 10 minút)</em>, <em>Max. / Min. teplotu (z úseku ≥ 15 minút pohybu)</em> a naimportuje prípadné uložené Waypointy / CoursePoints zo súboru. Pri orezaní trasy posuvníkmi sa tieto automatické body samy prepočítajú.
                     <br>• <strong>Vlastné POI body:</strong> Vo formulári môžete kedykoľvek zadať <strong>Kilometer (km)</strong> na 2 desatinné miesta, <strong>Názov bodu</strong> (napr. vrchol, chata, hrad), vybrať tematickú <strong>Ikonu</strong>, zadať <strong>Čas (sek)</strong> zobrazenia banera a priradiť <strong>Fotografiu (📷)</strong> (obrázok sa automaticky skomprimuje a uloží do pamäte prehliadača k danému súboru).
-                    <br>• Pri prejazde trasy cez zadaný kilometer sa hore v strede plynulo vysunie informačný baner s názvom, kilometrom a nadmorskou výškou, a ak má bod priradenú fotografiu, zobrazí sa aj náhľad fotografie (pod banerom v režime KLASIK HUD alebo vpravo pod výškovým profilom v režime MINI HUD).
+                    <br>• Pri prejazde trasy cez zadaný kilometer sa hore v strede plynulo vysunie informačný baner s názvom, kilometrom a nadmorskou výškou, a ak má bod priradenú fotografiu, zobrazí sa aj náhľad fotografie (komprimovanej až do <strong>1080 px</strong>). <strong>Na PC</strong> môžete kliknutím na zelené tlačidlo <strong>🖼️</strong> (v <em>POI Editore</em>, pri pridávaní nového bodu aj v plávajúcom riadku na mape) každej fotografii zvlášť nastaviť <strong>veľkosť (20 % – 100 %, predvolene 40 %)</strong> a <strong>pozíciu na obrazovke</strong>: <em>✨ Auto</em> (podľa KLASIK / MINI HUD), <em>⬆️ Pod banner</em> (hore v strede), <em>↗️ Pod profil</em> (vpravo s pevne ukotveným pravým horným rohom, rozširovanie doľava a nadol) alebo <em>⌖ Stred</em> (vycentrovaná na stred obrazovky) so živým náhľadom priamo na mape. Výpočet veľkosti aj ochrana proti prekrytiu s panelom štatistiky (<em>KLASIK HUD</em>) pri pozícii <em>Pod profil</em> sa vždy počítajú podľa <strong>fullscreen okna zobrazenia</strong> (bez horného panela nástrojov), takže nastavená škála presne zodpovedá výslednému záznamu cez <em>REC (5s)</em>; pri príliš vysokom paneli aplikácia maximálnu veľkosť zastropuje alebo zónu bezpečne zablokuje. Nastavenia fotiek sa ukladajú do pamäte aj do projektov <code>.clink</code> (mobil pri prehrávaní používa pôvodné kompaktné mobilné rozloženie a PC nastavenia fotiek pri exporte bezpečne zachová).
                     <br>• V zozname pridaných bodov môžete jednotlivé POI zapínať/vypínať (<em>ZAP/VYP</em>), upravovať ich hodnoty, meniť/mazať fotku (tlačidlo 🖼️ alebo krížik ✕), okamžite vyskúšať ich zobrazenie na mape (👁️) alebo ich vymazať (✕ / <em>🗑️ Vymazať všetky</em>).
                     <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, 3D režim):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>) a naživo doladiť veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) aj výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> dopravnou tabuľou na bielej nožičke s piktogramom, tučným názvom a netučnou nadmorskou výškou v riadku pod ním (uprednostní ručne napísanú výšku v názve, inak použije GPS výšku). Tabuľa má pevnú maximálnu šírku <strong>500 px</strong> nezávisle od veľkosti písma (pri kratšom texte sa plynulo zúži bez prázdneho priestoru a pri menšom písme zmestí viac znakov do 1 riadku). Pre každý bod môžete cez výber farby (v <em>POI Editore</em> aj v plávajúcom riadku na mape) nastaviť <strong>vlastnú farbu tabule</strong> (predvolene biela) s automatickým kontrastným písmom, ikonou a rámikom (uloží sa aj do projektov <code>.clink</code>). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
                     <br>• <strong>Pridávanie a úprava POI priamo v mape (📍 POI / 🗺️ Pridať v mape – len PC):</strong> Plávajúcim tlačidlom <strong>📍 POI</strong> vľavo dole vedľa <em>EXPORT</em> (alebo tlačidlom <strong>🗺️ Pridať v mape</strong> v hlavičke <em>POI Editora</em>, ktoré v 3D zrovná pohľad zhora) zapnete interaktívny režim na mape. Klik blízko čiary bod pricvakne priamo na trasu s predvyplneným kilometrom; klik ďalej od čiary vytvorí <strong>POI mimo trasy</strong> s prerušovaným lasom napojeným na <strong>posuvný spúšťací uzlík na trase</strong> (určuje presný kilometer, kedy sa bod v animácii zobrazí – v 3D so zapnutým <em>3D PIN</em> vyrastie tabuľa priamo na kliknutom mieste mimo trasy s jeho lidarovou výškou). Odomknutý uzol možno ľavým ťahaním plynulo posúvať po trase aj odtiahnuť mimo nej. <strong>Farby koliesok:</strong> <em>čierny stred + biela ikona</em> = 2D horný banner, <em>biely stred + čierna ikona</em> = 3D PIN (biela tabuľa); <em>oranžový okraj</em> = automatický POI, <em>biely okraj</em> = vlastný POI, <em>sivý okraj</em> = zamknutý proti posunu (ikonka zámku vpravo hore), <em>prerušovaný okraj</em> = vypnutý (<code>VYP</code>). Štítok pod uzlom mení čas zobrazenia priamo na mieste a kliknutie na koliesko rozbalí plávajúci riadok editora pre daný bod. Umiestnenie mimo trasy sa ukladá aj do projektov <code>.clink</code> (a plnohodnotne sa prehrá aj na mobile).<br>• <strong>Manuálne POI so sklonom (📐) & okno výpočtu 50 m / 100 m:</strong> V hlavičke <em>POI Editora</em>, priamo v plávajúcom riadku úprav na mape vedľa tlačidla <strong>📐</strong> (<code>50m / 100m</code>) aj na mobile v spodnej časti karty <em>Zoznam</em> prepínač <strong>📐 Sklon: 50m / 100m</strong> (predvolene <strong>50 m</strong>) určuje dĺžku úseku s jemným 3-bodovým vyhladením výšky pre automatické <em>Najprudšie stúpanie</em>, prehľad Min/Max sklonu aj manuálne sklonové body. Kliknutím na tlačidlo <strong>📐</strong> pri ľubovoľnom bode (v <em>POI Editore</em> aj v plávajúcom riadku na mape) aplikácia zmeria presný sklon trasy (stúpania aj zjazdy v %) v danom mieste a doplní ho do názvu; pri ťahaní takéhoto uzla po trase na mape sa percento sklonu <strong>prepočítava naživo</strong> (pravý klik na <strong>📐</strong> živý prepočet vypne). Vedľajší prepínač <strong>📏 Úsek: ZAP/VYP</strong> (v plávajúcom riadku na mape <code>/50m</code> alebo <code>/100m</code>) umožňuje doplniť do názvu sklonových POI aj údaj o dĺžke meraného úseku (napr. <em>Stúpanie (14.2 % / 50 m)</em>) bez vplyvu na zobrazenie reálnej nadmorskej výšky na 3D značke.
@@ -8701,7 +9137,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.248M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.252M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -8729,6 +9165,89 @@
                             <li>Spustite CartoLinku v režime <strong>⚪ REC (5s)</strong> – prehliadač sa automaticky zosynchronizuje s novou frekvenciou monitora a animácia pobeží natívne v plnej plynulosti.</li>
                         </ol>
                     </div>
+                </div>
+            </div>
+            <div class="help-section">
+                <h3>11. Odporúčaná PC a mobilná zostava</h3>
+                <div class="help-item">
+                    V <strong>2D režime</strong> beží CartoLinka plynulo takmer na každom novšom počítači či mobile. Pre <strong>3D prelet terénom s neónom a 50/60 fps záznamom</strong> je rozhodujúca podpora <strong>WebGL 2.0</strong>, výkon grafického čipu (GPU) a dostatok operačnej pamäte na cache mapových dlaždíc.
+                </div>
+                <div class="help-specs-subtitle">🖥️ Odporúčaná PC zostava</div>
+                <div class="help-specs-table-wrap">
+                    <table class="help-specs-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Minimum (plynulé 2D / základné 3D)</th>
+                                <th>Odporúčané (plynulé 3D + neón + 60 fps REC)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Procesor (CPU)</td>
+                                <td>4-jadrový (napr. Intel Core i5 8. gen / AMD Ryzen 5 3500U)</td>
+                                <td>6+ jadier s dobrým výkonom na jadro (Intel Core i5/i7 11. gen+, AMD Ryzen 5/7 5000+, Apple M1+)</td>
+                            </tr>
+                            <tr>
+                                <td>Grafika (GPU)</td>
+                                <td>Integrovaná GPU s <strong>WebGL 2.0</strong> (Intel UHD / Iris Xe, AMD Vega)</td>
+                                <td>Dedikovaná GPU <strong>4 GB+ VRAM</strong> (NVIDIA GTX 1660 / RTX 3050 / 4060 / 5060, AMD RX 6600+) alebo Apple M1–M4</td>
+                            </tr>
+                            <tr>
+                                <td>Pamäť (RAM)</td>
+                                <td>8 GB RAM</td>
+                                <td><strong>16 GB RAM</strong> (najmä pri vyššom <em>Bufferi</em> 12–18 a súbežnom nahrávaní v OBS Studio)</td>
+                            </tr>
+                            <tr>
+                                <td>Prehliadač</td>
+                                <td>Aktuálny Chrome / Edge / Firefox</td>
+                                <td><strong>Chrome / Edge</strong> so zapnutou <em>Hardvérovou akceleráciou</em> (na notebookoch priradiť prehliadač k dedikovanej GPU)</td>
+                            </tr>
+                            <tr>
+                                <td>Internet &amp; Displej</td>
+                                <td>Full HD, 20 Mbps</td>
+                                <td>Full HD / QHD (Hz zladené s fps videa), stabilných <strong>50+ Mbps</strong> pre rýchle načítanie 3D a satelitných dlaždíc</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="help-specs-subtitle">📱 Odporúčaná mobilná zostava</div>
+                <div class="help-specs-table-wrap">
+                    <table class="help-specs-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Minimum (2D a ľahšie 3D)</th>
+                                <th>Odporúčané (plynulé 3D + neón + záznam obrazovky)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Android</td>
+                                <td>Stredná trieda (Snapdragon 778G / 7 Gen 1, Dimensity 8100, Exynos 1380), <strong>6 GB RAM</strong></td>
+                                <td>Vyššia / vlajková trieda (<strong>Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite</strong>, Dimensity 9200+, Exynos 2400+), <strong>8 – 12 GB RAM</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Apple iPhone / iPad</td>
+                                <td>iPhone 12 / 13 (čip A14 / A15), iOS 16+</td>
+                                <td><strong>iPhone 14 Pro / 15 / 16</strong> (A16 – A18) alebo iPad M1+, iOS 17+</td>
+                            </tr>
+                            <tr>
+                                <td>Prehliadač</td>
+                                <td>Chrome (Android) / Safari (iOS)</td>
+                                <td>Aktuálny <strong>Chrome</strong> (Android) / <strong>Safari</strong> (iOS) so zatvorenými náročnými kartami na pozadí</td>
+                            </tr>
+                            <tr>
+                                <td>Pripojenie</td>
+                                <td>Stabilné 4G LTE / Wi-Fi (20+ Mbps)</td>
+                                <td><strong>Wi-Fi / 5G (50+ Mbps)</strong> pre rýchle prednačítanie 3D koridoru pred záznamom</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="help-api-guide">
+                    <h4>⚡ Tip pre notebooky s dvoma grafikami (Windows 11):</h4>
+                    Ak máte herný alebo výkonný notebook s integrovanou aj dedikovanou grafikou (NVIDIA / AMD) a 3D prelet s neónom nejde na plných 60 fps, v <em>Nastaveniach Windows → Systém → Obrazovka → Grafika</em> pridajte váš prehliadač (Chrome / Edge) a zvoľte <strong>Vysoký výkon</strong> (dedikovaná GPU) a v nastaveniach prehliadača overte zapnutú <strong>Hardvérovú akceleráciu</strong>.
                 </div>
             </div>
             </div>
@@ -8809,7 +9328,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Body záujmu (📍 POI Editor):</span>
-                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (vrcholy, chaty, hrady) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> vľavo dole. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule na bielej nožičke</strong> – cez výber farby môžete každej tabuli nastaviť vlastnú farbu.
+                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (vrcholy, chaty, hrady) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> vľavo dole. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule na bielej nožičke</strong> – cez výber farby môžete každej tabuli nastaviť vlastnú farbu. Na počítači navyše kliknutím na zelené tlačidlo <strong>🖼️</strong> nastavíte každej fotke vlastnú <strong>veľkosť (20 – 100 %)</strong> aj <strong>miesto na obrazovke</strong> (<em>Auto / Pod banner / Pod profil / Stred</em>) počítané priamo pre <strong>fullscreen obrazovku</strong> bez prekrytia so štatistikou.
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Záverečný súhrn (📋 SÚHRN):</span>
@@ -8833,6 +9352,17 @@
                         2. Ak nahrávate video na počítači (napr. v OBS Studio), nastavte vo Windows obnovovaciu frekvenciu monitora na rovnaké číslo (alebo dvojnásobok) ako má vaše video: pre <strong>50 fps</strong> zvoľte <strong>50 Hz / 100 Hz</strong>, pre <strong>60 fps</strong> zvoľte <strong>60 Hz / 120 Hz</strong>.
                     </div>
                 </div>
+                <div class="help-section">
+                    <h3>💻 7. Odporúčaný počítač a mobil</h3>
+                    <div class="help-item">
+                        <span class="help-item-title">Počítač / notebook (PC):</span>
+                        Pre klasickú <strong>2D mapu</strong> stačí bežný novší notebook (8 GB RAM). Pre úplne plynulý <strong>3D prelet s neónom a 60 fps nahrávaním videa</strong> odporúčame aspoň <strong>6-jadrový procesor</strong> (Intel Core i5/i7 11. gen+, Ryzen 5/7 5000+ alebo Apple M1+), <strong>16 GB RAM</strong>, samostatnú grafickú kartu (<strong>4 GB+ VRAM</strong>, napr. GTX 1660 / RTX 3050 / 4060+) a moderný prehliadač <strong>Chrome alebo Edge</strong> so zapnutou <em>hardvérovou akceleráciou</em>.
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Mobil / tablet:</span>
+                        Pre 2D a ľahšie 3D stačí stredná trieda Androidu (6 GB RAM) alebo iPhone 12/13. Pre plynulý <strong>3D prelet s neónom a nahrávaním obrazovky</strong> odporúčame výkonnejší Android (<strong>Snapdragon 8 Gen 2/3/Elite, Dimensity 9200+, 8 – 12 GB RAM</strong>) alebo <strong>iPhone 14 Pro / 15 / 16</strong> (príp. iPad M1+), aktualizovaný <strong>Chrome / Safari</strong> a stabilnú <strong>Wi-Fi alebo 5G</strong> sieť.
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -8849,13 +9379,13 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.248</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.252</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
             </button>
             <div id="info-pwa-hint"></div>
-            <div class="info-yt-label">Tu môžeš sledovať moje videá:</div>
+            <div class="info-yt-label">Ak sa ti aplikácia páči a chceš mi kúpiť pivo, staň sa členom na mojom YouTube kanáli</div>
             <a href="https://www.youtube.com/@VladoTrojak" target="_blank" rel="noopener noreferrer" class="btn-yt-link">
                 <span class="btn-yt-play-icon">▶</span>
                 <span>VLADO TROJAK</span>
@@ -8898,6 +9428,38 @@
 
 <div id="hckd-overlay" aria-hidden="true">HCKD</div>
 <div id="warmup-3d-input-shield" aria-hidden="true"></div>
+<div id="poi-photo-config-popover" role="dialog" aria-modal="false" aria-label="Nastavenie fotografie bodu záujmu">
+    <div class="pphoto-cfg-hdr">
+        <span class="pphoto-cfg-title" id="pphoto-cfg-title">🖼️ Nastavenie fotografie</span>
+        <button type="button" id="btn-close-pphoto-cfg" class="pphoto-cfg-close" title="Zavrieť nastavenie fotografie (Esc)">✕</button>
+    </div>
+    <div class="pphoto-cfg-thumb-row">
+        <img id="pphoto-cfg-thumb" class="pphoto-cfg-thumb" alt="Náhľad fotografie" src="">
+        <div class="pphoto-cfg-meta">
+            <span class="pphoto-cfg-poi-name" id="pphoto-cfg-poi-name">Fotografia POI</span>
+            <span class="pphoto-cfg-dim-badge" id="pphoto-cfg-dim-badge">Pozícia: Auto • 40 %</span>
+        </div>
+    </div>
+    <div class="pphoto-cfg-sec-lbl"><span>Umiestnenie na obrazovke (PC)</span></div>
+    <div class="pphoto-cfg-pos-grid" id="pphoto-cfg-pos-grid">
+        <button type="button" class="pphoto-pos-btn" data-ppos="auto" title="Automatické umiestnenie podľa režimu HUD (KLASIK HUD = pod banner, MINI HUD = vpravo pod profil)">✨ Auto</button>
+        <button type="button" class="pphoto-pos-btn" data-ppos="banner" title="Pevne hore v strede na mieste pod 2D bannerom POI">⬆️ Pod banner</button>
+        <button type="button" class="pphoto-pos-btn" data-ppos="profile" title="Pevne vpravo pod výškovým profilom (pravý horný roh ostáva ukotvený, rozširuje sa doľava a nadol)">↗️ Pod profil</button>
+        <button type="button" class="pphoto-pos-btn" data-ppos="center" title="Vycentrované presne na stred obrazovky">⌖ Stred</button>
+    </div>
+    <div class="pphoto-cfg-scale-wrap">
+        <div class="pphoto-cfg-sec-lbl">
+            <span>Veľkosť fotografie</span>
+            <span class="pphoto-cfg-scale-val" id="pphoto-cfg-scale-val">40 %</span>
+        </div>
+        <input type="range" id="pphoto-cfg-scale-slider" min="20" max="100" step="5" value="40" title="Veľkosť fotografie v percentách (40 % = predvolená veľkosť, 20 % – 100 %)">
+        <div class="pphoto-cfg-warn" id="pphoto-cfg-warn"></div>
+    </div>
+    <div class="pphoto-cfg-actions">
+        <button type="button" id="btn-pphoto-cfg-replace" class="pphoto-cfg-replace-btn" title="Nahrať inú fotografiu z disku">🔄 Zmeniť fotku</button>
+        <button type="button" id="btn-pphoto-cfg-delete" class="pphoto-cfg-delete-btn" title="Odstrániť fotografiu z tohto bodu">🗑️ Vymazať</button>
+    </div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -9023,7 +9585,7 @@
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.248, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.252, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -11643,6 +12205,8 @@
     let currentGpxStorageKey = 'gpx_pois_default';
     let activePoiWindows = []; // [{ key, poi, el, endTimeMs, timeoutId, removeTimerId, closing }]
     let pendingFormPhotoData = null;
+    let pendingFormPhotoPos = 'auto';
+    let pendingFormPhotoScale = 40;
 
     const btnPoiEditor = document.getElementById('btn-poi-editor');
     const poiEditorPanel = document.getElementById('poi-editor-panel');
@@ -12020,7 +12584,7 @@
     const poiHudEl = document.getElementById('poi-hud');
     const poiPhotoHudEl = document.getElementById('poi-photo-hud');
 
-    // Kompresia obrázka na strane klienta cez dočasný Canvas (max šírka ~720px, WebP/JPEG kvalita ~0.8, < 100 kB)
+    // Kompresia obrázka na strane klienta cez dočasný Canvas (max rozmer 1080px pre ostré 100% zväčšenie na PC, WebP/JPEG ~130 kB)
     function compressPoiImage(file) {
         return new Promise((resolve, reject) => {
             if (!file || !file.type.startsWith('image/')) {
@@ -12033,8 +12597,8 @@
                 const img = new Image();
                 img.onerror = () => reject(new Error('Chyba pri dekódovaní obrázka.'));
                 img.onload = () => {
-                    const MAX_WIDTH = 720;
-                    const MAX_HEIGHT = 720;
+                    const MAX_WIDTH = 1080;
+                    const MAX_HEIGHT = 1080;
                     let targetW = img.naturalWidth || img.width;
                     let targetH = img.naturalHeight || img.height;
 
@@ -12055,16 +12619,16 @@
                     tempCtx.imageSmoothingQuality = 'high';
                     tempCtx.drawImage(img, 0, 0, tempCanvas.width, tempCanvas.height);
 
-                    let quality = 0.8;
+                    let quality = 0.82;
                     let dataUrl = tempCanvas.toDataURL('image/webp', quality);
                     const mimeType = dataUrl.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
                     if (mimeType === 'image/jpeg') {
                         dataUrl = tempCanvas.toDataURL('image/jpeg', quality);
                     }
 
-                    // Poistka: zníženie kvality, ak by výsledný base64 presiahol ~100 kB (cca 135 000 znakov)
-                    while (dataUrl.length > 135000 && quality > 0.35) {
-                        quality = Math.round((quality - 0.1) * 100) / 100;
+                    // Poistka: zníženie kvality, ak by výsledný base64 presiahol ~130 kB (cca 175 000 znakov)
+                    while (dataUrl.length > 175000 && quality > 0.38) {
+                        quality = Math.round((quality - 0.08) * 100) / 100;
                         dataUrl = tempCanvas.toDataURL(mimeType, quality);
                     }
 
@@ -12076,11 +12640,41 @@
         });
     }
 
+    const POI_PHOTO_POS_OPTIONS = ['auto', 'banner', 'profile', 'center'];
+    const POI_PHOTO_SCALE_MIN = 20;
+    const POI_PHOTO_SCALE_MAX = 100;
+    const POI_PHOTO_SCALE_DEFAULT = 40;
+    const POI_PHOTO_BASE_W_AT_40 = 308; // Presná doterajšia šírka PC fotografie (440 * 0.70 = 308 px)
+    const POI_PHOTO_PROFILE_MIN_HEIGHT_PX = 135;
+    const poiPhotoAspectCache = new Map(); // photoData -> naturalWidth / naturalHeight
+
+    function normalizePoiPhotoPos(val) {
+        return POI_PHOTO_POS_OPTIONS.includes(val) ? val : 'auto';
+    }
+
+    function normalizePoiPhotoScale(val) {
+        const n = parseInt(val, 10);
+        if (!Number.isFinite(n)) return POI_PHOTO_SCALE_DEFAULT;
+        const clamped = Math.max(POI_PHOTO_SCALE_MIN, Math.min(POI_PHOTO_SCALE_MAX, n));
+        return Math.round(clamped / 5) * 5;
+    }
+
+    function getPoiPhotoPosLabel(pos) {
+        switch (normalizePoiPhotoPos(pos)) {
+            case 'banner': return 'Pod banner';
+            case 'profile': return 'Pod profil';
+            case 'center': return 'Stred';
+            default: return 'Auto';
+        }
+    }
+
     function updateFormPhotoButtonState() {
         const hasPhoto = Boolean(pendingFormPhotoData);
         btnPoiFormPhoto.classList.toggle('has-photo', hasPhoto);
         btnPoiFormPhoto.title = hasPhoto
-            ? 'Fotografia pripravená (Klik = nahradiť, klik na ✕ alebo podržať = vymazať)'
+            ? (IS_MOBILE_BROWSER
+                ? 'Fotografia pripravená (Klik = nahradiť, klik na ✕ alebo podržať = vymazať)'
+                : `Fotografia pripravená (${getPoiPhotoPosLabel(pendingFormPhotoPos)} • ${normalizePoiPhotoScale(pendingFormPhotoScale)} %) • Klik = nastaviť veľkosť/pozíciu alebo zmeniť • ✕ = vymazať`)
             : 'Pridať fotografiu k novému bodu';
     }
 
@@ -12120,7 +12714,10 @@
     poiFormPhotoClear.addEventListener('click', e => {
         e.stopPropagation();
         pendingFormPhotoData = null;
+        pendingFormPhotoPos = 'auto';
+        pendingFormPhotoScale = POI_PHOTO_SCALE_DEFAULT;
         poiInputPhoto.value = '';
+        if (typeof closePcPhotoConfigPopover === 'function') closePcPhotoConfigPopover();
         updateFormPhotoButtonState();
     });
 
@@ -12130,6 +12727,15 @@
             return;
         }
         if (e.target === poiFormPhotoClear) return;
+        if (!IS_MOBILE_BROWSER && pendingFormPhotoData && typeof openPcPhotoConfigPopover === 'function') {
+            e.stopPropagation();
+            openPcPhotoConfigPopover({
+                isFormDraft: true,
+                anchorEl: btnPoiFormPhoto,
+                fileInputEl: poiInputPhoto
+            });
+            return;
+        }
         poiInputPhoto.click();
     });
 
@@ -12167,6 +12773,8 @@
                 icon: p.icon,
                 duration: p.duration,
                 photoData: p.photoData || null,
+                photoPos: normalizePoiPhotoPos(p.photoPos),
+                photoScale: normalizePoiPhotoScale(p.photoScale),
                 enabled: p.enabled,
                 pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                 pinColor: normalizePoiPinColor(p.pinColor),
@@ -12213,6 +12821,8 @@
                     icon: POI_ICONS_SVG[item.icon] ? item.icon : 'mountain',
                     duration: Math.max(0.5, parseFloat(item.duration) || 4.0),
                     photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
+                    photoPos: normalizePoiPhotoPos(item.photoPos),
+                    photoScale: normalizePoiPhotoScale(item.photoScale),
                     enabled: item.enabled !== false,
                     pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
                     pinColor: normalizePoiPinColor(item.pinColor),
@@ -13230,46 +13840,685 @@
         }
     }
 
-    function updatePoiPhotoPosition() {
-        if (!poiPhotoHudEl) return;
-        const scaleVal = parseFloat(document.getElementById('hud-scale').value || 70) / 100;
-        const profileHudEl = document.getElementById('profile-hud');
+    // =========================================================================
+    // PC 3-ZÓNOVÉ UMIESTNENIE, ŠKÁLOVANIE (20–100 %, PREDVOLENE 40 %) A OCHRANA
+    // PROTI PREKRYTIU S KLASIK HUD (v2.252 – MOBIL OSTÁVA 100 % NEZMENENÝ)
+    // =========================================================================
+    let pcPhotoZones = null; // { banner, profile, center }
+    let pcPhotoConfigState = null; // { poi, isFormDraft, anchorEl, fileInputEl, previewWinEl }
 
-        // Ak je aktívny MINI HUD (hudEnabled && hudMode === 'mini'), stĺpec fotiek ide pod #profile-hud a kopíruje jeho šírku.
-        // Ak je aktívny KLASIK HUD alebo sú oba HUD pasívne (!hudEnabled), stĺpec fotiek je vycentrovaný na stred pod stĺpcom #poi-hud.
-        const useMiniLayout = hudEnabled && (hudMode === 'mini');
-
-        if (useMiniLayout) {
-            poiPhotoHudEl.classList.remove('photo-mode-klasik');
-            poiPhotoHudEl.classList.add('photo-mode-mini');
-
-            let targetUnscaledWidth = 406;
-            let topOffsetPx = 20;
-
-            if (profileEnabled && profileHudEl && profileHudEl.style.display !== 'none' && profileHudEl.offsetWidth > 0) {
-                targetUnscaledWidth = profileHudEl.offsetWidth;
-                const scaledProfileHeight = profileHudEl.offsetHeight * scaleVal;
-                topOffsetPx = Math.round(20 + scaledProfileHeight + 12);
-            } else if (profileHudEl && profileHudEl.offsetWidth > 0) {
-                targetUnscaledWidth = profileHudEl.offsetWidth;
+    function ensurePcPhotoZones() {
+        if (IS_MOBILE_BROWSER || !poiPhotoHudEl) return null;
+        if (pcPhotoZones && pcPhotoZones.banner.parentNode === poiPhotoHudEl) {
+            return pcPhotoZones;
+        }
+        poiPhotoHudEl.classList.remove('photo-mode-klasik', 'photo-mode-mini');
+        poiPhotoHudEl.classList.add('photo-zones-pc');
+        poiPhotoHudEl.style.width = '';
+        poiPhotoHudEl.style.top = '';
+        const makeZone = (name) => {
+            let z = poiPhotoHudEl.querySelector(`.poi-photo-zone-${name}`);
+            if (!z) {
+                z = document.createElement('div');
+                z.className = `poi-photo-zone poi-photo-zone-${name}`;
+                z.dataset.zone = name;
+                poiPhotoHudEl.appendChild(z);
             }
+            return z;
+        };
+        pcPhotoZones = {
+            banner: makeZone('banner'),
+            profile: makeZone('profile'),
+            center: makeZone('center')
+        };
+        return pcPhotoZones;
+    }
 
-            poiPhotoHudEl.style.width = targetUnscaledWidth + 'px';
-            poiPhotoHudEl.style.top = topOffsetPx + 'px';
-        } else {
-            poiPhotoHudEl.classList.remove('photo-mode-mini');
-            poiPhotoHudEl.classList.add('photo-mode-klasik');
-            poiPhotoHudEl.style.width = '';
+    function countActivePhotoWindowsInHud() {
+        if (!poiPhotoHudEl) return 0;
+        return poiPhotoHudEl.querySelectorAll('.poi-photo-window').length;
+    }
 
-            // Pokiaľ existujú v stĺpci #poi-hud sloty (vrátane tých, ktoré už zhasli, ale držia pozíciu nižším oknám),
-            // pozícia stĺpca fotografií ostáva pevne pod nimi a neposúva sa nahor, kým nezanikne celý stĺpec.
-            const has2DPoiBanner = poiHudEl && poiHudEl.childElementCount > 0;
-            const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
-            const scaledPoiHeight = poiUnscaledH * scaleVal;
-            const topOffsetPx = has2DPoiBanner ? Math.round(20 + scaledPoiHeight + 12) : 20;
-            poiPhotoHudEl.style.top = topOffsetPx + 'px';
+    function clearAllPhotoWindowsInHud() {
+        if (!poiPhotoHudEl) return;
+        if (IS_MOBILE_BROWSER) {
+            poiPhotoHudEl.innerHTML = '';
+            return;
+        }
+        const wins = poiPhotoHudEl.querySelectorAll('.poi-photo-window');
+        wins.forEach(w => {
+            if (w.parentNode) w.parentNode.removeChild(w);
+        });
+    }
+
+    function getPoiPhotoAspect(photoData, imgEl = null) {
+        if (imgEl && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+            const asp = imgEl.naturalWidth / imgEl.naturalHeight;
+            if (photoData) poiPhotoAspectCache.set(photoData, asp);
+            return asp;
+        }
+        if (photoData && poiPhotoAspectCache.has(photoData)) {
+            return poiPhotoAspectCache.get(photoData);
+        }
+        if (photoData && typeof poiPredecodedImages !== 'undefined' && poiPredecodedImages.has(photoData)) {
+            const pre = poiPredecodedImages.get(photoData);
+            if (pre && pre.naturalWidth > 0 && pre.naturalHeight > 0) {
+                const asp = pre.naturalWidth / pre.naturalHeight;
+                poiPhotoAspectCache.set(photoData, asp);
+                return asp;
+            }
+        }
+        return 4 / 3;
+    }
+
+    let lastObservedPcFullscreenSize = null; // { w, h, scrW, scrH }
+
+    // Vráti rozmery fullscreen zobrazenia na PC (bez horného panela nástrojov a líšt prehliadača)
+    function getPcFullscreenDisplayDimensions() {
+        const mapCont = document.getElementById('map-container');
+        const isFsNow = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const scrW = (window.screen && window.screen.width > 0) ? Math.round(window.screen.width) : 0;
+        const scrH = (window.screen && window.screen.height > 0) ? Math.round(window.screen.height) : 0;
+        const curContW = (mapCont && mapCont.clientWidth > 0) ? mapCont.clientWidth : (window.innerWidth || 1280);
+        const curContH = (mapCont && mapCont.clientHeight > 0) ? mapCont.clientHeight : (window.innerHeight || 720);
+
+        if (isFsNow) {
+            const fsW = Math.max(curContW, window.innerWidth || 0);
+            const fsH = Math.max(curContH, window.innerHeight || 0);
+            lastObservedPcFullscreenSize = { w: fsW, h: fsH, scrW, scrH };
+            return { w: fsW, h: fsH, isFullscreenNow: true };
+        }
+
+        if (
+            lastObservedPcFullscreenSize &&
+            lastObservedPcFullscreenSize.w > 0 &&
+            lastObservedPcFullscreenSize.h > 0 &&
+            lastObservedPcFullscreenSize.scrW === scrW &&
+            lastObservedPcFullscreenSize.scrH === scrH
+        ) {
+            return {
+                w: Math.max(curContW, lastObservedPcFullscreenSize.w),
+                h: Math.max(curContH, lastObservedPcFullscreenSize.h),
+                isFullscreenNow: false
+            };
+        }
+
+        let fsW = Math.max(curContW, window.innerWidth || 0, scrW);
+        let fsH = Math.max(curContH, window.innerHeight || 0, scrH);
+        // Ak je stránka v prehliadači oddialená pod 100 % (innerWidth > screen.width), proporcionálne prepočítame aj fullscreen výšku
+        if (scrW > 0 && scrH > 0 && window.innerWidth > scrW * 1.03) {
+            const zoomOutRatio = window.innerWidth / scrW;
+            fsW = Math.max(fsW, Math.round(scrW * zoomOutRatio));
+            fsH = Math.max(fsH, Math.round(scrH * zoomOutRatio));
+        }
+        return { w: fsW, h: fsH, isFullscreenNow: false };
+    }
+
+    // Presný výpočet voľného priestoru pre všetky 3 zóny na PC podľa FULLSCREEN okna zobrazenia (bez panela nástrojov)
+    function computePcPhotoZoneGeometry() {
+        const fsDim = getPcFullscreenDisplayDimensions();
+        const contW = fsDim.w;
+        const contH = fsDim.h;
+        const scaleVal = parseFloat(document.getElementById('hud-scale')?.value || 70) / 100;
+        const profileHudEl = document.getElementById('profile-hud');
+        const hudEl = document.getElementById('hud');
+        const miniHudEl = document.getElementById('mini-hud');
+        const brandBannerEl = document.getElementById('brand-banner');
+
+        const profileVis = Boolean(profileEnabled && profileHudEl && profileHudEl.style.display !== 'none' && profileHudEl.offsetHeight > 0);
+        const klasikVis = Boolean(hudEnabled && hudMode === 'klasik' && hudEl && hudEl.style.display !== 'none' && hudEl.offsetHeight > 0);
+        const miniVis = Boolean(hudEnabled && hudMode === 'mini' && miniHudEl && miniHudEl.style.display !== 'none' && miniHudEl.offsetHeight > 0);
+        const brandVis = Boolean(brandBannerEl && brandBannerEl.style.display !== 'none' && !document.body.classList.contains('cartolinka-logo-hidden'));
+
+        // 1. Zóna POD PROFILOM (pravý horný roh fotky fixný na right: 40px)
+        let profileTop = 20;
+        if (profileVis) {
+            const scaledProfH = profileHudEl.offsetHeight * scaleVal;
+            profileTop = Math.round(20 + scaledProfH + 12);
+            // Režim C (vypnutý HUD, zapnutý Profil): banner CartoLinka leží 6 px pod profilom
+            if (!klasikVis && !miniVis && brandVis) {
+                profileTop += 35;
+            }
+        } else if (!klasikVis && !miniVis && brandVis) {
+            // Režim D: samostatný banner CartoLinka vpravo hore
+            profileTop = 61;
+        }
+
+        let profileBottomLimit = contH - 22;
+        let profileBlockedByKlasik = false;
+        if (klasikVis) {
+            const scaledHudH = hudEl.offsetHeight * scaleVal;
+            const klasikTopY = contH - 65 - scaledHudH - (brandVis ? 35 : 0);
+            profileBottomLimit = Math.min(profileBottomLimit, Math.round(klasikTopY - 14));
+            profileBlockedByKlasik = true;
+        } else if (miniVis) {
+            const scaledMiniW = miniHudEl.offsetWidth * scaleVal;
+            const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
+            const miniRightEdgeX = (contW + scaledMiniW) * 0.5;
+            if (miniRightEdgeX > contW - 40 - 120) {
+                // Ak je MINI HUD veľmi široký, len orientačne si zapamätáme jeho hornú hranu
+                const miniTopY = contH - 65 - scaledMiniH - (brandVis ? 35 : 0);
+                profileBottomLimit = Math.min(profileBottomLimit, Math.round(miniTopY - 12));
+            }
+        }
+        const profileAvailH = Math.max(0, profileBottomLimit - profileTop);
+        const profileAvailW = Math.max(160, contW - 80);
+
+        // 2. Zóna POD BANNEROM (hore v strede)
+        const has2DPoiBanner = Boolean(poiHudEl && poiHudEl.childElementCount > 0);
+        const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
+        const bannerTop = has2DPoiBanner ? Math.round(20 + poiUnscaledH * scaleVal + 12) : 20;
+        let bannerBottomLimit = contH - 24;
+        if (miniVis) {
+            const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
+            bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(contH - 65 - scaledMiniH - (brandVis ? 35 : 0) - 14));
+        }
+        const bannerAvailH = Math.max(120, bannerBottomLimit - bannerTop);
+        const bannerAvailW = Math.max(180, Math.min(contW - 80, Math.round(contW * 0.86)));
+
+        // 3. Zóna STRED OBRAZOVKY
+        const centerAvailW = Math.max(200, contW - 80);
+        const centerAvailH = Math.max(160, contH - 64);
+
+        return {
+            contW,
+            contH,
+            useMiniDefault: Boolean(hudEnabled && hudMode === 'mini'),
+            klasikVis,
+            profileBlockedByKlasik,
+            zones: {
+                profile: {
+                    top: profileTop,
+                    availW: profileAvailW,
+                    availH: profileAvailH,
+                    allowed: profileAvailH >= POI_PHOTO_PROFILE_MIN_HEIGHT_PX
+                },
+                banner: {
+                    top: bannerTop,
+                    availW: bannerAvailW,
+                    availH: bannerAvailH,
+                    allowed: true
+                },
+                center: {
+                    top: Math.round(contH * 0.5),
+                    availW: centerAvailW,
+                    availH: centerAvailH,
+                    allowed: true
+                }
+            }
+        };
+    }
+
+    // Vypočíta maximálne povolené % a presné rozmery fotky v danej zóne bez prekrytia
+    function computePcPhotoSlotFit(zoneName, aspectRatio, geomOverride = null) {
+        const geom = geomOverride || computePcPhotoZoneGeometry();
+        const z = geom.zones[zoneName] || geom.zones.banner;
+        const asp = (Number.isFinite(aspectRatio) && aspectRatio > 0.15 && aspectRatio < 6.0) ? aspectRatio : (4 / 3);
+        const pxPerPct = POI_PHOTO_BASE_W_AT_40 / 40.0; // 7.7 px na 1 % (40 % = 308 px)
+        const chromePx = 20; // 10 px padding na každej strane
+
+        const maxOuterWByW = z.availW;
+        const maxOuterWByH = Math.max(0, (z.availH - chromePx) * asp + chromePx);
+        const maxOuterW = Math.min(maxOuterWByW, maxOuterWByH);
+        const rawMaxPct = maxOuterW / pxPerPct;
+        const steppedMaxPct = Math.floor(Math.min(POI_PHOTO_SCALE_MAX, rawMaxPct) / 5) * 5;
+        const allowed = Boolean(z.allowed && steppedMaxPct >= POI_PHOTO_SCALE_MIN);
+
+        return {
+            zoneName,
+            allowed,
+            maxAllowedPct: allowed ? Math.max(POI_PHOTO_SCALE_MIN, Math.min(POI_PHOTO_SCALE_MAX, steppedMaxPct)) : 0,
+            maxOuterW: Math.max(0, Math.floor(maxOuterW)),
+            availW: z.availW,
+            availH: z.availH,
+            top: z.top,
+            limitedByKlasik: Boolean(zoneName === 'profile' && geom.profileBlockedByKlasik && steppedMaxPct < POI_PHOTO_SCALE_MAX)
+        };
+    }
+
+    function resolveEffectivePcPhotoZone(requestedPos, aspectRatio, geomOverride = null) {
+        const geom = geomOverride || computePcPhotoZoneGeometry();
+        const normPos = normalizePoiPhotoPos(requestedPos);
+        const preferredZone = (normPos === 'auto') ? (geom.useMiniDefault ? 'profile' : 'banner') : normPos;
+        const fitPref = computePcPhotoSlotFit(preferredZone, aspectRatio, geom);
+        if (preferredZone === 'profile' && !fitPref.allowed) {
+            const fitFallback = computePcPhotoSlotFit('banner', aspectRatio, geom);
+            return { zone: 'banner', fit: fitFallback, fellBackFromProfile: true };
+        }
+        return { zone: preferredZone, fit: fitPref, fellBackFromProfile: false };
+    }
+
+    function applyPcPhotoWindowLayout(photoWinEl, photoPos, photoScale, geomOverride = null) {
+        if (IS_MOBILE_BROWSER || !photoWinEl) return;
+        const zones = ensurePcPhotoZones();
+        if (!zones) return;
+        const geom = geomOverride || computePcPhotoZoneGeometry();
+        const imgEl = photoWinEl.querySelector('.poi-photo-img');
+        const photoData = imgEl ? imgEl.getAttribute('src') : null;
+        const asp = getPoiPhotoAspect(photoData, imgEl);
+        const resolved = resolveEffectivePcPhotoZone(photoPos, asp, geom);
+        const targetZoneEl = zones[resolved.zone] || zones.banner;
+        if (photoWinEl.parentNode !== targetZoneEl) {
+            targetZoneEl.appendChild(photoWinEl);
+        }
+        const reqPct = normalizePoiPhotoScale(photoScale);
+        const effPct = resolved.fit.allowed
+            ? Math.max(POI_PHOTO_SCALE_MIN, Math.min(reqPct, resolved.fit.maxAllowedPct))
+            : POI_PHOTO_SCALE_MIN;
+        const pxPerPct = POI_PHOTO_BASE_W_AT_40 / 40.0;
+        const targetOuterW = Math.min(
+            Math.max(120, Math.round(effPct * pxPerPct)),
+            Math.max(120, resolved.fit.maxOuterW || Math.round(effPct * pxPerPct))
+        );
+        photoWinEl.dataset.photoPos = normalizePoiPhotoPos(photoPos);
+        photoWinEl.dataset.photoScale = String(reqPct);
+        photoWinEl.style.width = `${targetOuterW}px`;
+        if (imgEl) {
+            const maxImgH = Math.max(80, Math.floor(resolved.fit.availH - 20));
+            imgEl.style.maxHeight = `${maxImgH}px`;
         }
     }
+
+    function createPoiPhotoWindowElement(poi, onReadyCallback = null) {
+        const pWin = document.createElement('div');
+        pWin.className = 'poi-photo-window';
+        pWin.dataset.photoPos = normalizePoiPhotoPos(poi && poi.photoPos);
+        pWin.dataset.photoScale = String(normalizePoiPhotoScale(poi && poi.photoScale));
+        const pImg = document.createElement('img');
+        pImg.className = 'poi-photo-img';
+        pImg.alt = 'POI Fotografia';
+        pImg.decoding = 'async';
+        pImg.onload = () => {
+            if (pImg.naturalWidth > 0 && pImg.naturalHeight > 0 && poi && poi.photoData) {
+                poiPhotoAspectCache.set(poi.photoData, pImg.naturalWidth / pImg.naturalHeight);
+            }
+            if (!IS_MOBILE_BROWSER) {
+                updatePoiPhotoPosition();
+                if (typeof refreshPcPhotoConfigPopoverUI === 'function') refreshPcPhotoConfigPopoverUI();
+            }
+        };
+        pImg.src = poi.photoData;
+        pWin.appendChild(pImg);
+
+        if (IS_MOBILE_BROWSER) {
+            if (poiPhotoHudEl) poiPhotoHudEl.appendChild(pWin);
+        } else {
+            applyPcPhotoWindowLayout(pWin, poi.photoPos, poi.photoScale);
+        }
+        if (typeof onReadyCallback === 'function') {
+            requestAnimationFrame(() => onReadyCallback(pWin));
+        }
+        return pWin;
+    }
+
+    function updatePoiPhotoPosition() {
+        if (!poiPhotoHudEl) return;
+
+        // Mobilná aplikácia: 100 % zachovaná pôvodná logika bez vplyvu PC pozície/veľkosti
+        if (IS_MOBILE_BROWSER) {
+            const scaleVal = parseFloat(document.getElementById('hud-scale').value || 70) / 100;
+            const profileHudEl = document.getElementById('profile-hud');
+            const useMiniLayout = hudEnabled && (hudMode === 'mini');
+
+            if (useMiniLayout) {
+                poiPhotoHudEl.classList.remove('photo-mode-klasik');
+                poiPhotoHudEl.classList.add('photo-mode-mini');
+
+                let targetUnscaledWidth = 406;
+                let topOffsetPx = 20;
+
+                if (profileEnabled && profileHudEl && profileHudEl.style.display !== 'none' && profileHudEl.offsetWidth > 0) {
+                    targetUnscaledWidth = profileHudEl.offsetWidth;
+                    const scaledProfileHeight = profileHudEl.offsetHeight * scaleVal;
+                    topOffsetPx = Math.round(20 + scaledProfileHeight + 12);
+                } else if (profileHudEl && profileHudEl.offsetWidth > 0) {
+                    targetUnscaledWidth = profileHudEl.offsetWidth;
+                }
+
+                poiPhotoHudEl.style.width = targetUnscaledWidth + 'px';
+                poiPhotoHudEl.style.top = topOffsetPx + 'px';
+            } else {
+                poiPhotoHudEl.classList.remove('photo-mode-mini');
+                poiPhotoHudEl.classList.add('photo-mode-klasik');
+                poiPhotoHudEl.style.width = '';
+
+                const has2DPoiBanner = poiHudEl && poiHudEl.childElementCount > 0;
+                const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
+                const scaledPoiHeight = poiUnscaledH * scaleVal;
+                const topOffsetPx = has2DPoiBanner ? Math.round(20 + scaledPoiHeight + 12) : 20;
+                poiPhotoHudEl.style.top = topOffsetPx + 'px';
+            }
+            return;
+        }
+
+        // PC režim: 3 nezávislé ukotvené zóny (Pod bannerom, Pod profilom s fixným pravým horným rohom, Stred)
+        const zones = ensurePcPhotoZones();
+        if (!zones) return;
+        const geom = computePcPhotoZoneGeometry();
+        zones.banner.style.top = `${geom.zones.banner.top}px`;
+        zones.profile.style.top = `${geom.zones.profile.top}px`;
+
+        const allWins = poiPhotoHudEl.querySelectorAll('.poi-photo-window');
+        allWins.forEach(w => {
+            const pPos = w.dataset.photoPos || 'auto';
+            const pScale = w.dataset.photoScale || POI_PHOTO_SCALE_DEFAULT;
+            applyPcPhotoWindowLayout(w, pPos, pScale, geom);
+        });
+
+        if (typeof refreshPcPhotoConfigPopoverUI === 'function' && pcPhotoConfigState) {
+            refreshPcPhotoConfigPopoverUI();
+        }
+    }
+
+    // =========================================================================
+    // PC MINI-OKNO NASTAVENIA FOTOGRAFIE (POZÍCIA + VEĽKOSŤ V % + ŽIVÝ NÁHĽAD)
+    // =========================================================================
+    const pcPhotoCfgPopoverEl = document.getElementById('poi-photo-config-popover');
+    const pcPhotoCfgTitleEl = document.getElementById('pphoto-cfg-title');
+    const pcPhotoCfgThumbEl = document.getElementById('pphoto-cfg-thumb');
+    const pcPhotoCfgPoiNameEl = document.getElementById('pphoto-cfg-poi-name');
+    const pcPhotoCfgDimBadgeEl = document.getElementById('pphoto-cfg-dim-badge');
+    const pcPhotoCfgPosGridEl = document.getElementById('pphoto-cfg-pos-grid');
+    const pcPhotoCfgScaleSliderEl = document.getElementById('pphoto-cfg-scale-slider');
+    const pcPhotoCfgScaleValEl = document.getElementById('pphoto-cfg-scale-val');
+    const pcPhotoCfgWarnEl = document.getElementById('pphoto-cfg-warn');
+    const btnClosePcPhotoCfgEl = document.getElementById('btn-close-pphoto-cfg');
+    const btnPcPhotoCfgReplaceEl = document.getElementById('btn-pphoto-cfg-replace');
+    const btnPcPhotoCfgDeleteEl = document.getElementById('btn-pphoto-cfg-delete');
+
+    function getPcPhotoConfigTargetData() {
+        if (!pcPhotoConfigState) return null;
+        if (pcPhotoConfigState.isFormDraft) {
+            if (!pendingFormPhotoData) return null;
+            return {
+                name: (poiInputName && poiInputName.value.trim()) ? poiInputName.value.trim() : 'Nový bod záujmu',
+                photoData: pendingFormPhotoData,
+                photoPos: normalizePoiPhotoPos(pendingFormPhotoPos),
+                photoScale: normalizePoiPhotoScale(pendingFormPhotoScale)
+            };
+        }
+        const poi = pcPhotoConfigState.poi;
+        if (!poi || !poi.photoData) return null;
+        return {
+            name: poi.name || 'Bod záujmu',
+            photoData: poi.photoData,
+            photoPos: normalizePoiPhotoPos(poi.photoPos),
+            photoScale: normalizePoiPhotoScale(poi.photoScale)
+        };
+    }
+
+    function showLivePcPhotoConfigPreview() {
+        if (IS_MOBILE_BROWSER || !pcPhotoConfigState || !poiPhotoHudEl) return;
+        const target = getPcPhotoConfigTargetData();
+        if (!target) return;
+        ensurePcPhotoZones();
+        poiPhotoHudEl.classList.add('preview-layer-top');
+        if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
+
+        let prevWin = pcPhotoConfigState.previewWinEl;
+        if (!prevWin || !prevWin.parentNode) {
+            prevWin = createPoiPhotoWindowElement(target, (w) => {
+                if (pcPhotoConfigState && pcPhotoConfigState.previewWinEl === w) {
+                    w.classList.add('poi-photo-visible');
+                }
+            });
+            prevWin.dataset.isConfigPreview = '1';
+            pcPhotoConfigState.previewWinEl = prevWin;
+        } else {
+            const img = prevWin.querySelector('.poi-photo-img');
+            if (img && img.getAttribute('src') !== target.photoData) {
+                img.src = target.photoData;
+            }
+            applyPcPhotoWindowLayout(prevWin, target.photoPos, target.photoScale);
+            prevWin.classList.add('poi-photo-visible');
+        }
+        updatePoiPhotoPosition();
+    }
+
+    function removeLivePcPhotoConfigPreview() {
+        if (pcPhotoConfigState && pcPhotoConfigState.previewWinEl) {
+            const w = pcPhotoConfigState.previewWinEl;
+            pcPhotoConfigState.previewWinEl = null;
+            if (w.parentNode) w.parentNode.removeChild(w);
+        }
+        if (poiPhotoHudEl && countActivePhotoWindowsInHud() === 0) {
+            poiPhotoHudEl.classList.remove('preview-layer-top');
+            if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
+        }
+    }
+
+    function refreshPcPhotoConfigPopoverUI() {
+        if (IS_MOBILE_BROWSER || !pcPhotoCfgPopoverEl || !pcPhotoConfigState || !pcPhotoCfgPopoverEl.classList.contains('open')) return;
+        const target = getPcPhotoConfigTargetData();
+        if (!target) {
+            closePcPhotoConfigPopover();
+            return;
+        }
+        const geom = computePcPhotoZoneGeometry();
+        const asp = getPoiPhotoAspect(target.photoData, pcPhotoCfgThumbEl);
+        const profileFit = computePcPhotoSlotFit('profile', asp, geom);
+        const resolved = resolveEffectivePcPhotoZone(target.photoPos, asp, geom);
+        const activeZoneFit = resolved.fit;
+        const effScale = Math.max(POI_PHOTO_SCALE_MIN, Math.min(target.photoScale, activeZoneFit.maxAllowedPct || POI_PHOTO_SCALE_MAX));
+
+        if (pcPhotoCfgPoiNameEl) pcPhotoCfgPoiNameEl.textContent = target.name;
+        if (pcPhotoCfgThumbEl && pcPhotoCfgThumbEl.getAttribute('src') !== target.photoData) {
+            pcPhotoCfgThumbEl.src = target.photoData;
+        }
+        if (pcPhotoCfgDimBadgeEl) {
+            const zoneTxt = getPoiPhotoPosLabel(target.photoPos);
+            pcPhotoCfgDimBadgeEl.textContent = `${zoneTxt} • ${effScale} % (FS ${geom.contW}×${geom.contH})`;
+        }
+
+        if (pcPhotoCfgPosGridEl) {
+            const btns = pcPhotoCfgPosGridEl.querySelectorAll('.pphoto-pos-btn');
+            btns.forEach(btn => {
+                const posKey = btn.dataset.ppos;
+                const isSelected = (posKey === target.photoPos);
+                btn.classList.toggle('selected', isSelected);
+                if (posKey === 'profile') {
+                    btn.disabled = !profileFit.allowed;
+                    btn.title = profileFit.allowed
+                        ? `Pevne vpravo pod profilom (fixný pravý horný roh, max. povolená veľkosť: ${profileFit.maxAllowedPct} %)`
+                        : 'Nedostupné: panel štatistiky (KLASIK HUD) je príliš vysoký a pod profilom nezostalo miesto bez prekrytia';
+                } else {
+                    btn.disabled = false;
+                }
+            });
+        }
+
+        if (pcPhotoCfgScaleSliderEl) {
+            const maxAllowed = Math.max(POI_PHOTO_SCALE_MIN, activeZoneFit.maxAllowedPct || POI_PHOTO_SCALE_MAX);
+            pcPhotoCfgScaleSliderEl.min = String(POI_PHOTO_SCALE_MIN);
+            pcPhotoCfgScaleSliderEl.max = String(maxAllowed);
+            pcPhotoCfgScaleSliderEl.value = String(effScale);
+        }
+        if (pcPhotoCfgScaleValEl) {
+            const maxAllowed = Math.max(POI_PHOTO_SCALE_MIN, activeZoneFit.maxAllowedPct || POI_PHOTO_SCALE_MAX);
+            pcPhotoCfgScaleValEl.textContent = (maxAllowed < POI_PHOTO_SCALE_MAX)
+                ? `${effScale} % (max ${maxAllowed} %)`
+                : `${effScale} %`;
+        }
+
+        if (pcPhotoCfgWarnEl) {
+            let warnMsg = '';
+            if (resolved.fellBackFromProfile) {
+                warnMsg = `⚠️ Panel štatistiky (KLASIK HUD) je aj vo fullscreen (${geom.contW}×${geom.contH}) príliš vysoký – fotka sa zobrazí Pod bannerom bez prekrytia.`;
+            } else if (!profileFit.allowed && target.photoPos !== 'profile') {
+                warnMsg = `ℹ️ Pozícia Pod profil je blokovaná výškou panela štatistiky vo fullscreen (${geom.contW}×${geom.contH}).`;
+            } else if (activeZoneFit.limitedByKlasik && activeZoneFit.maxAllowedPct < POI_PHOTO_SCALE_MAX) {
+                warnMsg = `ℹ️ Maximálna veľkosť pod profilom pre fullscreen (${geom.contW}×${geom.contH}) je ${activeZoneFit.maxAllowedPct} %, aby neprekryla štatistiku.`;
+            }
+            pcPhotoCfgWarnEl.textContent = warnMsg;
+            pcPhotoCfgWarnEl.classList.toggle('visible', Boolean(warnMsg));
+        }
+    }
+
+    function positionPcPhotoConfigPopover(anchorEl) {
+        if (!pcPhotoCfgPopoverEl) return;
+        const pad = 12;
+        const popW = pcPhotoCfgPopoverEl.offsetWidth || 304;
+        const popH = pcPhotoCfgPopoverEl.offsetHeight || 295;
+        let left = Math.round((window.innerWidth - popW) * 0.5);
+        let top = 110;
+        if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
+            const r = anchorEl.getBoundingClientRect();
+            left = Math.round(r.right - popW);
+            top = Math.round(r.bottom + 8);
+            if (top + popH > window.innerHeight - pad) {
+                top = Math.round(r.top - popH - 8);
+            }
+        }
+        left = Math.max(pad, Math.min(window.innerWidth - popW - pad, left));
+        top = Math.max(pad, Math.min(window.innerHeight - popH - pad, top));
+        pcPhotoCfgPopoverEl.style.left = `${left}px`;
+        pcPhotoCfgPopoverEl.style.top = `${top}px`;
+    }
+
+    function closePcPhotoConfigPopover() {
+        removeLivePcPhotoConfigPreview();
+        pcPhotoConfigState = null;
+        if (pcPhotoCfgPopoverEl) {
+            pcPhotoCfgPopoverEl.classList.remove('open');
+        }
+    }
+
+    function openPcPhotoConfigPopover(opts) {
+        if (IS_MOBILE_BROWSER || !pcPhotoCfgPopoverEl || !opts) return;
+        const alreadySame = Boolean(
+            pcPhotoConfigState &&
+            pcPhotoCfgPopoverEl.classList.contains('open') &&
+            ((opts.isFormDraft && pcPhotoConfigState.isFormDraft) || (!opts.isFormDraft && opts.poi && pcPhotoConfigState.poi === opts.poi))
+        );
+        if (alreadySame) {
+            closePcPhotoConfigPopover();
+            return;
+        }
+        closePcPhotoConfigPopover();
+
+        const ctrlEl = document.getElementById('controls');
+        pcPhotoCfgPopoverEl.classList.toggle('glass-theme', Boolean(ctrlEl && ctrlEl.classList.contains('glass-theme')));
+        pcPhotoCfgPopoverEl.classList.toggle('retro-theme', Boolean(ctrlEl && ctrlEl.classList.contains('retro-theme')));
+
+        pcPhotoConfigState = {
+            poi: opts.poi || null,
+            isFormDraft: Boolean(opts.isFormDraft),
+            anchorEl: opts.anchorEl || null,
+            fileInputEl: opts.fileInputEl || null,
+            previewWinEl: null
+        };
+        if (!getPcPhotoConfigTargetData()) {
+            pcPhotoConfigState = null;
+            return;
+        }
+        pcPhotoCfgPopoverEl.classList.add('open');
+        refreshPcPhotoConfigPopoverUI();
+        positionPcPhotoConfigPopover(opts.anchorEl);
+        showLivePcPhotoConfigPreview();
+    }
+
+    if (pcPhotoCfgPopoverEl) {
+        pcPhotoCfgPopoverEl.addEventListener('click', e => e.stopPropagation());
+    }
+    if (pcPhotoCfgThumbEl) {
+        pcPhotoCfgThumbEl.addEventListener('load', () => {
+            const target = getPcPhotoConfigTargetData();
+            if (target && pcPhotoCfgThumbEl.naturalWidth > 0 && pcPhotoCfgThumbEl.naturalHeight > 0) {
+                poiPhotoAspectCache.set(target.photoData, pcPhotoCfgThumbEl.naturalWidth / pcPhotoCfgThumbEl.naturalHeight);
+                refreshPcPhotoConfigPopoverUI();
+                showLivePcPhotoConfigPreview();
+            }
+        });
+    }
+    if (btnClosePcPhotoCfgEl) {
+        btnClosePcPhotoCfgEl.addEventListener('click', () => closePcPhotoConfigPopover());
+    }
+    if (pcPhotoCfgPosGridEl) {
+        pcPhotoCfgPosGridEl.addEventListener('click', e => {
+            const btn = e.target.closest('.pphoto-pos-btn');
+            if (!btn || btn.disabled || !pcPhotoConfigState) return;
+            const nextPos = normalizePoiPhotoPos(btn.dataset.ppos);
+            if (pcPhotoConfigState.isFormDraft) {
+                pendingFormPhotoPos = nextPos;
+                updateFormPhotoButtonState();
+            } else if (pcPhotoConfigState.poi) {
+                pcPhotoConfigState.poi.photoPos = nextPos;
+                savePoisToStorage();
+                renderPoiList();
+            }
+            refreshPcPhotoConfigPopoverUI();
+            showLivePcPhotoConfigPreview();
+        });
+    }
+    if (pcPhotoCfgScaleSliderEl) {
+        pcPhotoCfgScaleSliderEl.addEventListener('input', () => {
+            if (!pcPhotoConfigState) return;
+            const nextScale = normalizePoiPhotoScale(pcPhotoCfgScaleSliderEl.value);
+            if (pcPhotoConfigState.isFormDraft) {
+                pendingFormPhotoScale = nextScale;
+                updateFormPhotoButtonState();
+            } else if (pcPhotoConfigState.poi) {
+                pcPhotoConfigState.poi.photoScale = nextScale;
+            }
+            refreshPcPhotoConfigPopoverUI();
+            showLivePcPhotoConfigPreview();
+        });
+        pcPhotoCfgScaleSliderEl.addEventListener('change', () => {
+            if (!pcPhotoConfigState) return;
+            const nextScale = normalizePoiPhotoScale(pcPhotoCfgScaleSliderEl.value);
+            if (pcPhotoConfigState.isFormDraft) {
+                pendingFormPhotoScale = nextScale;
+                updateFormPhotoButtonState();
+            } else if (pcPhotoConfigState.poi) {
+                pcPhotoConfigState.poi.photoScale = nextScale;
+                savePoisToStorage();
+                renderPoiList();
+            }
+            refreshPcPhotoConfigPopoverUI();
+            showLivePcPhotoConfigPreview();
+        });
+    }
+    if (btnPcPhotoCfgReplaceEl) {
+        btnPcPhotoCfgReplaceEl.addEventListener('click', () => {
+            if (!pcPhotoConfigState || !pcPhotoConfigState.fileInputEl) return;
+            const targetInp = pcPhotoConfigState.fileInputEl;
+            closePcPhotoConfigPopover();
+            targetInp.click();
+        });
+    }
+    if (btnPcPhotoCfgDeleteEl) {
+        btnPcPhotoCfgDeleteEl.addEventListener('click', () => {
+            if (!pcPhotoConfigState) return;
+            if (pcPhotoConfigState.isFormDraft) {
+                pendingFormPhotoData = null;
+                pendingFormPhotoPos = 'auto';
+                pendingFormPhotoScale = POI_PHOTO_SCALE_DEFAULT;
+                if (poiInputPhoto) poiInputPhoto.value = '';
+                updateFormPhotoButtonState();
+            } else if (pcPhotoConfigState.poi) {
+                pcPhotoConfigState.poi.photoData = null;
+                pcPhotoConfigState.poi.photoPos = 'auto';
+                pcPhotoConfigState.poi.photoScale = POI_PHOTO_SCALE_DEFAULT;
+                savePoisToStorage();
+                renderPoiList();
+                if (!IS_MOBILE_BROWSER && poiMapSelectedId === pcPhotoConfigState.poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                    openPoiMapInlineEditor(pcPhotoConfigState.poi, false);
+                }
+            }
+            closePcPhotoConfigPopover();
+        });
+    }
+    document.addEventListener('click', e => {
+        if (!pcPhotoCfgPopoverEl || !pcPhotoCfgPopoverEl.classList.contains('open')) return;
+        if (pcPhotoCfgPopoverEl.contains(e.target)) return;
+        if (pcPhotoConfigState && pcPhotoConfigState.anchorEl && pcPhotoConfigState.anchorEl.contains(e.target)) return;
+        closePcPhotoConfigPopover();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && pcPhotoCfgPopoverEl && pcPhotoCfgPopoverEl.classList.contains('open')) {
+            closePcPhotoConfigPopover();
+        }
+    });
 
     // Uvoľnenie neviditeľných slotov až vtedy, keď pod nimi nie je žiadne ďalšie aktívne okno (ani fotka)
     function pruneFinishedPoiSlots() {
@@ -13284,7 +14533,7 @@
             }
             activePoiWindows = [];
             if (poiHudEl) poiHudEl.classList.remove('preview-layer-top');
-            if (poiPhotoHudEl && poiPhotoHudEl.childElementCount === 0) poiPhotoHudEl.classList.remove('preview-layer-top');
+            if (poiPhotoHudEl && countActivePhotoWindowsInHud() === 0) poiPhotoHudEl.classList.remove('preview-layer-top');
             if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
             return;
         }
@@ -13338,15 +14587,14 @@
             poiHudEl.innerHTML = '';
         }
         if (clear3DPins) {
-            if (poiPhotoHudEl && poiPhotoHudEl.childNodes.length > 0) {
-                poiPhotoHudEl.innerHTML = '';
-            }
+            if (typeof closePcPhotoConfigPopover === 'function') closePcPhotoConfigPopover();
+            clearAllPhotoWindowsInHud();
             if (typeof clearAll3DPoiPinsImmediate === 'function') {
                 clearAll3DPoiPinsImmediate();
             }
         }
         if (poiHudEl) poiHudEl.classList.remove('preview-layer-top');
-        if (poiPhotoHudEl && (clear3DPins || poiPhotoHudEl.childElementCount === 0)) {
+        if (poiPhotoHudEl && (clear3DPins || countActivePhotoWindowsInHud() === 0)) {
             poiPhotoHudEl.classList.remove('preview-layer-top');
         }
         if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
@@ -13364,6 +14612,11 @@
                 if (!poiPredecodedImages.has(p.photoData)) {
                     const img = new Image();
                     img.decoding = 'async';
+                    img.onload = () => {
+                        if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                            poiPhotoAspectCache.set(p.photoData, img.naturalWidth / img.naturalHeight);
+                        }
+                    };
                     img.src = p.photoData;
                     if (typeof img.decode === 'function') {
                         img.decode().catch(() => {});
@@ -13430,26 +14683,20 @@
 
             if (poi.photoData && poiPhotoHudEl) {
                 if (!existing.photoEl) {
-                    const pWin = document.createElement('div');
-                    pWin.className = 'poi-photo-window';
-                    const pImg = document.createElement('img');
-                    pImg.className = 'poi-photo-img';
-                    pImg.alt = 'POI Fotografia';
-                    pImg.decoding = 'async';
-                    pImg.src = poi.photoData;
-                    pWin.appendChild(pImg);
-                    poiPhotoHudEl.appendChild(pWin);
-                    existing.photoEl = pWin;
-                    requestAnimationFrame(() => {
+                    const pWin = createPoiPhotoWindowElement(poi, (w) => {
                         if (!existing.closing) {
                             updatePoiPhotoPosition();
-                            pWin.classList.add('poi-photo-visible');
+                            w.classList.add('poi-photo-visible');
                         }
                     });
+                    existing.photoEl = pWin;
                 } else {
                     const pImg = existing.photoEl.querySelector('.poi-photo-img');
                     if (pImg && pImg.getAttribute('src') !== poi.photoData) {
                         pImg.src = poi.photoData;
+                    }
+                    if (!IS_MOBILE_BROWSER) {
+                        applyPcPhotoWindowLayout(existing.photoEl, poi.photoPos, poi.photoScale);
                     }
                     existing.photoEl.classList.add('poi-photo-visible');
                 }
@@ -13502,18 +14749,10 @@
         winEl.appendChild(textCol);
         poiHudEl.appendChild(winEl);
 
-        // Ak má POI priradenú fotografiu, vytvoríme pre ňu samostatné okno v stĺpci #poi-photo-hud
+        // Ak má POI priradenú fotografiu, vytvoríme pre ňu samostatné okno v #poi-photo-hud (na PC podľa zvolenej zóny a %)
         let photoWinEl = null;
         if (poi.photoData && poiPhotoHudEl) {
-            photoWinEl = document.createElement('div');
-            photoWinEl.className = 'poi-photo-window';
-            const photoImg = document.createElement('img');
-            photoImg.className = 'poi-photo-img';
-            photoImg.alt = 'POI Fotografia';
-            photoImg.decoding = 'async';
-            photoImg.src = poi.photoData;
-            photoWinEl.appendChild(photoImg);
-            poiPhotoHudEl.appendChild(photoWinEl);
+            photoWinEl = createPoiPhotoWindowElement(poi);
         }
 
         const entry = {
@@ -13730,7 +14969,9 @@
             const hasSavedPhoto = Boolean(poi.photoData);
             btnPhoto.className = 'btn-poi-icon-action' + (hasSavedPhoto ? ' has-photo' : '');
             btnPhoto.title = hasSavedPhoto
-                ? 'Fotografia priradená (Klik = nahradiť fotku, klik na ✕ alebo podržať = vymazať)'
+                ? (IS_MOBILE_BROWSER
+                    ? 'Fotografia priradená (Klik = nahradiť fotku, klik na ✕ alebo podržať = vymazať)'
+                    : `Fotografia (${getPoiPhotoPosLabel(poi.photoPos)} • ${normalizePoiPhotoScale(poi.photoScale)} %) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať`)
                 : 'Priradiť fotografiu k tomuto bodu';
             btnPhoto.appendChild(document.createTextNode('🖼️'));
 
@@ -13784,6 +15025,16 @@
                     return;
                 }
                 if (e.target === clearPhotoBadge) return;
+                if (!IS_MOBILE_BROWSER && poi.photoData && typeof openPcPhotoConfigPopover === 'function') {
+                    e.stopPropagation();
+                    openPcPhotoConfigPopover({
+                        poi,
+                        isFormDraft: false,
+                        anchorEl: btnPhoto,
+                        fileInputEl: rowFileInput
+                    });
+                    return;
+                }
                 rowFileInput.click();
             });
 
@@ -13936,6 +15187,8 @@
             icon: iconVal,
             duration: durVal,
             photoData: pendingFormPhotoData || null,
+            photoPos: normalizePoiPhotoPos(pendingFormPhotoPos),
+            photoScale: normalizePoiPhotoScale(pendingFormPhotoScale),
             enabled: true,
             pin3d: true,
             pinColor: normalizePoiPinColor(poiInputPinColor ? poiInputPinColor.value : '#ffffff'),
@@ -13952,6 +15205,8 @@
         poiInputName.value = '';
         poiInputKm.value = (kmVal + 2.0).toFixed(2);
         pendingFormPhotoData = null;
+        pendingFormPhotoPos = 'auto';
+        pendingFormPhotoScale = POI_PHOTO_SCALE_DEFAULT;
         poiInputPhoto.value = '';
         updateFormPhotoButtonState();
         if (IS_MOBILE_BROWSER && typeof window.__mobSwitchPoiTab === 'function') {
@@ -14026,6 +15281,9 @@
             [document.getElementById('panel-3d-config'), document.getElementById('btn-3d-config')],
             [document.getElementById('clink-export-popover'), document.getElementById('btn-clink-export')]
         ];
+        if (typeof closePcPhotoConfigPopover === 'function' && keepPanel !== poiEditorPanel) {
+            closePcPhotoConfigPopover();
+        }
         for (let i = 0; i < pairs.length; i++) {
             const [p, b] = pairs[i];
             if (p && p !== keepPanel && p.classList.contains('open')) {
@@ -14040,6 +15298,7 @@
     function shouldIgnorePopoverOutsideClick(target, wrapper) {
         if (!target) return true;
         if (wrapper && wrapper.contains(target)) return true;
+        if (typeof pcPhotoCfgPopoverEl !== 'undefined' && pcPhotoCfgPopoverEl && pcPhotoCfgPopoverEl.contains(target)) return true;
         const mapCont = document.getElementById('map-container');
         if (mapCont && mapCont.contains(target)) return true;
         return false;
@@ -18383,7 +19642,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.248):
+    // Analýza prekrytých úsekov trasy (v2.252):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -19804,7 +21063,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.248M' : 'v2.248',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.252M' : 'v2.252',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -19828,6 +21087,8 @@
                     icon: p.icon,
                     duration: p.duration,
                     photoData: p.photoData || null,
+                    photoPos: normalizePoiPhotoPos(p.photoPos),
+                    photoScale: normalizePoiPhotoScale(p.photoScale),
                     enabled: p.enabled !== false,
                     pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                     pinColor: normalizePoiPinColor(p.pinColor),
@@ -20354,6 +21615,8 @@
                                 icon: POI_ICONS_SVG[item.icon] ? item.icon : 'mountain',
                                 duration: Math.max(0.5, parseFloat(item.duration) || 4.0),
                                 photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
+                                photoPos: normalizePoiPhotoPos(item.photoPos),
+                                photoScale: normalizePoiPhotoScale(item.photoScale),
                                 enabled: item.enabled !== false,
                                 pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
                                 pinColor: normalizePoiPinColor(item.pinColor),
@@ -20705,7 +21968,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.248, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.252, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -22334,7 +23597,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.248 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.252 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -24990,7 +26253,7 @@
             }
             const idx = active3DPoiPins.indexOf(entry);
             if (idx !== -1) active3DPoiPins.splice(idx, 1);
-            if (poiPhotoHudEl && poiPhotoHudEl.childElementCount === 0) {
+            if (poiPhotoHudEl && countActivePhotoWindowsInHud() === 0) {
                 poiPhotoHudEl.classList.remove('preview-layer-top');
                 if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
             }
@@ -25098,25 +26361,19 @@
                     if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
                 }
                 if (!existing.photoEl) {
-                    const pWin = document.createElement('div');
-                    pWin.className = 'poi-photo-window';
-                    const pImg = document.createElement('img');
-                    pImg.className = 'poi-photo-img';
-                    pImg.alt = 'POI Fotografia';
-                    pImg.decoding = 'async';
-                    pImg.src = poi.photoData;
-                    pWin.appendChild(pImg);
-                    poiPhotoHudEl.appendChild(pWin);
-                    existing.photoEl = pWin;
-                    requestAnimationFrame(() => {
+                    const pWin = createPoiPhotoWindowElement(poi, (w) => {
                         if (!existing.closing) {
                             updatePoiPhotoPosition();
-                            pWin.classList.add('poi-photo-visible');
+                            w.classList.add('poi-photo-visible');
                         }
                     });
+                    existing.photoEl = pWin;
                 } else {
                     const pImg = existing.photoEl.querySelector('.poi-photo-img');
                     if (pImg && pImg.getAttribute('src') !== poi.photoData) pImg.src = poi.photoData;
+                    if (!IS_MOBILE_BROWSER) {
+                        applyPcPhotoWindowLayout(existing.photoEl, poi.photoPos, poi.photoScale);
+                    }
                     existing.photoEl.classList.add('poi-photo-visible');
                 }
             } else if (existing.photoEl) {
@@ -25199,15 +26456,7 @@
                 poiPhotoHudEl.classList.add('preview-layer-top');
                 if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
             }
-            photoWinEl = document.createElement('div');
-            photoWinEl.className = 'poi-photo-window';
-            const photoImg = document.createElement('img');
-            photoImg.className = 'poi-photo-img';
-            photoImg.alt = 'POI Fotografia';
-            photoImg.decoding = 'async';
-            photoImg.src = poi.photoData;
-            photoWinEl.appendChild(photoImg);
-            poiPhotoHudEl.appendChild(photoWinEl);
+            photoWinEl = createPoiPhotoWindowElement(poi);
         }
 
         const entry = {
@@ -30009,6 +31258,9 @@
         if (!IS_MOBILE_BROWSER && typeof renderCustomCamOverlayPositions === 'function') {
             renderCustomCamOverlayPositions();
         }
+        if (!IS_MOBILE_BROWSER && typeof updatePoiPhotoPosition === 'function') {
+            updatePoiPhotoPosition();
+        }
     });
 
     if (typeof ResizeObserver !== 'undefined' && controlsEl && !IS_MOBILE_BROWSER) {
@@ -30292,6 +31544,16 @@
                     map3d.resize();
                     if (typeof map3d.triggerRepaint === 'function') map3d.triggerRepaint();
                 }
+                if (!IS_MOBILE_BROWSER && typeof updatePoiPhotoPosition === 'function') {
+                    updatePoiPhotoPosition();
+                }
+            }, 150);
+        } else {
+            // Pri vstupe do fullscreen zaznamenáme presný rozmer fullscreen okna a zosynchronizujeme fotky
+            setTimeout(() => {
+                if (!IS_MOBILE_BROWSER && typeof updatePoiPhotoPosition === 'function') {
+                    updatePoiPhotoPosition();
+                }
             }, 150);
         }
     };
@@ -30300,14 +31562,29 @@
 
     // Obsluha modálneho okna HELP (vrátane prepínača PRO / HOBBY)
     const HELP_MODE_STORAGE_KEY = 'cartolinka_help_mode';
+    const HELP_VIDEO_GUIDE_URL = ''; // Po doplnení YouTube odkazu sa tlačidlo VIDEO NÁVOD automaticky aktivuje na červeno
     const btnHelp = document.getElementById('btn-help');
     const helpModalOverlay = document.getElementById('help-modal-overlay');
     const btnCloseHelp = document.getElementById('btn-close-help');
     const btnHelpMode = document.getElementById('btn-help-mode');
+    const btnHelpVideo = document.getElementById('btn-help-video');
     const helpModalBody = document.getElementById('help-modal-body');
     const helpContentPro = document.getElementById('help-content-pro');
     const helpContentHobby = document.getElementById('help-content-hobby');
     let currentHelpMode = 'pro';
+
+    if (btnHelpVideo) {
+        const hasVideoUrl = typeof HELP_VIDEO_GUIDE_URL === 'string' && /^https?:\/\//i.test(HELP_VIDEO_GUIDE_URL.trim());
+        btnHelpVideo.disabled = !hasVideoUrl;
+        btnHelpVideo.classList.toggle('is-disabled', !hasVideoUrl);
+        btnHelpVideo.title = hasVideoUrl
+            ? 'Otvoriť video návod V3SOFT CartoLinka na YouTube v novej karte'
+            : 'Video návod na YouTube bude čoskoro doplnený';
+        btnHelpVideo.addEventListener('click', () => {
+            if (!hasVideoUrl) return;
+            window.open(HELP_VIDEO_GUIDE_URL.trim(), '_blank', 'noopener,noreferrer');
+        });
+    }
 
     function applyHelpModalMode(mode, persist = true) {
         const isHobby = (mode === 'hobby');
@@ -31396,7 +32673,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.248 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.252 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
@@ -35002,7 +36279,7 @@
 
 
     // =========================================================================
-    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.248 – LEN PC)
+    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.252 – LEN PC)
     // - Tlačidlo 📍 POI vľavo dole vedľa EXPORT + 🗺️ Pridať v mape v POI Editore
     // - Klik blízko trasy (<=26 px) pricvakne POI na trasu; klik ďalej vytvorí
     //   POI mimo trasy s prerušovaným lasom na posuvný spúšťací uzlík na trase
@@ -35451,7 +36728,7 @@
         const btnPhoto = document.createElement('button');
         btnPhoto.type = 'button';
         btnPhoto.className = 'btn-poi-icon-action' + (poi.photoData ? ' has-photo' : '');
-        btnPhoto.title = poi.photoData ? 'Fotografia priradená (klik = zmeniť, ✕ = zmazať)' : 'Priradiť fotografiu k tomuto POI';
+        btnPhoto.title = poi.photoData ? `Fotografia (${getPoiPhotoPosLabel(poi.photoPos)} • ${normalizePoiPhotoScale(poi.photoScale)} %) • Klik = veľkosť, pozícia alebo výmena • ✕ = zmazať` : 'Priradiť fotografiu k tomuto POI';
         btnPhoto.appendChild(document.createTextNode('🖼️'));
         const clearBadge = document.createElement('span');
         clearBadge.className = 'poi-photo-clear-badge';
@@ -35467,6 +36744,16 @@
         btnPhoto.appendChild(clearBadge);
         btnPhoto.addEventListener('click', e => {
             if (e.target === clearBadge) return;
+            if (!IS_MOBILE_BROWSER && poi.photoData && typeof openPcPhotoConfigPopover === 'function') {
+                e.stopPropagation();
+                openPcPhotoConfigPopover({
+                    poi,
+                    isFormDraft: false,
+                    anchorEl: btnPhoto,
+                    fileInputEl: fileInp
+                });
+                return;
+            }
             fileInp.click();
         });
         fileInp.addEventListener('change', async e => {
