@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.285 (WebGL GPU & 3D Engine)</title>
+    <title>V3SOFT CartoLinka v2.290</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -2026,7 +2026,7 @@
             border-radius: 8px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
         }
-        /* PC 3-zónové umiestnenie a škálovanie fotografií POI (v2.285 – mobil ostáva nezmenený) */
+        /* PC 3-zónové umiestnenie a škálovanie fotografií POI (v2.290 – mobil ostáva nezmenený) */
         body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc {
             inset: 0;
             width: auto !important;
@@ -4989,6 +4989,45 @@
         #hckd-overlay.visible {
             display: block;
         }
+        #pitch-off-indicator {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255, 23, 68, 0.16);
+            border: 1px solid rgba(255, 82, 82, 0.72);
+            color: #ff6e6e;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 23, 68, 0.65);
+            box-shadow: 0 0 12px rgba(255, 23, 68, 0.28);
+            white-space: nowrap;
+            user-select: none;
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+        #pitch-off-indicator.visible {
+            display: inline-flex;
+        }
+        #controls.glass-theme #pitch-off-indicator {
+            background: rgba(255, 23, 68, 0.24);
+            border-color: rgba(255, 138, 128, 0.85);
+            color: #ff9e9e;
+        }
+        #controls.retro-theme #pitch-off-indicator {
+            background: var(--retro-bg-card);
+            border-color: var(--retro-bright);
+            color: var(--retro-bright);
+            text-shadow: 0 0 8px var(--retro-glow-85);
+            box-shadow: 0 0 12px var(--retro-glow-45);
+        }
+        body.is-mobile-browser #pitch-off-indicator {
+            display: none !important;
+        }
     
         /* =========================================================================
            MOBILNÉ ROZHRANIE (.is-mobile-browser) – AKORDEÓNOVÉ MENU & DOTYKOVÉ TIAHLA
@@ -5770,7 +5809,7 @@
         }
 
         /* =========================================================================
-           3D REŽIM (v2.285 – PC AJ MOBILNÉ ZARIADENIA)
+           3D REŽIM (v2.290 – PC AJ MOBILNÉ ZARIADENIA)
            ========================================================================= */
         #map-3d {
             width: 100%;
@@ -5840,7 +5879,7 @@
             --poi-3d-font-size: 28px;
             --poi-3d-stem-height: 60px;
         }
-        /* 3D špendlíky POI povolené na PC aj na mobile (v2.285 / v2.285M) */
+        /* 3D špendlíky POI povolené na PC aj na mobile (v2.290 / v2.290M) */
         .poi-3d-pin {
             position: absolute;
             top: 0;
@@ -6232,7 +6271,7 @@
 
         /* =========================================================================
            VLASTNÁ DRÁHA KAMERY – FIXNÝ ZVISLÝ 2/3-STĹPCOVÝ PC PANEL & OVERLAY
-           (v2.285 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
+           (v2.290 – LEN PC, VĽAVO PRI OKRAJI, VOĽNE POSÚVATEĽNÝ, MOBIL NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #custom-cam-bar,
         body.is-mobile-browser #custom-cam-overlay {
@@ -6783,7 +6822,7 @@
             cursor: grab;
             will-change: transform;
             z-index: 2;
-            transition: background 0.15s ease, box-shadow 0.15s ease;
+            transition: background 0.15s ease, box-shadow 0.15s ease, opacity 0.16s ease;
         }
         .ccam-wp-marker:hover {
             box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.55), 0 4px 12px rgba(0, 0, 0, 0.85);
@@ -6959,8 +6998,9 @@
             z-index: 5;
         }
         #custom-cam-overlay.ccam-drone-style .ccam-route-target.ccam-rt-active {
-            background: #ef6c00;
-            box-shadow: 0 0 0 3px rgba(255, 171, 0, 0.58), 0 3px 10px rgba(0, 0, 0, 0.9);
+            background: #00acc1;
+            border-color: #aef8ff;
+            box-shadow: 0 0 0 3.5px rgba(38, 240, 255, 0.72), 0 3px 10px rgba(0, 0, 0, 0.92);
         }
         .ccam-route-target.ccam-rt-dragging {
             cursor: grabbing !important;
@@ -7020,7 +7060,7 @@
             will-change: transform;
             z-index: 3;
             box-sizing: border-box;
-            transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+            transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.16s ease;
         }
         .ccam-alt-pill:hover {
             background: rgba(34, 44, 58, 0.96);
@@ -7180,9 +7220,498 @@
             cursor: default;
             opacity: 0.82;
         }
+        /* Krok 1 (v2.290): Focus mód v 3D Drone – stlmí neaktívne uzly, prúžky, guľky a terčíky (~20 %) */
+        #custom-cam-overlay.ccam-drone-style .ccam-air-node {
+            transition: box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease, opacity 0.16s ease;
+        }
+        #custom-cam-overlay.ccam-drone-style.ccam-focus-active .ccam-wp-marker:not(.ccam-wp-highlighted) {
+            opacity: 0.22 !important;
+        }
+        #custom-cam-overlay.ccam-drone-style.ccam-focus-active .ccam-alt-pill:not(.ccam-alt-active) {
+            opacity: 0.16 !important;
+        }
+        #custom-cam-overlay.ccam-drone-style.ccam-focus-active .ccam-air-node:not(.ccam-air-active) {
+            opacity: 0.20 !important;
+        }
+        #custom-cam-overlay.ccam-drone-style.ccam-focus-active .ccam-route-target:not(.ccam-rt-active) {
+            opacity: 0.20 !important;
+        }
+        #custom-cam-overlay.ccam-drone-style.ccam-focus-active .ccam-mid-handle {
+            opacity: 0.14 !important;
+        }
+        /* Krok 2 (v2.290): Interaktívna tyrkysová guľka dronu na 3D krivke + živá hlavička na trase + červené REC tlačidlo (len PC) */
+        #ccam-drone-probe-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 12;
+        }
+        .ccam-probe-drone-wrap,
+        .ccam-probe-head-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+            will-change: transform;
+            display: none;
+        }
+        .ccam-probe-drone-wrap {
+            z-index: 14;
+        }
+        .ccam-probe-head-wrap {
+            z-index: 13;
+        }
+        .ccam-probe-drone-dot {
+            position: absolute;
+            left: -11px;
+            top: -11px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 30%, #eaffff 0%, #26f0ff 42%, #00acc1 76%, #005662 100%);
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.92), 0 3px 9px rgba(0, 0, 0, 0.88);
+            pointer-events: auto !important;
+            cursor: grab;
+            user-select: none;
+            box-sizing: border-box;
+            transition: box-shadow 0.14s ease, transform 0.12s ease;
+        }
+        .ccam-probe-drone-dot::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            margin-left: -3px;
+            margin-top: -3px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 4px rgba(0, 229, 255, 0.95);
+            pointer-events: none;
+        }
+        .ccam-probe-drone-dot:hover,
+        .ccam-probe-drone-wrap.is-active .ccam-probe-drone-dot {
+            transform: scale(1.14);
+            box-shadow: 0 0 0 3.5px rgba(38, 240, 255, 0.58), 0 0 18px rgba(0, 229, 255, 1), 0 4px 12px rgba(0, 0, 0, 0.92);
+        }
+        .ccam-probe-drone-wrap.is-dragging .ccam-probe-drone-dot {
+            cursor: grabbing !important;
+            transform: scale(1.20);
+            box-shadow: 0 0 0 4.5px rgba(255, 255, 255, 0.78), 0 0 22px rgba(0, 229, 255, 1), 0 5px 14px rgba(0, 0, 0, 0.96);
+        }
+        .ccam-probe-rec-btn {
+            position: absolute;
+            left: 13px;
+            top: -19px;
+            width: 22px !important;
+            min-width: 22px !important;
+            height: 22px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 50% !important;
+            background: linear-gradient(180deg, #ff3b30 0%, #b71c1c 100%) !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 0 10px rgba(255, 45, 45, 0.88), 0 3px 8px rgba(0, 0, 0, 0.88) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            pointer-events: auto !important;
+            cursor: pointer !important;
+            box-sizing: border-box !important;
+            transition: transform 0.12s ease, box-shadow 0.14s ease, background 0.14s ease;
+            z-index: 16;
+        }
+        .ccam-probe-rec-btn:hover {
+            background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%) !important;
+            transform: scale(1.14);
+            box-shadow: 0 0 0 3px rgba(255, 82, 82, 0.55), 0 0 15px rgba(255, 23, 68, 1), 0 4px 10px rgba(0, 0, 0, 0.92) !important;
+        }
+        .ccam-probe-rec-btn:active {
+            transform: scale(0.96);
+        }
+        .ccam-probe-rec-core {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.95);
+            display: block;
+            pointer-events: none;
+        }
+        .ccam-probe-telemetry {
+            position: absolute;
+            left: 0;
+            bottom: 18px;
+            transform: translateX(-50%);
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(10, 16, 24, 0.94);
+            border: 1.5px solid rgba(38, 240, 255, 0.80);
+            color: #f0faff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.90), 0 0 10px rgba(0, 229, 255, 0.28);
+            pointer-events: none;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.92;
+            transition: opacity 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+        .ccam-probe-drone-wrap.is-active .ccam-probe-telemetry,
+        .ccam-probe-drone-wrap.is-dragging .ccam-probe-telemetry {
+            opacity: 1;
+            border-color: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 229, 255, 0.52);
+        }
+        .ccam-probe-telemetry.is-pitch-warn {
+            border-color: #ff5252 !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.95), 0 0 12px rgba(255, 23, 68, 0.65) !important;
+        }
+        .ccam-probe-spd-hold { color: #94a3b8; }
+        .ccam-probe-spd-slow { color: #40e0ff; }
+        .ccam-probe-spd-norm { color: #ffffff; }
+        .ccam-probe-spd-fast { color: #ffab40; }
+        .ccam-probe-head-dot {
+            position: absolute;
+            left: -9px;
+            top: -9px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #ffffff 34%, #00e5ff 56%, #006978 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.95), 0 2px 8px rgba(0, 0, 0, 0.90);
+            pointer-events: auto !important;
+            cursor: grab;
+            user-select: none;
+            box-sizing: border-box;
+            transition: box-shadow 0.14s ease, transform 0.12s ease;
+        }
+        .ccam-probe-head-dot:hover,
+        .ccam-probe-head-wrap.is-active .ccam-probe-head-dot {
+            transform: scale(1.18);
+            box-shadow: 0 0 0 3.5px rgba(38, 240, 255, 0.62), 0 0 16px rgba(0, 229, 255, 1), 0 3px 10px rgba(0, 0, 0, 0.92);
+        }
+        .ccam-probe-head-wrap.is-dragging .ccam-probe-head-dot {
+            cursor: grabbing !important;
+            transform: scale(1.24);
+            box-shadow: 0 0 0 4.5px rgba(255, 255, 255, 0.80), 0 0 20px rgba(0, 229, 255, 1), 0 4px 12px rgba(0, 0, 0, 0.96);
+        }
+        .ccam-probe-head-km {
+            position: absolute;
+            left: 0;
+            top: 13px;
+            transform: translateX(-50%);
+            padding: 1.5px 6px;
+            border-radius: 999px;
+            background: rgba(10, 16, 24, 0.92);
+            border: 1px solid rgba(38, 240, 255, 0.72);
+            color: #d8fbff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 9.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.88);
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.88;
+            transition: opacity 0.14s ease, border-color 0.14s ease;
+        }
+        .ccam-probe-head-wrap.is-active .ccam-probe-head-km,
+        .ccam-probe-head-wrap.is-dragging .ccam-probe-head-km {
+            opacity: 1;
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+        /* Krok 3 (v2.290): Statický 3D hľadáčik dronu s kolieskom myši a šípkami ◀ ▶ v obraze (výhradne PC) */
+        body.is-mobile-browser #btn-ccam-viewfinder,
+        body.is-mobile-browser #ccam-drone-vf-overlay {
+            display: none !important;
+        }
+        #custom-cam-bar button.ccam-btn-vf:not(:disabled) {
+            background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%);
+            border-color: #ff8a80;
+            border-bottom-color: #7f0000;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 0 10px rgba(244, 67, 54, 0.45);
+        }
+        #custom-cam-bar button.ccam-btn-vf:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ff5252 0%, #c62828 100%);
+            border-color: #ffcdd2;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 0 14px rgba(255, 82, 82, 0.72);
+        }
+        #custom-cam-bar.glass-theme button.ccam-btn-vf:not(:disabled) {
+            background: linear-gradient(180deg, #d32f2f 0%, #9a0007 100%);
+            border-color: #ff8a80;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 12px rgba(255, 82, 82, 0.50);
+        }
+        #custom-cam-bar.retro-theme button.ccam-btn-vf:not(:disabled) {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            border-color: var(--retro-bright);
+            color: var(--retro-bright);
+            box-shadow: 0 0 12px var(--retro-glow-65);
+        }
+
+        body:not(.is-mobile-browser) #ccam-drone-vf-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 9420;
+            display: none;
+            pointer-events: none;
+            overflow: hidden;
+            user-select: none;
+            box-sizing: border-box;
+        }
+        body:not(.is-mobile-browser) #ccam-drone-vf-overlay.vf-active {
+            display: block;
+        }
+        #app-container.glass-mode #map-container:not(:fullscreen):not(:-webkit-full-screen) #ccam-drone-vf-overlay {
+            top: 0;
+            height: 100%;
+        }
+        .ccam-vf-corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: rgba(38, 240, 255, 0.78);
+            border-style: solid;
+            border-width: 0;
+            filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.65));
+            pointer-events: none;
+        }
+        .ccam-vf-corner.tl { top: 18px; left: 18px; border-top-width: 2.5px; border-left-width: 2.5px; border-top-left-radius: 4px; }
+        .ccam-vf-corner.tr { top: 18px; right: 18px; border-top-width: 2.5px; border-right-width: 2.5px; border-top-right-radius: 4px; }
+        .ccam-vf-corner.bl { bottom: 18px; left: 18px; border-bottom-width: 2.5px; border-left-width: 2.5px; border-bottom-left-radius: 4px; }
+        .ccam-vf-corner.br { bottom: 18px; right: 18px; border-bottom-width: 2.5px; border-right-width: 2.5px; border-bottom-right-radius: 4px; }
+        #ccam-drone-vf-overlay.retro-theme .ccam-vf-corner {
+            border-color: var(--retro-bright);
+            filter: drop-shadow(0 0 6px var(--retro-glow-65));
+        }
+
+        #ccam-vf-focus-dot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            margin-left: -9px;
+            margin-top: -9px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #ffffff 38%, rgba(0, 229, 255, 0.90) 64%, rgba(0, 229, 255, 0) 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.98), 0 0 24px rgba(255, 255, 255, 0.72), 0 2px 8px rgba(0, 0, 0, 0.85);
+            pointer-events: none;
+            display: none;
+            will-change: transform;
+            box-sizing: border-box;
+        }
+        #ccam-vf-focus-dot::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(38, 240, 255, 0.65);
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.55);
+        }
+        #ccam-drone-vf-overlay.retro-theme #ccam-vf-focus-dot {
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--retro-bright) 55%, rgba(57, 255, 20, 0) 100%);
+            box-shadow: 0 0 14px var(--retro-glow-100);
+        }
+        #ccam-drone-vf-overlay.retro-theme #ccam-vf-focus-dot::after {
+            border-color: var(--retro-border);
+        }
+
+        #ccam-vf-top-pill {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 20, 26, 0.90);
+            border: 1.5px solid rgba(38, 240, 255, 0.62);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.80), 0 0 16px rgba(0, 229, 255, 0.22);
+            color: #ffffff;
+            pointer-events: auto;
+            white-space: nowrap;
+            box-sizing: border-box;
+            font-variant-numeric: tabular-nums;
+        }
+        #ccam-vf-top-pill.is-pitch-warn {
+            border-color: #ff5252;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 23, 68, 0.45);
+        }
+        #ccam-drone-vf-overlay.glass-theme #ccam-vf-top-pill,
+        #ccam-drone-vf-overlay.glass-theme #ccam-vf-controls {
+            background: rgba(18, 22, 28, 0.66);
+            backdrop-filter: blur(12px) saturate(135%);
+            -webkit-backdrop-filter: blur(12px) saturate(135%);
+            border-color: rgba(255, 255, 255, 0.44);
+        }
+        #ccam-drone-vf-overlay.retro-theme #ccam-vf-top-pill,
+        #ccam-drone-vf-overlay.retro-theme #ccam-vf-controls {
+            background: var(--retro-bg-panel);
+            border-color: var(--retro-border);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92), 0 0 16px var(--retro-glow-32);
+            color: var(--retro-main);
+        }
+        .ccam-vf-rec-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            color: #ff8a80;
+            text-transform: uppercase;
+        }
+        .ccam-vf-rec-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ff2d2d;
+            box-shadow: 0 0 8px rgba(255, 45, 45, 0.95);
+            animation: ccamVfBlink 1.4s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes ccamVfBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.38; }
+        }
+        #ccam-vf-telemetry {
+            font-size: 12px;
+            font-weight: 800;
+            color: #eef9ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #ccam-drone-vf-overlay.retro-theme #ccam-vf-telemetry,
+        #ccam-drone-vf-overlay.retro-theme .ccam-vf-rec-badge {
+            color: var(--retro-bright);
+            text-shadow: 0 0 6px var(--retro-glow-55);
+        }
+        #btn-ccam-vf-exit {
+            height: 28px;
+            padding: 0 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ff3b30 0%, #c62828 100%);
+            border: 1px solid #ff8a80;
+            border-bottom-color: #8e0000;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.55);
+            justify-content: center;
+        }
+        #btn-ccam-vf-exit:hover {
+            background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%);
+        }
+
+        #ccam-vf-controls {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px 8px 14px;
+            border-radius: 14px;
+            background: rgba(16, 20, 26, 0.88);
+            border: 1.5px solid rgba(38, 240, 255, 0.52);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.82), 0 0 18px rgba(0, 229, 255, 0.18);
+            pointer-events: auto;
+            box-sizing: border-box;
+        }
+        .ccam-vf-arrows-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .ccam-vf-arrow-btn {
+            height: 36px;
+            min-width: 118px;
+            padding: 0 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.45px;
+            justify-content: center;
+            background: linear-gradient(180deg, #00acc1 0%, #006978 100%);
+            border: 1.5px solid #4dd0e1;
+            border-bottom-color: #003d47;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 12px rgba(0, 0, 0, 0.62), 0 0 12px rgba(0, 229, 255, 0.35);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+            transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+        }
+        .ccam-vf-arrow-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #26c6da 0%, #00838f 100%);
+            border-color: #b2ebf2;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 16px rgba(38, 240, 255, 0.62);
+        }
+        .ccam-vf-arrow-btn:active:not(:disabled),
+        .ccam-vf-arrow-btn.is-held {
+            transform: translateY(1px) scale(0.97);
+            background: linear-gradient(180deg, #4dd0e1 0%, #0097a7 100%);
+            border-color: #ffffff;
+            box-shadow: 0 0 18px rgba(38, 240, 255, 0.85);
+        }
+        #ccam-drone-vf-overlay.glass-theme .ccam-vf-arrow-btn {
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.42) 0%, rgba(0, 131, 143, 0.28) 100%);
+            border-color: rgba(160, 245, 255, 0.78);
+        }
+        #ccam-drone-vf-overlay.glass-theme .ccam-vf-arrow-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.56) 0%, rgba(0, 150, 136, 0.38) 100%);
+            border-color: #ffffff;
+        }
+        #ccam-drone-vf-overlay.retro-theme .ccam-vf-arrow-btn,
+        #ccam-drone-vf-overlay.retro-theme #btn-ccam-vf-exit {
+            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%);
+            border-color: var(--retro-border);
+            border-bottom-color: var(--retro-btn-btm);
+            color: var(--retro-bright);
+            box-shadow: 0 0 10px var(--retro-glow-45);
+            text-shadow: 0 0 6px var(--retro-glow-65);
+        }
+        #ccam-drone-vf-overlay.retro-theme .ccam-vf-arrow-btn:hover:not(:disabled),
+        #ccam-drone-vf-overlay.retro-theme .ccam-vf-arrow-btn.is-held {
+            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%);
+            border-color: var(--retro-bright);
+            box-shadow: 0 0 16px var(--retro-glow-85);
+        }
+        .ccam-vf-hint {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: rgba(215, 236, 248, 0.85);
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+        #ccam-drone-vf-overlay.retro-theme .ccam-vf-hint {
+            color: var(--retro-muted);
+        }
 
         /* =========================================================================
-           INTERAKTÍVNE POI PRIAMO V MAPE (v2.285 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
+           INTERAKTÍVNE POI PRIAMO V MAPE (v2.290 – LEN PC, MOBILNÉ UI NEDOTKNUTÉ)
            ========================================================================= */
         body.is-mobile-browser #btn-map-poi-mode,
         body.is-mobile-browser #btn-map-poi-topdown,
@@ -7712,7 +8241,7 @@
         }
 
 
-        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.285) */
+        /* Prepínač okna sklonu (50 m / 100 m), tlačidlo výpočtu sklonu 📐 a živý odznak pri ťahaní uzla (v2.290) */
         #btn-toggle-poi-slope-win,
         #poi-map-inline-editor .pmap-ed-slope-win {
             background: linear-gradient(180deg, #00838f 0%, #005662 100%);
@@ -7866,7 +8395,7 @@
         }
 
 
-        /* Color picker farby 3D tabule pre jednotlivé POI (v2.285) */
+        /* Color picker farby 3D tabule pre jednotlivé POI (v2.290) */
         #poi-input-pin-color,
         .poi-row-color-input,
         #poi-map-inline-editor .pmap-ed-pin-color {
@@ -7903,7 +8432,7 @@
         }
 
 
-        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.285 – PC & Mobil) */
+        /* Zámok vstupov počas nepretržitého 3D zahrievacieho dema (v2.290 – PC & Mobil) */
         #warmup-3d-input-shield {
             position: fixed;
             inset: 0;
@@ -7928,7 +8457,7 @@
         }
 
 
-        /* Zbaľovanie horného ovládacieho panela do 1 riadku na PC (v2.285 – fixná poloha nad REC) */
+        /* Zbaľovanie horného ovládacieho panela do 1 riadku na PC (v2.290 – fixná poloha nad REC) */
         body.is-mobile-browser #btn-toggle-panel-collapse,
         body.is-mobile-browser #collapsed-bar-actions {
             display: none !important;
@@ -8021,7 +8550,7 @@
 
 
         /* =========================================================================
-           OREZANIE TRASY V MAPE – ŤAHANIE ŠTART / CIEĽ (v2.285 – PC AJ MOBIL)
+           OREZANIE TRASY V MAPE – ŤAHANIE ŠTART / CIEĽ (v2.290 – PC AJ MOBIL)
            ========================================================================= */
         #btn-map-trim-mode,
         #btn-map-trim-topdown {
@@ -8395,7 +8924,7 @@
 
 
         /* =========================================================================
-           INTERAKTÍVNA ČASOVÁ OS / SCRUBBER (v2.285 – ŠIRŠIA LIŠTA S PROFILOM, LEN PC)
+           INTERAKTÍVNA ČASOVÁ OS / SCRUBBER (v2.290 – ŠIRŠIA LIŠTA S PROFILOM, LEN PC)
            ========================================================================= */
         body.is-mobile-browser #timeline-scrubber-bar {
             display: none !important;
@@ -9497,7 +10026,7 @@
         }
 
         /* =========================================================================
-           ZÓNY TEMPA (SLOW-MO / ZRÝCHLENIE – v2.285, EDIT LEN PC, PREHRÁVANIE PC & MOBIL)
+           ZÓNY TEMPA (SLOW-MO / ZRÝCHLENIE – v2.290, EDIT LEN PC, PREHRÁVANIE PC & MOBIL)
            ========================================================================= */
         body.is-mobile-browser #btn-tempo-editor,
         body.is-mobile-browser #btn-map-tempo-topdown,
@@ -10106,7 +10635,7 @@
         }
 
         /* =========================================================================
-           KROK 1 (v2.285): ZELENÝ INDIKÁTOR NEULOŽENÝCH ZMIEN (.clink-dirty)
+           KROK 1 (v2.290): ZELENÝ INDIKÁTOR NEULOŽENÝCH ZMIEN (.clink-dirty)
            + TLAČIDLO CELÁ ČIARA BEZ POSUNU MAPY (#btn-tl-full-route)
            ========================================================================= */
         #btn-clink-export.clink-dirty,
@@ -10161,7 +10690,7 @@
         }
 
         /* =========================================================================
-           KROK 2 (v2.285): 2-KLIKOVÉ VKLADANIE (OD -> DO), ŤAHANIE A ZAMYKANIE (🔒)
+           KROK 2 (v2.290): 2-KLIKOVÉ VKLADANIE (OD -> DO), ŤAHANIE A ZAMYKANIE (🔒)
            PRE TEMPO AJ CLIMBER PRIAMO NA MAPE (LEN PC – MOBIL 100 % NEDOTKNUTÝ)
            ========================================================================= */
         body.is-mobile-browser #btn-map-climb-topdown,
@@ -10536,7 +11065,7 @@
         }
 
         /* =========================================================================
-           v2.285: VÝRAZNÉ ZVÝRAZNENIE PRÁVE EDITOVANÉHO RIADKU & ŽIVÝ NÁVRH OD -> DO
+           v2.290: VÝRAZNÉ ZVÝRAZNENIE PRÁVE EDITOVANÉHO RIADKU & ŽIVÝ NÁVRH OD -> DO
            V OKNÁCH TEMPO A CLIMBER (LEN PC – NORMAL / SKLO / RETRO)
            ========================================================================= */
         .tempo-row-item.tempo-row-active.tempo-slow {
@@ -10612,7 +11141,7 @@
         }
 
         /* =========================================================================
-           v2.285: ROZBAĽOVACIA ROLETKA NA BUBLINKE TEMPA NA MAPE + TLAČIDLO AUTO TEMPO
+           v2.290: ROZBAĽOVACIA ROLETKA NA BUBLINKE TEMPA NA MAPE + TLAČIDLO AUTO TEMPO
            ========================================================================= */
         body.is-mobile-browser #tempo-pill-menu-popover {
             display: none !important;
@@ -10798,7 +11327,7 @@
         }
 
         /* =========================================================================
-           v2.285: ZJEDNOTENÁ 2-STĹPCOVÁ ROLETKA TEMPA VŠADE (FORMULÁR, RIADKY, MAPA)
+           v2.290: ZJEDNOTENÁ 2-STĹPCOVÁ ROLETKA TEMPA VŠADE (FORMULÁR, RIADKY, MAPA)
            ========================================================================= */
         .tempo-speed-picker-btn {
             width: 100%;
@@ -10882,7 +11411,7 @@
         }
 
         /* =========================================================================
-           v2.285: SPOJENÁ PC DLAŽDICA MINI HUD (5+ ÚDAJOV) + ČISTÝ SILUETOVÝ PROFIL
+           v2.290: SPOJENÁ PC DLAŽDICA MINI HUD (5+ ÚDAJOV) + ČISTÝ SILUETOVÝ PROFIL
            + PRIORITA NÁHĽADOV A PORADIE PLÁVAJÚCICH OKIEN (MOBIL 100 % NEDOTKNUTÝ)
            ========================================================================= */
         .mini-hud-stats-row {
@@ -10915,11 +11444,12 @@
         body:not(.is-mobile-browser) #mini-hud.mini-profile-docked #mini-profile-dock {
             display: block;
             position: relative;
+            z-index: 1;
             width: 100%;
             height: calc(var(--hud-font-size) * 5.20);
             min-height: 168px;
             max-height: 292px;
-            margin-bottom: -1px;
+            margin-bottom: 0;
             background: transparent;
             pointer-events: none;
             overflow: visible;
@@ -10933,14 +11463,21 @@
             height: 100%;
             display: block;
         }
+        body:not(.is-mobile-browser) #mini-profile-dock #mini-profile-static-canvas {
+            z-index: 0;
+            height: auto;
+        }
+        body:not(.is-mobile-browser) #mini-profile-dock #mini-profile-dot-canvas {
+            z-index: 2;
+        }
         body:not(.is-mobile-browser) #mini-hud.mini-profile-docked .mini-hud-stats-row {
+            position: relative;
+            z-index: 2;
             padding: 14px 28px 16px 28px;
-            background: rgba(18, 18, 18, var(--hud-bg-opacity));
-            border: 1px solid rgba(255, 255, 255, calc(0.18 * var(--hud-bg-opacity)));
-            border-top: 1px solid rgba(255, 255, 255, calc(0.14 * var(--hud-bg-opacity)));
+            background: transparent;
+            border: none;
             border-radius: 0 0 14px 14px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, calc(0.65 * var(--hud-bg-opacity)));
-            transition: background 0.15s ease;
+            box-shadow: none;
         }
         body:not(.is-mobile-browser) #poi-photo-config-popover.open.photo-cfg-above-preview {
             z-index: 15090 !important;
@@ -10955,7 +11492,7 @@
         <div class="controls-row" id="controls-row-1">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.285</span>
+                <span class="app-version-num">v2.290</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -11688,6 +12225,7 @@
                     <button id="btn-reset-cache" type="button" title="Zobraziť obsadenosť pamäte prehliadača (LocalStorage) a bezpečne vymazať uložené trasy a fotografie">RESET (<span id="lbl-cache-usage">0%</span>)</button>
                 </div>
             </div>
+            <div id="pitch-off-indicator" aria-hidden="true">PITCH OFF</div>
             <div class="controls-row-right">
                 <button id="btn-style" type="button" title="Prepínať vzhľad ovládacieho panela (SKLO / NORMAL / RETRO)">Štýl</button>
                 <div class="poi-dropdown-wrapper" id="panel-color-group">
@@ -11733,6 +12271,39 @@
                 <polyline id="ccam-svg-curve-line" fill="none" points="" />
             </svg>
             <div id="custom-cam-markers-layer"></div>
+            <div id="ccam-drone-probe-layer">
+                <div id="ccam-probe-head-wrap" class="ccam-probe-head-wrap">
+                    <div id="ccam-probe-head-dot" class="ccam-probe-head-dot" title="Živá hlavička na trase • Ľavým ťahaním posúvajte po trase a sledujte reálnu rýchlosť dronu na 3D krivke (Shift+ťah = 1D presný posun)"></div>
+                    <span id="ccam-probe-head-km" class="ccam-probe-head-km">0.0 km</span>
+                </div>
+                <div id="ccam-probe-drone-wrap" class="ccam-probe-drone-wrap">
+                    <div id="ccam-probe-telemetry" class="ccam-probe-telemetry">250 m • 60° • 1.0×</div>
+                    <div id="ccam-probe-drone-dot" class="ccam-probe-drone-dot" title="Testovací 3D dron na krivke • Ľavým ťahaním posúvajte kameru po 3D krivke a sledujte fokus na trase (Shift+ťah = 1D presný posun)"></div>
+                    <button type="button" id="btn-ccam-probe-rec" class="ccam-probe-rec-btn" aria-label="Pohľad okom kamery dronu" title="Otvoriť statický 3D hľadáčik okom kamery dronu v tomto mieste (skratka V • koliesko myši alebo ◀ ▶ vpred/späť • Esc návrat)">
+                        <span class="ccam-probe-rec-core" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Statický 3D hľadáčik okom kamery dronu (v2.290 – len PC, koliesko myši + šípky ◀ ▶ vpred aj reverse) -->
+        <div id="ccam-drone-vf-overlay" class="glass-theme" role="region" aria-label="3D Hľadáčik dronu">
+            <span class="ccam-vf-corner tl" aria-hidden="true"></span>
+            <span class="ccam-vf-corner tr" aria-hidden="true"></span>
+            <span class="ccam-vf-corner bl" aria-hidden="true"></span>
+            <span class="ccam-vf-corner br" aria-hidden="true"></span>
+            <div id="ccam-vf-focus-dot" aria-hidden="true"></div>
+            <div id="ccam-vf-top-pill">
+                <span class="ccam-vf-rec-badge"><span class="ccam-vf-rec-dot" aria-hidden="true"></span>HĽADÁČIK</span>
+                <span id="ccam-vf-telemetry">00:00.00 / 01:00.0 • 0.0 km • 250 m • Pitch 60° • 1.0×</span>
+                <button type="button" id="btn-ccam-vf-exit" title="Vrátiť sa späť do pôvodného 3D nadhľadu (Esc alebo V)">✕ Nadhľad (Esc)</button>
+            </div>
+            <div id="ccam-vf-controls">
+                <div class="ccam-vf-arrows-row">
+                    <button type="button" id="btn-ccam-vf-prev" class="ccam-vf-arrow-btn" title="Posunúť obraz o krok späť / reverse (klik = 1 krok, podržanie = plynulé krokovanie • Shift jemne 40 ms • Ctrl rýchlo 1 s)">◀ Späť</button>
+                    <button type="button" id="btn-ccam-vf-next" class="ccam-vf-arrow-btn" title="Posunúť obraz o krok vpred (klik = 1 krok, podržanie = plynulé krokovanie • Shift jemne 40 ms • Ctrl rýchlo 1 s)">Vpred ▶</button>
+                </div>
+                <div class="ccam-vf-hint">Koliesko myši / ◀ ▶ / ← → = ±200 ms • Shift = ±40 ms • Ctrl = ±1,0 s</div>
+            </div>
         </div>
         <!-- Interaktívna vrstva pre orezanie trasy v mape (ťahanie ŠTART / CIEĽ – PC aj mobil) -->
         <div id="trim-map-overlay" aria-hidden="true">
@@ -11828,7 +12399,7 @@
             </div>
             <div id="clink-status-toast" role="status" aria-live="polite"></div>
         </div>
-        <!-- Interaktívna PC časová os / Scrubber (v2.285 – len PC, počas REC automaticky skrytá) -->
+        <!-- Interaktívna PC časová os / Scrubber (v2.290 – len PC, počas REC automaticky skrytá) -->
         <div id="timeline-scrubber-bar" class="glass-theme" role="region" aria-label="Časová os animácie">
             <div class="tl-transport-group">
                 <button type="button" id="btn-tl-prev-event" class="tl-btn tl-btn-secondary" title="Skok na predchádzajúce POI / začiatok stúpania Climber (alebo štart)">⏮</button>
@@ -11964,7 +12535,7 @@
         </div>
         <!-- Alternatívne okno MINI HUD (všetky údaje vedľa seba v jednom riadku naspodku s fixnou šírkou) -->
         <div id="mini-hud">
-            <!-- Dokovaný čistý siluetový výškový profil nad MINI HUD pri 5+ údajoch s plávajúcou bublinou na tyčke (v2.285 – len PC) -->
+            <!-- Dokovaný čistý siluetový výškový profil nad MINI HUD pri 5+ údajoch s plávajúcou bublinou na tyčke (v2.290 – len PC) -->
             <div id="mini-profile-dock" aria-hidden="true">
                 <canvas id="mini-profile-static-canvas"></canvas>
                 <canvas id="mini-profile-dot-canvas"></canvas>
@@ -12148,7 +12719,7 @@
 </div>
 
 
-<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.285 – len PC, mobil nedotknutý) -->
+<!-- Plávajúci nepriesvitný posúvateľný zvislý PC panel pre režim Vlastná dráha kamery (v2.290 – len PC, mobil nedotknutý) -->
 <div id="custom-cam-bar" class="glass-theme" role="toolbar" aria-label="Editor vlastnej dráhy kamery">
     <div class="ccam-title-wrap" title="Uchopením ľavým tlačidlom myši presuniete panel kamkoľvek po obrazovke (dvojklik vráti k ľavému okraju)">
         <div class="ccam-title-row">
@@ -12186,6 +12757,7 @@
     </div>
     <span class="ccam-sep" aria-hidden="true"></span>
     <div class="ccam-actions-group">
+        <button type="button" id="btn-ccam-viewfinder" class="ccam-btn-full ccam-btn-vf" title="Otvoriť statický 3D hľadáčik okom kamery dronu v aktuálnom mieste tyrkysovej guľky (skratka V • vnútri koliesko myši / šípky ◀ ▶ vpred aj reverse • Esc návrat)" disabled>🔴 Hľadáčik dronu (V)</button>
         <button type="button" id="btn-ccam-vis-toggle" class="ccam-btn-full ccam-btn-vis-on" aria-pressed="true" title="Okamžite zapnúť alebo vypnúť zobrazenie všetkých bodov, stĺpikov, Ghost a čiar vlastnej dráhy (Koľajnica / 3D Dron) na mape bez straty dráhy">👁️ Zobrazenie na mape: ZAP</button>
         <button type="button" id="btn-ccam-topdown" title="Dočasne zrovnať 3D mapu na kolmý pohľad zhora (0°) pre presné klikanie bodov dráhy (len 3D)" disabled>🧭 Zhora (0°)</button>
         <button type="button" id="btn-ccam-undo" title="Vrátiť späť (odstrániť posledný pridaný bod dráhy, skratka Ctrl+Z)" disabled>↩️ Späť</button>
@@ -12194,7 +12766,7 @@
     </div>
 </div>
 
-<!-- Plávajúce, myšou posúvateľné a zbaliteľné PC okno Climber (v2.285 – len PC, mobil vynechaný) -->
+<!-- Plávajúce, myšou posúvateľné a zbaliteľné PC okno Climber (v2.290 – len PC, mobil vynechaný) -->
 <div id="climb-editor-popover" class="glass-theme" role="dialog" aria-modal="false" aria-label="Climber – editor stúpaní">
     <div class="climb-editor-header" title="Uchopením ľavým tlačidlom myši presuniete okno kamkoľvek po ploche (dvojklik vráti do predvolenej polohy)">
         <span class="climb-editor-title"><span class="ccam-drag-grip" aria-hidden="true">⋮⋮</span> ⛰️ Climber</span>
@@ -12317,7 +12889,7 @@
     </div>
 </div>
 
-<!-- Plávajúce, myšou posúvateľné a zbaliteľné PC okno Zóny tempa / Slow-Mo (v2.285 – len PC, prehráva sa aj na mobile z .clink) -->
+<!-- Plávajúce, myšou posúvateľné a zbaliteľné PC okno Zóny tempa / Slow-Mo (v2.290 – len PC, prehráva sa aj na mobile z .clink) -->
 <div id="tempo-editor-popover" class="glass-theme" role="dialog" aria-modal="false" aria-label="Zóny tempa – Slow-Mo a zrýchlenie úsekov">
     <div class="tempo-editor-header" title="Uchopením ľavým tlačidlom myši presuniete okno kamkoľvek po ploche (dvojklik vráti do predvolenej polohy)">
         <span class="tempo-editor-title"><span class="ccam-drag-grip" aria-hidden="true">⋮⋮</span> ⏩ Zóny tempa (Slow-Mo / Zrýchlenie)</span>
@@ -12380,7 +12952,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.285</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.290</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -12614,6 +13186,12 @@
                     <br>• <strong>🎯 Trasa (časovo-priestorové kotvenie & PCHIP):</strong> Zobrazuje prerušované spojnice (v 3D Drone šikmé 3D zorné lúče z výšky dronu) k očíslovaným terčíkom 1…N presne na GPX/TCX trase. Každý terčík možno <strong>ľavým ťahaním posúvať priamo po vizuálnych pruhoch trasy vrátane dvojkoľajky</strong> (bez možnosti predbiehania susedných bodov); na tam-a-späť trasách prepnete vetvu (výstup ↔ zjazd) <strong>dvojklikom na terčík</strong> alebo počas ťahania klávesom <strong>Tab / kolieskom myši</strong>, a podržaním <strong>Shift + ťahanie</strong> aktivujete presný 1D posun po kilometroch a vytvárať tak plynulé zrýchlenia (<em>fly-by</em>), spomalenia alebo <strong>statívové zastavenie kamery</strong> na štarte (<code>⏸</code>) či pred cieľom (<code>⏹</code>) cez monotónny PCHIP splajn plne kompatibilný so všetkými režimami rýchlosti vrátane <em>Reálneho času</em>. Pravý klik na terčík vráti bod na <em>Auto</em>, pravý klik na tlačidlo <strong>🎯 Trasa</strong> resetuje všetky terčíky.
                 </div>
                 <div class="help-item">
+                    <span class="help-item-title">Focus mód, tyrkysový test-dron a 🔴 Statický 3D hľadáčik (len PC):</span>
+                    <br>• <strong>Tyrkysové lúče & Focus mód:</strong> V režime <em>🚁 3D Dron</em> vychádzajú svetlotyrkysové zorné lúče priamo z reálnej zaoblenej 3D krivky. Prejdením myšou alebo ťahaním ľubovoľného uzla či terčíka sa ostatné stĺpiky a lúče stlmia na ~20 % a pri aktívnom bode sa zobrazí 3D 16:9 kužeľ záberu.
+                    <br>• <strong>Obojstranne ťahateľný tyrkysový dron na 3D krivke:</strong> Po zlato-oranžovej letovej krivke sa posúva tyrkysová guľka spojená plným tyrkysovým lasom so živou hlavičkou na GPX/TCX trase. Ťahaním guľky vo vzduchu kontrolujete presný fokus kamery v konkrétnom mieste krivky; ťahaním hlavičky po trase naživo vidíte reálnu premenlivú rýchlosť dronu (<em>pomalý let medzi blízkymi uzlami, zrýchlenie medzi vzdialenými aj statív <code>⏸ 0.0×</code></em>) vrátane živého štítku <code>výška m • Pitch ° • tempo ×</code>.
+                    <br>• <strong>🔴 Statický 3D hľadáčik okom kamery:</strong> Kliknutím na červené tlačidlo pri tyrkysovom drone, tlačidlo <strong>🔴 Hľadáčik dronu (V)</strong> v paneli alebo klávesom <code>V</code> sa obraz bez spustenia animácie prepne priamo do objektívu dronu s minimálnou záťažou HW. <strong>Kolieskom myši</strong> (hore = vpred, dole = reverse), <strong>dvoma šípkami ◀ Späť / Vpred ▶</strong> v obraze (klik = 1 krok, podržanie = plynulé krokovanie) alebo klávesami <code>← / →</code> posúvate scénu v jemných krokoch (<strong>±200 ms</strong>, so <code>Shift</code> ultra-jemne <strong>±40 ms</strong>, s <code>Ctrl</code> <strong>±1,0 s</strong>). Klávesa <code>Esc</code>, <code>V</code> alebo tlačidlo <strong>✕ Nadhľad</strong> vás vráti presne do pôvodného 3D nadhľadu a tyrkysová guľka sa automaticky presunie na nové skontrolované miesto.
+                </div>
+                <div class="help-item">
                     <span class="help-item-title">Automatické ukladanie a podpora v projektoch .clink:</span>
                     Naklikaná dráha (vrátane režimu Koľajnica/Dron, oblúkov, globálnej výšky, individuálnych výšok bodov aj ručne posunutých terčíkov na trase) sa automaticky ukladá k danej trase do pamäte prehliadača (<code>LocalStorage</code>) a pri exporte <strong>📦 Komplexného projektu (.clink)</strong> sa zabalí priamo do archívu. Pri otvorení takéhoto <code>.clink</code> projektu na mobile sa dráha (<em>🛤️ Koľajnica</em> aj <em>🚁 3D Dron</em> vrátane výšok a terčíkov) <strong>plnohodnotne prehrá v režime len na prehrávanie</strong> cez položku <em>🎥 Vlastná dráha (z PC)</em> v sekcii <em>3. 🎥 Kamera & Rýchlosť</em> (bez zaťaženia mobilného displeja editorom a so zachovaním celej dráhy aj pri opätovnom exporte z mobilu).
                 </div>
@@ -12746,7 +13324,7 @@
                 <h3>9. Mobilná verzia rozhrania (označenie verzie s príponou „M“)</h3>
                 <div class="help-item">
                     <span class="help-item-title">Automatická detekcia dotykových zariadení:</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.285M</em>):
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do mobilného režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.290M</em>):
                     <br>• <strong>5 akordeónových sekcií:</strong> Nastavenia sú rozdelené do 5 prehľadných rozbaľovacích kariet (<em>1. 📁 Súbor & Mapa</em>, <em>2. 🎨 Čiara & Vzhľad</em>, <em>3. 🎥 Kamera & Rýchlosť</em>, <em>4. 📊 HUD, POI & Súhrn</em> a celoširoká <strong>5. 🏔️ 3D Expert</strong>), ktoré sa pri spustení animácie automaticky zbalia.
                     <br>• <strong>Dotykové posuvníky s tlačidlami − / +:</strong> Každý posuvník je vybavený zväčšeným dotykovým tiahlom a bočnými tlačidlami <strong>−</strong> a <strong>+</strong> pre presné krokovanie hodnôt jedným ťuknutím.
                     <br>• <strong>Plnohodnotný 3D prelet na mobile (5. 🏔️ 3D Expert + POI & Súhrn):</strong> V 3. karte prepnete <strong>2D / 3D</strong> a po aktivácii 3D sa odomkne 5. karta <strong>5. 🏔️ 3D Expert</strong> so všetkými pokročilými funkciami z PC (orientácia kamery, šikmý bočný uhol, náklon do 68°, reakcia na sklon, rýchlosť otáčania, štartovací nálet Intro, reliéf, Hillshade, nálada oblohy Deň / Zlatá hodinka / Nočný neón aj 3D Radar hlavičky), ako aj <strong>3D špendlíky POI</strong> v POI Editore a <strong>filmové 3D závery</strong> v okne Súhrn (na výšku s kompaktnou 2-stĺpcovou kartou dole na stred) — pri zachovaní mobilnej ochrany pamäte a výkonu.
@@ -13004,7 +13582,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.285</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.290</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -13148,8 +13726,13 @@
     let mobileCleanRecEnteredMs = 0;
     let maplibreLoadPromise = null;
     const MAP3D_MAX_CHUNKS = IS_MOBILE_BROWSER ? 10 : 16;
-    const MAP3D_MAX_PITCH = IS_MOBILE_BROWSER ? 68 : 72;
-    const MAP3D_DRONE_FLIGHT_MAX_PITCH = IS_MOBILE_BROWSER ? 70 : 78; // Variant A: uzly strážené do 72°, medzibody s rezervou do 78°
+    const MAP3D_STD_MAX_PITCH = IS_MOBILE_BROWSER ? 68 : 72;
+    const MAP3D_STD_DRONE_FLIGHT_MAX_PITCH = IS_MOBILE_BROWSER ? 70 : 78; // Variant A: uzly strážené do 72°, medzibody s rezervou do 78°
+    const MAP3D_UNLOCKED_MAX_PITCH = 85;
+    let pitchLimitUnlocked = false;
+    let pitchOffBadgeVisible = false;
+    let MAP3D_MAX_PITCH = MAP3D_STD_MAX_PITCH;
+    let MAP3D_DRONE_FLIGHT_MAX_PITCH = MAP3D_STD_DRONE_FLIGHT_MAX_PITCH;
     const CCAM_DRONE_MIN_CLEARANCE_M = 50.0; // Minimálny bezpečný odstup dronu nad kopcami medzi uzlami
     const MAP3D_USE_BAKED_SEGMENTS = IS_MOBILE_BROWSER;
     const MAP3D_CUSTOM_GL_ENABLED = true;
@@ -13214,7 +13797,7 @@
     let clinkProjectDirty = false;
     let clinkDirtySuspendDepth = 0;
 
-    // Dátový model pre Vlastnú dráhu kamery (v2.285, len PC – mobilná verzia nedotknutá)
+    // Dátový model pre Vlastnú dráhu kamery (v2.290, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
     const CCAM_DRONE_ALT_MAX = 2000;
     const customCamState = {
@@ -13311,6 +13894,38 @@
     const ccamAirLastMatrix = new Float64Array(16);
     let ccamAirHasMatrix = false;
     let ccamAirWaypointNodes3D = []; // [{ lat, lon, altWorldM, groundEleWorldM, isRail }]
+    let ccamAirDroneCurveCache = null; // { samples: [{ u, lat, lon }], finalAlt: Float64Array, exag: number }
+    const ccamProbeDroneWrapEl = document.getElementById('ccam-probe-drone-wrap');
+    const ccamProbeDroneDotEl = document.getElementById('ccam-probe-drone-dot');
+    const ccamProbeTelemetryEl = document.getElementById('ccam-probe-telemetry');
+    const btnCcamProbeRecEl = document.getElementById('btn-ccam-probe-rec');
+    const ccamProbeHeadWrapEl = document.getElementById('ccam-probe-head-wrap');
+    const ccamProbeHeadDotEl = document.getElementById('ccam-probe-head-dot');
+    const ccamProbeHeadKmEl = document.getElementById('ccam-probe-head-km');
+    let ccamDroneProbeRouteFrac = null; // 0..1 na GPX/TCX trase (null = automaticky medzi bodom 1 a 2)
+    let ccamDroneProbeDragging = null;  // null | 'drone' | 'head'
+    let ccamDroneProbeHovered = false;
+    let ccamDroneProbeLastGeo = null;
+    let ccamDroneProbeDragRafId = null;
+    // Krok 3 (v2.290): Stav a DOM referencie pre statický 3D hľadáčik okom dronu (len PC)
+    const btnCcamViewfinderEl = document.getElementById('btn-ccam-viewfinder');
+    const ccamDroneVfOverlayEl = document.getElementById('ccam-drone-vf-overlay');
+    const ccamVfFocusDotEl = document.getElementById('ccam-vf-focus-dot');
+    const ccamVfTopPillEl = document.getElementById('ccam-vf-top-pill');
+    const ccamVfTelemetryEl = document.getElementById('ccam-vf-telemetry');
+    const btnCcamVfExitEl = document.getElementById('btn-ccam-vf-exit');
+    const btnCcamVfPrevEl = document.getElementById('btn-ccam-vf-prev');
+    const btnCcamVfNextEl = document.getElementById('btn-ccam-vf-next');
+    let ccamDroneVfActive = false;
+    let ccamDroneVfSavedPose = null;
+    let ccamDroneVfTimeSec = 0;
+    let ccamDroneVfTargetTimeSec = 0;
+    let ccamDroneVfGlideRafId = null;
+    let ccamDroneVfLastGlideMs = 0;
+    let ccamDroneVfLastBearingDeg = 0;
+    let ccamDroneVfHoldTimeoutId = null;
+    let ccamDroneVfHoldIntervalId = null;
+    let ccamDroneVfHeldBtnEl = null;
     const CCAM_TOPDOWN_PITCH_THRESHOLD_DEG = 6.0;
     let ccamTopDownEaseUntilMs = 0;
     let ccamAirDemRebuildLastMs = 0;
@@ -13382,7 +13997,7 @@
     const poiPcClimbSlotEl = document.getElementById('poi-pc-climb-slot');
     const btnCcamCollapseEl = document.getElementById('btn-ccam-collapse');
     const clinkTopDownBarEl = document.getElementById('clink-topdown-bar');
-    // Stavové premenné a DOM referencie pre Zóny tempa (Slow-Mo / Zrýchlenie – v2.285)
+    // Stavové premenné a DOM referencie pre Zóny tempa (Slow-Mo / Zrýchlenie – v2.290)
     const TEMPO_SPEED_OPTIONS = [0.10, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.75, 1.20, 1.25, 1.30, 1.40, 1.50, 1.60, 1.70, 1.75, 2.00, 2.50, 3.00];
     const TEMPO_RAMP_MODES = new Set(['auto', 'short', 'medium', 'long']);
     let tempoZones = []; // [{ id, origStartKm, origEndKm, startKm, endKm, speedMult, enabled }]
@@ -14352,6 +14967,7 @@
     let profileCssH = 0;
     let miniProfileCssW = 0;
     let miniProfileCssH = 0;
+    let miniProfileTotalCssH = 0;
     let isWideMiniHudActivePC = false;
     let isMiniProfileDockedActivePC = false;
     let lastProfileProgress = 0;
@@ -15766,21 +16382,30 @@
         const w = miniProfileDockEl.clientWidth || 0;
         const h = miniProfileDockEl.clientHeight || 0;
         if (w < 40 || h < 20) return false;
+        const miniHudEl = document.getElementById('mini-hud');
+        const totalH = Math.max(h, (miniHudEl && miniHudEl.clientHeight) ? miniHudEl.clientHeight : h);
         const dpr = window.devicePixelRatio || 1;
         const targetW = Math.round(w * dpr);
-        const targetH = Math.round(h * dpr);
+        const targetDotH = Math.round(h * dpr);
+        const targetStaticH = Math.round(totalH * dpr);
 
-        if (miniProfileStaticCanvas.width !== targetW || miniProfileStaticCanvas.height !== targetH) {
+        if (miniProfileStaticCanvas.width !== targetW || miniProfileStaticCanvas.height !== targetStaticH) {
             miniProfileStaticCanvas.width = targetW;
-            miniProfileStaticCanvas.height = targetH;
+            miniProfileStaticCanvas.height = targetStaticH;
+        }
+        if (miniProfileStaticCanvas.style.height !== `${totalH}px`) {
+            miniProfileStaticCanvas.style.height = `${totalH}px`;
+        }
+        if (miniProfileDotCanvas.width !== targetW || miniProfileDotCanvas.height !== targetDotH) {
             miniProfileDotCanvas.width = targetW;
-            miniProfileDotCanvas.height = targetH;
+            miniProfileDotCanvas.height = targetDotH;
             lastRenderedMiniProfileX = -999;
         }
         miniProfileStaticCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         miniProfileDotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         miniProfileCssW = w;
         miniProfileCssH = h;
+        miniProfileTotalCssH = totalH;
         return true;
     }
 
@@ -15820,8 +16445,9 @@
 
         const w = miniProfileCssW;
         const h = miniProfileCssH;
+        const totalH = Math.max(h, miniProfileTotalCssH || h);
         lastRenderedMiniProfileX = -999;
-        miniProfileStaticCtx.clearRect(0, 0, w, h);
+        miniProfileStaticCtx.clearRect(0, 0, w, totalH);
 
         const m = getDockedMiniProfileMetrics(w, h);
         const { padX, curveBottomY, plotW, plotH } = m;
@@ -15831,8 +16457,11 @@
         const curveColor = getDockedMiniProfileCurveColor();
         const eleRange = Math.max(1, profileMaxEle - profileMinEle);
         const distDen = Math.max(1e-6, profileTotalDist);
+        const rightX = padX + plotW;
+        const bottomY = totalH - 0.5;
+        const cornerR = Math.min(14, Math.max(0, (totalH - h) * 0.45), plotW * 0.25);
 
-        // 1. Jednotná polopriehľadná výplň POD výškovou krivkou až po hornú hranu MINI HUD (nad krivkou 100 % priehľadná mapa)
+        // 1. Jednotná bezšvová polopriehľadná výplň POD výškovou krivkou až po spodnú hranu MINI HUD (vrátane zaoblených rohov, bez čiernej linky)
         let firstY = curveBottomY;
         let lastY = curveBottomY;
         miniProfileStaticCtx.beginPath();
@@ -15849,19 +16478,31 @@
             }
             if (i === rawPoints.length - 1) lastY = y;
         }
-        miniProfileStaticCtx.lineTo(padX + plotW, h);
-        miniProfileStaticCtx.lineTo(padX, h);
+        miniProfileStaticCtx.lineTo(rightX, bottomY - cornerR);
+        if (cornerR > 0.5) {
+            miniProfileStaticCtx.quadraticCurveTo(rightX, bottomY, rightX - cornerR, bottomY);
+            miniProfileStaticCtx.lineTo(padX + cornerR, bottomY);
+            miniProfileStaticCtx.quadraticCurveTo(padX, bottomY, padX, bottomY - cornerR);
+        } else {
+            miniProfileStaticCtx.lineTo(padX, bottomY);
+        }
         miniProfileStaticCtx.closePath();
         miniProfileStaticCtx.fillStyle = `rgba(18, 18, 18, ${bgOpacity.toFixed(2)})`;
         miniProfileStaticCtx.fill();
 
-        // Jemné bočné hrany lícujúce s okrajom lišty MINI HUD pod krivkou
+        // Jemný súvislý vonkajší okraj okolo celej spojenej dlaždice (boky + spodné zaoblenie, bez deliacej čiary v strede)
         if (bgOpacity > 0.02) {
             miniProfileStaticCtx.beginPath();
             miniProfileStaticCtx.moveTo(padX, firstY);
-            miniProfileStaticCtx.lineTo(padX, h);
-            miniProfileStaticCtx.moveTo(padX + plotW, lastY);
-            miniProfileStaticCtx.lineTo(padX + plotW, h);
+            miniProfileStaticCtx.lineTo(padX, bottomY - cornerR);
+            if (cornerR > 0.5) {
+                miniProfileStaticCtx.quadraticCurveTo(padX, bottomY, padX + cornerR, bottomY);
+                miniProfileStaticCtx.lineTo(rightX - cornerR, bottomY);
+                miniProfileStaticCtx.quadraticCurveTo(rightX, bottomY, rightX, bottomY - cornerR);
+            } else {
+                miniProfileStaticCtx.lineTo(rightX, bottomY);
+            }
+            miniProfileStaticCtx.lineTo(rightX, lastY);
             miniProfileStaticCtx.strokeStyle = `rgba(255, 255, 255, ${(0.18 * bgOpacity).toFixed(3)})`;
             miniProfileStaticCtx.lineWidth = 1;
             miniProfileStaticCtx.stroke();
@@ -15951,14 +16592,16 @@
 
         miniProfileDotCtx.clearRect(0, 0, w, h);
 
-        // 1. Prejdený úsek pri spodnej špáre
-        miniProfileDotCtx.beginPath();
-        miniProfileDotCtx.moveTo(padX, baselineY);
-        miniProfileDotCtx.lineTo(x, baselineY);
-        miniProfileDotCtx.strokeStyle = curveColor;
-        miniProfileDotCtx.lineWidth = 3.2;
-        miniProfileDotCtx.lineCap = 'round';
-        miniProfileDotCtx.stroke();
+        // 1. Prejdený úsek na rozhraní profilu a MINI HUD (postupne oddeľuje profil od štatistík)
+        if (x > padX + 0.25) {
+            miniProfileDotCtx.beginPath();
+            miniProfileDotCtx.moveTo(padX, baselineY);
+            miniProfileDotCtx.lineTo(x, baselineY);
+            miniProfileDotCtx.strokeStyle = curveColor;
+            miniProfileDotCtx.lineWidth = 3.2;
+            miniProfileDotCtx.lineCap = 'round';
+            miniProfileDotCtx.stroke();
+        }
 
         // 2. Jemná zvislá ryska od spodnej špáry ku krivke
         miniProfileDotCtx.beginPath();
@@ -16394,7 +17037,7 @@
     let poiMapSaved3DPose = null;
     let poiMapNodeMap = new Map();
 
-    // Stav a DOM referencie pre orezanie trasy v mape (v2.285 – PC aj mobil)
+    // Stav a DOM referencie pre orezanie trasy v mape (v2.290 – PC aj mobil)
     const btnMapTrimModeEl = document.getElementById('btn-map-trim-mode');
     const btnMapTrimTopDownEl = document.getElementById('btn-map-trim-topdown');
     const trimMapOverlayEl = document.getElementById('trim-map-overlay');
@@ -16412,7 +17055,7 @@
     let trimMapTopDownActive = false;
     let trimMapSaved3DPose = null;
 
-    // Stav a DOM referencie pre PC interaktívnu časovú os / Scrubber (v2.285 – len PC)
+    // Stav a DOM referencie pre PC interaktívnu časovú os / Scrubber (v2.290 – len PC)
     const timelineBarEl = document.getElementById('timeline-scrubber-bar');
     const btnTlPrevEventEl = document.getElementById('btn-tl-prev-event');
     const btnTlStepBackEl = document.getElementById('btn-tl-step-back');
@@ -18206,7 +18849,7 @@
 
     // =========================================================================
     // PC 3-ZÓNOVÉ UMIESTNENIE, ŠKÁLOVANIE (20–100 %, PREDVOLENE 40 %) A OCHRANA
-    // PROTI PREKRYTIU S KLASIK HUD (v2.285 – MOBIL OSTÁVA 100 % NEZMENENÝ)
+    // PROTI PREKRYTIU S KLASIK HUD (v2.290 – MOBIL OSTÁVA 100 % NEZMENENÝ)
     // =========================================================================
     let pcPhotoZones = null; // { banner, profile, center }
     let pcPhotoConfigState = null; // { poi, isFormDraft, anchorEl, fileInputEl, previewWinEl }
@@ -19706,7 +20349,7 @@
 
 
     // =========================================================================
-    // v2.285: SPRÁVA PORADIA PLÁVAJÚCICH OKIEN (Z-INDEX MANAGER) – LEN PC
+    // v2.290: SPRÁVA PORADIA PLÁVAJÚCICH OKIEN (Z-INDEX MANAGER) – LEN PC
     // Každé otvorené alebo kliknuté okno ide okamžite navrch; náhľad (👁️) má
     // absolútnu prioritu nad všetkými plávajúcimi oknami (15055–15075)
     // =========================================================================
@@ -24346,7 +24989,7 @@
     }
 
     // Zostavenie geometrie vykresľovanej krivky: RDP downsampling + adaptívne zaoblenie zákrut + výpočet sklonu (%)
-    // Analýza prekrytých úsekov trasy (v2.285):
+    // Analýza prekrytých úsekov trasy (v2.290):
     // - Pred detekciou rovnomerne zahustí dlhé úseky na krok ~14 m (100 % nezávislé od Vyhladenia 0/1/2/3)
     // - Ochrana proti falošnému zachyteniu ostrých V-serpentín (hairpin filter na dĺžku a mediánovú vzdialenosť 2. prejazdu)
     // - Pri súvislom 3.+ prejazde >= 450 m automaticky zablokuje režim Dvojkoľajka a prepne na Celá (prepísať)
@@ -25775,7 +26418,7 @@
         const ctrlEl = document.getElementById('controls');
         const controlsHidden = Boolean(ctrlEl && ctrlEl.style.display === 'none');
         const fsActive = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        const shouldHide = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || controlsHidden || fsActive);
+        const shouldHide = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || controlsHidden || fsActive || ccamDroneVfActive);
         clinkExportWrapperEl.classList.toggle('clink-hidden', shouldHide);
         if (shouldHide && clinkExportPopoverEl && clinkExportPopoverEl.classList.contains('open')) {
             setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
@@ -25797,6 +26440,9 @@
             if (tempoPillMenuPopoverEl) {
                 tempoPillMenuPopoverEl.classList.toggle('glass-theme', isG);
                 tempoPillMenuPopoverEl.classList.toggle('retro-theme', isR);
+            }
+            if (typeof syncCustomCamDroneVfTheme === 'function') {
+                syncCustomCamDroneVfTheme();
             }
         }
         if (typeof syncCustomCamBarUI === 'function') {
@@ -25927,6 +26573,9 @@
             styleObj.customCamShowGhost = Boolean(customCamState.showGhost);
             styleObj.customCamShowLinks = Boolean(customCamState.showRouteLinks);
         }
+        if (pitchLimitUnlocked) {
+            styleObj.pitchUnlocked = true;
+        }
         return styleObj;
     }
 
@@ -25946,7 +26595,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.285M' : 'v2.285',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.290M' : 'v2.290',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -26134,6 +26783,9 @@
                 }
             } else if (data.exportType === 'style') {
                 stopCurrentAnimation();
+                if (typeof setPitchUnlockMode === 'function') {
+                    setPitchUnlockMode(Boolean(data.style && data.style.pitchUnlocked === true), false);
+                }
                 const safeStyle = sanitizeClinkStyleForApply(data.style);
                 const hasLoadedTrack = Boolean(originalRawPoints && originalRawPoints.length > 1);
                 const isFootActivity = (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
@@ -26469,6 +27121,9 @@
                 if (clinkProjectOverride && clinkProjectOverride.track) {
                     const tr = clinkProjectOverride.track;
                     const st = clinkProjectOverride.style || {};
+                    if (typeof setPitchUnlockMode === 'function') {
+                        setPitchUnlockMode(Boolean(st && st.pitchUnlocked === true), false);
+                    }
 
                     if (activityTypeGroupEl && btnActivityIndicatorEl) {
                         activityTypeGroupEl.classList.remove('group-disabled');
@@ -26790,6 +27445,10 @@
                 }
 
 
+                if (typeof setPitchUnlockMode === 'function') {
+                    setPitchUnlockMode(false, false);
+                }
+
                 // Reset posuvníkov orezania na 0 % – 100 %
                 trimStartInput.value = 0;
                 trimEndInput.value = 100;
@@ -26891,7 +27550,7 @@
     });
 
     // =========================================================================
-    // 3D PRELET TERÉNOM – JADRO (v2.285, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
+    // 3D PRELET TERÉNOM – JADRO (v2.290, PC & MOBILNÝ OPTIMALIZOVANÝ PROFIL)
     // MapLibre GL JS + Mapterhorn Open Lidar DEM (SK / CZ / PL)
     // =========================================================================
     // Dynamické načítanie MapLibre GL JS + CSS až po kliknutí na 3D (nulová záťaž v 2D režime)
@@ -28606,7 +29265,7 @@
     }
 
     // =========================================================================
-    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.285 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
+    // VLASTNÁ 3D WEBGL VRSTVA PRE PC AJ MOBIL (v2.290 – 0× setData(), 6 režimov farbenia, hardvérovo zakrývaný 3D Gaussov Bloom 0–100 %, kométa & 3D hlavička)
     // PC: 1/2 Bloom (2–3 kroky), Mobil: 1/3 Bloom (2 kroky, mediump ALU, okamžité uvoľnenie VRAM pri 0 %) + bezpečný fallback
     // =========================================================================
     const GL3D_BLUR_VS = `
@@ -30110,8 +30769,8 @@
                     const exag = Math.max(1.0, cached3DCamSettings.exaggeration || 1.4);
                     const refLat = gl3dLats[Math.min(gl3dVertCount - 1, hIdx)] || 49.0;
                     const pitchDegNow = (map3d && typeof map3d.getPitch === 'function') ? map3d.getPitch() : (cached3DCamSettings.pitch || 58);
-                    const sinPitchNow = Math.sin(Math.max(0, Math.min(80, pitchDegNow)) * DEG_TO_RAD);
-                    const tanPitchNow = Math.min(2.6, Math.tan(Math.max(0, Math.min(72, pitchDegNow)) * DEG_TO_RAD));
+                    const sinPitchNow = Math.sin(Math.max(0, Math.min(MAP3D_DRONE_FLIGHT_MAX_PITCH, pitchDegNow)) * DEG_TO_RAD);
+                    const tanPitchNow = Math.min(4.0, Math.tan(Math.max(0, Math.min(MAP3D_DRONE_FLIGHT_MAX_PITCH, pitchDegNow)) * DEG_TO_RAD));
                     const vpHeightCss = Math.max(320, (vpH / Math.max(1.0, dpr)));
                     // Kompenzácia vzdialenosti kamery podľa CSS výšky viewportu (PC 1080p = 1.0x, mobil na výšku ~1.35x, mobil na šírku až 2.2x)
                     const vpBiasScale = Math.max(1.0, Math.min(2.2, 1080.0 / vpHeightCss));
@@ -31836,7 +32495,7 @@
             zoom: Math.max(2, map.getZoom() - 1),
             pitch: cfg3d.pitch,
             bearing: 0,
-            maxPitch: IS_MOBILE_BROWSER ? 70 : 78,
+            maxPitch: MAP3D_DRONE_FLIGHT_MAX_PITCH,
             pixelRatio: targetPixelRatio,
             fadeDuration: 0,
             refreshExpiredTiles: false,
@@ -33604,7 +34263,7 @@
         const startPt = pts[0];
         const targetZoomSlider = parseInt(document.getElementById('camera-zoom')?.value || '14') || 14;
         const closeZoom = Math.max(ovZoom + 0.6, Math.max(8, Math.min(17.0, targetZoomSlider - 0.8)));
-        const closePitch = Math.min(MAP3D_MAX_PITCH, Math.max(46, Math.min(64, cfg3d.pitch || 58)));
+        const closePitch = Math.min(MAP3D_MAX_PITCH, Math.max(46, pitchLimitUnlocked ? (cfg3d.pitch || 58) : Math.min(64, cfg3d.pitch || 58)));
 
         const lookDistKm = Math.min(totalDistKm * 0.5, 0.22);
         const lookPos = findIndexByDistance(pts, lookDistKm, 0);
@@ -34696,6 +35355,9 @@
     // =========================================================================
     function startAnimationNow(skipPrepare = false, skipIntro = false, handoffOpts = null, startFromOpts = null) {
         if (rawPoints.length === 0) return;
+        if (!IS_MOBILE_BROWSER && typeof ccamDroneVfActive !== 'undefined' && ccamDroneVfActive && typeof exitCustomCamDroneViewfinder === 'function') {
+            exitCustomCamDroneViewfinder(false);
+        }
         if (!skipPrepare || !activePoints || activePoints.length < 2 || !cameraRailPoints || cameraRailPoints.length < 2) {
             prepareSceneBeforeStart();
         } else if (is3DModeActive() && map3d && map3dReady) {
@@ -35493,7 +36155,7 @@
             }
         }
 
-        // Pokračovanie v prehrávaní z ľubovoľnej sekundy na PC časovej osi (v2.285)
+        // Pokračovanie v prehrávaní z ľubovoľnej sekundy na PC časovej osi (v2.290)
         if (resumeStartFrac > 0 && activePoints.length >= 2) {
             const resumeStartNowMs = performance.now();
             let rIdx = 0;
@@ -37371,10 +38033,53 @@
 
     updateStorageUsageBadge();
 
-    // Detekcia klávesových príkazov ("hckd", "logoff", "logon", "mapoff", "mapon")
+    // Detekcia klávesových príkazov ("hckd", "logoff", "logon", "mapoff", "mapon", "pitchoff", "pitchon")
     let cheatKeyBuffer = '';
     let hckdTimeout = null;
     const hckdOverlayEl = document.getElementById('hckd-overlay');
+    const pitchOffIndicatorEl = document.getElementById('pitch-off-indicator');
+
+    function setPitchUnlockMode(unlocked, showBadge = false) {
+        const nextUnlocked = Boolean(unlocked);
+        const nextShowBadge = Boolean(nextUnlocked && showBadge && !IS_MOBILE_BROWSER);
+        pitchLimitUnlocked = nextUnlocked;
+        pitchOffBadgeVisible = nextShowBadge;
+        MAP3D_MAX_PITCH = pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : MAP3D_STD_MAX_PITCH;
+        MAP3D_DRONE_FLIGHT_MAX_PITCH = pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : MAP3D_STD_DRONE_FLIGHT_MAX_PITCH;
+
+        if (pitchOffIndicatorEl) {
+            pitchOffIndicatorEl.classList.toggle('visible', pitchOffBadgeVisible);
+        }
+        if (cam3dPitchInput) {
+            cam3dPitchInput.max = String(MAP3D_MAX_PITCH);
+            if (!pitchLimitUnlocked && parseFloat(cam3dPitchInput.value) > MAP3D_MAX_PITCH) {
+                cam3dPitchInput.value = String(MAP3D_MAX_PITCH);
+            }
+            const lblP = document.getElementById('lbl-3d-pitch');
+            if (lblP) lblP.innerText = `${cam3dPitchInput.value}°`;
+        }
+        if (typeof map3d !== 'undefined' && map3d) {
+            try {
+                if (typeof map3d.setMaxPitch === 'function') {
+                    map3d.setMaxPitch(MAP3D_DRONE_FLIGHT_MAX_PITCH);
+                }
+                if (!pitchLimitUnlocked && typeof map3d.getPitch === 'function' && typeof map3d.setPitch === 'function') {
+                    if (map3d.getPitch() > MAP3D_DRONE_FLIGHT_MAX_PITCH) {
+                        map3d.setPitch(MAP3D_DRONE_FLIGHT_MAX_PITCH);
+                    }
+                }
+            } catch (err) {}
+        }
+        if (typeof refresh3DCameraSettingsCache === 'function') refresh3DCameraSettingsCache();
+        if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
+        if (typeof invalidateCustomCamDroneAltCache === 'function') invalidateCustomCamDroneAltCache();
+        if (typeof rebuildCustomCamGhostCurve === 'function') rebuildCustomCamGhostCurve(true);
+        if (!IS_MOBILE_BROWSER && typeof refreshCustomCamAltPillsText === 'function') refreshCustomCamAltPillsText();
+        if (!IS_MOBILE_BROWSER && typeof refreshCustomCam3DAirIfVisible === 'function') refreshCustomCam3DAirIfVisible();
+        if (!IS_MOBILE_BROWSER && typeof ccamDroneVfActive !== 'undefined' && ccamDroneVfActive && typeof renderCustomCamDroneViewfinderAtTimeSec === 'function') {
+            renderCustomCamDroneViewfinderAtTimeSec(ccamDroneVfTimeSec);
+        }
+    }
 
     document.addEventListener('keydown', e => {
         if (e.target && e.target.closest('input, textarea, select')) return;
@@ -37404,6 +38109,12 @@
         } else if (cheatKeyBuffer.endsWith('mapon')) {
             cheatKeyBuffer = '';
             document.body.classList.remove('mapy-logo-hidden');
+        } else if (cheatKeyBuffer.endsWith('pitchoff')) {
+            cheatKeyBuffer = '';
+            setPitchUnlockMode(true, true);
+        } else if (cheatKeyBuffer.endsWith('pitchon')) {
+            cheatKeyBuffer = '';
+            setPitchUnlockMode(false, false);
         }
     });
 
@@ -37575,7 +38286,7 @@
                 cameraMode: document.getElementById('camera-mode').value,
                 cameraZoom: document.getElementById('camera-zoom').value,
                 cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
-                cam3dPitch: cam3dPitchInput ? cam3dPitchInput.value : '58',
+                cam3dPitch: cam3dPitchInput ? String(Math.max(0, Math.min(MAP3D_STD_MAX_PITCH, parseInt(cam3dPitchInput.value, 10) || 58))) : '58',
                 cam3dExaggeration: cam3dExagInput ? cam3dExagInput.value : '1.4',
                 cam3dOrbitSpeed: cam3dOrbitSpeedInput ? cam3dOrbitSpeedInput.value : '6',
                 cam3dSideAngle: cam3dSideAngleInput ? cam3dSideAngleInput.value : '0',
@@ -37819,6 +38530,7 @@
                 cam3dOrientationSel.value = s.cam3dOrientation;
             }
             if (s.cam3dPitch !== undefined && cam3dPitchInput) {
+                cam3dPitchInput.max = String(MAP3D_MAX_PITCH);
                 const pVal = Math.max(0, Math.min(MAP3D_MAX_PITCH, parseInt(s.cam3dPitch) || 58));
                 cam3dPitchInput.value = pVal;
             }
@@ -38265,7 +38977,7 @@
     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
 
     // =========================================================================
-    // VLASTNÁ DRÁHA KAMERY (v2.285 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
+    // VLASTNÁ DRÁHA KAMERY (v2.290 – PC EDITOR + MOBIL READ-ONLY PREHRÁVANIE Z .CLINK): KOĽAJNICA, 3D DRON, VÝŠKY & PCHIP
     // KRIVKY A INTERAKTÍVNE KLIKANIE / EDITÁCIA V 2D AJ 3D MAPE (LEN PC)
     // =========================================================================
     function clampCustomCamDroneAltM(val) {
@@ -39845,7 +40557,7 @@
         const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14', 10) || 14;
         const z3d = Math.max(8, targetZoom - 0.8);
         const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
-        const pitchRad = Math.max(5, Math.min(72, cfg3d.pitch || 58)) * DEG_TO_RAD;
+        const pitchRad = Math.max(5, Math.min(MAP3D_MAX_PITCH, cfg3d.pitch || 58)) * DEG_TO_RAD;
         const sideOff = cfg3d.sideAngleDeg || 0;
         const maxRate = cfg3d.orbitSpeedDegPerSec || 6;
 
@@ -40176,7 +40888,7 @@
     }
 
     function shouldShowCustomCamOverlay() {
-        if (IS_MOBILE_BROWSER) return false;
+        if (IS_MOBILE_BROWSER || ccamDroneVfActive) return false;
         return Boolean(isCustomCamModeSelectedPC() && customCamState.showOverlay && !isCustomCamBusyPlayback() && !isCustomCamOverlaySuppressedByEndState());
     }
 
@@ -40470,7 +41182,714 @@
         if (ccamDraggingWpIndex >= 0) return ccamDraggingWpIndex;
         if (ccamDraggingAltWpIndex >= 0) return ccamDraggingAltWpIndex;
         if (ccamDraggingRouteTargetIndex >= 0) return ccamDraggingRouteTargetIndex;
+        if (ccamEditingAltWpIndex >= 0) return ccamEditingAltWpIndex;
         return ccamHoveredWpIndex;
+    }
+
+    function sampleCustomCamDroneCurveAirPos(uRaw) {
+        const cache = ccamAirDroneCurveCache;
+        if (!cache || !cache.samples || cache.samples.length < 2 || !cache.finalAlt) return null;
+        const samples = cache.samples;
+        const alts = cache.finalAlt;
+        const n = samples.length;
+        const u = Math.max(0, Math.min(1, Number.isFinite(uRaw) ? uRaw : 0));
+        if (u <= samples[0].u) {
+            return { u: samples[0].u, lat: samples[0].lat, lon: samples[0].lon, altWorldM: alts[0] };
+        }
+        if (u >= samples[n - 1].u) {
+            return { u: samples[n - 1].u, lat: samples[n - 1].lat, lon: samples[n - 1].lon, altWorldM: alts[n - 1] };
+        }
+        let lo = 0;
+        let hi = n - 2;
+        while (lo <= hi) {
+            const mid = (lo + hi) >> 1;
+            if (u < samples[mid].u) {
+                hi = mid - 1;
+            } else if (u > samples[mid + 1].u) {
+                lo = mid + 1;
+            } else {
+                lo = mid;
+                break;
+            }
+        }
+        const i0 = Math.max(0, Math.min(n - 2, lo));
+        const i1 = i0 + 1;
+        const du = samples[i1].u - samples[i0].u;
+        const f = (du > 1e-9) ? Math.max(0, Math.min(1, (u - samples[i0].u) / du)) : 0;
+        return {
+            u,
+            lat: samples[i0].lat + (samples[i1].lat - samples[i0].lat) * f,
+            lon: samples[i0].lon + (samples[i1].lon - samples[i0].lon) * f,
+            altWorldM: alts[i0] + (alts[i1] - alts[i0]) * f
+        };
+    }
+
+    function isCustomCamDroneProbeEligible() {
+        if (IS_MOBILE_BROWSER || !is3DModeActive() || !map3d || !map3dReady) return false;
+        if (customCamState.subMode !== 'drone') return false;
+        if (!shouldShowCustomCamOverlay()) return false;
+        if (!customCamState.waypoints || customCamState.waypoints.length < 2) return false;
+        if (!ccamAirDroneCurveCache || !ccamAirDroneCurveCache.samples || ccamAirDroneCurveCache.samples.length < 2) return false;
+        const routePts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        return Boolean(routePts && routePts.length >= 2);
+    }
+
+    function ensureCustomCamDroneProbeInitialized() {
+        if (Number.isFinite(ccamDroneProbeRouteFrac)) {
+            ccamDroneProbeRouteFrac = Math.max(0, Math.min(1, ccamDroneProbeRouteFrac));
+            return ccamDroneProbeRouteFrac;
+        }
+        const wpProgs = customCamState.waypointProgresses;
+        const initU = (wpProgs && wpProgs.length >= 2)
+            ? Math.max(0.04, Math.min(0.45, 0.5 * (wpProgs[0] + wpProgs[1])))
+            : 0.15;
+        const initR = mapCustomCamProgressToRouteProgress(initU);
+        ccamDroneProbeRouteFrac = Math.max(0, Math.min(1, Number.isFinite(initR) ? initR : initU));
+        return ccamDroneProbeRouteFrac;
+    }
+
+    function evaluateCustomCamDroneProbeState(queryGroundM, exag) {
+        if (!isCustomCamDroneProbeEligible()) {
+            ccamDroneProbeLastGeo = null;
+            return null;
+        }
+        const routePts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        const r = ensureCustomCamDroneProbeInitialized();
+        const u = mapRouteProgressToCustomCamProgress(r);
+        const dPos = sampleCustomCamDroneCurveAirPos(u);
+        if (!dPos) {
+            ccamDroneProbeLastGeo = null;
+            return null;
+        }
+
+        const totalKm = routePts[routePts.length - 1].cumDist || 0;
+        let idx0 = 0;
+        let idx1 = Math.min(routePts.length - 1, 1);
+        let frac = 0;
+        let relKm = 0;
+        if (totalKm > 1e-6) {
+            relKm = r * totalKm;
+            const rPos = findIndexByDistance(routePts, relKm, 0);
+            idx0 = rPos.index;
+            idx1 = Math.min(routePts.length - 1, idx0 + 1);
+            frac = rPos.frac;
+        } else {
+            const fIdx = r * (routePts.length - 1);
+            idx0 = Math.max(0, Math.min(routePts.length - 2, Math.floor(fIdx)));
+            idx1 = idx0 + 1;
+            frac = Math.max(0, Math.min(1, fIdx - idx0));
+            relKm = 0;
+        }
+        const p0 = routePts[idx0];
+        const p1 = routePts[idx1];
+        const headLat = p0.lat + (p1.lat - p0.lat) * frac;
+        const headLon = p0.lon + (p1.lon - p0.lon) * frac;
+        const headLaneOx = (p0.laneOx || 0) + ((p1.laneOx || 0) - (p0.laneOx || 0)) * frac;
+        const headLaneOy = (p0.laneOy || 0) + ((p1.laneOy || 0) - (p0.laneOy || 0)) * frac;
+        const headShifted = getVisualLaneShiftedGeo3D(headLat, headLon, headLaneOx, headLaneOy);
+        const displayKm = getDisplayDist(relKm);
+
+        const droneGroundM = queryGroundM(dPos.lon, dPos.lat);
+        const droneAglM = Math.max(0, Math.round((dPos.altWorldM - droneGroundM) / exag));
+        const headGroundM = queryGroundM(headLon, headLat);
+        const headEleWorldM = headGroundM + 4.0 * exag;
+
+        const avgLat = (dPos.lat + headLat) * 0.5;
+        const cosAvg = Math.max(0.08, Math.cos(avgLat * DEG_TO_RAD));
+        const hDistM = Math.hypot((headLon - dPos.lon) * 111320.0 * cosAvg, (headLat - dPos.lat) * 111320.0);
+        const dzWorld = Math.max(1.0, dPos.altWorldM - headGroundM);
+        const pitchDeg = Math.atan2(hDistM, dzWorld) * (180 / Math.PI);
+        const atPitchLimit = (pitchDeg >= MAP3D_MAX_PITCH - 0.5);
+
+        // Relatívne lokálne tempo dronu (du / dr): 1.0× = priemer, <1.0× = pomalý prelet, >1.0× = rýchly prelet, 0.0× = statív
+        const dr = 0.002;
+        const rA = Math.max(0, r - dr);
+        const rB = Math.min(1, r + dr);
+        const uA = mapRouteProgressToCustomCamProgress(rA);
+        const uB = mapRouteProgressToCustomCamProgress(rB);
+        const speedRatio = (rB > rA + 1e-7) ? Math.max(0, (uB - uA) / (rB - rA)) : 1.0;
+
+        ccamDroneProbeLastGeo = {
+            r,
+            u,
+            droneLat: dPos.lat,
+            droneLon: dPos.lon,
+            droneAltWorldM: dPos.altWorldM,
+            droneGroundM,
+            droneAglM,
+            headLat,
+            headLon,
+            headLaneOx,
+            headLaneOy,
+            headShiftedLat: headShifted.lat,
+            headShiftedLon: headShifted.lon,
+            headGroundM,
+            headEleWorldM,
+            displayKm,
+            pitchDeg,
+            atPitchLimit,
+            speedRatio,
+            exag
+        };
+        return ccamDroneProbeLastGeo;
+    }
+
+    function findNearestDroneCurveUOnScreen(clientX, clientY, currentU = 0.5) {
+        const cache = ccamAirDroneCurveCache;
+        if (!cache || !cache.samples || cache.samples.length < 2 || !cache.finalAlt) return currentU;
+        const contEl = (map3d && typeof map3d.getContainer === 'function') ? map3d.getContainer() : null;
+        if (!contEl) return currentU;
+        const rect = contEl.getBoundingClientRect();
+        const qx = clientX - rect.left;
+        const qy = clientY - rect.top;
+
+        const samples = cache.samples;
+        const alts = cache.finalAlt;
+        const n = samples.length;
+        const livePitch = (map3d && typeof map3d.getPitch === 'function') ? (map3d.getPitch() || 0) : 0;
+        const use3DProj = (livePitch > CCAM_TOPDOWN_PITCH_THRESHOLD_DEG && ccamAirHasMatrix);
+        const cam3dCtx = use3DProj ? null : getCustomCam3DCameraRayContext();
+
+        const proj = new Array(n);
+        for (let i = 0; i < n; i++) {
+            const s = samples[i];
+            proj[i] = use3DProj
+                ? projectCustomCam3DWorldPoint(s.lat, s.lon, alts[i])
+                : projectCustomCamGeoPoint(s.lat, s.lon, cam3dCtx);
+        }
+
+        let bestScore = Infinity;
+        let bestU = currentU;
+        for (let i = 0; i < n - 1; i++) {
+            const pA = proj[i];
+            const pB = proj[i + 1];
+            if (!pA || !pB) continue;
+            const dx = pB.x - pA.x;
+            const dy = pB.y - pA.y;
+            const lenSq = dx * dx + dy * dy;
+            let t = (lenSq > 1e-6) ? (((qx - pA.x) * dx + (qy - pA.y) * dy) / lenSq) : 0;
+            t = Math.max(0, Math.min(1, t));
+            const px = pA.x + dx * t;
+            const py = pA.y + dy * t;
+            const distPx = Math.hypot(qx - px, qy - py);
+            const candU = samples[i].u + (samples[i + 1].u - samples[i].u) * t;
+            // Jemná spojitá preferencia blízkej vetvy pri vizuálnom krížení krivky v 3D perspektíve
+            const score = distPx + Math.min(24, Math.abs(candU - currentU) * 38);
+            if (score < bestScore) {
+                bestScore = score;
+                bestU = candU;
+            }
+        }
+        return Math.max(0, Math.min(1, bestU));
+    }
+
+    function renderCustomCamDroneProbeDOM() {
+        if (IS_MOBILE_BROWSER || !ccamProbeDroneWrapEl || !ccamProbeHeadWrapEl) return;
+        const probe = ccamDroneProbeLastGeo;
+        if (!probe || !isCustomCamDroneProbeEligible()) {
+            ccamProbeDroneWrapEl.style.display = 'none';
+            ccamProbeHeadWrapEl.style.display = 'none';
+            return;
+        }
+        const ovW = (customCamOverlayEl && customCamOverlayEl.clientWidth) || window.innerWidth || 1280;
+        const ovH = (customCamOverlayEl && customCamOverlayEl.clientHeight) || window.innerHeight || 720;
+        const livePitch = (map3d && typeof map3d.getPitch === 'function') ? (map3d.getPitch() || 0) : 0;
+        const cam3dCtx = getCustomCam3DCameraRayContext();
+
+        const pDrone = (livePitch > CCAM_TOPDOWN_PITCH_THRESHOLD_DEG && ccamAirHasMatrix)
+            ? projectCustomCam3DWorldPoint(probe.droneLat, probe.droneLon, probe.droneAltWorldM)
+            : projectCustomCamGeoPoint(probe.droneLat, probe.droneLon, cam3dCtx);
+
+        const pHead = projectRoutePointWithVisualLane(
+            probe.headLat, probe.headLon, probe.headLaneOx || 0, probe.headLaneOy || 0, cam3dCtx
+        );
+
+        const isActive = Boolean(ccamDroneProbeHovered || ccamDroneProbeDragging);
+        if (!pDrone || pDrone.x < -70 || pDrone.x > ovW + 70 || pDrone.y < -70 || pDrone.y > ovH + 70) {
+            ccamProbeDroneWrapEl.style.display = 'none';
+        } else {
+            ccamProbeDroneWrapEl.style.display = 'block';
+            ccamProbeDroneWrapEl.style.transform = `translate3d(${pDrone.x.toFixed(1)}px, ${pDrone.y.toFixed(1)}px, 0)`;
+            ccamProbeDroneWrapEl.classList.toggle('is-active', isActive);
+            ccamProbeDroneWrapEl.classList.toggle('is-dragging', ccamDroneProbeDragging === 'drone');
+        }
+
+        if (!pHead || pHead.x < -60 || pHead.x > ovW + 60 || pHead.y < -60 || pHead.y > ovH + 60) {
+            ccamProbeHeadWrapEl.style.display = 'none';
+        } else {
+            ccamProbeHeadWrapEl.style.display = 'block';
+            ccamProbeHeadWrapEl.style.transform = `translate3d(${pHead.x.toFixed(1)}px, ${pHead.y.toFixed(1)}px, 0)`;
+            ccamProbeHeadWrapEl.classList.toggle('is-active', isActive);
+            ccamProbeHeadWrapEl.classList.toggle('is-dragging', ccamDroneProbeDragging === 'head');
+        }
+
+        if (ccamProbeTelemetryEl) {
+            const pitchR = Math.round(probe.pitchDeg);
+            const spd = probe.speedRatio;
+            let spdCls = 'ccam-probe-spd-norm';
+            let spdTxt = `${spd.toFixed(1)}×`;
+            if (spd < 0.03) {
+                spdCls = 'ccam-probe-spd-hold';
+                spdTxt = '⏸ 0.0×';
+            } else if (spd < 0.80) {
+                spdCls = 'ccam-probe-spd-slow';
+                spdTxt = `${spd.toFixed(2)}×`;
+            } else if (spd > 1.25) {
+                spdCls = 'ccam-probe-spd-fast';
+                spdTxt = `${spd.toFixed(1)}×`;
+            }
+            ccamProbeTelemetryEl.classList.toggle('is-pitch-warn', Boolean(probe.atPitchLimit));
+            ccamProbeTelemetryEl.innerHTML = `<span>${probe.droneAglM} m</span><span>•</span><span>${pitchR}°</span><span>•</span><span class="${spdCls}">${spdTxt}</span>`;
+        }
+        if (ccamProbeHeadKmEl) {
+            ccamProbeHeadKmEl.textContent = `${probe.displayKm.toFixed(1)} km`;
+        }
+    }
+
+    function setCustomCamDroneProbeHover(hovered) {
+        const next = Boolean(hovered);
+        if (ccamDroneProbeHovered === next) return;
+        ccamDroneProbeHovered = next;
+        syncCustomCamHoverHighlights();
+        renderCustomCamDroneProbeDOM();
+    }
+
+    function beginCustomCamDroneProbeDrag(kind, startEvent) {
+        if (IS_MOBILE_BROWSER || !isCustomCamDroneProbeEligible()) return;
+        if (startEvent) {
+            startEvent.preventDefault();
+            startEvent.stopPropagation();
+        }
+        if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
+        clearEndStateIfEditingCustomCam();
+
+        ccamDroneProbeDragging = kind; // 'drone' | 'head'
+        ccamDroneProbeHovered = true;
+        document.body.classList.add('ccam-dragging-wp');
+        syncCustomCamHoverHighlights();
+        renderCustomCamDroneProbeDOM();
+
+        if (map3d && map3d.dragPan && typeof map3d.dragPan.disable === 'function') {
+            map3d.dragPan.disable();
+        }
+
+        let shift1DActive = false;
+        let shift1DStartX = startEvent ? startEvent.clientX : 0;
+        let shift1DStartVal = (kind === 'drone')
+            ? (ccamDroneProbeLastGeo ? ccamDroneProbeLastGeo.u : mapRouteProgressToCustomCamProgress(ensureCustomCamDroneProbeInitialized()))
+            : ensureCustomCamDroneProbeInitialized();
+        let pendingClientX = startEvent ? startEvent.clientX : 0;
+        let pendingClientY = startEvent ? startEvent.clientY : 0;
+        let pendingShift = Boolean(startEvent && startEvent.shiftKey);
+
+        const applyProbeStep = () => {
+            ccamDroneProbeDragRafId = null;
+            if (!ccamDroneProbeDragging) return;
+            if (kind === 'drone') {
+                const curU = ccamDroneProbeLastGeo
+                    ? ccamDroneProbeLastGeo.u
+                    : mapRouteProgressToCustomCamProgress(ensureCustomCamDroneProbeInitialized());
+                let nextU = curU;
+                if (pendingShift) {
+                    if (!shift1DActive) {
+                        shift1DActive = true;
+                        shift1DStartX = pendingClientX;
+                        shift1DStartVal = curU;
+                    }
+                    const spanPx = Math.max(360, window.innerWidth * 0.48);
+                    nextU = Math.max(0, Math.min(1, shift1DStartVal + ((pendingClientX - shift1DStartX) / spanPx) * 0.45));
+                } else {
+                    shift1DActive = false;
+                    nextU = findNearestDroneCurveUOnScreen(pendingClientX, pendingClientY, curU);
+                }
+                const nextR = mapCustomCamProgressToRouteProgress(nextU);
+                ccamDroneProbeRouteFrac = Math.max(0, Math.min(1, nextR));
+            } else {
+                const curR = ensureCustomCamDroneProbeInitialized();
+                let nextR = curR;
+                if (pendingShift) {
+                    if (!shift1DActive) {
+                        shift1DActive = true;
+                        shift1DStartX = pendingClientX;
+                        shift1DStartVal = curR;
+                    }
+                    const spanPx = Math.max(360, window.innerWidth * 0.48);
+                    nextR = Math.max(0, Math.min(1, shift1DStartVal + ((pendingClientX - shift1DStartX) / spanPx) * 0.45));
+                } else {
+                    shift1DActive = false;
+                    nextR = findNearestRouteFracInWindow(pendingClientX, pendingClientY, 0, 1, curR);
+                }
+                ccamDroneProbeRouteFrac = Math.max(0, Math.min(1, nextR));
+            }
+            rebuildCustomCam3DAirData();
+            renderCustomCamDroneProbeDOM();
+        };
+
+        const onMove = (ev) => {
+            if (!ccamDroneProbeDragging) return;
+            pendingClientX = ev.clientX;
+            pendingClientY = ev.clientY;
+            pendingShift = Boolean(ev.shiftKey);
+            if (!ccamDroneProbeDragRafId) {
+                ccamDroneProbeDragRafId = requestAnimationFrame(applyProbeStep);
+            }
+        };
+
+        const onUp = () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            if (ccamDroneProbeDragRafId) {
+                cancelAnimationFrame(ccamDroneProbeDragRafId);
+                ccamDroneProbeDragRafId = null;
+            }
+            ccamDroneProbeDragging = null;
+            document.body.classList.remove('ccam-dragging-wp');
+            ccamSuppressMapClickUntilMs = performance.now() + 180;
+            if (map3d && map3d.dragPan && typeof map3d.dragPan.enable === 'function') {
+                map3d.dragPan.enable();
+            }
+            syncCustomCamHoverHighlights();
+            renderCustomCamDroneProbeDOM();
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
+    function isCustomCamDroneViewfinderEligible() {
+        if (IS_MOBILE_BROWSER || !is3DModeActive() || !map3d || !map3dReady) return false;
+        if (!isCustomCamModeSelectedPC() || customCamState.subMode !== 'drone') return false;
+        if (isCustomCamBusyPlayback() || is3DWarmupInputLocked || is3DWarmupDemoRunning) return false;
+        if (!customCamState.waypoints || customCamState.waypoints.length < 2) return false;
+        const routePts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        return Boolean(routePts && routePts.length >= 2);
+    }
+
+    function formatCustomCamVfClock(sec) {
+        const s = Math.max(0, Number.isFinite(sec) ? sec : 0);
+        const mins = Math.floor(s / 60);
+        const rem = s - mins * 60;
+        const whole = Math.floor(rem);
+        const centi = Math.min(99, Math.floor((rem - whole) * 100 + 1e-4));
+        const mStr = mins < 10 ? ('0' + mins) : String(mins);
+        const wStr = whole < 10 ? ('0' + whole) : String(whole);
+        const cStr = centi < 10 ? ('0' + centi) : String(centi);
+        return `${mStr}:${wStr}.${cStr}`;
+    }
+
+    function getCustomCamVfTimeSecForRouteFrac(routeFrac) {
+        const m = (typeof getTimelineMetrics === 'function') ? getTimelineMetrics() : null;
+        if (!m || !m.valid) return 0;
+        const r = Math.max(0, Math.min(1, Number.isFinite(routeFrac) ? routeFrac : 0));
+        if (m.totalDistKm > 1e-6 && typeof getTimelineFracForDisplayedKm === 'function') {
+            const dispKm = getDisplayDist(r * m.totalDistKm);
+            const uTime = Math.max(0, Math.min(1, getTimelineFracForDisplayedKm(dispKm)));
+            return uTime * m.totalSec;
+        }
+        return r * m.totalSec;
+    }
+
+    function stopCustomCamVfArrowHold() {
+        if (ccamDroneVfHoldTimeoutId) {
+            clearTimeout(ccamDroneVfHoldTimeoutId);
+            ccamDroneVfHoldTimeoutId = null;
+        }
+        if (ccamDroneVfHoldIntervalId) {
+            clearInterval(ccamDroneVfHoldIntervalId);
+            ccamDroneVfHoldIntervalId = null;
+        }
+        if (ccamDroneVfHeldBtnEl) {
+            ccamDroneVfHeldBtnEl.classList.remove('is-held');
+            ccamDroneVfHeldBtnEl = null;
+        }
+    }
+
+    function setMap3DInteractionsLockedForVf(locked) {
+        if (!map3d) return;
+        const handlers = ['scrollZoom', 'dragPan', 'dragRotate', 'doubleClickZoom', 'boxZoom', 'touchZoomRotate', 'keyboard'];
+        for (let i = 0; i < handlers.length; i++) {
+            const h = map3d[handlers[i]];
+            if (!h) continue;
+            try {
+                if (locked && typeof h.disable === 'function') h.disable();
+                else if (!locked && typeof h.enable === 'function') h.enable();
+            } catch (err) {}
+        }
+    }
+
+    function renderCustomCamDroneViewfinderAtTimeSec(tSec) {
+        if (!ccamDroneVfActive || IS_MOBILE_BROWSER || !map3d || !map3dReady) return;
+        const m = (typeof getTimelineMetrics === 'function') ? getTimelineMetrics() : null;
+        if (!m || !m.valid || typeof evaluateTimelineTrackPosition !== 'function') return;
+
+        const clampedSec = Math.max(0, Math.min(m.totalSec, Number.isFinite(tSec) ? tSec : 0));
+        const uTime = (m.totalSec > 1e-6) ? Math.max(0, Math.min(1, clampedSec / m.totalSec)) : 0;
+        const pos = evaluateTimelineTrackPosition(uTime, m);
+        const routeFrac = (m.totalDistKm > 1e-6) ? Math.max(0, Math.min(1, pos.distKm / m.totalDistKm)) : uTime;
+        ccamDroneProbeRouteFrac = routeFrac;
+
+        const camProg = (typeof mapRouteProgressToCustomCamProgress === 'function')
+            ? mapRouteProgressToCustomCamProgress(routeFrac)
+            : routeFrac;
+        const dPt = sampleCustomCamCurveAtProgress(camProg);
+        if (!dPt) return;
+
+        const cfg3d = get3DCameraSettings();
+        const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
+        const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const demT = hasTerrain ? safeQuery3DTerrainElevation(pos.lon, pos.lat) : null;
+        const tEle = (demT !== null) ? demT : (hasTerrain ? ((pos.alt || 0) * exag) : 0);
+        const demD = hasTerrain ? safeQuery3DTerrainElevation(dPt.lon, dPt.lat) : null;
+        const dGround = (demD !== null) ? demD : tEle;
+
+        // Zhodná 3D výška s oranžovou letovou krivkou (AMSL PCHIP + 50 m ochrana ponad kopce)
+        let dAltWorld = null;
+        const cachedAir = sampleCustomCamDroneCurveAirPos(camProg);
+        if (cachedAir && Number.isFinite(cachedAir.altWorldM)) {
+            dAltWorld = cachedAir.altWorldM;
+        } else {
+            if (typeof rebuildCustomCamDroneAltAnchorCache === 'function') rebuildCustomCamDroneAltAnchorCache();
+            dAltWorld = sampleCustomCamDroneWorldAltAtProgress(camProg, true);
+        }
+        const clearanceM = CCAM_DRONE_MIN_CLEARANCE_M * exag;
+        dAltWorld = Math.max(dAltWorld, dGround + clearanceM);
+
+        const fallbackB = Number.isFinite(ccamDroneVfLastBearingDeg)
+            ? ccamDroneVfLastBearingDeg
+            : (Number.isFinite(dPt.bearingDeg) ? dPt.bearingDeg : 0);
+        const solved = solve3DDroneCameraPose(
+            dPt.lat, dPt.lon, dAltWorld,
+            pos.lat, pos.lon, tEle,
+            exag, fallbackB, MAP3D_DRONE_FLIGHT_MAX_PITCH
+        );
+        if (!solved) return;
+
+        ccamDroneVfLastBearingDeg = solved.bearingDeg;
+        set3DCenterClamped(false);
+        jump3DCameraWithElevation([pos.lon, pos.lat], solved.zoom, solved.pitchDeg, solved.bearingDeg, tEle);
+
+        // Premietnutie presného bodu fokusu na GPX/TCX čiare (rešpektuje dvojkoľajku)
+        if (ccamVfFocusDotEl) {
+            const lx = (pos.p0.laneOx || 0) + ((pos.p1.laneOx || 0) - (pos.p0.laneOx || 0)) * pos.frac;
+            const ly = (pos.p0.laneOy || 0) + ((pos.p1.laneOy || 0) - (pos.p0.laneOy || 0)) * pos.frac;
+            const headShifted = getVisualLaneShiftedGeo3D(pos.lat, pos.lon, lx, ly);
+            let fp = null;
+            try {
+                fp = map3d.project([headShifted.lon, headShifted.lat]);
+            } catch (err) {
+                fp = null;
+            }
+            const ovW = (ccamDroneVfOverlayEl && ccamDroneVfOverlayEl.clientWidth) || window.innerWidth || 1280;
+            const ovH = (ccamDroneVfOverlayEl && ccamDroneVfOverlayEl.clientHeight) || window.innerHeight || 720;
+            if (fp && Number.isFinite(fp.x) && Number.isFinite(fp.y) && fp.x >= -30 && fp.x <= ovW + 30 && fp.y >= -30 && fp.y <= ovH + 30) {
+                ccamVfFocusDotEl.style.display = 'block';
+                ccamVfFocusDotEl.style.transform = `translate3d(${fp.x.toFixed(1)}px, ${fp.y.toFixed(1)}px, 0)`;
+            } else {
+                ccamVfFocusDotEl.style.display = 'none';
+            }
+        }
+
+        // Živá telemetria v hornej pilulke hľadáčika
+        if (ccamVfTelemetryEl) {
+            const aglM = Math.max(0, Math.round((solved.droneAltWorldM - dGround) / exag));
+            const pitchR = Math.round(solved.pitchDeg);
+            const atLimit = (solved.pitchDeg >= MAP3D_MAX_PITCH - 0.5);
+            const dr = 0.002;
+            const rA = Math.max(0, routeFrac - dr);
+            const rB = Math.min(1, routeFrac + dr);
+            const uA = mapRouteProgressToCustomCamProgress(rA);
+            const uB = mapRouteProgressToCustomCamProgress(rB);
+            const spd = (rB > rA + 1e-7) ? Math.max(0, (uB - uA) / (rB - rA)) : 1.0;
+            let spdCls = 'ccam-probe-spd-norm';
+            let spdTxt = `${spd.toFixed(1)}×`;
+            if (spd < 0.03) {
+                spdCls = 'ccam-probe-spd-hold';
+                spdTxt = '⏸ 0.0×';
+            } else if (spd < 0.80) {
+                spdCls = 'ccam-probe-spd-slow';
+                spdTxt = `${spd.toFixed(2)}×`;
+            } else if (spd > 1.25) {
+                spdCls = 'ccam-probe-spd-fast';
+                spdTxt = `${spd.toFixed(1)}×`;
+            }
+            const dispKm = getDisplayDist(pos.distKm).toFixed(1);
+            const curClock = formatCustomCamVfClock(clampedSec);
+            const totClock = (typeof formatTimelineClock === 'function') ? formatTimelineClock(m.totalSec) : `${m.totalSec.toFixed(1)}s`;
+            if (ccamVfTopPillEl) ccamVfTopPillEl.classList.toggle('is-pitch-warn', atLimit);
+            ccamVfTelemetryEl.innerHTML = `<span>${curClock} / ${totClock}</span><span>•</span><span>${dispKm} km</span><span>•</span><span>${aglM} m</span><span>•</span><span>Pitch ${pitchR}°</span><span>•</span><span class="${spdCls}">${spdTxt}</span>`;
+        }
+    }
+
+    function tickCustomCamDroneVfGlide(nowMs) {
+        ccamDroneVfGlideRafId = null;
+        if (!ccamDroneVfActive) return;
+        const dtSec = ccamDroneVfLastGlideMs > 0
+            ? Math.min(0.05, Math.max(0.004, (nowMs - ccamDroneVfLastGlideMs) / 1000.0))
+            : 0.016;
+        ccamDroneVfLastGlideMs = nowMs;
+
+        const diff = ccamDroneVfTargetTimeSec - ccamDroneVfTimeSec;
+        if (Math.abs(diff) <= 0.0025) {
+            ccamDroneVfTimeSec = ccamDroneVfTargetTimeSec;
+            renderCustomCamDroneViewfinderAtTimeSec(ccamDroneVfTimeSec);
+            return; // Zastavenie rAF -> 0 % záťaž CPU/GPU v pokoji
+        }
+        // Krátky ~90 ms plynulý dobeh (exponenciálne vyhladenie tau = 30 ms)
+        const alpha = 1.0 - Math.exp(-dtSec / 0.030);
+        ccamDroneVfTimeSec += diff * alpha;
+        renderCustomCamDroneViewfinderAtTimeSec(ccamDroneVfTimeSec);
+        ccamDroneVfGlideRafId = requestAnimationFrame(tickCustomCamDroneVfGlide);
+    }
+
+    function stepCustomCamDroneViewfinder(deltaSec) {
+        if (!ccamDroneVfActive) return;
+        const m = (typeof getTimelineMetrics === 'function') ? getTimelineMetrics() : null;
+        if (!m || !m.valid) return;
+        const nextTarget = Math.max(0, Math.min(m.totalSec, ccamDroneVfTargetTimeSec + deltaSec));
+        if (Math.abs(nextTarget - ccamDroneVfTargetTimeSec) < 1e-6 && Math.abs(ccamDroneVfTimeSec - nextTarget) < 1e-6) {
+            return;
+        }
+        ccamDroneVfTargetTimeSec = nextTarget;
+        if (!ccamDroneVfGlideRafId) {
+            ccamDroneVfLastGlideMs = performance.now();
+            ccamDroneVfGlideRafId = requestAnimationFrame(tickCustomCamDroneVfGlide);
+        }
+    }
+
+    function getCustomCamVfStepSecFromModifiers(shiftKey, ctrlOrMetaKey) {
+        if (shiftKey) return 0.04;      // 40 ms ultra-jemne
+        if (ctrlOrMetaKey) return 1.0;  // 1,0 s rýchlejší presun
+        return 0.20;                    // 200 ms predvolený citlivý krok
+    }
+
+    function handleCustomCamDroneVfWheel(e) {
+        if (!ccamDroneVfActive) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const dir = (e.deltaY < 0) ? 1 : -1; // hore = vpred v čase, dole = reverse späť
+        const stepSec = getCustomCamVfStepSecFromModifiers(Boolean(e.shiftKey), Boolean(e.ctrlKey || e.metaKey));
+        stepCustomCamDroneViewfinder(dir * stepSec);
+    }
+
+    function syncCustomCamDroneVfTheme() {
+        if (!ccamDroneVfOverlayEl) return;
+        const ctrlEl = document.getElementById('controls');
+        if (!ctrlEl) return;
+        ccamDroneVfOverlayEl.classList.toggle('glass-theme', ctrlEl.classList.contains('glass-theme'));
+        ccamDroneVfOverlayEl.classList.toggle('retro-theme', ctrlEl.classList.contains('retro-theme'));
+    }
+
+    function enterCustomCamDroneViewfinder() {
+        if (IS_MOBILE_BROWSER || ccamDroneVfActive) return false;
+        if (!isCustomCamDroneViewfinderEligible()) return false;
+
+        if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
+        clearEndStateIfEditingCustomCam();
+
+        // Ak ešte nemáme v pamäti aktuálnu 3D letovú obálku dronu, jednorazovo ju dopočítame pred skrytím siete
+        if (!ccamAirDroneCurveCache || !ccamAirDroneCurveCache.samples || ccamAirDroneCurveCache.samples.length < 2) {
+            rebuildCustomCam3DAirData();
+        }
+        const savedCenter = map3d.getCenter();
+        const savedEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
+        ccamDroneVfSavedPose = {
+            center: [savedCenter.lng, savedCenter.lat],
+            zoom: map3d.getZoom(),
+            pitch: map3d.getPitch(),
+            bearing: map3d.getBearing(),
+            elevation: Number.isFinite(savedEle) ? savedEle : NaN,
+            clamped: map3dCenterClampedState
+        };
+
+        const startRouteFrac = ensureCustomCamDroneProbeInitialized();
+        const startSec = getCustomCamVfTimeSecForRouteFrac(startRouteFrac);
+        ccamDroneVfTimeSec = startSec;
+        ccamDroneVfTargetTimeSec = startSec;
+        ccamDroneVfLastBearingDeg = map3d.getBearing() || 0;
+        ccamDroneVfActive = true;
+        ccamDroneProbeHovered = false;
+        ccamHoveredWpIndex = -1;
+
+        setMap3DInteractionsLockedForVf(true);
+        const mapContEl = document.getElementById('map-container');
+        if (mapContEl) {
+            mapContEl.addEventListener('wheel', handleCustomCamDroneVfWheel, { passive: false, capture: true });
+        }
+
+        // Skrytie 3D editačnej siete, stĺpikov, panela Vlastnej dráhy, exportu aj spodnej časovej osi pre čistý obraz
+        syncCustomCamBarUI();
+        if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
+        if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(false);
+
+        syncCustomCamDroneVfTheme();
+        if (ccamDroneVfOverlayEl) {
+            ccamDroneVfOverlayEl.classList.add('vf-active');
+        }
+        renderCustomCamDroneViewfinderAtTimeSec(ccamDroneVfTimeSec);
+        return true;
+    }
+
+    function exitCustomCamDroneViewfinder(restoreCamera = true) {
+        if (!ccamDroneVfActive) return;
+        ccamDroneVfActive = false;
+        stopCustomCamVfArrowHold();
+        if (ccamDroneVfGlideRafId) {
+            cancelAnimationFrame(ccamDroneVfGlideRafId);
+            ccamDroneVfGlideRafId = null;
+        }
+        const mapContEl = document.getElementById('map-container');
+        if (mapContEl) {
+            mapContEl.removeEventListener('wheel', handleCustomCamDroneVfWheel, true);
+        }
+        if (ccamDroneVfOverlayEl) {
+            ccamDroneVfOverlayEl.classList.remove('vf-active');
+        }
+        if (ccamVfFocusDotEl) {
+            ccamVfFocusDotEl.style.display = 'none';
+        }
+        setMap3DInteractionsLockedForVf(false);
+
+        const saved = ccamDroneVfSavedPose;
+        ccamDroneVfSavedPose = null;
+        if (restoreCamera && saved && is3DModeActive() && map3d && map3dReady) {
+            set3DCenterClamped(saved.clamped !== false);
+            if (Number.isFinite(saved.elevation) && saved.clamped === false) {
+                jump3DCameraWithElevation(saved.center, saved.zoom, saved.pitch, saved.bearing, saved.elevation);
+            } else {
+                try {
+                    map3d.jumpTo({
+                        center: saved.center,
+                        zoom: saved.zoom,
+                        pitch: saved.pitch,
+                        bearing: saved.bearing
+                    });
+                } catch (err) {}
+            }
+        }
+        ccamSuppressMapClickUntilMs = performance.now() + 220;
+
+        // Okamžitá obnova editačného nadhľadu + presun tyrkysovej guľky dronu na nové miesto
+        syncCustomCamBarUI();
+        if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
+        if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(false);
+    }
+
+    function toggleCustomCamDroneViewfinder() {
+        if (IS_MOBILE_BROWSER) return false;
+        if (ccamDroneVfActive) {
+            exitCustomCamDroneViewfinder(true);
+            return false;
+        }
+        return enterCustomCamDroneViewfinder();
+    }
+
+    function handleCustomCamDroneProbeViewClick(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        ccamSuppressMapClickUntilMs = performance.now() + 220;
+        enterCustomCamDroneViewfinder();
     }
 
     function compute3DRailCameraAirOffset(lat, lon, groundEleWorldM, bearingDeg, pitchDeg, z3d) {
@@ -40490,7 +41909,7 @@
             : (1.0 / (2.0 * Math.PI * 6371008.8));
         const cosLat = Math.max(0.08, Math.cos(lat * DEG_TO_RAD));
         const slantDistM = (vpH * cosLat) / Math.max(1e-9, 1024.0 * tanHalfFov * Math.pow(2, z3d) * invCirc);
-        const pitchRad = Math.max(0, Math.min(73, pitchDeg)) * DEG_TO_RAD;
+        const pitchRad = Math.max(0, Math.min(MAP3D_DRONE_FLIGHT_MAX_PITCH, pitchDeg)) * DEG_TO_RAD;
         const horizBackM = slantDistM * Math.sin(pitchRad);
         const altAboveGroundWorldM = slantDistM * Math.cos(pitchRad);
         const bRad = bearingDeg * DEG_TO_RAD;
@@ -40507,6 +41926,8 @@
         if (IS_MOBILE_BROWSER || !is3DModeActive() || !map3d || !map3dReady) {
             ccamAirVertCount = 0;
             ccamAirWaypointNodes3D = [];
+            ccamAirDroneCurveCache = null;
+            ccamDroneProbeLastGeo = null;
             ccamAirGlDirty = true;
             return;
         }
@@ -40515,6 +41936,8 @@
             const hadAir = (ccamAirVertCount > 0 || ccamAirWaypointNodes3D.length > 0);
             ccamAirVertCount = 0;
             ccamAirWaypointNodes3D = [];
+            ccamAirDroneCurveCache = null;
+            ccamDroneProbeLastGeo = null;
             ccamAirGlDirty = true;
             if (hadAir && map3d && typeof map3d.triggerRepaint === 'function') {
                 map3d.triggerRepaint();
@@ -40674,6 +42097,8 @@
                     finalAlt[i] = z;
                 }
 
+                ccamAirDroneCurveCache = { samples: mergedSamples, finalAlt, exag };
+
                 // Tmavé lemovanie + hlavná 3D línia dronu (zlatá = voľný AMSL let, červená = terénna 50 m ochrana alebo >78° Pitch konflikt)
                 for (let i = 0; i < nA - 1; i++) {
                     const isConf = (hasConflict[i] === 1 || hasConflict[i + 1] === 1);
@@ -40687,24 +42112,125 @@
                         pushSeg(mergedSamples[i].lat, mergedSamples[i].lon, finalAlt[i], mergedSamples[i + 1].lat, mergedSamples[i + 1].lon, finalAlt[i + 1], 3.4, 1.0, 0.67, 0.0, 0.96, 0);
                     }
                 }
+            } else {
+                ccamAirDroneCurveCache = null;
             }
 
-            // 2. Zvislé stĺpiky od pozemných bodov 1..N po výšku dronu + šikmé 3D zorné lúče k terčíkom na trase
+            // 2. Zvislé žlté stĺpiky + kontrastné svetlotyrkysové 3D zorné lúče z reálnej zaoblenej krivky + Focus mód & 3D kužeľ pohľadu (FOV)
             const targets = customCamState.waypointRouteTargets;
             const showRays = Boolean(customCamState.showRouteLinks && wps.length >= 2 && targets && targets.length === wps.length);
+            const isProbeFocused = Boolean(ccamDroneProbeDragging || ccamDroneProbeHovered);
+            const effectiveActiveIdx = isProbeFocused ? -1 : activeIdx;
+            const hasFocus = isProbeFocused || (effectiveActiveIdx >= 0 && effectiveActiveIdx < wps.length);
+
+            const pushDroneFovCone3D = (apexLat, apexLon, apexAltM, tgtLat, tgtLon, tgtAltM) => {
+                const avgLat = (apexLat + tgtLat) * 0.5;
+                const cosAvg = Math.max(0.08, Math.cos(avgLat * DEG_TO_RAD));
+                const mPerLat = 111320.0;
+                const mPerLon = 111320.0 * cosAvg;
+                const dE = (tgtLon - apexLon) * mPerLon;
+                const dN = (tgtLat - apexLat) * mPerLat;
+                const dU = tgtAltM - apexAltM;
+                const dist3D = Math.hypot(dE, dN, dU);
+                if (!Number.isFinite(dist3D) || dist3D < 14) return;
+
+                const fx = dE / dist3D;
+                const fy = dN / dist3D;
+                const fz = dU / dist3D;
+
+                // Pravotočivá 3D báza kamery (F = pohľad, R = doprava, U = hore)
+                let rx = fy;
+                let ry = -fx;
+                let rz = 0;
+                const rLen = Math.hypot(rx, ry);
+                if (rLen > 1e-4) {
+                    rx /= rLen;
+                    ry /= rLen;
+                } else {
+                    rx = 1;
+                    ry = 0;
+                }
+                const ux = ry * fz - rz * fy;
+                const uy = rz * fx - rx * fz;
+                const uz = rx * fy - ry * fx;
+
+                // Pomer strán 16:9 s citlivou dĺžkou kužeľa (nikdy nepresiahne cieľ na trase)
+                const coneLen = Math.min(dist3D * 0.72, Math.max(38 * exag, Math.min(dist3D * 0.28, 210 * exag)));
+                const halfH = coneLen * 0.23;
+                const halfW = halfH * (16.0 / 9.0);
+
+                const toGeo3D = (eOff, nOff, uOff) => ({
+                    lat: Math.max(-85, Math.min(85, apexLat + nOff / mPerLat)),
+                    lon: apexLon + eOff / mPerLon,
+                    z: apexAltM + uOff
+                });
+
+                const cE = fx * coneLen;
+                const cN = fy * coneLen;
+                const cU = fz * coneLen;
+
+                const tl = toGeo3D(cE - rx * halfW + ux * halfH, cN - ry * halfW + uy * halfH, cU - rz * halfW + uz * halfH);
+                const tr = toGeo3D(cE + rx * halfW + ux * halfH, cN + ry * halfW + uy * halfH, cU + rz * halfW + uz * halfH);
+                const br = toGeo3D(cE + rx * halfW - ux * halfH, cN + ry * halfW - uy * halfH, cU + rz * halfW - uz * halfH);
+                const bl = toGeo3D(cE - rx * halfW - ux * halfH, cN - ry * halfW - uy * halfH, cU - rz * halfW - uz * halfH);
+
+                // Malý horný orientačný trojuholník (ukazuje vrch 16:9 záberu)
+                const topL = toGeo3D(cE - rx * (halfW * 0.24) + ux * halfH, cN - ry * (halfW * 0.24) + uy * halfH, cU - rz * (halfW * 0.24) + uz * halfH);
+                const topR = toGeo3D(cE + rx * (halfW * 0.24) + ux * halfH, cN + ry * (halfW * 0.24) + uy * halfH, cU + rz * (halfW * 0.24) + uz * halfH);
+                const topTip = toGeo3D(cE + ux * (halfH * 1.36), cN + uy * (halfH * 1.36), cU + uz * (halfH * 1.36));
+
+                // 4 hrany pyramídy z reálneho bodu dronu na krivke
+                const corners = [tl, tr, br, bl];
+                for (let c = 0; c < 4; c++) {
+                    const pt = corners[c];
+                    pushSeg(apexLat, apexLon, apexAltM, pt.lat, pt.lon, pt.z, 3.2, 0.0, 0.08, 0.12, 0.45, 0);
+                    pushSeg(apexLat, apexLon, apexAltM, pt.lat, pt.lon, pt.z, 1.65, 0.20, 0.95, 1.0, 0.80, 0);
+                }
+
+                // Predný 16:9 rámik hľadáčika (obdĺžnik + horný šíp)
+                const framePairs = [
+                    [tl, tr], [tr, br], [br, bl], [bl, tl],
+                    [topL, topTip], [topTip, topR]
+                ];
+                for (let e = 0; e < framePairs.length; e++) {
+                    const a = framePairs[e][0];
+                    const b = framePairs[e][1];
+                    pushSeg(a.lat, a.lon, a.z, b.lat, b.lon, b.z, 3.8, 0.0, 0.08, 0.14, 0.56, 0);
+                    pushSeg(a.lat, a.lon, a.z, b.lat, b.lon, b.z, 2.1, 0.32, 0.97, 1.0, 0.96, 0);
+                }
+
+                // Malý tyrkysový krížik presne v bode objektívu na 3D krivke
+                const tickR = Math.max(7 * exag, Math.min(22 * exag, coneLen * 0.11));
+                const tL = toGeo3D(-rx * tickR, -ry * tickR, -rz * tickR);
+                const tR = toGeo3D(rx * tickR, ry * tickR, rz * tickR);
+                const tD = toGeo3D(-ux * tickR, -uy * tickR, -uz * tickR);
+                const tU = toGeo3D(ux * tickR, uy * tickR, uz * tickR);
+                pushSeg(tL.lat, tL.lon, tL.z, tR.lat, tR.lon, tR.z, 4.4, 0.0, 0.10, 0.15, 0.65, 0);
+                pushSeg(tL.lat, tL.lon, tL.z, tR.lat, tR.lon, tR.z, 2.5, 0.45, 0.98, 1.0, 1.0, 0);
+                pushSeg(tD.lat, tD.lon, tD.z, tU.lat, tU.lon, tU.z, 4.4, 0.0, 0.10, 0.15, 0.65, 0);
+                pushSeg(tD.lat, tD.lon, tD.z, tU.lat, tU.lon, tU.z, 2.5, 0.45, 0.98, 1.0, 1.0, 0);
+            };
+
             for (let i = 0; i < wps.length; i++) {
                 const wp = wps[i];
                 const gEle = queryGroundM(wp.lon, wp.lat);
                 const pInfo = getCustomCamWaypointPitchInfo(i);
                 const effAltM = pInfo.effAltM;
                 const airAltM = gEle + effAltM * exag;
-                const isHi = (i === activeIdx);
+                const isHi = (i === effectiveActiveIdx);
+                const isDimmed = (hasFocus && !isHi);
                 const isManAlt = Number.isFinite(wp.altM);
                 const atLimit = Boolean(pInfo.atPitchLimit);
                 nodes3D[i] = { lat: wp.lat, lon: wp.lon, altWorldM: airAltM, groundEleWorldM: gEle, isRail: false, atPitchLimit: atLimit };
 
-                // Zvislý stĺpik (červené zvýraznenie na hranici Pitch 72°)
-                if (atLimit) {
+                // Zvislý žltý výškový stĺpik (červené zvýraznenie na hranici Pitch 72°, v Focus móde stlmený na ~18 %)
+                if (isDimmed) {
+                    if (atLimit) {
+                        pushSeg(wp.lat, wp.lon, gEle, wp.lat, wp.lon, airAltM, 1.3, 1.0, 0.26, 0.30, 0.24, 0);
+                    } else {
+                        pushSeg(wp.lat, wp.lon, gEle, wp.lat, wp.lon, airAltM, 1.15, 1.0, 0.84, 0.48, 0.18, isManAlt ? 0 : 8);
+                    }
+                } else if (atLimit) {
                     pushSeg(wp.lat, wp.lon, gEle, wp.lat, wp.lon, airAltM, isHi ? 4.4 : 3.2, 0.0, 0.0, 0.0, 0.55, 0);
                     pushSeg(wp.lat, wp.lon, gEle, wp.lat, wp.lon, airAltM, isHi ? 2.6 : 2.1, 1.0, 0.24, 0.28, 0.96, 0);
                 } else if (isHi) {
@@ -40716,20 +42242,66 @@
                     pushSeg(wp.lat, wp.lon, gEle, wp.lat, wp.lon, airAltM, 1.5, 1.0, 0.88, 0.65, 0.52, 8);
                 }
 
-                // Šikmý 3D zorný lúč z dronu vo vzduchu dole na terčík na GPX/TCX trase (rešpektuje vizuálny posun dvojkoľajky)
+                // Šikmý svetlotyrkysový 3D zorný lúč ukotvený priamo na reálnej zaoblenej 3D krivke -> terčík na GPX/TCX trase
                 if (showRays) {
+                    const wu = (progs && progs.length === wps.length) ? progs[i] : (i / Math.max(1, wps.length - 1));
+                    const curvePos = sampleCustomCamDroneCurveAirPos(wu);
+                    const rayLat = curvePos ? curvePos.lat : wp.lat;
+                    const rayLon = curvePos ? curvePos.lon : wp.lon;
+                    const rayAltM = curvePos ? curvePos.altWorldM : airAltM;
+
                     const tGeo = targets[i];
                     const tShifted = getVisualLaneShiftedGeo3D(tGeo.lat, tGeo.lon, tGeo.laneOx || 0, tGeo.laneOy || 0);
                     const tEle = queryGroundM(tGeo.lon, tGeo.lat) + 4.0 * exag;
+
                     if (isHi) {
-                        pushSeg(wp.lat, wp.lon, airAltM, tShifted.lat, tShifted.lon, tEle, 4.8, 0.0, 0.0, 0.0, 0.58, 14);
-                        pushSeg(wp.lat, wp.lon, airAltM, tShifted.lat, tShifted.lon, tEle, 2.6, 1.0, 0.90, 0.45, 0.98, 14);
+                        // Ak oblúk zrezal ostrý roh, ukážeme jemnú pomocnú spojku od rohovej guľky k reálnemu bodu dronu na krivke
+                        const avgOffLat = (wp.lat + rayLat) * 0.5;
+                        const cornerCutDistM = Math.hypot(
+                            (rayLon - wp.lon) * 111320.0 * Math.max(0.08, Math.cos(avgOffLat * DEG_TO_RAD)),
+                            (rayLat - wp.lat) * 111320.0
+                        );
+                        if (cornerCutDistM > 3.0) {
+                            pushSeg(wp.lat, wp.lon, airAltM, rayLat, rayLon, rayAltM, 3.0, 0.0, 0.0, 0.0, 0.42, 6);
+                            pushSeg(wp.lat, wp.lon, airAltM, rayLat, rayLon, rayAltM, 1.45, 1.0, 0.94, 0.72, 0.76, 6);
+                        }
+                        // Jasný svetlotyrkysový zorný lúč + 3D kužeľ pohľadu (16:9 FOV) priamo z krivky
+                        pushSeg(rayLat, rayLon, rayAltM, tShifted.lat, tShifted.lon, tEle, 4.8, 0.0, 0.08, 0.12, 0.62, 14);
+                        pushSeg(rayLat, rayLon, rayAltM, tShifted.lat, tShifted.lon, tEle, 2.6, 0.22, 0.96, 1.0, 0.98, 14);
+                        pushDroneFovCone3D(rayLat, rayLon, rayAltM, tShifted.lat, tShifted.lon, tEle);
+                    } else if (isDimmed) {
+                        pushSeg(rayLat, rayLon, rayAltM, tShifted.lat, tShifted.lon, tEle, 1.1, 0.18, 0.92, 1.0, 0.15, 12);
                     } else {
-                        pushSeg(wp.lat, wp.lon, airAltM, tShifted.lat, tShifted.lon, tEle, 1.6, 1.0, 0.78, 0.18, 0.46, 12);
+                        pushSeg(rayLat, rayLon, rayAltM, tShifted.lat, tShifted.lon, tEle, 1.7, 0.18, 0.92, 1.0, 0.56, 12);
                     }
                 }
             }
+
+            // 3. Krok 2 (v2.290): Interaktívna tyrkysová guľka dronu na 3D krivke + živé tyrkysové laso na hlavičku na trase + 3D 16:9 kužeľ
+            const probe = evaluateCustomCamDroneProbeState(queryGroundM, exag);
+            if (probe) {
+                pushSeg(
+                    probe.droneLat, probe.droneLon, probe.droneAltWorldM,
+                    probe.headShiftedLat, probe.headShiftedLon, probe.headEleWorldM,
+                    isProbeFocused ? 5.6 : 4.4,
+                    0.0, 0.08, 0.14, isProbeFocused ? 0.72 : 0.56, 0
+                );
+                pushSeg(
+                    probe.droneLat, probe.droneLon, probe.droneAltWorldM,
+                    probe.headShiftedLat, probe.headShiftedLon, probe.headEleWorldM,
+                    isProbeFocused ? 3.2 : 2.3,
+                    0.06, 0.96, 1.0, isProbeFocused ? 1.0 : 0.92, 0
+                );
+                if (isProbeFocused || effectiveActiveIdx < 0) {
+                    pushDroneFovCone3D(
+                        probe.droneLat, probe.droneLon, probe.droneAltWorldM,
+                        probe.headShiftedLat, probe.headShiftedLon, probe.headEleWorldM
+                    );
+                }
+            }
         } else {
+            ccamAirDroneCurveCache = null;
+            ccamDroneProbeLastGeo = null;
             // Režim 🛤️ Koľajnica (v 3D): živý 3D náhľad skutočnej dráhy objektívu kamery vo vzduchu (podľa Zoom, Pitch, Orientácie a Šikmého uhla)
             const sampled = customCamState.sampledCurve;
             const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14', 10) || 14;
@@ -41534,9 +43106,26 @@
     }
 
     function syncCustomCamHoverHighlights() {
-        const activeIdx = getCustomCamActiveHighlightIndex();
+        const isProbeFocus = Boolean(
+            is3DModeActive() &&
+            customCamState.subMode === 'drone' &&
+            (ccamDroneProbeDragging || ccamDroneProbeHovered)
+        );
+        const rawActiveIdx = getCustomCamActiveHighlightIndex();
+        const activeIdx = isProbeFocus ? -1 : rawActiveIdx;
+        const isDroneFocus = Boolean(
+            is3DModeActive() &&
+            customCamState.subMode === 'drone' &&
+            (isProbeFocus || (activeIdx >= 0 && activeIdx < customCamState.waypoints.length))
+        );
+        if (customCamOverlayEl) {
+            customCamOverlayEl.classList.toggle('ccam-focus-active', isDroneFocus);
+        }
         for (let i = 0; i < ccamWpMarkerPool.length; i++) {
             ccamWpMarkerPool[i].classList.toggle('ccam-wp-highlighted', i === activeIdx);
+        }
+        for (let i = 0; i < ccamAltPillPool.length; i++) {
+            ccamAltPillPool[i].classList.toggle('ccam-alt-active', i === activeIdx);
         }
         for (let i = 0; i < ccamAirNodePool.length; i++) {
             ccamAirNodePool[i].classList.toggle('ccam-air-active', i === activeIdx);
@@ -41588,6 +43177,7 @@
         } else {
             refreshCustomCamAltPillsText();
         }
+        syncCustomCamHoverHighlights();
     }
 
     function openCustomCamAltInlineEditor(wpIndex) {
@@ -41630,6 +43220,7 @@
             pillEl.classList.remove('ccam-alt-editing');
             pillEl.innerHTML = '';
             setCustomCamWaypointAltM(wpIndex, null);
+            syncCustomCamHoverHighlights();
             ccamSuppressMapClickUntilMs = performance.now() + 160;
         });
 
@@ -41655,6 +43246,7 @@
 
         pillEl.appendChild(inp);
         pillEl.appendChild(resetBtn);
+        syncCustomCamHoverHighlights();
         setTimeout(() => {
             inp.focus();
             inp.select();
@@ -41929,11 +43521,16 @@
         document.body.classList.toggle('ccam-editing-active', editOn);
 
         if (!showOverlay) {
+            customCamOverlayEl.classList.remove('ccam-focus-active');
+            ccamDroneProbeHovered = false;
+            if (ccamProbeDroneWrapEl) ccamProbeDroneWrapEl.style.display = 'none';
+            if (ccamProbeHeadWrapEl) ccamProbeHeadWrapEl.style.display = 'none';
             if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
             return;
         }
-        if (!isDroneStyle && ccamEditingAltWpIndex >= 0) {
-            closeCustomCamAltInlineEditor(true);
+        if (!isDroneStyle) {
+            customCamOverlayEl.classList.remove('ccam-focus-active');
+            if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
         }
 
         ensureCustomCamMarkerElements();
@@ -42087,6 +43684,9 @@
             }
         }
 
+        // Krok 2 (v2.290): Projekcia interaktívnej tyrkysovej guľky dronu, telemetrie, REC tlačidla a živej hlavičky na trase
+        renderCustomCamDroneProbeDOM();
+
         // V 2D režime vykreslíme referenčnú Ghost dráhu, pomocnú prerušovanú čiaru aj hladkú krivku cez SVG
         if (!is3D && ccamSvgGhostLineEl) {
             if (customCamState.showGhost && customCamState.ghostCurve.length >= 2) {
@@ -42223,11 +43823,15 @@
 
         isRestoringCustomCam = true;
         try {
+            if (!IS_MOBILE_BROWSER && ccamDroneVfActive) exitCustomCamDroneViewfinder(false);
             if (!IS_MOBILE_BROWSER && ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(false);
             ccamHoveredWpIndex = -1;
             ccamDraggingWpIndex = -1;
             ccamDraggingAltWpIndex = -1;
             ccamDraggingRouteTargetIndex = -1;
+            ccamDroneProbeRouteFrac = null;
+            ccamDroneProbeHovered = false;
+            ccamDroneProbeLastGeo = null;
 
             customCamState.subMode = clean.subMode;
             customCamState.roundnessPct = clean.roundnessPct;
@@ -42255,11 +43859,15 @@
     }
 
     function resetCustomCamWaypointsOnlyForNewTrack() {
+        if (!IS_MOBILE_BROWSER && ccamDroneVfActive) exitCustomCamDroneViewfinder(false);
         if (!IS_MOBILE_BROWSER && ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(false);
         ccamHoveredWpIndex = -1;
         ccamDraggingWpIndex = -1;
         ccamDraggingAltWpIndex = -1;
         ccamDraggingRouteTargetIndex = -1;
+        ccamDroneProbeRouteFrac = null;
+        ccamDroneProbeHovered = false;
+        ccamDroneProbeLastGeo = null;
         customCamState.waypoints = [];
         customCamState.ghostModeKey = '';
         rebuildCustomCamCurve();
@@ -42537,7 +44145,7 @@
         customCamState.isTopDown3D = false;
         if (restoreCamera && wasFlat && is3DModeActive() && map3d && map3dReady) {
             const cfg3d = (typeof get3DCameraSettings === 'function') ? get3DCameraSettings() : null;
-            const defaultSidePitch = Math.max(45, Math.min(70, (cfg3d && Number.isFinite(cfg3d.pitch)) ? cfg3d.pitch : 58));
+            const defaultSidePitch = Math.max(45, Math.min(MAP3D_MAX_PITCH, (cfg3d && Number.isFinite(cfg3d.pitch)) ? cfg3d.pitch : 58));
             const fallbackPose = customCamState.lastSide3DPose;
             let targetPitch = defaultSidePitch;
             let targetBearing = map3d.getBearing() || 0;
@@ -42567,6 +44175,10 @@
         const ctrlEl = document.getElementById('controls');
         const busy = isCustomCamBusyPlayback();
 
+        if (ccamDroneVfActive && (!active3d || !isCustomSelected || customCamState.subMode !== 'drone' || busy || !customCamState.waypoints || customCamState.waypoints.length < 2)) {
+            exitCustomCamDroneViewfinder(false);
+            return;
+        }
         if (!active3d) {
             if (customCamState.isTopDown3D) {
                 exitCustomCamTopDown3D(false);
@@ -42576,7 +44188,7 @@
             exitCustomCamTopDown3D(!busy);
         }
 
-        const shouldShow = Boolean(isCustomSelected && !busy);
+        const shouldShow = Boolean(isCustomSelected && !busy && !ccamDroneVfActive);
         const wasCcamShown = customCamBarEl.classList.contains('ccam-visible');
         customCamBarEl.classList.toggle('ccam-visible', shouldShow);
         if (shouldShow && !wasCcamShown && typeof bringFloatingWindowToFront === 'function') {
@@ -42645,6 +44257,13 @@
         const hasPts = customCamState.waypoints.length > 0;
         if (btnCcamUndoEl) btnCcamUndoEl.disabled = !hasPts;
         if (btnCcamClearEl) btnCcamClearEl.disabled = !hasPts;
+        if (btnCcamViewfinderEl) {
+            const vfCanOpen = isCustomCamDroneViewfinderEligible();
+            btnCcamViewfinderEl.disabled = !vfCanOpen;
+            btnCcamViewfinderEl.title = vfCanOpen
+                ? 'Otvoriť statický 3D hľadáčik okom kamery dronu v mieste tyrkysovej guľky (skratka V • koliesko myši alebo ◀ ▶ vpred/späť • Esc návrat)'
+                : 'Hľadáčik dronu je dostupný v 3D režime 🚁 3D Dron s minimálne 2 naklikanými bodmi dráhy';
+        }
         if (btnCcamVisToggleEl) {
             const visOn = Boolean(customCamState.showOverlay);
             btnCcamVisToggleEl.classList.toggle('ccam-btn-vis-on', visOn);
@@ -42681,10 +44300,43 @@
         map.on('click', handleCustomCam2DMapClick);
 
         document.addEventListener('keydown', e => {
+            const tag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toLowerCase() : '';
+            const isTextFocus = (tag === 'input' || tag === 'textarea' || tag === 'select');
+
+            // Krok 3 (v2.290): Ovládanie 3D hľadáčika klávesami (Esc, V, ←, →)
+            if (ccamDroneVfActive) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    exitCustomCamDroneViewfinder(true);
+                    return;
+                }
+                if (!isTextFocus && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'v' || e.key === 'V')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    exitCustomCamDroneViewfinder(true);
+                    return;
+                }
+                if (!isTextFocus && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const dir = (e.key === 'ArrowRight') ? 1 : -1;
+                    const stepSec = getCustomCamVfStepSecFromModifiers(Boolean(e.shiftKey), Boolean(e.ctrlKey || e.metaKey));
+                    stepCustomCamDroneViewfinder(dir * stepSec);
+                    return;
+                }
+            } else if (!isTextFocus && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'v' || e.key === 'V')) {
+                if (isCustomCamDroneViewfinderEligible()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    enterCustomCamDroneViewfinder();
+                    return;
+                }
+            }
+
             if (!isCustomCamEditActive()) return;
             if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z')) {
-                const tag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toLowerCase() : '';
-                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                if (isTextFocus) return;
                 e.preventDefault();
                 undoCustomCamWaypoint();
             }
@@ -42838,12 +44490,101 @@
                 syncCustomCamBarUI();
             });
         }
+        // Krok 2 (v2.290): Obojstranné ovládanie tyrkysovej guľky dronu na 3D krivke, živej hlavičky na trase a červeného REC tlačidla
+        if (ccamProbeDroneDotEl) {
+            ccamProbeDroneDotEl.addEventListener('mouseenter', () => setCustomCamDroneProbeHover(true));
+            ccamProbeDroneDotEl.addEventListener('mouseleave', () => {
+                if (!ccamDroneProbeDragging) setCustomCamDroneProbeHover(false);
+            });
+            ccamProbeDroneDotEl.addEventListener('mousedown', e => {
+                if (e.button === 0) beginCustomCamDroneProbeDrag('drone', e);
+                else e.stopPropagation();
+            });
+            ccamProbeDroneDotEl.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        }
+        if (ccamProbeHeadDotEl) {
+            ccamProbeHeadDotEl.addEventListener('mouseenter', () => setCustomCamDroneProbeHover(true));
+            ccamProbeHeadDotEl.addEventListener('mouseleave', () => {
+                if (!ccamDroneProbeDragging) setCustomCamDroneProbeHover(false);
+            });
+            ccamProbeHeadDotEl.addEventListener('mousedown', e => {
+                if (e.button === 0) beginCustomCamDroneProbeDrag('head', e);
+                else e.stopPropagation();
+            });
+            ccamProbeHeadDotEl.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        }
+        if (btnCcamProbeRecEl) {
+            btnCcamProbeRecEl.addEventListener('mouseenter', () => setCustomCamDroneProbeHover(true));
+            btnCcamProbeRecEl.addEventListener('mouseleave', () => {
+                if (!ccamDroneProbeDragging) setCustomCamDroneProbeHover(false);
+            });
+            btnCcamProbeRecEl.addEventListener('mousedown', e => {
+                e.stopPropagation();
+            });
+            btnCcamProbeRecEl.addEventListener('click', e => handleCustomCamDroneProbeViewClick(e));
+        }
+        // Krok 3 (v2.290): Tlačidlo hľadáčika v paneli Vlastnej dráhy + tlačidlo Nadhľad + šípky ◀ ▶ v obraze (klik aj podržanie)
+        if (btnCcamViewfinderEl) {
+            btnCcamViewfinderEl.addEventListener('click', e => {
+                e.stopPropagation();
+                toggleCustomCamDroneViewfinder();
+            });
+        }
+        if (btnCcamVfExitEl) {
+            btnCcamVfExitEl.addEventListener('mousedown', e => e.stopPropagation());
+            btnCcamVfExitEl.addEventListener('click', e => {
+                e.stopPropagation();
+                exitCustomCamDroneViewfinder(true);
+            });
+        }
+        const bindCustomCamVfArrowBtn = (btnEl, dir) => {
+            if (!btnEl) return;
+            const startHold = (ev) => {
+                if (ev.button !== 0 || !ccamDroneVfActive) return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                stopCustomCamVfArrowHold();
+                const stepSec = getCustomCamVfStepSecFromModifiers(Boolean(ev.shiftKey), Boolean(ev.ctrlKey || ev.metaKey));
+                ccamDroneVfHeldBtnEl = btnEl;
+                btnEl.classList.add('is-held');
+                stepCustomCamDroneViewfinder(dir * stepSec);
+                ccamDroneVfHoldTimeoutId = setTimeout(() => {
+                    ccamDroneVfHoldTimeoutId = null;
+                    if (!ccamDroneVfActive) return;
+                    ccamDroneVfHoldIntervalId = setInterval(() => {
+                        if (!ccamDroneVfActive) {
+                            stopCustomCamVfArrowHold();
+                            return;
+                        }
+                        stepCustomCamDroneViewfinder(dir * stepSec);
+                    }, 90);
+                }, 240);
+            };
+            btnEl.addEventListener('mousedown', startHold);
+            btnEl.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+            btnEl.addEventListener('mouseleave', () => {
+                if (ccamDroneVfHeldBtnEl === btnEl) stopCustomCamVfArrowHold();
+            });
+        };
+        bindCustomCamVfArrowBtn(btnCcamVfPrevEl, -1);
+        bindCustomCamVfArrowBtn(btnCcamVfNextEl, 1);
+        window.addEventListener('mouseup', stopCustomCamVfArrowHold);
+        window.addEventListener('blur', stopCustomCamVfArrowHold);
         syncCustomCamBarUI();
     }
 
 
     // =========================================================================
-    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.285 – LEN PC)
+    // INTERAKTÍVNE PRIDÁVANIE A ÚPRAVA POI PRIAMO V MAPE (v2.290 – LEN PC)
     // - Tlačidlo 📍 POI vľavo dole vedľa EXPORT + 🗺️ Pridať v mape v POI Editore
     // - Klik blízko trasy (<=26 px) pricvakne POI na trasu; klik ďalej vytvorí
     //   POI mimo trasy s prerušovaným lasom na posuvný spúšťací uzlík na trase
@@ -44021,7 +45762,7 @@
 
 
     // =========================================================================
-    // OREZANIE TRASY V MAPE – ŤAHANIE UZLA ŠTART / CIEĽ (v2.285 – PC AJ MOBIL)
+    // OREZANIE TRASY V MAPE – ŤAHANIE UZLA ŠTART / CIEĽ (v2.290 – PC AJ MOBIL)
     // =========================================================================
     function isTrimMapOverlayAllowedNow() {
         if (!trimMapEditMode) return false;
@@ -44536,7 +46277,7 @@
 
 
     // =========================================================================
-    // INTERAKTÍVNA ČASOVÁ OS / SCRUBBER (v2.285 – LEN PC, MOBIL NEDOTKNUTÝ)
+    // INTERAKTÍVNA ČASOVÁ OS / SCRUBBER (v2.290 – LEN PC, MOBIL NEDOTKNUTÝ)
     // =========================================================================
     function formatTimelineClock(sec) {
         const s = Math.max(0, Number.isFinite(sec) ? sec : 0);
@@ -44881,7 +46622,7 @@
         const ctrlEl = document.getElementById('controls');
         const controlsHidden = Boolean(ctrlEl && ctrlEl.style.display === 'none');
         const fsActive = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        const hideForRecOrSeq = Boolean(controlsHidden || fsActive || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning);
+        const hideForRecOrSeq = Boolean(controlsHidden || fsActive || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning || ccamDroneVfActive);
         const showBar = Boolean(hasTrack && !hideForRecOrSeq);
 
         timelineBarEl.classList.toggle('tl-visible', showBar);
@@ -47320,7 +49061,7 @@
 
 
     // =========================================================================
-    // ZÓNY TEMPA (SLOW-MO & ZRÝCHLENIE ÚSEKOV – v2.285)
+    // ZÓNY TEMPA (SLOW-MO & ZRÝCHLENIE ÚSEKOV – v2.290)
     // - Podporované režimy rýchlosti: Konštantná (km/s) a Presná dĺžka (sek)
     // - Hladký C1 prechod (S-krivka nábehu pred OD a dobehu za DO)
     // - Predpočítaná obojsmerná časová mapa (0 % záťaž pri 60/120 fps lete)
@@ -49107,7 +50848,7 @@
 
 
     // =========================================================================
-    // KROK 2 (v2.285): INTERAKTÍVNY MAPOVÝ EDITOR PRE CLIMBER + ŽIVÝ 2-KLIK NÁHĽAD
+    // KROK 2 (v2.290): INTERAKTÍVNY MAPOVÝ EDITOR PRE CLIMBER + ŽIVÝ 2-KLIK NÁHĽAD
     // - 1. klik na trasu = OD, 2. klik = DO (so živým prevýšením +m a sklonom %)
     // - Voľné presúvanie uzlov OD / DO po trase + zamykanie 🔒 (ako pri POI)
     // - Pravý klik alebo Esc zruší rozkliknutý prvý bod OD (Tempo aj Climber)
@@ -49951,7 +51692,7 @@
     }
 
     // =========================================================================
-    // v2.285: VÝRAZNÉ FAREBNÉ ODLÍŠENIE EDITOVANÉHO RIADKU & ŽIVÝ NÁVRH OD -> DO
+    // v2.290: VÝRAZNÉ FAREBNÉ ODLÍŠENIE EDITOVANÉHO RIADKU & ŽIVÝ NÁVRH OD -> DO
     // =========================================================================
     function setActiveTempoEditId(zoneId, scrollIntoView = false) {
         if (IS_MOBILE_BROWSER) return;
