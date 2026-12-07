@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.502</title>
+    <title>V3SOFT CartoLinka v2.504</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -12640,21 +12640,35 @@
         }
         body.pc-studio-cp #cp-inspector .control-group > label,
         body.pc-studio-cp #cp-inspector .cfg-3d-row > label {
-            font-size: 10.5px !important;
+            font-size: 11.5px !important;
             font-weight: 700 !important;
-            letter-spacing: 0.25px !important;
-            color: var(--cp-text-muted) !important;
+            letter-spacing: 0.2px !important;
+            color: var(--cp-text) !important;
             text-transform: none !important;
             display: flex !important;
             align-items: center;
             justify-content: space-between;
             gap: 6px;
         }
-        body.pc-studio-cp #cp-inspector .control-group > label span,
-        body.pc-studio-cp #cp-inspector .cfg-3d-row > label span:last-child {
-            color: var(--cp-text);
-            font-weight: 800;
+        body.pc-studio-cp #cp-inspector .control-group > label > span,
+        body.pc-studio-cp #cp-inspector .cfg-3d-row > label > span {
+            color: var(--cp-text) !important;
+            font-size: 11.5px !important;
+            font-weight: 700 !important;
+        }
+        body.pc-studio-cp #cp-inspector .control-group > label .cp-lbl-val,
+        body.pc-studio-cp #cp-inspector .cfg-3d-row > label > span:last-child:not(:first-child) {
+            color: var(--cp-text) !important;
+            font-size: 11.5px !important;
+            font-weight: 800 !important;
             font-variant-numeric: tabular-nums;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .control-group > label .cp-lbl-val,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .cfg-3d-row > label > span:last-child:not(:first-child),
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover .control-group > label .cp-lbl-val {
+            color: var(--retro-bright) !important;
         }
         body.pc-studio-cp #cp-inspector select,
         body.pc-studio-cp #cp-inspector input[type="number"],
@@ -13065,9 +13079,21 @@
             min-width: 0 !important;
         }
         body.pc-studio-cp #cp-settings-popover .control-group label {
-            font-size: 10.5px;
-            color: var(--cp-text-muted);
-            text-transform: none;
+            font-size: 11.5px !important;
+            font-weight: 700 !important;
+            color: var(--cp-text) !important;
+            text-transform: none !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        body.pc-studio-cp #cp-settings-popover .control-group label .cp-lbl-val {
+            color: var(--cp-text) !important;
+            font-weight: 800 !important;
+            font-variant-numeric: tabular-nums;
+            margin-left: auto;
+            white-space: nowrap;
         }
         body.pc-studio-cp #cp-settings-popover #btn-style,
         body.pc-studio-cp #cp-settings-popover #btn-panel-color,
@@ -13347,13 +13373,15 @@
             color: #020617 !important;
         }
         body.pc-studio-cp.cp-theme-ice #cp-inspector .control-group > label,
-        body.pc-studio-cp.cp-theme-ice #cp-inspector .cfg-3d-row > label {
-            color: #475569 !important;
+        body.pc-studio-cp.cp-theme-ice #cp-inspector .cfg-3d-row > label,
+        body.pc-studio-cp.cp-theme-ice #cp-settings-popover .control-group > label {
+            color: #0f172a !important;
             text-shadow: none !important;
         }
-        body.pc-studio-cp.cp-theme-ice #cp-inspector .control-group > label span,
-        body.pc-studio-cp.cp-theme-ice #cp-inspector .cfg-3d-row > label span:last-child {
-            color: #0f172a;
+        body.pc-studio-cp.cp-theme-ice #cp-inspector .control-group > label > span,
+        body.pc-studio-cp.cp-theme-ice #cp-inspector .cfg-3d-row > label > span,
+        body.pc-studio-cp.cp-theme-ice #cp-settings-popover .control-group > label > span {
+            color: #0f172a !important;
         }
         body.pc-studio-cp.cp-theme-ice #cp-inspector select,
         body.pc-studio-cp.cp-theme-ice #cp-inspector input[type="number"],
@@ -13799,7 +13827,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.502M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.504M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -14236,20 +14264,27 @@
         }
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .control-group > label,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .cfg-3d-row > label {
-            font-size: 11px !important;
+            font-size: 12px !important;
             font-weight: 700 !important;
             text-transform: none !important;
             letter-spacing: 0.2px !important;
-            color: var(--mob-text-muted) !important;
+            color: var(--mob-text) !important;
             display: flex !important;
             align-items: center;
             justify-content: space-between;
             gap: 6px;
         }
-        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .control-group > label span,
-        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .cfg-3d-row > label span:last-child {
-            color: var(--mob-text);
-            font-weight: 800;
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .control-group > label > span,
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .cfg-3d-row > label > span {
+            color: var(--mob-text) !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .control-group > label .mob-lbl-val,
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .cfg-3d-row > label > span:last-child:not(:first-child) {
+            color: var(--mob-text) !important;
+            font-size: 12px !important;
+            font-weight: 800 !important;
             font-variant-numeric: tabular-nums;
         }
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet select,
@@ -14312,9 +14347,32 @@
             display: none !important;
         }
 
-        /* Vylepšené dotykové posuvníky s tlačidlami − / + */
+        /* Jednotný formát hodnôt pri všetkých mobilných tiahlach (vpravo, bez zátvoriek) */
+        body.is-mobile-browser.mob-studio-v25 .mob-lbl-val {
+            font-weight: 800;
+            color: var(--mob-text);
+            font-variant-numeric: tabular-nums;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+        /* Vylepšené dotykové posuvníky s tlačidlami − / + (zmena len krátkym klepnutím, nie pri skrolovaní) */
         body.is-mobile-browser.mob-studio-v25 .mob-slider-wrap {
             gap: 8px;
+            align-items: center;
+        }
+        body.is-mobile-browser.mob-studio-v25 .mob-slider-tap-area {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            height: 36px;
+            touch-action: pan-y;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body.is-mobile-browser.mob-studio-v25 .mob-slider-tap-area input[type="range"] {
+            pointer-events: none !important;
+            touch-action: pan-y !important;
         }
         body.is-mobile-browser.mob-studio-v25 .mob-step-btn {
             width: 38px !important;
@@ -14551,18 +14609,19 @@
         }
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-dock #btn-fullscreen {
             height: 36px !important;
-            width: auto !important;
-            min-width: 92px !important;
-            padding: 0 14px !important;
+            width: 48px !important;
+            min-width: 48px !important;
+            padding: 0 !important;
             border-radius: 999px !important;
-            font-size: 12.5px !important;
-            font-weight: 900 !important;
-            letter-spacing: 0.3px;
-            gap: 6px !important;
+            justify-content: center !important;
             background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%) !important;
             border: 1px solid #ff6e6e !important;
             color: #ffffff !important;
             box-shadow: 0 2px 12px rgba(229, 57, 53, 0.42) !important;
+        }
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-dock #btn-fullscreen .cinema-cam-icon {
+            width: 19px;
+            height: 19px;
         }
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-dock #btn-play:disabled,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-dock #btn-fullscreen:disabled {
@@ -14811,10 +14870,10 @@
                 font-size: 11.5px !important;
             }
             body.is-mobile-browser.mob-studio-v25 #mob-bottom-dock #btn-fullscreen {
-                min-width: 78px !important;
+                width: 42px !important;
+                min-width: 42px !important;
                 height: 34px !important;
-                padding: 0 10px !important;
-                font-size: 11.5px !important;
+                padding: 0 !important;
             }
             body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet {
                 top: 40px;
@@ -14850,7 +14909,7 @@
         <div class="controls-row" id="controls-row-1">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.502</span>
+                <span class="app-version-num">v2.504</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -16355,7 +16414,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.502</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.504</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -16375,7 +16434,7 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.502):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.504):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
                     <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru) a <strong>💾 Export .clink</strong>; v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 5</code>):</strong> Prepína päť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>) a <strong>📍 Obsah</strong> (<code>5</code>). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
@@ -16542,7 +16601,7 @@
                     <br>• <strong>Šikmý bočný uhol (-45° až +45°, PC & Mobil):</strong> Pri sledovaní za smerom jazdy plynulo natočí kameru zboku (napr. <em>±35°</em>), čo na dlhých rovných dolinách vytvára omnoho plastickejší pohľad než striktne zadný pohľad.
                     <br>• <strong>Náklon kamery (Pitch) & ⛰️ Reakcia na sklon (PC & Mobil):</strong> Nastavuje základný uhol pohľadu (<em>0° – 72°</em> na PC, <em>0° – 68°</em> na mobile, predvolene <em>58°</em>). Pri zapnutej <em>Reakcii na sklon</em> (režim <em>Sledovať čiaru</em>) kamera vyhodnocuje priestorový sklon 500 m dopredu a cez jemne tlmenú pružinu do prudkého kopca mierne skloní pohľad nižšie (až <em>+5°</em>), zatiaľ čo pri zjazde z hrebeňa sa nadvihne do širšieho rozhľadu (až <em>-7°</em>).
                     <br>• <strong>Rýchlosť otáčania / krúženia (1°/s – 25°/s):</strong> Pri režime <em>Za smerom jazdy</em> obmedzuje maximálnu rýchlosť natáčania kamery v zákrutách; pri <em>Pomalom krúžení</em> určuje rýchlosť obletu okolo trasy (predvolene <em>6°/s</em>).
-                    <br>• <strong>Štartovací nálet – Intro Fly-In (Vypnutý / 3 s / 6 s / 9 s – PC & Mobil):</strong> Pri režime <em>Sledovať čiaru</em> začne animácia (aj tichý odpočet <em>CINEMA</em> / <em>REC 5s</em>) z blízkeho nadhľadu nad štartom bez HUD okien a veľmi pomalým, majestátnym náletom klesá k 0. km. Presne <strong>2,5 sekundy pred koncom náletu</strong> sa rozbehne samotná trasa a plynulo sa rozsvieti HUD, pričom kamera sa v posledných 2,5 sekundách hladko primieša priamo do pohybujúceho sa sledovania bez zastavenia (<em>nálet → prelet → oddialenie</em>).
+                    <br>• <strong>Štartovací nálet – Intro Fly-In (Vypnutý / 3 s / 6 s / 9 s – PC & Mobil):</strong> Pri režime <em>Sledovať čiaru</em> začne animácia (aj tichý odpočet <em>🎥 CINEMA</em>) z blízkeho nadhľadu nad štartom bez HUD okien a veľmi pomalým, majestátnym náletom klesá k 0. km. Presne <strong>2,5 sekundy pred koncom náletu</strong> sa rozbehne samotná trasa a plynulo sa rozsvieti HUD, pričom kamera sa v posledných 2,5 sekundách hladko primieša priamo do pohybujúceho sa sledovania bez zastavenia (<em>nálet → prelet → oddialenie</em>).
                     <br>• <strong>Zvýraznenie reliéfu (1.0× – 2.5×), Tieňovanie svahov (0 % – 100 %) & ☀️ Poloha slnka (0° – 360°, PC & Mobil):</strong> Okrem výšky kopcov umožňuje pridať čisté kartografické tieňovanie hrebeňov a dolín (metóda <code>igor</code> bez sivého závoja) s okamžitým otáčaním azimutu slnka v reálnom čase (predvolene <em>155° JV</em>). Pre bežné mapy je tieňovanie predvolene na <em>0 % (Vyp)</em>; pri prepnutí na čisté podklady <em>Mapterhorn 3D</em> sa automaticky zapne na <em>80 %</em> a pri návrate na bežnú mapu sa vráti späť.
                     <br>• <strong>Nálada oblohy, Hustota hmly (0 % – 100 %) & Dohľad 3D terénu (30 / 50 / 80 km / Neobmedzený – PC & Mobil):</strong> Okamžite na GPU prepína atmosféru horizontu aj farebné ladenie podkladu (vrátane všetkých troch čistých podkladov <em>Mapterhorn 3D</em>). Farebne zladená hmla plynulo rozpustí vzdialený obzor bez sivých zúbkov a <strong>Dohľad 3D terénu</strong> (predvolene <em>50 km</em> okolo trasy) úplne vypne sťahovanie a vykresľovanie zbytočných ďalekých kopcov — čím šetrí GPU, CPU aj Mapy.com API.
                     <br>• <strong>3D Radar hlavičky (0 % – 100 %, predvolene 50 % – PC & Mobil):</strong> Škálovateľný pulzujúci 3D radarový krúžok priamo v GPU shaderi hlavičky (<em>0 % záťaž CPU</em>). Hodnota <em>0 %</em> radar úplne vypne, <em>50 %</em> zodpovedá štandardnej veľkosti a <em>100 %</em> dvojnásobnému dosahu; krúžok si zachováva skutočný zákryt za kopcami a farbí sa podľa aktuálneho gradientu trasy.
@@ -16560,9 +16619,9 @@
                     <br>• <em>Výšková stabilizácia 3D kamery:</em> Počas sledovania trasy kamera priestorovo vyhladzuje výšku terénu pozdĺž trasy, takže obraz nekmitá ani nad ostrými jarčekmi a nerovnosťami reliéfu.
                 </div>
                 <div class="help-item">
-                    <span class="help-item-title">Stabilita mapových dlaždíc, prednačítanie CINEMA / REC (5–10 s) a VSync časovanie:</span>
+                    <span class="help-item-title">Stabilita mapových dlaždíc, prednačítanie CINEMA (5–10 s) a VSync časovanie:</span>
                     • <em>Zamknutie detailu (<code>maxzoom</code>) & jemné prelínanie:</em> Pri vyššom zoome (napr. Zoom 16 – 18) 3D engine uzamkne maximálnu úroveň podkladu presne na zvolený cieľový zoom a používa jemné 300 ms prelínanie dlaždíc, čím potláča rušivé skokové doostrovanie podkladu počas letu.
-                    <br>• <em>Tiché prednačítanie koridoru pri CINEMA / REC:</em> Po kliknutí na <strong>🎥 CINEMA</strong> (na mobile <strong>🔴 REC 5s</strong> v spodnom docku) v 3D režime aplikácia počas tichého čakania na pozadí vopred načíta terénne (DEM) aj mapové dlaždice v koridore trasy a pred 1. snímkou doplní presné lidarové výšky do 3D buffera. Animácia sa spustí po <strong>5 sekundách</strong> hneď po dočítaní koridoru, najneskôr však presne na <strong>10. sekunde</strong>.
+                    <br>• <em>Tiché prednačítanie koridoru pri CINEMA:</em> Po kliknutí na <strong>🎥 CINEMA</strong> (na mobile červená ikona kamery <strong>🎥</strong> v spodnom docku) v 3D režime aplikácia počas tichého čakania na pozadí vopred načíta terénne (DEM) aj mapové dlaždice v koridore trasy a pred 1. snímkou doplní presné lidarové výšky do 3D buffera. Animácia sa spustí po <strong>5 sekundách</strong> hneď po dočítaní koridoru, najneskôr však presne na <strong>10. sekunde</strong>.
                     <br>• <em>VSync snapping & 240 Hz fyzika na 50 / 60 / 100 / 120 / 144 Hz monitoroch:</em> Časovač automaticky rozpozná natívnu obnovovaciu frekvenciu displeja a uzamkne krok fyziky na presný ideálny interval (bez rozmazávania jednorazového jitteru), zatiaľ čo telemetria HUD beží úsporne na 20 Hz s CSS izoláciou a GPU pulzom míľnika pre dokonale rovnomerný 50/60 fps záznam.
                     <div class="help-api-guide">
                         <h4>💡 Tipy pre najčistejší 3D obraz a videozáznam:</h4>
@@ -16721,11 +16780,11 @@
                     Tlačidlo má dvojakú funkciu: v pokoji (<strong>PLAY</strong> / <strong>▶ PLAY</strong>) okamžite vyčistí náhľad a spustí plynulú animáciu vykresľovania trasy (na mobile automaticky zavrie otvorený výsuvný hárok). Počas bežiacej animácie sa prepne na <strong>STOP</strong> (<strong>■ STOP</strong>) – jeho kliknutím sa animácia okamžite zastaví, vyresetuje sa na začiatok, zobrazí sa náhľad celej trasy ako po načítaní súboru a animácia zostane stáť, kým znova nestlačíte <strong>PLAY</strong>.
                 </div>
                 <div class="help-item">
-                    <span class="help-item-title">🎥 CINEMA (na mobile 🔴 REC 5s v spodnom docku):</span>
+                    <span class="help-item-title">🎥 CINEMA (na mobile červená ikona kamery 🎥 v spodnom docku):</span>
                     Skryje celé ovládacie štúdio (na PC hornú lištu, ľavý pruh, Inšpektor aj spodnú časovú os; na mobile hornú lištu, spodný dock aj výsuvný hárok), prepne mapu na celú obrazovku, nastaví počiatočný pohľad kamery a po tichom odpočte na pozadí (bez rušivých čísel na obrazovke) automaticky spustí animáciu: v 2D presne po <strong>5 sekundách</strong>, v 3D režime po <strong>5 až maximálne 10 sekundách</strong>, počas ktorých na pozadí prednačíta mapové a terénne dlaždice v koridore trasy pre zvolenú úroveň priblíženia (so zamknutým stropom <code>maxzoom</code> a jemným prelínaním bez skokov). Ideálne pre čisté nahrávanie obrazovky (OBS Studio, Nvidia ShadowPlay). Stlačením klávesu <code>Esc</code> sa kedykoľvek vrátite späť do menu.
                     <div class="help-warning-guide">
-                        <h4>⚠️ Dôležitý tip pred nahrávaním videa (CINEMA / REC)</h4>
-                        Pri každom prepnutí do 3D režimu sa samo spustí krátke <strong>automatické 4-sekundové zahrievacie demo</strong> (počas ktorého sú ovládacie prvky uzamknuté) a vopred pripraví terén, shadery aj cache 3D cieľov <em>Jastraba</em>. Ak ste po ňom výrazne zmenili zoom, mapový podklad alebo efekty a chcete mať istotu 100 % plynulého záznamu bez prvotného cuknutia, odporúčame animáciu pred samotným nahrávaním ešte <strong>1× krátko spustiť cez PLAY</strong> (pár sekúnd po začiatok vykresľovania trasy, potom kliknúť <strong>STOP</strong>) a <strong>ostré nahrávanie spustiť až cez 🎥 CINEMA</strong> (na mobile <strong>🔴 REC 5s</strong>).
+                        <h4>⚠️ Dôležitý tip pred nahrávaním videa (CINEMA)</h4>
+                        Pri každom prepnutí do 3D režimu sa samo spustí krátke <strong>automatické 4-sekundové zahrievacie demo</strong> (počas ktorého sú ovládacie prvky uzamknuté) a vopred pripraví terén, shadery aj cache 3D cieľov <em>Jastraba</em>. Ak ste po ňom výrazne zmenili zoom, mapový podklad alebo efekty a chcete mať istotu 100 % plynulého záznamu bez prvotného cuknutia, odporúčame animáciu pred samotným nahrávaním ešte <strong>1× krátko spustiť cez PLAY</strong> (pár sekúnd po začiatok vykresľovania trasy, potom kliknúť <strong>STOP</strong>) a <strong>ostré nahrávanie spustiť až cez 🎥 CINEMA</strong> (na mobile cez červenú ikonu kamery <strong>🎥</strong>).
                     </div>
                 </div>
                 <div class="help-item">
@@ -16740,14 +16799,14 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.502M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.502M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.504M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.504M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
-                    <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a <strong>🔴 REC 5s</strong> a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
-                    <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> / <em>🔴 REC 5s</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
+                    <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
+                    <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
                     <br>• <strong>Dotykové posuvníky (− / +) a segmentované prepínače:</strong> Každý posuvník má po bokoch veľké krokovacie tlačidlá <strong>−</strong> a <strong>+</strong>, režim kamery sa prepína dotykovým segmentom <strong>Sledovať | Celá</strong> (a pri projekte s dráhou z PC aj <strong>🎥 Vlastná</strong>) a pri zapnutí <strong>3D</strong> sa v záložkách <em>Mapa</em>, <em>Čiara</em>, <em>Kamera</em> a <em>Obsah</em> automaticky odomknú všetky pokročilé 3D karty (náklon do 68°, bočný uhol, reakcia na sklon, štartovací nálet Intro, reliéf, Hillshade, slnko, nálada oblohy, hmla, dohľad, 3D Radar aj skratka na <strong>🎬 Záver 3D &amp; Jastraba</strong>).
                     <br>• <strong>3-záložkový POI Editor &amp; Súhrn:</strong> Obe okná sú na mobile rozdelené do 3 záložiek (<em>📋 Zoznam / Položky</em>, <em>➕ Pridať</em> a <em>📍 3D PIN / 🎬 Záver 3D</em>) s jedným zvislým posunom, 2-riadkovými kartami a plnou podporou denného režimu <strong>ICE</strong>.
-                    <br>• <strong>Čistá obrazovka pre záznam (🔴 REC 5s):</strong> Skryje hornú lištu, spodný dock aj výsuvný hárok pre 100 % čisté nahrávanie obrazovky (na iPhone Safari bez Web Fullscreen API ťuknutím na mapu kedykoľvek vrátite ovládanie). Mierka HUD (40 %), písmo (32 px), priehľadnosť (85 %), logo Mapy.com (32 px) a Buffer (8) sú na mobile pevne optimalizované; okno <em>⛰️ Profil</em> sa zobrazuje pri otočení <strong>na šírku</strong>.
+                    <br>• <strong>Čistá celá obrazovka (červená ikona kamery 🎥):</strong> Skryje hornú lištu, spodný dock aj výsuvný hárok pre 100 % čisté nahrávanie obrazovky (na iPhone Safari bez Web Fullscreen API ťuknutím na mapu kedykoľvek vrátite ovládanie). Mierka HUD (40 %), písmo (32 px), priehľadnosť (85 %), logo Mapy.com (32 px) a Buffer (8) sú na mobile pevne optimalizované; okno <em>⛰️ Profil</em> sa zobrazuje pri otočení <strong>na šírku</strong>.
                 </div>
             </div>
             <div class="help-section">
@@ -16865,7 +16924,7 @@
                         <li><strong>Nahrajte trasu:</strong> Kliknite v hornej lište na <strong>📂 Otvoriť</strong> (na PC aj na mobile) a vyberte záznam z hodiniek, cyklopočítača alebo uložený projekt <code>.clink</code>.</li>
                         <li><strong>Upravte scénu v 5 sekciách (PC aj mobil):</strong> Klikajte po poradí <strong>🗺️ Mapa → ✨ Čiara → 🎥 Kamera → 📊 HUD → 📍 Obsah</strong> — na PC v ľavom pruhu (alebo klávesmi <code>1 – 5</code>; dvojklik na posuvník vráti pôvodnú hodnotu a <strong>◀</strong> / <code>Tab</code> zbalí bočný panel), na mobile v <strong>spodnej palcovej lište</strong> (zo spodku sa vysunie panel nad živou mapou, zatvoríte ho krížikom <strong>✕</strong> alebo stiahnutím prstom nadol).</li>
                         <li><strong>Vyskúšajte prehranie:</strong> Stlačte <strong>PLAY</strong> vpravo v hornej lište (na mobile <strong>▶ PLAY</strong> v spodnej lište) a pozrite si animáciu. Tlačidlom <strong>STOP</strong> (<strong>■ STOP</strong>) ju kedykoľvek zastavíte.</li>
-                        <li><strong>Nahrajte čisté video:</strong> Kliknite na <strong>🎥 CINEMA</strong> (na mobile <strong>🔴 REC 5s</strong> v spodnej lište) – celé ovládanie zmizne a po tichom odpočte sa animácia spustí na celej obrazovke.</li>
+                        <li><strong>Nahrajte čisté video:</strong> Kliknite na <strong>🎥 CINEMA</strong> (na mobile na červenú ikonu kamery <strong>🎥</strong> v spodnej lište) – celé ovládanie zmizne a po tichom odpočte sa animácia spustí na celej obrazovke.</li>
                     </ol>
                 </div>
 
@@ -16967,11 +17026,11 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">⚙️ Nastavenia – denný štýl ICE, pamäť (RESET) a mobilné ovládanie:</span>
-                        Pod tlačidlom <strong>⚙️ Nastavenia</strong> vpravo v hornej lište prepínate vzhľad PC rozhrania medzi denným svetlým režimom <strong>ICE</strong> (biele pozadie s vysokým kontrastom), tmavým <strong>NORMAL</strong> a neónovým <strong>RETRO</strong>, vyberáte vlastnú farbu panela a cez <strong>RESET</strong> vidíte zaplnenie pamäte prehliadača s možnosťou vrátiť pôvodné nastavenia alebo vymazať staré uložené trasy. Na mobile máte v spodnej palcovej lište rovnakých <strong>5 záložiek (Mapa · Čiara · Kamera · HUD · Obsah)</strong> s výsuvným spodným hárkom nad živou mapou (na šírku sa presunie doľava), prepínačom <strong>2D | 3D</strong>, tlačidlami <strong>▶ PLAY</strong>, <strong>🔴 REC 5s</strong> a krokovacími tlačidlami <code>−</code> / <code>+</code> pri posuvníkoch; cez ikonu <strong>⚙️</strong> vpravo hore prepínate <strong>Tmavý / ❄️ Denný režim ICE</strong>, otvoríte <em>INFO</em>, <em>HELP</em> aj <em>RESET</em> pamäte.
+                        Pod tlačidlom <strong>⚙️ Nastavenia</strong> vpravo v hornej lište prepínate vzhľad PC rozhrania medzi denným svetlým režimom <strong>ICE</strong> (biele pozadie s vysokým kontrastom), tmavým <strong>NORMAL</strong> a neónovým <strong>RETRO</strong>, vyberáte vlastnú farbu panela a cez <strong>RESET</strong> vidíte zaplnenie pamäte prehliadača s možnosťou vrátiť pôvodné nastavenia alebo vymazať staré uložené trasy. Na mobile máte v spodnej palcovej lište rovnakých <strong>5 záložiek (Mapa · Čiara · Kamera · HUD · Obsah)</strong> s výsuvným spodným hárkom nad živou mapou (na šírku sa presunie doľava), prepínačom <strong>2D | 3D</strong>, tlačidlami <strong>▶ PLAY</strong>, červenou ikonou kamery <strong>🎥</strong> (celá obrazovka) a krokovacími tlačidlami <code>−</code> / <code>+</code> pri posuvníkoch; cez ikonu <strong>⚙️</strong> vpravo hore prepínate <strong>Tmavý / ❄️ Denný režim ICE</strong>, otvoríte <em>INFO</em>, <em>HELP</em> aj <em>RESET</em> pamäte.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
-                        1. Pri každom prepnutí do <strong>3D</strong> prebehne krátke automatické 4-sekundové zahriatie mapy (vopred načíta 3D terén, dlaždice, HUD aj vhodné body pre <em>Jastraba</em>; počas neho sú ovládacie prvky na chvíľu uzamknuté – hneď potom sa odomknú). Ak neskôr zmeníte zoom alebo mapu, pred <strong>🎥 CINEMA</strong> (na mobile <strong>🔴 REC 5s</strong>) raz na chvíľu stlačte <strong>PLAY → STOP</strong>.<br>
+                        1. Pri každom prepnutí do <strong>3D</strong> prebehne krátke automatické 4-sekundové zahriatie mapy (vopred načíta 3D terén, dlaždice, HUD aj vhodné body pre <em>Jastraba</em>; počas neho sú ovládacie prvky na chvíľu uzamknuté – hneď potom sa odomknú). Ak neskôr zmeníte zoom alebo mapu, pred <strong>🎥 CINEMA</strong> (na mobile červená ikona kamery <strong>🎥</strong>) raz na chvíľu stlačte <strong>PLAY → STOP</strong>.<br>
                         2. Ak nahrávate video na počítači (napr. v OBS Studio), nastavte vo Windows obnovovaciu frekvenciu monitora na rovnaké číslo (alebo dvojnásobok) ako má vaše video: pre <strong>50 fps</strong> zvoľte <strong>50 Hz / 100 Hz</strong>, pre <strong>60 fps</strong> zvoľte <strong>60 Hz / 120 Hz</strong>.
                     </div>
                 </div>
@@ -17001,7 +17060,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.502</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.504</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -31591,7 +31650,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.502M' : 'v2.502',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.504M' : 'v2.504',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -58923,7 +58982,7 @@
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.502M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.504M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
@@ -59060,10 +59119,41 @@
             if (lblPitchMob) lblPitchMob.innerText = `${cam3dPitchInput.value}°`;
         }
 
-        // 2. Zabalenie všetkých range posuvníkov do dotykového boxu s tlačidlami − a +
+        // 2a. Jednotný formát hlavičiek všetkých mobilných posuvníkov: názov vľavo, hodnota vpravo bez zátvoriek
+        controlsEl.querySelectorAll('.control-group > label').forEach(lbl => {
+            const firstSpan = lbl.querySelector('span[id^="lbl-"]');
+            if (!firstSpan) return;
+            if (lbl.querySelector('.mob-lbl-val')) return;
+            const nodes = Array.from(lbl.childNodes);
+            const firstNode = nodes[0];
+            if (!firstNode || firstNode.nodeType !== Node.TEXT_NODE) return;
+            const rawTitle = firstNode.textContent || '';
+            const openIdx = rawTitle.lastIndexOf('(');
+            if (openIdx === -1) return;
+            const cleanTitle = rawTitle.slice(0, openIdx).trim();
+            const titleSpan = document.createElement('span');
+            titleSpan.textContent = cleanTitle;
+            const valSpan = document.createElement('span');
+            valSpan.className = 'mob-lbl-val';
+            for (let i = 1; i < nodes.length; i++) {
+                const n = nodes[i];
+                if (i === nodes.length - 1 && n.nodeType === Node.TEXT_NODE) {
+                    const cleaned = n.textContent.replace(/\)\s*$/, '');
+                    if (cleaned) valSpan.appendChild(document.createTextNode(cleaned));
+                } else {
+                    valSpan.appendChild(n);
+                }
+            }
+            lbl.textContent = '';
+            lbl.appendChild(titleSpan);
+            lbl.appendChild(valSpan);
+        });
+
+        // 2b. Zabalenie všetkých range posuvníkov do dotykového boxu s tlačidlami − a +
+        // (zmena hodnoty na tiahle výhradne krátkym klepnutím — nikdy pri podržaní alebo skrolovaní)
         const rangeInputs = Array.from(controlsEl.querySelectorAll('input[type="range"]'));
         rangeInputs.forEach(slider => {
-            if (slider.parentElement && slider.parentElement.classList.contains('mob-slider-wrap')) return;
+            if (slider.parentElement && (slider.parentElement.classList.contains('mob-slider-wrap') || slider.parentElement.classList.contains('mob-slider-tap-area'))) return;
             const wrap = document.createElement('div');
             wrap.className = 'mob-slider-wrap';
 
@@ -59079,6 +59169,9 @@
             btnPlus.textContent = '+';
             btnPlus.title = 'Zvýšiť hodnotu o jeden krok';
 
+            const tapArea = document.createElement('div');
+            tapArea.className = 'mob-slider-tap-area';
+
             const stepBy = dir => {
                 if (slider.disabled) return;
                 const step = parseFloat(slider.step) || 1;
@@ -59091,12 +59184,65 @@
                 slider.dispatchEvent(new Event('change', { bubbles: true }));
             };
 
+            const applyTapAtClientX = clientX => {
+                if (slider.disabled) return;
+                const rect = tapArea.getBoundingClientRect();
+                if (!rect || rect.width <= 0) return;
+                const thumbPad = 12;
+                const usableW = Math.max(1, rect.width - thumbPad * 2);
+                const ratio = Math.max(0, Math.min(1, (clientX - rect.left - thumbPad) / usableW));
+                const min = parseFloat(slider.min);
+                const max = parseFloat(slider.max);
+                const step = parseFloat(slider.step) || 1;
+                const minVal = isNaN(min) ? 0 : min;
+                const maxVal = isNaN(max) ? 100 : max;
+                const raw = minVal + ratio * (maxVal - minVal);
+                const stepped = minVal + Math.round((raw - minVal) / step) * step;
+                const clamped = Math.max(minVal, Math.min(maxVal, Math.round(stepped * 1000) / 1000));
+                if (String(clamped) !== String(slider.value)) {
+                    slider.value = clamped;
+                    slider.dispatchEvent(new Event('input', { bubbles: true }));
+                    slider.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            };
+
+            let tapStartX = 0, tapStartY = 0, tapStartTs = 0, tapMoved = false, lastTouchEndTs = 0;
+            tapArea.addEventListener('touchstart', e => {
+                if (!e.touches || e.touches.length !== 1) { tapMoved = true; return; }
+                tapStartX = e.touches[0].clientX;
+                tapStartY = e.touches[0].clientY;
+                tapStartTs = Date.now();
+                tapMoved = false;
+            }, { passive: true });
+            tapArea.addEventListener('touchmove', e => {
+                if (tapMoved || !e.touches || !e.touches.length) return;
+                const dx = e.touches[0].clientX - tapStartX;
+                const dy = e.touches[0].clientY - tapStartY;
+                if (Math.hypot(dx, dy) > 8) tapMoved = true;
+            }, { passive: true });
+            tapArea.addEventListener('touchcancel', () => { tapMoved = true; }, { passive: true });
+            tapArea.addEventListener('touchend', e => {
+                lastTouchEndTs = Date.now();
+                if (tapMoved || !e.changedTouches || !e.changedTouches.length) return;
+                const elapsed = lastTouchEndTs - tapStartTs;
+                if (elapsed > 320) return; // podržanie prsta nemení hodnotu
+                const endX = e.changedTouches[0].clientX;
+                const endY = e.changedTouches[0].clientY;
+                if (Math.hypot(endX - tapStartX, endY - tapStartY) > 8) return;
+                applyTapAtClientX(endX);
+            }, { passive: true });
+            tapArea.addEventListener('click', e => {
+                if (Date.now() - lastTouchEndTs < 450) return;
+                applyTapAtClientX(e.clientX);
+            });
+
             btnMinus.addEventListener('click', () => stepBy(-1));
             btnPlus.addEventListener('click', () => stepBy(1));
 
             slider.parentNode.insertBefore(wrap, slider);
             wrap.appendChild(btnMinus);
-            wrap.appendChild(slider);
+            tapArea.appendChild(slider);
+            wrap.appendChild(tapArea);
             wrap.appendChild(btnPlus);
         });
 
@@ -59477,8 +59623,9 @@
             playGroup.appendChild(btnPlayEl);
         }
         if (btnFsEl) {
-            btnFsEl.innerHTML = '<span class="rec-circle-icon" aria-hidden="true"></span><span>REC 5s</span>';
-            btnFsEl.style.width = 'auto';
+            btnFsEl.innerHTML = '<span class="cinema-cam-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></span>';
+            btnFsEl.title = 'Celá obrazovka (5s tichý odpočet)';
+            btnFsEl.setAttribute('aria-label', 'Celá obrazovka');
             playGroup.appendChild(btnFsEl);
         }
 
@@ -59843,6 +59990,35 @@
 
         document.body.classList.add('pc-studio-cp');
         document.body.dataset.cpTab = 'map';
+
+        // 0. Jednotný formát hlavičiek všetkých PC posuvníkov: názov vľavo, hodnota vpravo bez zátvoriek
+        controlsEl.querySelectorAll('.control-group > label').forEach(lbl => {
+            const firstSpan = lbl.querySelector('span[id^="lbl-"]');
+            if (!firstSpan || lbl.querySelector('.cp-lbl-val')) return;
+            const nodes = Array.from(lbl.childNodes);
+            const firstNode = nodes[0];
+            if (!firstNode || firstNode.nodeType !== Node.TEXT_NODE) return;
+            const rawTitle = firstNode.textContent || '';
+            const openIdx = rawTitle.lastIndexOf('(');
+            if (openIdx === -1) return;
+            const cleanTitle = rawTitle.slice(0, openIdx).trim();
+            const titleSpan = document.createElement('span');
+            titleSpan.textContent = cleanTitle;
+            const valSpan = document.createElement('span');
+            valSpan.className = 'cp-lbl-val';
+            for (let i = 1; i < nodes.length; i++) {
+                const n = nodes[i];
+                if (i === nodes.length - 1 && n.nodeType === Node.TEXT_NODE) {
+                    const cleaned = n.textContent.replace(/\)\s*$/, '');
+                    if (cleaned) valSpan.appendChild(document.createTextNode(cleaned));
+                } else {
+                    valSpan.appendChild(n);
+                }
+            }
+            lbl.textContent = '';
+            lbl.appendChild(titleSpan);
+            lbl.appendChild(valSpan);
+        });
 
         // 1. Zber existujúcich prvkov z pôvodného 4-riadkového #controls pred jeho prestavbou na 46px hornú lištu
         const badgeEl = controlsEl.querySelector('.app-version-badge');
