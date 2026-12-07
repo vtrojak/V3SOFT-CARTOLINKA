@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.504</title>
+    <title>V3SOFT CartoLinka v2.505</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -42,10 +42,11 @@
             --retro-border-dim-btm: #061c06;
             --retro-border-dim-hover: #195c19;
             --retro-btn-btm: #0b4f0b;
-            --retro-bg-panel: #040d04;
-            --retro-bg-input: #020802;
-            --retro-bg-card: #061506;
-            --retro-bg-card-dis: #030a03;
+            --retro-bg-panel: #020402;
+            --retro-bg-input: #000000;
+            --retro-bg-card: #040704;
+            --retro-bg-card-dis: #020302;
+            --retro-active-text: #000000;
             --retro-bg-file-btn: #072207;
             --retro-btn-grad-top: #0b2e0b;
             --retro-btn-grad-btm: #051605;
@@ -12075,19 +12076,20 @@
             --cp-border-strong: rgba(255, 255, 255, 0.24);
         }
         body.pc-studio-cp.cp-theme-retro {
-            --cp-bg-bar: var(--retro-bg-panel);
-            --cp-bg-rail: var(--retro-bg-input);
-            --cp-bg-insp: var(--retro-bg-panel);
-            --cp-bg-card: var(--retro-bg-card);
-            --cp-bg-card-hdr: rgba(0, 255, 65, 0.05);
-            --cp-bg-input: var(--retro-bg-input);
-            --cp-border: var(--retro-border-dark);
+            --cp-bg-bar: #000000;
+            --cp-bg-rail: #000000;
+            --cp-bg-insp: #020302;
+            --cp-bg-card: #000000;
+            --cp-bg-card-hdr: var(--retro-glow-05);
+            --cp-bg-input: #000000;
+            --cp-border: var(--retro-border-mid);
             --cp-border-strong: var(--retro-border);
             --cp-text: var(--retro-main);
             --cp-text-muted: var(--retro-muted);
             --cp-accent: var(--retro-bright);
             --cp-accent-bg: var(--retro-glow-18);
             --cp-accent-border: var(--retro-bright);
+            background: #000000;
         }
 
         body.pc-studio-cp #app-container {
@@ -13778,17 +13780,511 @@
             color: #dc2626;
         }
 
-        /* Kompletná podpora RETRO témy pre všetky popovery presunuté do <body> v PC Studio */
+        /* =========================================================================
+           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.505)
+           Prísna 2-farebná paleta: ČISTÁ ČIERNA + FARBA VÝBERU
+           - Neaktívne / pasívne tlačidlá: čierne s farebným lemovaním
+           - Aktívne tlačidlá: celofarebné so svetelným efektom (fosforová žiara)
+           - Pracovná plocha (#cp-stage: mapa, časová os, POI, dron, HUD) = NERETRO
+           ========================================================================= */
+        @keyframes retroPhosphorPulse {
+            0%, 100% {
+                box-shadow: 0 0 10px var(--retro-glow-85), 0 0 22px var(--retro-glow-45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 16px var(--retro-glow-100), 0 0 32px var(--retro-glow-65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            }
+        }
+
+        /* 1. Retro typografia, CRT scanlines a čistý čierny základ pre UI rámec */
+        body.pc-studio-cp.cp-theme-retro #controls,
+        body.pc-studio-cp.cp-theme-retro #cp-rail,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover,
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel,
         body.pc-studio-cp.cp-theme-retro #summary-editor-panel,
         body.pc-studio-cp.cp-theme-retro #grad-config-panel,
         body.pc-studio-cp.cp-theme-retro #activity-menu-panel,
         body.pc-studio-cp.cp-theme-retro #panel-color-panel,
-        body.pc-studio-cp.cp-theme-retro #clink-export-popover {
-            background: var(--retro-bg-panel) !important;
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover,
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-modal-box {
+            font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls {
+            background-color: #000000 !important;
+            background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.35) 2px, rgba(0, 0, 0, 0.35) 3px),
+                              linear-gradient(180deg, var(--retro-glow-05) 0%, #000000 100%) !important;
+            border-bottom: 1px solid var(--retro-border) !important;
+            box-shadow: 0 2px 16px var(--retro-glow-25), inset 0 -1px 0 var(--retro-glow-32) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-rail {
+            background-color: #000000 !important;
+            background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.36) 2px, rgba(0, 0, 0, 0.36) 3px) !important;
+            border-right: 1px solid var(--retro-border-mid) !important;
+            box-shadow: inset -1px 0 0 var(--retro-glow-18) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector {
+            background-color: #020302 !important;
+            background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.32) 2px, rgba(0, 0, 0, 0.32) 3px) !important;
+            border-right: 1px solid var(--retro-border) !important;
+            box-shadow: 2px 0 14px var(--retro-glow-18) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector-scroll {
+            scrollbar-color: var(--retro-border-mid) #000000;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector-scroll::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector-scroll::-webkit-scrollbar-thumb {
+            background: var(--retro-border-mid);
+            border-radius: 1px;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--retro-main);
+            box-shadow: 0 0 8px var(--retro-glow-65);
+        }
+
+        /* 2. Horná lišta: logo, pilulka súboru, prepínač 2D/3D a všetky tlačidlá */
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-badge {
+            border-right: 1px solid var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-title,
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-title .brand-carto,
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-title .brand-linka {
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 10px var(--retro-glow-85), 0 0 2px var(--retro-glow-100) !important;
+            letter-spacing: 0.9px;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-title .brand-carto {
+            color: var(--retro-main) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-num {
+            color: var(--retro-muted) !important;
+            text-shadow: 0 0 4px var(--retro-glow-32);
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-file-pill {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dark) !important;
+            border-radius: 2px !important;
+            color: var(--retro-muted) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-file-pill.has-file {
+            background: #000000 !important;
+            border-color: var(--retro-border) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 8px var(--retro-glow-25), inset 0 0 6px var(--retro-glow-12) !important;
+            text-shadow: 0 0 5px var(--retro-glow-45);
+        }
+        body.pc-studio-cp.cp-theme-retro #controls #pitch-off-indicator {
+            background: #000000 !important;
+            border: 1px solid var(--retro-bright) !important;
+            border-radius: 2px !important;
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 8px var(--retro-glow-85) !important;
+            box-shadow: 0 0 12px var(--retro-glow-45) !important;
+        }
+
+        /* Neaktívne / pasívne tlačidlá v hornej lište (čierne + farebné lemovanie) */
+        body.pc-studio-cp.cp-theme-retro #controls .cp-top-btn,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-info,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-help,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-clink-export {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+            box-shadow: inset 0 0 8px var(--retro-glow-12) !important;
+            text-shadow: 0 0 6px var(--retro-glow-55) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .cp-top-btn:hover:not(:disabled):not(.active),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-info:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-help:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-clink-export:hover:not(:disabled):not(.active):not(.clink-dirty) {
+            background: var(--retro-glow-18) !important;
+            border-color: var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 12px var(--retro-glow-45), inset 0 0 10px var(--retro-glow-25) !important;
+        }
+
+        /* Prepínač 2D | 3D v hornej lište */
+        body.pc-studio-cp.cp-theme-retro .cp-dim-switch {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 3px !important;
+            box-shadow: 0 0 8px var(--retro-glow-25), inset 0 0 6px var(--retro-glow-12) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-dim-opt {
+            background: #000000 !important;
+            border: 1px solid transparent !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+            text-shadow: 0 0 5px var(--retro-glow-45) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-dim-opt:hover:not(.active) {
+            background: var(--retro-glow-18) !important;
+            color: var(--retro-bright) !important;
+        }
+
+        /* Aktívne & akčné tlačidlá v hornej lište (CELOFAREBNÉ + svetelný efekt!) */
+        body.pc-studio-cp.cp-theme-retro #controls .cp-top-btn.active,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-clink-export.active,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-clink-export.clink-dirty,
+        body.pc-studio-cp.cp-theme-retro #controls .cp-dim-opt.active,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-play:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-fullscreen:not(:disabled) {
+            background: linear-gradient(180deg, var(--retro-style-btn-top) 0%, var(--retro-style-btn-btm) 100%) !important;
+            border: 1px solid var(--retro-style-btn-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-active-text, #000000) !important;
+            text-shadow: none !important;
+            box-shadow: 0 0 10px var(--retro-glow-85), 0 0 22px var(--retro-glow-40), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls #btn-play.is-stop-mode:not(:disabled) {
+            background: linear-gradient(180deg, var(--retro-style-hov-top) 0%, var(--retro-style-hov-btm) 100%) !important;
+            border-color: var(--retro-style-hov-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            animation: retroPhosphorPulse 1.4s ease-in-out infinite;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .cp-top-btn.active:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-clink-export.active:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-clink-export.clink-dirty:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-play:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #controls #btn-fullscreen:hover:not(:disabled) {
+            background: linear-gradient(180deg, var(--retro-style-hov-top) 0%, var(--retro-style-hov-btm) 100%) !important;
+            border-color: var(--retro-style-hov-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            box-shadow: 0 0 14px var(--retro-glow-100), 0 0 28px var(--retro-glow-55), inset 0 1px 0 rgba(255, 255, 255, 0.60) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls #btn-play:disabled,
+        body.pc-studio-cp.cp-theme-retro #controls #btn-fullscreen:disabled {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dim) !important;
+            border-radius: 2px !important;
+            color: var(--retro-dim) !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            opacity: 0.62 !important;
+            animation: none !important;
+        }
+
+        /* 3. Ľavý ikonový pruh (#cp-rail): neaktívne čierne s lemovaním, aktívna sekcia celofarebná */
+        body.pc-studio-cp.cp-theme-retro .cp-rail-btn {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dark) !important;
+            border-radius: 3px !important;
+            color: var(--retro-main) !important;
+            text-shadow: 0 0 5px var(--retro-glow-45) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-rail-btn:hover:not(.active) {
+            background: var(--retro-glow-18) !important;
+            border-color: var(--retro-border) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-35) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-rail-btn.active {
+            background: linear-gradient(180deg, var(--retro-style-btn-top) 0%, var(--retro-style-btn-btm) 100%) !important;
+            border: 1px solid var(--retro-style-btn-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            text-shadow: none !important;
+            box-shadow: 0 0 12px var(--retro-glow-85), 0 0 24px var(--retro-glow-40), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-rail-btn.active::before {
+            background: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-100) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-rail-badge {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            color: var(--retro-bright) !important;
+            border-radius: 2px !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-btn-rail-collapse {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-btn-rail-collapse:hover {
+            background: var(--retro-glow-18) !important;
+            border-color: var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-45) !important;
+        }
+
+        /* 4. Bočný Inšpektor (#cp-inspector): ostré CRT karty, terminálové posuvníky, vstupy */
+        body.pc-studio-cp.cp-theme-retro .cp-inspector-hdr {
+            background: #000000 !important;
+            border-bottom: 1px solid var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-inspector-title {
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 8px var(--retro-glow-65) !important;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+        body.pc-studio-cp.cp-theme-retro .cp-inspector-mode-pill {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro.mode-3d-active .cp-inspector-mode-pill {
+            background: linear-gradient(180deg, var(--retro-style-btn-top) 0%, var(--retro-style-btn-btm) 100%) !important;
+            border-color: var(--retro-style-btn-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            box-shadow: 0 0 10px var(--retro-glow-65) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .cp-card {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 3px !important;
+            box-shadow: 0 0 12px var(--retro-glow-12), inset 0 0 14px var(--retro-glow-05) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .cp-card-hdr {
+            background: #040704 !important;
+            border-bottom: 1px solid var(--retro-border-dark) !important;
+            border-left: 3px solid var(--retro-main) !important;
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 7px var(--retro-glow-55) !important;
+            letter-spacing: 0.9px;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .cp-card-hdr:hover {
+            background: var(--retro-glow-12) !important;
+            color: var(--retro-bright) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .control-group > label,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .cfg-3d-row > label,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .summary-outro-zoom-row,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hawk-cfg-lbl,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .cp-content-hint {
+            color: var(--retro-main) !important;
+            text-shadow: 0 0 4px var(--retro-glow-32) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector select,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="number"],
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="text"],
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="password"] {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 2px !important;
+            color: var(--retro-bright) !important;
+            box-shadow: inset 0 0 6px var(--retro-glow-12) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector select:focus,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input:focus {
+            border-color: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-55), inset 0 0 6px var(--retro-glow-18) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector select option {
+            background: #000000 !important;
+            color: var(--retro-main) !important;
+        }
+        /* Retro hardvérové posuvníky (fader štýl) */
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="range"]::-webkit-slider-runnable-track,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 1px;
+            background: #000000;
+            border: 1px solid var(--retro-border-mid);
+            box-shadow: inset 0 0 4px var(--retro-glow-18);
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="range"]::-webkit-slider-thumb,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover input[type="range"]::-webkit-slider-thumb {
+            width: 10px;
+            height: 16px;
+            border-radius: 2px;
+            margin-top: -6px;
+            background: var(--retro-bright);
+            border: 1px solid #000000;
+            box-shadow: 0 0 10px var(--retro-glow-85), 0 0 16px var(--retro-glow-45);
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="range"]::-moz-range-track,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover input[type="range"]::-moz-range-track {
+            height: 6px;
+            border-radius: 1px;
+            background: #000000;
+            border: 1px solid var(--retro-border-mid);
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector input[type="range"]::-moz-range-thumb,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover input[type="range"]::-moz-range-thumb {
+            width: 10px;
+            height: 16px;
+            border-radius: 2px;
+            background: var(--retro-bright);
+            border: 1px solid #000000;
+            box-shadow: 0 0 10px var(--retro-glow-85);
+        }
+
+        /* Jastrab konfiguračný blok v Inšpektore (čisto retro) */
+        body.pc-studio-cp.cp-theme-retro #cp-inspector #summary-hawk-config-bar {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 2px !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector #summary-hawk-status-pill {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-bright) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector #lbl-3d-outro-zoom {
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 6px var(--retro-glow-55);
+        }
+
+        /* 5. VŠETKY TLAČIDLÁ V INŠPEKTORE A NASTAVENIACH (prísne 2 stavy: čierne+lem vs celofarebné+žiara) */
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover button:not(:disabled) {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+            box-shadow: inset 0 0 7px var(--retro-glow-12) !important;
+            text-shadow: 0 0 6px var(--retro-glow-55) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover button:hover:not(:disabled) {
+            background: var(--retro-glow-18) !important;
+            border-color: var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 11px var(--retro-glow-45), inset 0 0 8px var(--retro-glow-25) !important;
+        }
+        /* Vypnuté prepínače (.inactive) — tmavšie čierne s jemným farebným lemovaním */
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button.inactive,
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hud-items-toggles .btn-mini-toggle.inactive {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dark) !important;
+            color: var(--retro-muted) !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button.inactive:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hud-items-toggles .btn-mini-toggle.inactive:hover:not(:disabled) {
+            background: var(--retro-glow-12) !important;
             border-color: var(--retro-border) !important;
             color: var(--retro-main) !important;
-            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.95), 0 0 18px var(--retro-glow-25) !important;
+        }
+        /* Nedostupné tlačidlá (:disabled) */
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button:disabled,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover button:disabled {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dim) !important;
+            border-radius: 2px !important;
+            color: var(--retro-dim) !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            opacity: 0.52 !important;
+        }
+        /* AKTÍVNE / ZAPNUTÉ tlačidlá v Inšpektore & Nastaveniach -> CELOFAREBNÉ + SVETELNÝ EFEKT */
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button.active:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button.active-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .btn-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hud-items-toggles .btn-mini-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector #btn-hud-mode:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hawk-period-btn.selected:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-style,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-panel-color.active {
+            background: linear-gradient(180deg, var(--retro-style-btn-top) 0%, var(--retro-style-btn-btm) 100%) !important;
+            border: 1px solid var(--retro-style-btn-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            box-shadow: 0 0 10px var(--retro-glow-85), 0 0 20px var(--retro-glow-35), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button.active:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector button.active-toggle:not(.inactive):hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .btn-toggle:not(.inactive):hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hud-items-toggles .btn-mini-toggle:not(.inactive):hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector #btn-hud-mode:not(.inactive):hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-inspector .hawk-period-btn.selected:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-style:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-panel-color.active:hover:not(:disabled) {
+            background: linear-gradient(180deg, var(--retro-style-hov-top) 0%, var(--retro-style-hov-btm) 100%) !important;
+            border-color: var(--retro-style-hov-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            box-shadow: 0 0 14px var(--retro-glow-100), 0 0 26px var(--retro-glow-55), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+        }
+        /* Tlačidlo RESET pamäte v Nastaveniach (žiadna červená pri cache-warn, drží čistú retro farbu!) */
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-reset-cache.cache-warn-50,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-reset-cache.cache-warn-75,
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover #btn-reset-cache.cache-warn-90 {
+            background: #000000 !important;
+            border: 1.5px solid var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 12px var(--retro-glow-65), inset 0 0 8px var(--retro-glow-25) !important;
+            text-shadow: 0 0 8px var(--retro-glow-85) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover {
+            background-color: #000000 !important;
+            background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.34) 2px, rgba(0, 0, 0, 0.34) 3px) !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 3px !important;
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.96), 0 0 22px var(--retro-glow-32) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover .cp-settings-hdr {
+            border-bottom: 1px solid var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-settings-popover .cp-settings-title {
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 7px var(--retro-glow-55);
+        }
+
+        /* 6. VŠETKY PLÁVAJÚCE EDITOR POPOVERY A RESET MODÁL V PC STUDIO (čierna + farba výberu, žiadna červená/modrá/oranžová) */
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel,
+        body.pc-studio-cp.cp-theme-retro #activity-menu-panel,
+        body.pc-studio-cp.cp-theme-retro #panel-color-panel,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover,
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-modal-box {
+            background-color: #000000 !important;
+            background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.30) 2px, rgba(0, 0, 0, 0.30) 3px) !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 3px !important;
+            color: var(--retro-main) !important;
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.96), 0 0 22px var(--retro-glow-32) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-editor-header,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel .poi-editor-header,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel .poi-editor-header,
+        body.pc-studio-cp.cp-theme-retro #activity-menu-panel .poi-editor-header,
+        body.pc-studio-cp.cp-theme-retro #panel-color-panel .poi-editor-header,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-popover-header,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-editor-header,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-editor-header,
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover .tpill-menu-hdr,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar .ccam-title-wrap,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-hdr,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-modal-header {
+            background: #000000 !important;
+            border-bottom: 1px solid var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-editor-title,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel .poi-editor-title,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel .poi-editor-title,
+        body.pc-studio-cp.cp-theme-retro #activity-menu-panel .poi-editor-title,
+        body.pc-studio-cp.cp-theme-retro #panel-color-panel .poi-editor-title,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-popover-title,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-editor-title,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-editor-title,
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover .tpill-menu-title,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar .ccam-title,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-title,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-modal-title {
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 8px var(--retro-glow-65) !important;
         }
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-add-form,
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-row-item,
@@ -13796,38 +14292,231 @@
         body.pc-studio-cp.cp-theme-retro #summary-editor-panel .summary-add-form,
         body.pc-studio-cp.cp-theme-retro #summary-editor-panel .summary-row-item,
         body.pc-studio-cp.cp-theme-retro #grad-config-panel .grad-config-section,
-        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-info-box {
-            background: var(--retro-bg-card) !important;
-            border-color: var(--retro-border-dark) !important;
+        body.pc-studio-cp.cp-theme-retro #panel-color-panel .panel-color-picker-row,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-info-box,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-settings-bar,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-settings-bar-2,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-custom-scale-bar,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-add-form,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-row-item,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-settings-bar,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-add-form,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-row-item,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-thumb-row,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-usage-card,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-modal-note {
+            background: #040604 !important;
+            border: 1px solid var(--retro-border-dark) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
         }
-        body.pc-studio-cp.cp-theme-retro #poi-editor-panel input,
-        body.pc-studio-cp.cp-theme-retro #poi-editor-panel select,
-        body.pc-studio-cp.cp-theme-retro #summary-editor-panel input,
-        body.pc-studio-cp.cp-theme-retro #summary-editor-panel select,
-        body.pc-studio-cp.cp-theme-retro #grad-config-panel input,
-        body.pc-studio-cp.cp-theme-retro #clink-export-popover input {
-            background: var(--retro-bg-input) !important;
+        /* Odstránenie oranžovej farby v auto-POI / auto-Súhrn riadkoch v RETRO motíve */
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-row-item.poi-auto,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel .summary-row-item.poi-auto {
             border-color: var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-row-item.poi-auto input,
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-row-item.poi-auto select,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel .summary-row-item.poi-auto input,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel .summary-row-item.poi-auto select {
             color: var(--retro-bright) !important;
         }
-        body.pc-studio-cp.cp-theme-retro #cp-inspector button:not(:disabled),
-        body.pc-studio-cp.cp-theme-retro #cp-settings-popover button:not(:disabled) {
-            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%) !important;
-            border-color: var(--retro-border) !important;
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel label,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel label,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel label,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover label,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover label,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover label,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-sec-lbl,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar .ccam-slider-field,
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-3d-pins-bar-label,
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-3d-slider-field,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel .grad-config-sec-title {
             color: var(--retro-main) !important;
+            text-shadow: 0 0 4px var(--retro-glow-32) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel .grad-config-sec-stats,
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-3d-pins-bar-badge,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-ext-badge,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar .ccam-stats-badge,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar .ccam-slider-val,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor .pmap-ed-tag,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-scale-val,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-dim-badge,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-poi-name,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-usage-pct,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-usage-row,
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-usage-sub {
+            color: var(--retro-bright) !important;
+            border-color: var(--retro-border-mid) !important;
+            background-color: transparent !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-progress-bar-bg {
+            background: #000000 !important;
+            border-color: var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay .reset-progress-bar-fill {
+            background: var(--retro-main) !important;
+            box-shadow: 0 0 10px var(--retro-glow-85) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel input:not([type="color"]):not([type="range"]),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel select,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel input:not([type="color"]):not([type="range"]),
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel select,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel input:not([type="color"]):not([type="range"]),
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover input,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover input:not([type="range"]),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover select,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover input:not([type="range"]),
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover select,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor input:not([type="color"]),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor select {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 2px !important;
+            color: var(--retro-bright) !important;
+        }
+
+        /* Všetky pasívne / neaktívne tlačidlá vo VŠETKÝCH popoveroch a Reset modále -> ČIERNE + FAREBNÉ LEMOVANIE */
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #activity-menu-panel button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #panel-color-panel button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover button:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay button:not(:disabled) {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+            box-shadow: inset 0 0 6px var(--retro-glow-12) !important;
             text-shadow: 0 0 6px var(--retro-glow-55) !important;
         }
-        body.pc-studio-cp.cp-theme-retro #cp-inspector button.active,
-        body.pc-studio-cp.cp-theme-retro #cp-inspector button.active-toggle {
-            background: linear-gradient(180deg, var(--retro-btn-act-top) 0%, var(--retro-btn-act-btm) 100%) !important;
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #activity-menu-panel button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #panel-color-panel button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover button:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #reset-cache-modal-overlay button:hover:not(:disabled) {
+            background: var(--retro-glow-18) !important;
             border-color: var(--retro-bright) !important;
             color: var(--retro-bright) !important;
-            box-shadow: 0 0 12px var(--retro-glow-65) !important;
+            box-shadow: 0 0 11px var(--retro-glow-45), inset 0 0 8px var(--retro-glow-25) !important;
+        }
+        /* Vypnuté prepínače (.inactive / .ccam-btn-vis-off) a :disabled v popoveroch */
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.inactive,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel button.inactive,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.inactive,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover button.inactive,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.inactive,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-vis-off {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dark) !important;
+            color: var(--retro-muted) !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button:disabled,
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel button:disabled,
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel button:disabled,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover button:disabled,
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button:disabled,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover button:disabled,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button:disabled,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button:disabled,
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover button:disabled {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-dim) !important;
+            color: var(--retro-dim) !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            opacity: 0.50 !important;
+        }
+        /* AKTÍVNE / ZAPNUTÉ / ZVOLENÉ tlačidlá v popoveroch -> CELOFAREBNÉ + SVETELNÝ EFEKT */
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.active:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.active-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .btn-poi-row-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .btn-poi-row-3dpin:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel #btn-toggle-poi-slope-span:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.has-photo:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.has-slope:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.is-previewing:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel button.active:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel button.active-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #summary-editor-panel .btn-poi-row-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #grad-config-panel .btn-grad-save-default.saved-flash,
+        body.pc-studio-cp.cp-theme-retro #activity-menu-panel .activity-opt-btn.selected,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-mode-btn.selected,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover #btn-clink-do-export:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.active:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.active-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover .btn-poi-row-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.is-previewing:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover button.active:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover button.active-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .btn-poi-row-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #tempo-pill-menu-popover button.is-selected,
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-active:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-edit-on:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-ghost-on:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-links-on:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-vis-on:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #custom-cam-bar button.ccam-btn-vf:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor .btn-poi-row-toggle:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor .btn-poi-row-3dpin:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor .pmap-ed-slope-span:not(.inactive):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.has-photo:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.has-slope:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-pos-btn.selected:not(:disabled) {
+            background: linear-gradient(180deg, var(--retro-style-btn-top) 0%, var(--retro-style-btn-btm) 100%) !important;
+            border: 1px solid var(--retro-style-btn-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            box-shadow: 0 0 10px var(--retro-glow-85), 0 0 18px var(--retro-glow-35), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel .poi-photo-clear-badge,
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor .poi-photo-clear-badge {
+            background: #000000 !important;
+            color: var(--retro-bright) !important;
+            border: 1px solid var(--retro-bright) !important;
+        }
+
+        /* 7. VÝNIMKA – PRACOVNÁ PLOCHA (#cp-stage: ČASOVÁ OS, MAPA, POI, DRON, HUD) = ČISTÝ NERETRO VZHĽAD */
+        body.pc-studio-cp.cp-theme-retro #cp-stage {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            background: #0a0d12 !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-timeline-dock {
+            background: #161922 !important;
+            border-top: 1px solid #303644 !important;
+            box-shadow: none !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-timeline-dock #tl-track-rail {
+            background: rgba(10, 14, 20, 0.72) !important;
+            border-color: rgba(255, 255, 255, 0.22) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #cp-topdown-host button {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
         }
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.504M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.505M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -14909,7 +15598,7 @@
         <div class="controls-row" id="controls-row-1">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.504</span>
+                <span class="app-version-num">v2.505</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -16414,7 +17103,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.504</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.505</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -16434,7 +17123,7 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.504):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.505):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
                     <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru) a <strong>💾 Export .clink</strong>; v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 5</code>):</strong> Prepína päť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>) a <strong>📍 Obsah</strong> (<code>5</code>). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
@@ -16799,8 +17488,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.504M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.504M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.505M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.505M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -17060,7 +17749,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.504</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.505</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -31650,7 +32339,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.504M' : 'v2.504',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.505M' : 'v2.505',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -43364,10 +44053,11 @@
             rootStyle.setProperty('--retro-border-dim-btm', '#061c06');
             rootStyle.setProperty('--retro-border-dim-hover', '#195c19');
             rootStyle.setProperty('--retro-btn-btm', '#0b4f0b');
-            rootStyle.setProperty('--retro-bg-panel', '#040d04');
-            rootStyle.setProperty('--retro-bg-input', '#020802');
-            rootStyle.setProperty('--retro-bg-card', '#061506');
-            rootStyle.setProperty('--retro-bg-card-dis', '#030a03');
+            rootStyle.setProperty('--retro-bg-panel', '#020402');
+            rootStyle.setProperty('--retro-bg-input', '#000000');
+            rootStyle.setProperty('--retro-bg-card', '#040704');
+            rootStyle.setProperty('--retro-bg-card-dis', '#020302');
+            rootStyle.setProperty('--retro-active-text', '#000000');
             rootStyle.setProperty('--retro-bg-file-btn', '#072207');
             rootStyle.setProperty('--retro-btn-grad-top', '#0b2e0b');
             rootStyle.setProperty('--retro-btn-grad-btm', '#051605');
@@ -43416,10 +44106,12 @@
             rootStyle.setProperty('--retro-border-dim-btm', mixRgbToHex(rRgb, 0.12, 0));
             rootStyle.setProperty('--retro-border-dim-hover', mixRgbToHex(rRgb, 0.36, 0));
             rootStyle.setProperty('--retro-btn-btm', mixRgbToHex(rRgb, 0.30, 0));
-            rootStyle.setProperty('--retro-bg-panel', mixRgbToHex(rRgb, 0.055, 0));
-            rootStyle.setProperty('--retro-bg-input', mixRgbToHex(rRgb, 0.032, 0));
-            rootStyle.setProperty('--retro-bg-card', mixRgbToHex(rRgb, 0.085, 0));
-            rootStyle.setProperty('--retro-bg-card-dis', mixRgbToHex(rRgb, 0.04, 0));
+            const retroLum = (0.299 * rRgb.r + 0.587 * rRgb.g + 0.114 * rRgb.b) / 255;
+            rootStyle.setProperty('--retro-active-text', retroLum >= 0.42 ? '#000000' : '#ffffff');
+            rootStyle.setProperty('--retro-bg-panel', mixRgbToHex(rRgb, 0.025, 0));
+            rootStyle.setProperty('--retro-bg-input', '#000000');
+            rootStyle.setProperty('--retro-bg-card', mixRgbToHex(rRgb, 0.045, 0));
+            rootStyle.setProperty('--retro-bg-card-dis', mixRgbToHex(rRgb, 0.02, 0));
             rootStyle.setProperty('--retro-bg-file-btn', mixRgbToHex(rRgb, 0.14, 0));
             rootStyle.setProperty('--retro-btn-grad-top', mixRgbToHex(rRgb, 0.18, 0));
             rootStyle.setProperty('--retro-btn-grad-btm', mixRgbToHex(rRgb, 0.085, 0));
@@ -47972,7 +48664,7 @@
         const ctrlEl = document.getElementById('controls');
         if (!ctrlEl) return;
         ccamDroneVfOverlayEl.classList.toggle('glass-theme', ctrlEl.classList.contains('glass-theme'));
-        ccamDroneVfOverlayEl.classList.toggle('retro-theme', ctrlEl.classList.contains('retro-theme'));
+        ccamDroneVfOverlayEl.classList.remove('retro-theme'); // 3D hľadáčik dronu na pracovnej ploche vždy neretro
     }
 
     function enterCustomCamDroneViewfinder() {
@@ -52789,7 +53481,7 @@
         const padT = 3;
         const padB = 3;
         const plotH = Math.max(6, cssH - padT - padB);
-        const isRetro = Boolean(controlsEl && controlsEl.classList.contains('retro-theme'));
+        const isRetro = false; // Časová os na pracovnej ploche drží kvôli prehľadnosti normálny neretro vzhľad
         const isIce = Boolean(document.body.classList.contains('cp-theme-ice') || (controlsEl && controlsEl.classList.contains('glass-theme')));
 
         ctx.beginPath();
@@ -52856,11 +53548,10 @@
         if (ctrlEl) {
             const wasRetro = timelineBarEl.classList.contains('retro-theme');
             const wasIce = timelineBarEl.classList.contains('glass-theme');
-            const nowRetro = ctrlEl.classList.contains('retro-theme');
             const nowIce = ctrlEl.classList.contains('glass-theme');
             timelineBarEl.classList.toggle('glass-theme', nowIce);
-            timelineBarEl.classList.toggle('retro-theme', nowRetro);
-            if ((wasRetro !== nowRetro || wasIce !== nowIce) && showBar && typeof drawTimelineElevationProfile === 'function') {
+            timelineBarEl.classList.remove('retro-theme'); // Pracovná časová os vždy neretro
+            if ((wasRetro || wasIce !== nowIce) && showBar && typeof drawTimelineElevationProfile === 'function') {
                 drawTimelineElevationProfile();
             }
         }
@@ -58982,7 +59673,7 @@
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.504M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.505M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
