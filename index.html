@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.505</title>
+    <title>V3SOFT CartoLinka v2.506</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -1972,6 +1972,12 @@
             line-height: 1.08;
             margin-bottom: 3px;
             transition: color 0.15s ease, font-size 0.15s ease;
+        }
+        .poi-hud-window.no-subline .poi-hud-name {
+            margin-bottom: 0;
+        }
+        .poi-hud-window.no-icon .hud-icon {
+            display: none;
         }
         .poi-hud-meta {
             font-size: calc(var(--hud-font-size) * 0.28);
@@ -6011,6 +6017,12 @@
             padding-top: var(--poi-3d-bump-h, 21px);
             filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.56));
         }
+        .poi-3d-sign.no-icon {
+            padding-top: 0;
+        }
+        .poi-3d-sign.no-icon .poi-3d-sign-icon {
+            display: none;
+        }
         .poi-3d-sign-svg {
             position: absolute;
             top: 0;
@@ -6060,8 +6072,19 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-align: center;
             box-sizing: border-box;
+        }
+        .poi-3d-sign.no-subline .poi-3d-sign-body {
+            padding: max(9px, calc(var(--poi-3d-font-size, 28px) * 0.36)) calc(var(--poi-3d-font-size, 28px) * 0.52) max(8px, calc(var(--poi-3d-font-size, 28px) * 0.32)) calc(var(--poi-3d-font-size, 28px) * 0.52);
+        }
+        .poi-3d-sign.no-icon .poi-3d-sign-body {
+            min-width: calc(var(--poi-3d-font-size, 28px) * 2.6);
+            padding: max(10px, calc(var(--poi-3d-font-size, 28px) * 0.36)) calc(var(--poi-3d-font-size, 28px) * 0.52) max(9px, calc(var(--poi-3d-font-size, 28px) * 0.34)) calc(var(--poi-3d-font-size, 28px) * 0.52);
+        }
+        .poi-3d-sign.no-icon.no-subline .poi-3d-sign-body {
+            padding: max(10px, calc(var(--poi-3d-font-size, 28px) * 0.35)) calc(var(--poi-3d-font-size, 28px) * 0.52);
         }
         .poi-3d-sign-title {
             font-family: 'Segoe UI', 'Arial', sans-serif;
@@ -8010,6 +8033,14 @@
             height: 17px;
             display: block;
             fill: currentColor;
+            pointer-events: none;
+        }
+        .pmap-no-icon-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.7;
             pointer-events: none;
         }
         /* Stred + ikona: čierny stred s bielou ikonou = 2D banner, biely stred s čiernou ikonou = 3D PIN (biela tabuľa) */
@@ -13781,7 +13812,7 @@
         }
 
         /* =========================================================================
-           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.505)
+           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.506)
            Prísna 2-farebná paleta: ČISTÁ ČIERNA + FARBA VÝBERU
            - Neaktívne / pasívne tlačidlá: čierne s farebným lemovaním
            - Aktívne tlačidlá: celofarebné so svetelným efektom (fosforová žiara)
@@ -14516,7 +14547,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.505M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.506M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -15598,7 +15629,7 @@
         <div class="controls-row" id="controls-row-1">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.505</span>
+                <span class="app-version-num">v2.506</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -16171,7 +16202,8 @@
                             </div>
                             <div class="poi-field-col">
                                 <label>Ikona</label>
-                                <select id="poi-input-icon" title="Vyberte tematickú ikonu pre nový bod záujmu">
+                                <select id="poi-input-icon" title="Vyberte tematickú ikonu pre nový bod záujmu (alebo Žiadna bez horného oblúčika)">
+                                    <option value="none">🚫 Žiadna</option>
                                     <option value="mountain" selected>⛰️ Hora</option>
                                     <option value="valley">🏞️ Údolie</option>
                                     <option value="tree">🌲 Strom</option>
@@ -16209,7 +16241,7 @@
                                     <option value="clock">🕒 Čas (24h)</option>
                                     <option value="pause">⏸️ Prestávka</option>
                                     <option value="custom">✏️ Vlastný</option>
-                                    <option value="none">🚫 Skryť</option>
+                                    <option value="none">🚫 Žiadny</option>
                                 </select>
                             </div>
                             <div class="poi-field-col">
@@ -17103,7 +17135,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.505</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.506</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -17123,7 +17155,7 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.505):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.506):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
                     <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru) a <strong>💾 Export .clink</strong>; v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 5</code>):</strong> Prepína päť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>) a <strong>📍 Obsah</strong> (<code>5</code>). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
@@ -17385,7 +17417,7 @@
                     <br>• <strong>Vlastné POI body:</strong> Vo formulári môžete kedykoľvek zadať <strong>Kilometer (km)</strong> na 2 desatinné miesta, <strong>Názov bodu</strong> (napr. vrchol, údolie, chata, hotel, altánok, lavička, križovatka, parkovisko, fabrika, hrad), vybrať tematickú <strong>Ikonu</strong> (spolu 37 vektorových piktogramov – vrcholy, údolia, stromy, voda, jedlo, chaty, hotely, altánky, lavičky, križovatky, parkoviská, dediny, mestá, fabriky, hrady, fotopointy, pamiatky, postavy a športové symboly), zadať <strong>Čas (sek)</strong> zobrazenia banera a priradiť <strong>Fotografiu (📷)</strong> (obrázok sa automaticky skomprimuje a uloží do pamäte prehliadača k danému súboru).
                     <br>• Pri prejazde trasy cez zadaný kilometer sa hore v strede plynulo vysunie informačný baner s názvom, kilometrom a nadmorskou výškou, a ak má bod priradenú fotografiu, zobrazí sa aj náhľad fotografie (komprimovanej až do <strong>1080 px</strong>). <strong>Na PC</strong> môžete kliknutím na zelené tlačidlo <strong>🖼️</strong> (v <em>POI Editore</em>, pri pridávaní nového bodu aj v plávajúcom riadku na mape) každej fotografii zvlášť nastaviť <strong>veľkosť (20 % – 100 %, predvolene 40 %)</strong> a <strong>pozíciu na obrazovke</strong>: <em>✨ Auto</em> (podľa KLASIK / MINI HUD), <em>⬆️ Pod banner</em> (hore v strede), <em>↗️ Pod profil</em> (vpravo s pevne ukotveným pravým horným rohom, rozširovanie doľava a nadol) alebo <em>⌖ Stred</em> (vycentrovaná na stred obrazovky) so živým náhľadom priamo na mape. Výpočet veľkosti aj ochrana proti prekrytiu s panelom štatistiky (<em>KLASIK HUD</em>) pri pozícii <em>Pod profil</em> sa vždy počítajú podľa <strong>fullscreen okna zobrazenia</strong> (bez horného panela nástrojov), takže nastavená škála presne zodpovedá výslednému záznamu cez <em>🎥 CINEMA</em>; pri príliš vysokom paneli aplikácia maximálnu veľkosť zastropuje alebo zónu bezpečne zablokuje. Nastavenia fotiek sa ukladajú do pamäte aj do projektov <code>.clink</code> (mobil pri prehrávaní používa pôvodné kompaktné mobilné rozloženie a PC nastavenia fotiek pri exporte bezpečne zachová).
                     <br>• V zozname pridaných bodov môžete jednotlivé POI zapínať/vypínať (<em>ZAP/VYP</em>), upravovať ich hodnoty, meniť/mazať fotku (tlačidlo 🖼️ alebo krížik ✕), okamžite vyskúšať ich zobrazenie na mape (👁️) alebo ich vymazať (✕ / <em>🗑️ Vymazať všetky</em>).
-                    <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, príprava v 2D aj 3D):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>), farbu tabule aj veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) a výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>) <strong>už pri pohodlnej príprave v 2D mape</strong> (kolieska uzlov na mape hneď prepnú stred na biely pre 3D PIN; pri prehrávaní alebo <em>Fullscreen</em> v 2D sa naďalej zobrazujú klasické horné banery a po prepnutí do 3D sú všetky 3D tabule okamžite pripravené). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> dopravnou tabuľou na bielej nožičke s piktogramom zasadeným v hornom polkruhovom oblúčiku (kontrastný rámik plynulo kopíruje oblúčik), tučným názvom a voliteľným <strong>2. riadkom</strong> pod názvom (pre každý bod zvlášť aj na 2D hornom banneri: <em>⛰️ Výška</em>, <em>📏 Kilometer</em> reagujúci na orezanie, <em>🕒 Denný čas 24h</em>, <em>⏸️ Prestávka z GPX</em>, <em>✏️ Vlastný text (max. 20 znakov)</em> alebo <em>🚫 Skryť</em>). Tabuľa má pevnú maximálnu šírku <strong>500 px</strong> nezávisle od veľkosti písma (pri kratšom texte sa plynulo zúži bez prázdneho priestoru a pri menšom písme zmestí viac znakov do 1 riadku). Pre každý bod môžete cez výber farby (v <em>POI Editore</em> aj v plávajúcom riadku na mape) nastaviť <strong>vlastnú farbu tabule</strong> (predvolene biela) s automatickým kontrastným písmom, ikonou a rámikom (uloží sa aj do projektov <code>.clink</code>). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
+                    <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, príprava v 2D aj 3D):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>), farbu tabule aj veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) a výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>) <strong>už pri pohodlnej príprave v 2D mape</strong> (kolieska uzlov na mape hneď prepnú stred na biely pre 3D PIN; pri prehrávaní alebo <em>Fullscreen</em> v 2D sa naďalej zobrazujú klasické horné banery a po prepnutí do 3D sú všetky 3D tabule okamžite pripravené). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> dopravnou tabuľou na bielej nožičke s piktogramom zasadeným v hornom polkruhovom oblúčiku (kontrastný rámik plynulo kopíruje oblúčik; pri voľbe ikony <em>🚫 Žiadna</em> sa horný oblúčik nezobrazí a tabuľa ostane čistý obdĺžnik), tučným názvom a voliteľným <strong>2. riadkom</strong> pod názvom (pre každý bod zvlášť aj na 2D hornom banneri: <em>⛰️ Výška</em>, <em>📏 Kilometer</em> reagujúci na orezanie, <em>🕒 Denný čas 24h</em>, <em>⏸️ Prestávka z GPX</em>, <em>✏️ Vlastný text (max. 20 znakov)</em> alebo <em>🚫 Žiadny</em> s automatickým znížením výšky tabule bez voľného miesta pod nápisom). Tabuľa má pevnú maximálnu šírku <strong>500 px</strong> nezávisle od veľkosti písma (pri kratšom texte sa plynulo zúži bez prázdneho priestoru a pri menšom písme zmestí viac znakov do 1 riadku). Pre každý bod môžete cez výber farby (v <em>POI Editore</em> aj v plávajúcom riadku na mape) nastaviť <strong>vlastnú farbu tabule</strong> (predvolene biela) s automatickým kontrastným písmom, ikonou a rámikom (uloží sa aj do projektov <code>.clink</code>). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
                     <br>• <strong>Pridávanie a úprava POI priamo v mape (📍 POI / 🗺️ Pridať v mape – len PC):</strong> Tlačidlom <strong>📍 POI</strong> v sekcii <strong>📍 Obsah</strong> bočného Inšpektora (alebo tlačidlom <strong>🗺️ Pridať v mape</strong> v hlavičke <em>POI Editora</em>, ktoré v 3D zrovná pohľad zhora; v 3D je nad mapou vľavo hore pilulka <em>🧭 Zhora 0°</em>) zapnete interaktívny režim na mape. Všetky aktívne tlačidlá v sekcii <em>Obsah</em> (<em>📍 POI</em>, <em>📍 POI Editor</em>, <em>⏩ Tempo</em>, <em>⛰️ Climber</em>, <em>📋 SÚHRN</em>) svietia jednotne nazeleno. Klik blízko čiary bod pricvakne priamo na trasu s predvyplneným kilometrom; klik ďalej od čiary vytvorí <strong>POI mimo trasy</strong> s prerušovaným lasom napojeným na <strong>posuvný spúšťací uzlík na trase</strong> (určuje presný kilometer, kedy sa bod v animácii zobrazí – v 3D so zapnutým <em>3D PIN</em> vyrastie tabuľa priamo na kliknutom mieste mimo trasy s jeho lidarovou výškou). Odomknutý uzol možno ľavým ťahaním plynulo posúvať po trase aj odtiahnuť mimo nej. <strong>Farby koliesok:</strong> <em>čierny stred + biela ikona</em> = 2D horný banner, <em>biely stred + čierna ikona</em> = 3D PIN (biela tabuľa); <em>oranžový okraj</em> = automatický POI, <em>biely okraj</em> = vlastný POI, <em>sivý okraj</em> = zamknutý proti posunu (ikonka zámku vpravo hore), <em>prerušovaný okraj</em> = vypnutý (<code>VYP</code>). Štítok pod uzlom mení čas zobrazenia priamo na mieste a kliknutie na koliesko rozbalí plávajúci riadok editora pre daný bod. Umiestnenie mimo trasy sa ukladá aj do projektov <code>.clink</code> (a plnohodnotne sa prehrá aj na mobile).<br>• <strong>Manuálne POI so sklonom (📐) & okno výpočtu 50 m / 100 m:</strong> V hlavičke <em>POI Editora</em>, priamo v plávajúcom riadku úprav na mape vedľa tlačidla <strong>📐</strong> (<code>50m / 100m</code>) aj na mobile v spodnej časti karty <em>Zoznam</em> prepínač <strong>📐 Sklon: 50m / 100m</strong> (predvolene <strong>50 m</strong>) určuje dĺžku úseku s jemným 3-bodovým vyhladením výšky pre automatické <em>Najprudšie stúpanie</em>, prehľad Min/Max sklonu aj manuálne sklonové body. Kliknutím na tlačidlo <strong>📐</strong> pri ľubovoľnom bode (v <em>POI Editore</em> aj v plávajúcom riadku na mape) aplikácia zmeria presný sklon trasy (stúpania aj zjazdy v %) v danom mieste a doplní ho do názvu; pri ťahaní takéhoto uzla po trase na mape sa percento sklonu <strong>prepočítava naživo</strong> (pravý klik na <strong>📐</strong> živý prepočet vypne). Vedľajší prepínač <strong>📏 Úsek: ZAP/VYP</strong> (v plávajúcom riadku na mape <code>/50m</code> alebo <code>/100m</code>) umožňuje doplniť do názvu sklonových POI aj údaj o dĺžke meraného úseku (napr. <em>Stúpanie (14.2 % / 50 m)</em>) bez vplyvu na zobrazenie reálnej nadmorskej výšky na 3D značke.
                 </div>
                 <div class="help-item">
@@ -17488,8 +17520,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.505M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.505M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.506M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.506M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -17695,7 +17727,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Body záujmu (sekcia 📍 Obsah → 📍 POI / 📍 POI Editor):</span>
-                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (vrcholy, údolia, stromy, chaty, hotely, altánky, lavičky, križovatky, parkoviská, fabriky, hrady, postavy a ďalšie — spolu 37 ikon) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> v sekcii <strong>📍 Obsah</strong> (kliknutím mimo trasy vytvoríte <strong>POI mimo trasy</strong> s prerušovaným lasom na posuvný spúšťací uzlík; v 3D je na mape vľavo hore pilulka <em>🧭 Zhora 0°</em>). Aktívne editory v sekcii <em>Obsah</em> vždy svietia jednotne nazeleno. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule s ikonou v hornom oblúčiku</strong> na bielej nožičke (3D PIN aj ich farbu si môžete pohodlne zapnúť a predpripraviť <strong>už v 2D mape</strong>; pri prehrávaní v 2D sa vždy ukáže bežný horný banner) – každej tabuli môžete nastaviť vlastnú farbu aj <strong>2. riadok</strong> pod názvom (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text (max. 20 znakov) / Skryť</em>, platí aj pre 2D banner). Na počítači navyše kliknutím na zelené tlačidlo <strong>🖼️</strong> nastavíte každej fotke vlastnú <strong>veľkosť (20 – 100 %)</strong> aj <strong>miesto na obrazovke</strong> (<em>Auto / Pod banner / Pod profil / Stred</em>) počítané priamo pre <strong>fullscreen obrazovku</strong> bez prekrytia so štatistikou.
+                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (vrcholy, údolia, stromy, chaty, hotely, altánky, lavičky, križovatky, parkoviská, fabriky, hrady, postavy a ďalšie — spolu 37 ikon) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> v sekcii <strong>📍 Obsah</strong> (kliknutím mimo trasy vytvoríte <strong>POI mimo trasy</strong> s prerušovaným lasom na posuvný spúšťací uzlík; v 3D je na mape vľavo hore pilulka <em>🧭 Zhora 0°</em>). Aktívne editory v sekcii <em>Obsah</em> vždy svietia jednotne nazeleno. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule s ikonou v hornom oblúčiku</strong> na bielej nožičke (pri voľbe ikony <em>🚫 Žiadna</em> zmizne aj horný oblúčik; 3D PIN aj ich farbu si môžete pohodlne zapnúť a predpripraviť <strong>už v 2D mape</strong>; pri prehrávaní v 2D sa vždy ukáže bežný horný banner) – každej tabuli môžete nastaviť vlastnú farbu aj <strong>2. riadok</strong> pod názvom (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text (max. 20 znakov) / Žiadny</em> – bez 2. riadku sa tabuľa automaticky zníži bez voľného miesta pod textom, platí aj pre 2D banner). Na počítači navyše kliknutím na zelené tlačidlo <strong>🖼️</strong> nastavíte každej fotke vlastnú <strong>veľkosť (20 – 100 %)</strong> aj <strong>miesto na obrazovke</strong> (<em>Auto / Pod banner / Pod profil / Stred</em>) počítané priamo pre <strong>fullscreen obrazovku</strong> bez prekrytia so štatistikou.
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Záverečný súhrn (📋 SÚHRN) &amp; filmový 🎬 Záver 3D (Jastrab):</span>
@@ -17749,7 +17781,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.505</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.506</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -21267,6 +21299,7 @@
     };
 
     const POI_ICON_OPTIONS = [
+        { value: 'none', label: '🚫 Žiadna' },
         { value: 'mountain', label: '⛰️ Hora' },
         { value: 'valley', label: '🏞️ Údolie' },
         { value: 'tree', label: '🌲 Strom' },
@@ -21333,8 +21366,12 @@
         { value: 'clock', label: '🕒 Čas (24h)' },
         { value: 'pause', label: '⏸️ Prestávka' },
         { value: 'custom', label: '✏️ Vlastný' },
-        { value: 'none', label: '🚫 Skryť' }
+        { value: 'none', label: '🚫 Žiadny' }
     ];
+    function normalizePoiIcon(val) {
+        if (val === 'none') return 'none';
+        return POI_ICONS_SVG[val] ? val : 'mountain';
+    }
     const POI_VALID_SUBTYPES = new Set(['ele', 'km', 'clock', 'pause', 'custom', 'none']);
     function normalizePoiSubType(val) {
         return (typeof val === 'string' && POI_VALID_SUBTYPES.has(val)) ? val : 'ele';
@@ -21989,7 +22026,7 @@
                     customKm: Boolean(item.customKm),
                     customName: Boolean(item.customName),
                     name: String(item.name || 'Bod záujmu'),
-                    icon: POI_ICONS_SVG[item.icon] ? item.icon : 'mountain',
+                    icon: normalizePoiIcon(item.icon),
                     duration: Math.max(0.5, parseFloat(item.duration) || 4.0),
                     photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
                     photoPos: normalizePoiPhotoPos(item.photoPos),
@@ -22926,8 +22963,8 @@
         signEl.style.setProperty('--poi-3d-sign-fg', fg);
     }
 
-    // Presná koncentrická SVG silueta 3D tabule s polkruhovým oblúčikom nad hornou hranou
-    // (kontrastná vnútorná linka plynule kopíruje oblúčik okolo ikony bez vodorovnej deliacej čiary)
+    // Presná koncentrická SVG silueta 3D tabule s polkruhovým oblúčikom pre ikonu alebo čistým obdĺžnikom (pri voľbe ikony Žiadna)
+    // Výška tabule sa presne prispôsobuje prítomnosti / neprítomnosti sekundárneho riadku bez zbytočného voľného miesta pod nápisom
     function sync3DPoiSignSvgGeometry(signEl) {
         if (!signEl) return false;
         const bodyEl = signEl.querySelector('.poi-3d-sign-body');
@@ -22936,63 +22973,95 @@
         const brPath = signEl.querySelector('.poi-3d-sign-border-path');
         if (!bodyEl || !svgEl || !bgPath || !brPath) return false;
 
+        const hasIcon = !signEl.classList.contains('no-icon');
+        const hasSub = !signEl.classList.contains('no-subline');
         const fs = clampPoi3DPinFontSize(poi3DPinFontSize);
-        const R_out = Math.max(17, Math.round(fs * 1.00));
         const inset = 3.5;
-        const yTopOut = R_out - inset;
-        const R_in = R_out - inset;
-        const dxOut = Math.sqrt(Math.max(1, R_out * R_out - inset * inset));
         const rOut = 9;
         const rIn = 5.5;
+
+        const R_out = Math.max(17, Math.round(fs * 1.00));
+        const yTopOut = hasIcon ? (R_out - inset) : 0;
+        const R_in = R_out - inset;
+        const dxOut = Math.sqrt(Math.max(1, R_out * R_out - inset * inset));
         const iconSizePx = fs * 0.74;
         const iconTopPx = Math.max(inset + 2.2, R_out - iconSizePx - 0.6);
+        const minBodyW = hasIcon ? Math.ceil(2 * dxOut + 2 * rOut + 14) : Math.ceil(2 * rOut + 24);
 
         signEl.style.setProperty('--poi-3d-bump-h', `${yTopOut.toFixed(1)}px`);
         signEl.style.setProperty('--poi-3d-icon-top', `${iconTopPx.toFixed(1)}px`);
+        bodyEl.style.minWidth = `${minBodyW}px`;
 
         const measuredW = bodyEl.offsetWidth;
         const measuredH = bodyEl.offsetHeight;
         if (measuredW < 10 || measuredH < 10) return false;
 
-        const W = Math.max(measuredW, Math.ceil(2 * dxOut + 2 * rOut + 14));
-        const H = Math.max(measuredH, Math.round(fs * 1.45));
+        const W = Math.max(measuredW, minBodyW);
+        const H = Math.max(measuredH, Math.ceil(2 * rOut + 10));
         const totalH = yTopOut + H;
         const cx = W * 0.5;
-        const yTopIn = yTopOut + inset; // presne = R_out = stred kružníc (180° vnútorný polkruh!)
+        const yTopIn = yTopOut + inset; // pri hasIcon presne = R_out = stred kružníc (180° vnútorný polkruh!)
 
         svgEl.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${totalH.toFixed(1)}`);
 
-        const outerD = [
-            `M ${rOut} ${yTopOut.toFixed(2)}`,
-            `L ${(cx - dxOut).toFixed(2)} ${yTopOut.toFixed(2)}`,
-            `A ${R_out} ${R_out} 0 0 1 ${(cx + dxOut).toFixed(2)} ${yTopOut.toFixed(2)}`,
-            `L ${(W - rOut).toFixed(2)} ${yTopOut.toFixed(2)}`,
-            `A ${rOut} ${rOut} 0 0 1 ${W.toFixed(2)} ${(yTopOut + rOut).toFixed(2)}`,
-            `L ${W.toFixed(2)} ${(totalH - rOut).toFixed(2)}`,
-            `A ${rOut} ${rOut} 0 0 1 ${(W - rOut).toFixed(2)} ${totalH.toFixed(2)}`,
-            `L ${rOut} ${totalH.toFixed(2)}`,
-            `A ${rOut} ${rOut} 0 0 1 0 ${(totalH - rOut).toFixed(2)}`,
-            `L 0 ${(yTopOut + rOut).toFixed(2)}`,
-            `A ${rOut} ${rOut} 0 0 1 ${rOut} ${yTopOut.toFixed(2)} Z`
-        ].join(' ');
+        let outerD, innerD;
+        if (hasIcon) {
+            outerD = [
+                `M ${rOut} ${yTopOut.toFixed(2)}`,
+                `L ${(cx - dxOut).toFixed(2)} ${yTopOut.toFixed(2)}`,
+                `A ${R_out} ${R_out} 0 0 1 ${(cx + dxOut).toFixed(2)} ${yTopOut.toFixed(2)}`,
+                `L ${(W - rOut).toFixed(2)} ${yTopOut.toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 ${W.toFixed(2)} ${(yTopOut + rOut).toFixed(2)}`,
+                `L ${W.toFixed(2)} ${(totalH - rOut).toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 ${(W - rOut).toFixed(2)} ${totalH.toFixed(2)}`,
+                `L ${rOut} ${totalH.toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 0 ${(totalH - rOut).toFixed(2)}`,
+                `L 0 ${(yTopOut + rOut).toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 ${rOut} ${yTopOut.toFixed(2)} Z`
+            ].join(' ');
 
-        const innerD = [
-            `M ${(inset + rIn).toFixed(2)} ${yTopIn.toFixed(2)}`,
-            `L ${(cx - R_in).toFixed(2)} ${yTopIn.toFixed(2)}`,
-            `A ${R_in.toFixed(2)} ${R_in.toFixed(2)} 0 0 1 ${(cx + R_in).toFixed(2)} ${yTopIn.toFixed(2)}`,
-            `L ${(W - inset - rIn).toFixed(2)} ${yTopIn.toFixed(2)}`,
-            `A ${rIn} ${rIn} 0 0 1 ${(W - inset).toFixed(2)} ${(yTopIn + rIn).toFixed(2)}`,
-            `L ${(W - inset).toFixed(2)} ${(totalH - inset - rIn).toFixed(2)}`,
-            `A ${rIn} ${rIn} 0 0 1 ${(W - inset - rIn).toFixed(2)} ${(totalH - inset).toFixed(2)}`,
-            `L ${(inset + rIn).toFixed(2)} ${(totalH - inset).toFixed(2)}`,
-            `A ${rIn} ${rIn} 0 0 1 ${inset.toFixed(2)} ${(totalH - inset - rIn).toFixed(2)}`,
-            `L ${inset.toFixed(2)} ${(yTopIn + rIn).toFixed(2)}`,
-            `A ${rIn} ${rIn} 0 0 1 ${(inset + rIn).toFixed(2)} ${yTopIn.toFixed(2)} Z`
-        ].join(' ');
+            innerD = [
+                `M ${(inset + rIn).toFixed(2)} ${yTopIn.toFixed(2)}`,
+                `L ${(cx - R_in).toFixed(2)} ${yTopIn.toFixed(2)}`,
+                `A ${R_in.toFixed(2)} ${R_in.toFixed(2)} 0 0 1 ${(cx + R_in).toFixed(2)} ${yTopIn.toFixed(2)}`,
+                `L ${(W - inset - rIn).toFixed(2)} ${yTopIn.toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${(W - inset).toFixed(2)} ${(yTopIn + rIn).toFixed(2)}`,
+                `L ${(W - inset).toFixed(2)} ${(totalH - inset - rIn).toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${(W - inset - rIn).toFixed(2)} ${(totalH - inset).toFixed(2)}`,
+                `L ${(inset + rIn).toFixed(2)} ${(totalH - inset).toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${inset.toFixed(2)} ${(totalH - inset - rIn).toFixed(2)}`,
+                `L ${inset.toFixed(2)} ${(yTopIn + rIn).toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${(inset + rIn).toFixed(2)} ${yTopIn.toFixed(2)} Z`
+            ].join(' ');
+        } else {
+            outerD = [
+                `M ${rOut} 0`,
+                `L ${(W - rOut).toFixed(2)} 0`,
+                `A ${rOut} ${rOut} 0 0 1 ${W.toFixed(2)} ${rOut.toFixed(2)}`,
+                `L ${W.toFixed(2)} ${(totalH - rOut).toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 ${(W - rOut).toFixed(2)} ${totalH.toFixed(2)}`,
+                `L ${rOut} ${totalH.toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 0 ${(totalH - rOut).toFixed(2)}`,
+                `L 0 ${rOut.toFixed(2)}`,
+                `A ${rOut} ${rOut} 0 0 1 ${rOut} 0 Z`
+            ].join(' ');
+
+            innerD = [
+                `M ${(inset + rIn).toFixed(2)} ${inset.toFixed(2)}`,
+                `L ${(W - inset - rIn).toFixed(2)} ${inset.toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${(W - inset).toFixed(2)} ${(inset + rIn).toFixed(2)}`,
+                `L ${(W - inset).toFixed(2)} ${(totalH - inset - rIn).toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${(W - inset - rIn).toFixed(2)} ${(totalH - inset).toFixed(2)}`,
+                `L ${(inset + rIn).toFixed(2)} ${(totalH - inset).toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${inset.toFixed(2)} ${(totalH - inset - rIn).toFixed(2)}`,
+                `L ${inset.toFixed(2)} ${(inset + rIn).toFixed(2)}`,
+                `A ${rIn} ${rIn} 0 0 1 ${(inset + rIn).toFixed(2)} ${inset.toFixed(2)} Z`
+            ].join(' ');
+        }
 
         bgPath.setAttribute('d', outerD);
         brPath.setAttribute('d', innerD);
-        signEl.dataset.svgGeomKey = `${W}|${H}|${fs}`;
+        signEl.dataset.svgGeomKey = `${W}|${H}|${fs}|${hasIcon ? 1 : 0}|${hasSub ? 1 : 0}`;
         return true;
     }
 
@@ -23996,7 +24065,8 @@
             if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
         }
 
-        const svgMarkup = POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain;
+        const hasIconBanner = (poi.icon !== 'none');
+        const svgMarkup = hasIconBanner ? (POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain) : '';
         const trackPtBanner = getInterpolatedTrackPointAtDisplayedKm(poi.km);
         const eleVal = trackPtBanner ? trackPtBanner.ele : null;
         const parsedBanner = parsePoiTitleAndElevation(poi, eleVal);
@@ -24018,7 +24088,12 @@
             const iconDiv = existing.el.querySelector('.hud-icon');
             const nameDiv = existing.el.querySelector('.poi-hud-name');
             const metaDiv = existing.el.querySelector('.poi-hud-meta');
-            if (iconDiv) iconDiv.innerHTML = svgMarkup;
+            existing.el.classList.toggle('no-icon', !hasIconBanner);
+            existing.el.classList.toggle('no-subline', !metaText);
+            if (iconDiv) {
+                iconDiv.innerHTML = svgMarkup;
+                iconDiv.style.display = hasIconBanner ? '' : 'none';
+            }
             if (nameDiv) nameDiv.textContent = poi.name || 'Bod záujmu';
             if (metaDiv) {
                 metaDiv.textContent = metaText;
@@ -24080,12 +24155,13 @@
 
         // Vytvorenie nového okna POI v stĺpci (#poi-hud) – bez synchronného forced reflowu
         const winEl = document.createElement('div');
-        winEl.className = 'poi-hud-window';
+        winEl.className = 'poi-hud-window' + (!hasIconBanner ? ' no-icon' : '') + (!metaText ? ' no-subline' : '');
 
         const iconEl = document.createElement('div');
         iconEl.className = 'hud-icon';
         iconEl.setAttribute('aria-hidden', 'true');
         iconEl.innerHTML = svgMarkup;
+        if (!hasIconBanner) iconEl.style.display = 'none';
 
         const textCol = document.createElement('div');
         textCol.className = 'poi-hud-text-col';
@@ -24254,7 +24330,7 @@
             poi.subType = normalizePoiSubType(poi.subType);
             poi.subText = normalizePoiSubText(poi.subText);
             const selectSubType = document.createElement('select');
-            selectSubType.title = 'Sekundárny údaj pod názvom (3D tabuľa aj 2D banner): Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text / Skryť';
+            selectSubType.title = 'Sekundárny údaj pod názvom (3D tabuľa aj 2D banner): Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text / Žiadny';
             POI_SUBTYPE_OPTIONS.forEach(opt => {
                 const o = document.createElement('option');
                 o.value = opt.value;
@@ -28633,7 +28709,7 @@
             // 4. Výber ikony
             const selectIcon = document.createElement('select');
             selectIcon.title = 'Zmeniť ikonu položky súhrnu';
-            POI_ICON_OPTIONS.forEach(opt => {
+            POI_ICON_OPTIONS.filter(opt => opt.value !== 'none').forEach(opt => {
                 const o = document.createElement('option');
                 o.value = opt.value;
                 o.innerText = opt.label;
@@ -32339,7 +32415,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.505M' : 'v2.505',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.506M' : 'v2.506',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -32925,7 +33001,7 @@
                                 customKm: Boolean(item.customKm),
                                 customName: Boolean(item.customName),
                                 name: String(item.name || 'Bod záujmu'),
-                                icon: POI_ICONS_SVG[item.icon] ? item.icon : 'mountain',
+                                icon: normalizePoiIcon(item.icon),
                                 duration: Math.max(0.5, parseFloat(item.duration) || 4.0),
                                 photoData: (typeof item.photoData === 'string' && item.photoData.startsWith('data:image/')) ? item.photoData : null,
                                 photoPos: normalizePoiPhotoPos(item.photoPos),
@@ -38158,7 +38234,8 @@
             ? (demEle / exagNow)
             : (trackPt && typeof trackPt.ele === 'number' && Number.isFinite(trackPt.ele) ? trackPt.ele : null);
 
-        const svgMarkup = POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain;
+        const hasIcon3d = (poi.icon !== 'none');
+        const svgMarkup = hasIcon3d ? (POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain) : '';
         const parsed = parsePoiTitleAndElevation(poi, effectiveGpsEle);
         const secondaryText = resolvePoiSecondaryText(poi, trackPt, effectiveGpsEle, parsed.manualEle);
         const durMs = Math.max(500, (parseFloat(poi.duration) || 4.0) * 1000);
@@ -38209,13 +38286,20 @@
             const eleEl = existing.el.querySelector('.poi-3d-sign-ele');
             existing.rawTitle = parsed.title;
             apply3DPoiSignColorsToEl(existing.el, poi);
-            if (iconEl) iconEl.innerHTML = svgMarkup;
+            const exSignEl = existing.el.querySelector('.poi-3d-sign');
+            if (exSignEl) {
+                exSignEl.classList.toggle('no-icon', !hasIcon3d);
+                exSignEl.classList.toggle('no-subline', !secondaryText);
+            }
+            if (iconEl) {
+                iconEl.innerHTML = svgMarkup;
+                iconEl.style.display = hasIcon3d ? '' : 'none';
+            }
             if (titleEl) titleEl.textContent = formatBalanced3DPoiTitle(parsed.title, poi3DPinFontSize);
             if (eleEl) {
                 eleEl.textContent = secondaryText;
                 eleEl.style.display = secondaryText ? '' : 'none';
             }
-            const exSignEl = existing.el.querySelector('.poi-3d-sign');
             if (exSignEl) sync3DPoiSignSvgGeometry(exSignEl);
 
             if (poi.photoData && poiPhotoHudEl) {
@@ -38270,7 +38354,7 @@
         animEl.className = 'poi-3d-pin-anim';
 
         const signEl = document.createElement('div');
-        signEl.className = 'poi-3d-sign';
+        signEl.className = 'poi-3d-sign' + (!hasIcon3d ? ' no-icon' : '') + (!secondaryText ? ' no-subline' : '');
         apply3DPoiSignColorsToEl(signEl, poi);
 
         const svgNS = 'http://www.w3.org/2000/svg';
@@ -38288,6 +38372,7 @@
         iconEl.className = 'poi-3d-sign-icon';
         iconEl.setAttribute('aria-hidden', 'true');
         iconEl.innerHTML = svgMarkup;
+        if (!hasIcon3d) iconEl.style.display = 'none';
 
         const bodyEl = document.createElement('div');
         bodyEl.className = 'poi-3d-sign-body';
@@ -52318,10 +52403,12 @@
             (use3DPin ? 'pmap-disp-3dpin ' : 'pmap-disp-banner ') +
             (isLocked ? 'pmap-ring-locked' : (isAuto ? 'pmap-ring-auto' : 'pmap-ring-custom')) +
             (isDisabled ? ' pmap-node-disabled' : '');
-        const svgMarkup = POI_ICONS_SVG[poi.icon] || POI_ICONS_SVG.mountain;
-        if (refs.circleEl.dataset.iconKey !== poi.icon) {
-            refs.circleEl.innerHTML = svgMarkup;
-            refs.circleEl.dataset.iconKey = poi.icon || 'mountain';
+        const iconKeyNow = normalizePoiIcon(poi.icon);
+        if (refs.circleEl.dataset.iconKey !== iconKeyNow) {
+            refs.circleEl.innerHTML = (iconKeyNow === 'none')
+                ? '<span class="pmap-no-icon-dot" aria-hidden="true"></span>'
+                : (POI_ICONS_SVG[iconKeyNow] || POI_ICONS_SVG.mountain);
+            refs.circleEl.dataset.iconKey = iconKeyNow;
         }
         const dispModeLabel = use3DPin
             ? (active3d ? '3D PIN (biela tabuľa)' : '3D PIN pre 3D (v 2D prehrávaní banner)')
@@ -59673,7 +59760,7 @@
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.505M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.506M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
