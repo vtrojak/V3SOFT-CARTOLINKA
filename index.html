@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.506</title>
+    <title>V3SOFT CartoLinka v2.510</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root {
@@ -13812,7 +13812,7 @@
         }
 
         /* =========================================================================
-           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.506)
+           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.510)
            Prísna 2-farebná paleta: ČISTÁ ČIERNA + FARBA VÝBERU
            - Neaktívne / pasívne tlačidlá: čierne s farebným lemovaním
            - Aktívne tlačidlá: celofarebné so svetelným efektom (fosforová žiara)
@@ -14547,7 +14547,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.506M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.510M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -15619,6 +15619,593 @@
             }
         }
 
+
+        /* =========================================================================
+           V3SOFT CARTOLINKA v2.510 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
+           ========================================================================= */
+        .poi-icon-select-hidden {
+            display: none !important;
+        }
+        .poi-icon-picker-btn {
+            width: 100%;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 5px;
+            border: 1px solid #4a505a;
+            background: #2f333a;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 700;
+            box-sizing: border-box;
+            min-width: 0;
+            overflow: hidden;
+            text-align: left;
+            transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .poi-add-form .poi-icon-picker-btn,
+        .summary-add-form .poi-icon-picker-btn {
+            height: 30px;
+            font-size: 12px;
+        }
+        .poi-icon-picker-btn:hover:not(:disabled) {
+            background: #3b404a;
+            border-color: #6b7688;
+        }
+        .poi-icon-picker-btn.picker-open {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.25) !important;
+        }
+        .poi-icon-picker-btn .pip-btn-ico {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: currentColor;
+        }
+        .poi-icon-picker-btn .pip-btn-ico svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+            display: block;
+        }
+        .poi-icon-picker-btn .pip-btn-lbl {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .poi-icon-picker-btn .pip-btn-chev {
+            font-size: 9px;
+            opacity: 0.72;
+            flex-shrink: 0;
+        }
+        .poi-row-item.poi-auto .poi-icon-picker-btn,
+        .summary-row-item.poi-auto .poi-icon-picker-btn {
+            color: #ff9800 !important;
+        }
+        #poi-map-inline-editor .poi-icon-picker-btn.pmap-ed-icon {
+            width: 132px;
+            height: 28px;
+        }
+        body.is-mobile-browser .poi-add-form .poi-icon-picker-btn,
+        body.is-mobile-browser .summary-add-form .poi-icon-picker-btn {
+            height: 36px !important;
+            font-size: 13px !important;
+            padding: 0 9px !important;
+        }
+        body.is-mobile-browser .poi-list-wrap .mob-card-row-2 .poi-icon-picker-btn {
+            height: 32px !important;
+            font-size: 11.5px !important;
+            padding: 0 5px !important;
+        }
+
+        /* PC ICE trigger button */
+        body.pc-studio-cp.cp-theme-ice #poi-editor-panel .poi-icon-picker-btn,
+        body.pc-studio-cp.cp-theme-ice #summary-editor-panel .poi-icon-picker-btn,
+        body.pc-studio-cp.cp-theme-ice #poi-map-inline-editor .poi-icon-picker-btn {
+            background: #ffffff !important;
+            border: 1px solid #b6c5d8 !important;
+            color: #0f172a !important;
+            text-shadow: none !important;
+            box-shadow: none !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-editor-panel .poi-icon-picker-btn:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-ice #summary-editor-panel .poi-icon-picker-btn:hover:not(:disabled),
+        body.pc-studio-cp.cp-theme-ice #poi-map-inline-editor .poi-icon-picker-btn:hover:not(:disabled) {
+            background: #f1f5fa !important;
+            border-color: #0284c7 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice .poi-row-item.poi-auto .poi-icon-picker-btn,
+        body.pc-studio-cp.cp-theme-ice .summary-row-item.poi-auto .poi-icon-picker-btn {
+            color: #c2410c !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .poi-row-item.poi-auto .poi-icon-picker-btn,
+        body.pc-studio-cp.cp-theme-retro .summary-row-item.poi-auto .poi-icon-picker-btn {
+            color: var(--retro-bright) !important;
+        }
+        /* Mobile ICE trigger button */
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .poi-icon-picker-btn {
+            background: #ffffff !important;
+            border: 1px solid #b4c4d8 !important;
+            color: #0f172a !important;
+        }
+
+        /* Zdieľaný plávajúci vizuálny výberník SVG ikon (#poi-icon-picker-popover) */
+        #poi-icon-picker-popover {
+            position: fixed;
+            top: 90px;
+            left: 120px;
+            width: 454px;
+            max-width: 94vw;
+            max-height: 520px;
+            background: #1b1f27;
+            border: 1px solid rgba(0, 229, 255, 0.55);
+            border-radius: 12px;
+            box-shadow: 0 20px 52px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(0, 0, 0, 0.55);
+            padding: 11px 12px;
+            z-index: 20500;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            color: #eef3fa;
+            box-sizing: border-box;
+            user-select: none;
+            overflow: hidden;
+        }
+        #poi-icon-picker-popover.open {
+            display: flex;
+        }
+        .pip-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+            flex-shrink: 0;
+        }
+        .pip-title {
+            font-size: 11.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.55px;
+            color: #00e5ff;
+        }
+        .pip-close-btn {
+            width: 24px !important;
+            min-width: 24px !important;
+            height: 24px !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            font-size: 11.5px !important;
+            font-weight: 900 !important;
+            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
+            border: 1px solid #ff5252;
+            border-bottom-color: #8e0000;
+            color: #ffffff;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        .pip-close-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%);
+        }
+        .pip-search-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        #pip-search-input {
+            width: 100%;
+            height: 30px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: #10141b;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+        #pip-search-input:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.20);
+        }
+        .pip-quick-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+            padding: 5px 7px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            flex-shrink: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .pip-quick-bar::-webkit-scrollbar { display: none; }
+        .pip-none-btn {
+            height: 28px !important;
+            padding: 0 9px !important;
+            border-radius: 6px !important;
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            gap: 5px !important;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            color: #e2e8f0;
+            flex-shrink: 0;
+        }
+        .pip-none-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+        .pip-none-btn.selected {
+            background: rgba(0, 229, 255, 0.20);
+            border-color: #00e5ff;
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+        .pip-quick-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.16);
+            flex-shrink: 0;
+        }
+        .pip-recent-lbl {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #93a1b5;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .pip-recent-list {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .pip-recent-btn {
+            width: 28px !important;
+            min-width: 28px !important;
+            height: 28px !important;
+            padding: 0 !important;
+            border-radius: 6px !important;
+            justify-content: center !important;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #eef3fa;
+            flex-shrink: 0;
+        }
+        .pip-recent-btn:hover:not(:disabled) {
+            background: rgba(0, 229, 255, 0.18);
+            border-color: rgba(0, 229, 255, 0.65);
+            color: #ffffff;
+        }
+        .pip-recent-btn.selected {
+            background: rgba(0, 229, 255, 0.24);
+            border-color: #00e5ff;
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.40);
+        }
+        .pip-recent-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            display: block;
+        }
+        .pip-cats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .pip-cat-btn {
+            height: 25px !important;
+            padding: 0 8px !important;
+            border-radius: 999px !important;
+            font-size: 10.5px !important;
+            font-weight: 800 !important;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #c7d2e0;
+            justify-content: center;
+        }
+        .pip-cat-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+        .pip-cat-btn.active {
+            background: rgba(0, 229, 255, 0.20);
+            border-color: #00e5ff;
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.28);
+        }
+        #pip-grid-scroll {
+            flex: 1 1 auto;
+            min-height: 120px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 3px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+        }
+        .pip-group-block {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .pip-group-hdr {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.55px;
+            color: #00e5ff;
+            padding-bottom: 3px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        }
+        .pip-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .pip-tile {
+            height: 54px !important;
+            padding: 5px 3px 4px 3px !important;
+            border-radius: 7px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 3px !important;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            color: #e6eef8;
+            box-sizing: border-box;
+            white-space: normal !important;
+            text-align: center;
+            transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+        }
+        .pip-tile:hover:not(:disabled) {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: rgba(0, 229, 255, 0.62);
+            color: #ffffff;
+        }
+        .pip-tile.selected {
+            background: rgba(0, 229, 255, 0.24);
+            border-color: #00e5ff;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.42), inset 0 0 0 1px rgba(0, 229, 255, 0.35);
+        }
+        .pip-tile-ico {
+            width: 21px;
+            height: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: currentColor;
+        }
+        .pip-tile-ico svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+            display: block;
+        }
+        .pip-tile-lbl {
+            font-size: 9.5px;
+            font-weight: 700;
+            line-height: 1.12;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .pip-empty {
+            padding: 24px 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #8f9cb2;
+            font-style: italic;
+        }
+
+        /* Mobilné zobrazenie výberníka ikon (čisté dotykové okno uprostred) */
+        body.is-mobile-browser #poi-icon-picker-popover {
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 94vw !important;
+            max-width: 420px !important;
+            height: 82dvh !important;
+            max-height: 82dvh !important;
+            padding: 12px !important;
+        }
+        body.is-mobile-browser #pip-search-input {
+            height: 36px !important;
+            font-size: 13.5px !important;
+        }
+        body.is-mobile-browser .pip-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 6px !important;
+        }
+        body.is-mobile-browser .pip-tile {
+            height: 60px !important;
+        }
+        body.is-mobile-browser .pip-tile-ico {
+            width: 23px;
+            height: 23px;
+        }
+        body.is-mobile-browser .pip-cat-btn {
+            height: 28px !important;
+            font-size: 11px !important;
+            padding: 0 9px !important;
+        }
+        body.is-mobile-browser .pip-none-btn,
+        body.is-mobile-browser .pip-recent-btn {
+            height: 32px !important;
+        }
+        body.is-mobile-browser .pip-recent-btn {
+            width: 32px !important;
+            min-width: 32px !important;
+        }
+        body.is-mobile-browser .pip-close-btn {
+            width: 32px !important;
+            min-width: 32px !important;
+            height: 30px !important;
+            font-size: 14px !important;
+        }
+
+        /* Téma ICE (PC aj Mobil) pre výberník SVG ikon */
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover {
+            background: #ffffff !important;
+            border: 1px solid #b6c5d8 !important;
+            color: #0f172a !important;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.26) !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-hdr,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-hdr {
+            border-bottom-color: #d2dce8 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-title,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-group-hdr,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-title,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-group-hdr {
+            color: #0284c7 !important;
+            border-bottom-color: #d2dce8 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover #pip-search-input,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover #pip-search-input {
+            background: #f8fafc !important;
+            border-color: #b6c5d8 !important;
+            color: #0f172a !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-quick-bar,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-quick-bar {
+            background: #f1f5fa !important;
+            border-color: #d2dce8 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-recent-lbl,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-recent-lbl {
+            color: #475569 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-quick-sep,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-quick-sep {
+            background: #cbd5e1 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-none-btn,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-recent-btn,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-cat-btn,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-tile,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-none-btn,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-recent-btn,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-cat-btn,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-tile {
+            background: #f1f5fa !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important;
+            text-shadow: none !important;
+            box-shadow: none !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-none-btn:hover,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-recent-btn:hover,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-cat-btn:hover,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-tile:hover,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-tile:hover {
+            background: #e2ecf7 !important;
+            border-color: #0284c7 !important;
+            color: #020617 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-none-btn.selected,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-recent-btn.selected,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-cat-btn.active,
+        body.pc-studio-cp.cp-theme-ice #poi-icon-picker-popover .pip-tile.selected,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-none-btn.selected,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-recent-btn.selected,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-cat-btn.active,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-icon-picker-popover .pip-tile.selected {
+            background: rgba(2, 132, 199, 0.16) !important;
+            border-color: #0284c7 !important;
+            color: #0369a1 !important;
+            box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.35) !important;
+        }
+
+        /* Téma RETRO (PC Studio CRT terminál) pre výberník SVG ikon */
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover {
+            font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace !important;
+            background-color: #000000 !important;
+            background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.30) 2px, rgba(0, 0, 0, 0.30) 3px) !important;
+            border: 1px solid var(--retro-border) !important;
+            border-radius: 3px !important;
+            color: var(--retro-main) !important;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.96), 0 0 24px var(--retro-glow-35) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-hdr,
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-group-hdr {
+            border-bottom-color: var(--retro-border-mid) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-title,
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-group-hdr {
+            color: var(--retro-bright) !important;
+            text-shadow: 0 0 7px var(--retro-glow-65) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover #pip-search-input {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 2px !important;
+            color: var(--retro-bright) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-quick-bar {
+            background: #040604 !important;
+            border: 1px solid var(--retro-border-dark) !important;
+            border-radius: 2px !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-recent-lbl {
+            color: var(--retro-muted) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-quick-sep {
+            background: var(--retro-border-dark) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover button {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 2px !important;
+            color: var(--retro-main) !important;
+            text-shadow: 0 0 5px var(--retro-glow-45) !important;
+            box-shadow: inset 0 0 6px var(--retro-glow-12) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover button:hover:not(:disabled) {
+            background: var(--retro-glow-18) !important;
+            border-color: var(--retro-bright) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 10px var(--retro-glow-45) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-none-btn.selected,
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-recent-btn.selected,
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-cat-btn.active,
+        body.pc-studio-cp.cp-theme-retro #poi-icon-picker-popover .pip-tile.selected {
+            background: linear-gradient(180deg, var(--retro-style-btn-top) 0%, var(--retro-style-btn-btm) 100%) !important;
+            border: 1px solid var(--retro-style-btn-border) !important;
+            color: var(--retro-active-text, #000000) !important;
+            text-shadow: none !important;
+            box-shadow: 0 0 12px var(--retro-glow-85), 0 0 20px var(--retro-glow-35) !important;
+        }
+
     </style>
 </head>
 <body>
@@ -15629,7 +16216,7 @@
         <div class="controls-row" id="controls-row-1">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.506</span>
+                <span class="app-version-num">v2.510</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -16202,8 +16789,9 @@
                             </div>
                             <div class="poi-field-col">
                                 <label>Ikona</label>
-                                <select id="poi-input-icon" title="Vyberte tematickú ikonu pre nový bod záujmu (alebo Žiadna bez horného oblúčika)">
-                                    <option value="none">🚫 Žiadna</option>
+                                <button type="button" id="btn-poi-input-icon-trigger" class="poi-icon-picker-btn" title="Otvoriť vizuálny výberník SVG ikon (kategórie, vyhľadávanie, naposledy použité)"></button>
+                                <select id="poi-input-icon" class="poi-icon-select-hidden" title="Vyberte tematickú ikonu pre nový bod záujmu (alebo Nič bez horného oblúčika)">
+                                    <option value="none">🚫 Nič</option>
                                     <option value="mountain" selected>⛰️ Hora</option>
                                     <option value="valley">🏞️ Údolie</option>
                                     <option value="tree">🌲 Strom</option>
@@ -16241,7 +16829,7 @@
                                     <option value="clock">🕒 Čas (24h)</option>
                                     <option value="pause">⏸️ Prestávka</option>
                                     <option value="custom">✏️ Vlastný</option>
-                                    <option value="none">🚫 Žiadny</option>
+                                    <option value="none">🚫 Nič</option>
                                 </select>
                             </div>
                             <div class="poi-field-col">
@@ -16347,7 +16935,8 @@
                             </div>
                             <div class="poi-field-col">
                                 <label>Ikona</label>
-                                <select id="summary-input-icon" title="Vyberte ikonu pre novú položku záverečného súhrnu jazdy">
+                                <button type="button" id="btn-summary-input-icon-trigger" class="poi-icon-picker-btn" title="Otvoriť vizuálny výberník SVG ikon pre položku súhrnu"></button>
+                                <select id="summary-input-icon" class="poi-icon-select-hidden" title="Vyberte ikonu pre novú položku záverečného súhrnu jazdy">
                                     <option value="distance" selected>📏 Vzdialenosť</option>
                                     <option value="mountain">⛰️ Nastúpané metre</option>
                                     <option value="clock">🕒 Čas jazdy</option>
@@ -17135,7 +17724,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.506</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.510</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -17155,7 +17744,7 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.506):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.510):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
                     <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru) a <strong>💾 Export .clink</strong>; v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 5</code>):</strong> Prepína päť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>) a <strong>📍 Obsah</strong> (<code>5</code>). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
@@ -17414,10 +18003,10 @@
                     <span class="help-item-title">Body záujmu (POI) – 📍 POI Editor:</span>
                     Otvára rozbaľovací (a na PC myšou presúvateľný) editor bodov záujmu na trase:
                     <br>• <strong>Automaticky detegované POI (oranžové riadky):</strong> Po nahratí GPX / TCX súboru aplikácia automaticky analyzuje trasu a vytvorí body záujmu pre <em>Najvyšší bod</em>, <em>Najnižší bod</em>, <em>Najprudšie stúpanie (v zvolenom 50 m alebo 100 m okne v %)</em>, <em>Max. rýchlosť</em>, každú <em>Prestávku (≥ 10 minút)</em>, <em>Max. / Min. teplotu (z úseku ≥ 15 minút pohybu)</em> a naimportuje prípadné uložené Waypointy / CoursePoints zo súboru. Pri orezaní trasy posuvníkmi sa tieto automatické body samy prepočítajú.
-                    <br>• <strong>Vlastné POI body:</strong> Vo formulári môžete kedykoľvek zadať <strong>Kilometer (km)</strong> na 2 desatinné miesta, <strong>Názov bodu</strong> (napr. vrchol, údolie, chata, hotel, altánok, lavička, križovatka, parkovisko, fabrika, hrad), vybrať tematickú <strong>Ikonu</strong> (spolu 37 vektorových piktogramov – vrcholy, údolia, stromy, voda, jedlo, chaty, hotely, altánky, lavičky, križovatky, parkoviská, dediny, mestá, fabriky, hrady, fotopointy, pamiatky, postavy a športové symboly), zadať <strong>Čas (sek)</strong> zobrazenia banera a priradiť <strong>Fotografiu (📷)</strong> (obrázok sa automaticky skomprimuje a uloží do pamäte prehliadača k danému súboru).
+                    <br>• <strong>Vlastné POI body:</strong> Vo formulári môžete kedykoľvek zadať <strong>Kilometer (km)</strong> na 2 desatinné miesta, <strong>Názov bodu</strong> (napr. vrchol, údolie, chata, hotel, altánok, lavička, križovatka, parkovisko, fabrika, hrad), vybrať tematickú <strong>Ikonu</strong> vo <strong>vizuálnom SVG výberníku</strong> (spolu <strong>65 vektorových piktogramov + voľba 🚫 Nič</strong>, prehľadne rozdelených do 6 tematických kategórií s okamžitým vyhľadávaním bez diakritiky a rýchlou lištou <strong>Naposledy použité</strong> – nechýbajú rozhľadne, vyhliadky, sedlá, jazerá, rieky, skaly, zver, útulňa, kostoly, kríže, vysielače, hraničná rampa aj značka Clo / Zoll, pivo, káva, obchod, ohnisko, stan / bikepacking, MTB trail, bicykel, servis, most, tunel, vlak, lanovka, benzínka, šachovnicový cieľ ani všeobecná výstraha), zadať <strong>Čas (sek)</strong> zobrazenia banera a priradiť <strong>Fotografiu (📷)</strong> (obrázok sa automaticky skomprimuje a uloží do pamäte prehliadača k danému súboru).
                     <br>• Pri prejazde trasy cez zadaný kilometer sa hore v strede plynulo vysunie informačný baner s názvom, kilometrom a nadmorskou výškou, a ak má bod priradenú fotografiu, zobrazí sa aj náhľad fotografie (komprimovanej až do <strong>1080 px</strong>). <strong>Na PC</strong> môžete kliknutím na zelené tlačidlo <strong>🖼️</strong> (v <em>POI Editore</em>, pri pridávaní nového bodu aj v plávajúcom riadku na mape) každej fotografii zvlášť nastaviť <strong>veľkosť (20 % – 100 %, predvolene 40 %)</strong> a <strong>pozíciu na obrazovke</strong>: <em>✨ Auto</em> (podľa KLASIK / MINI HUD), <em>⬆️ Pod banner</em> (hore v strede), <em>↗️ Pod profil</em> (vpravo s pevne ukotveným pravým horným rohom, rozširovanie doľava a nadol) alebo <em>⌖ Stred</em> (vycentrovaná na stred obrazovky) so živým náhľadom priamo na mape. Výpočet veľkosti aj ochrana proti prekrytiu s panelom štatistiky (<em>KLASIK HUD</em>) pri pozícii <em>Pod profil</em> sa vždy počítajú podľa <strong>fullscreen okna zobrazenia</strong> (bez horného panela nástrojov), takže nastavená škála presne zodpovedá výslednému záznamu cez <em>🎥 CINEMA</em>; pri príliš vysokom paneli aplikácia maximálnu veľkosť zastropuje alebo zónu bezpečne zablokuje. Nastavenia fotiek sa ukladajú do pamäte aj do projektov <code>.clink</code> (mobil pri prehrávaní používa pôvodné kompaktné mobilné rozloženie a PC nastavenia fotiek pri exporte bezpečne zachová).
                     <br>• V zozname pridaných bodov môžete jednotlivé POI zapínať/vypínať (<em>ZAP/VYP</em>), upravovať ich hodnoty, meniť/mazať fotku (tlačidlo 🖼️ alebo krížik ✕), okamžite vyskúšať ich zobrazenie na mape (👁️) alebo ich vymazať (✕ / <em>🗑️ Vymazať všetky</em>).
-                    <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, príprava v 2D aj 3D):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>), farbu tabule aj veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) a výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>) <strong>už pri pohodlnej príprave v 2D mape</strong> (kolieska uzlov na mape hneď prepnú stred na biely pre 3D PIN; pri prehrávaní alebo <em>Fullscreen</em> v 2D sa naďalej zobrazujú klasické horné banery a po prepnutí do 3D sú všetky 3D tabule okamžite pripravené). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> dopravnou tabuľou na bielej nožičke s piktogramom zasadeným v hornom polkruhovom oblúčiku (kontrastný rámik plynulo kopíruje oblúčik; pri voľbe ikony <em>🚫 Žiadna</em> sa horný oblúčik nezobrazí a tabuľa ostane čistý obdĺžnik), tučným názvom a voliteľným <strong>2. riadkom</strong> pod názvom (pre každý bod zvlášť aj na 2D hornom banneri: <em>⛰️ Výška</em>, <em>📏 Kilometer</em> reagujúci na orezanie, <em>🕒 Denný čas 24h</em>, <em>⏸️ Prestávka z GPX</em>, <em>✏️ Vlastný text (max. 20 znakov)</em> alebo <em>🚫 Žiadny</em> s automatickým znížením výšky tabule bez voľného miesta pod nápisom). Tabuľa má pevnú maximálnu šírku <strong>500 px</strong> nezávisle od veľkosti písma (pri kratšom texte sa plynulo zúži bez prázdneho priestoru a pri menšom písme zmestí viac znakov do 1 riadku). Pre každý bod môžete cez výber farby (v <em>POI Editore</em> aj v plávajúcom riadku na mape) nastaviť <strong>vlastnú farbu tabule</strong> (predvolene biela) s automatickým kontrastným písmom, ikonou a rámikom (uloží sa aj do projektov <code>.clink</code>). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
+                    <br>• <strong>3D špendlíky POI priamo na teréne (📍 3D Špendlíky – PC & Mobil, príprava v 2D aj 3D):</strong> V hornej lište editora POI môžete zapnúť 3D dopravné značky (<em>3D PIN: ZAP/VYP</em>), farbu tabule aj veľkosť tučného písma (<em>14 – 36 px</em>, predvolene <em>28 px</em>) a výšku bielej nožičky (<em>30 – 120 px</em>, predvolene <em>60 px</em>) <strong>už pri pohodlnej príprave v 2D mape</strong> (kolieska uzlov na mape hneď prepnú stred na biely pre 3D PIN; pri prehrávaní alebo <em>Fullscreen</em> v 2D sa naďalej zobrazujú klasické horné banery a po prepnutí do 3D sú všetky 3D tabule okamžite pripravené). Každý riadok má vlastný prepínač <strong>3D ZAP / 3D VYP</strong> (predvolene vypnutý pre automatické body počasia a rýchlosti, zapnutý pre vrcholy, chaty a vlastné body). Ak je <em>3D PIN</em> na bode zapnutý, v 3D režime <strong>nahradí horný 2D baner</strong> dopravnou tabuľou na bielej nožičke s piktogramom zasadeným v hornom polkruhovom oblúčiku (kontrastný rámik plynulo kopíruje oblúčik; pri voľbe ikony <em>🚫 Nič</em> sa horný oblúčik nezobrazí a tabuľa ostane čistý obdĺžnik), tučným názvom a voliteľným <strong>2. riadkom</strong> pod názvom (pre každý bod zvlášť aj na 2D hornom banneri: <em>⛰️ Výška</em>, <em>📏 Kilometer</em> reagujúci na orezanie, <em>🕒 Denný čas 24h</em>, <em>⏸️ Prestávka z GPX</em>, <em>✏️ Vlastný text (max. 20 znakov)</em> alebo <em>🚫 Nič</em> s automatickým znížením výšky tabule bez voľného miesta pod nápisom). Tabuľa má pevnú maximálnu šírku <strong>500 px</strong> nezávisle od veľkosti písma (pri kratšom texte sa plynulo zúži bez prázdneho priestoru a pri menšom písme zmestí viac znakov do 1 riadku). Pre každý bod môžete cez výber farby (v <em>POI Editore</em> aj v plávajúcom riadku na mape) nastaviť <strong>vlastnú farbu tabule</strong> (predvolene biela) s automatickým kontrastným písmom, ikonou a rámikom (uloží sa aj do projektov <code>.clink</code>). Pri sledovaní trasy sa značka zobrazí s jemným predstihom (~<em>1,2 s</em> pred príjazdom), počas nastaveného času (<em>Čas sek</em>) sa perspektívne škáluje, skrýva sa za prednými kopcami a pri všetkých záveroch jazdy plynulo zmizne; prípadná fotka sa zobrazuje v štandardnom okne. Kliknutím na <strong>👁️</strong> v 3D režime zobrazíte živý náhľad 3D značky priamo nad mapou.
                     <br>• <strong>Pridávanie a úprava POI priamo v mape (📍 POI / 🗺️ Pridať v mape – len PC):</strong> Tlačidlom <strong>📍 POI</strong> v sekcii <strong>📍 Obsah</strong> bočného Inšpektora (alebo tlačidlom <strong>🗺️ Pridať v mape</strong> v hlavičke <em>POI Editora</em>, ktoré v 3D zrovná pohľad zhora; v 3D je nad mapou vľavo hore pilulka <em>🧭 Zhora 0°</em>) zapnete interaktívny režim na mape. Všetky aktívne tlačidlá v sekcii <em>Obsah</em> (<em>📍 POI</em>, <em>📍 POI Editor</em>, <em>⏩ Tempo</em>, <em>⛰️ Climber</em>, <em>📋 SÚHRN</em>) svietia jednotne nazeleno. Klik blízko čiary bod pricvakne priamo na trasu s predvyplneným kilometrom; klik ďalej od čiary vytvorí <strong>POI mimo trasy</strong> s prerušovaným lasom napojeným na <strong>posuvný spúšťací uzlík na trase</strong> (určuje presný kilometer, kedy sa bod v animácii zobrazí – v 3D so zapnutým <em>3D PIN</em> vyrastie tabuľa priamo na kliknutom mieste mimo trasy s jeho lidarovou výškou). Odomknutý uzol možno ľavým ťahaním plynulo posúvať po trase aj odtiahnuť mimo nej. <strong>Farby koliesok:</strong> <em>čierny stred + biela ikona</em> = 2D horný banner, <em>biely stred + čierna ikona</em> = 3D PIN (biela tabuľa); <em>oranžový okraj</em> = automatický POI, <em>biely okraj</em> = vlastný POI, <em>sivý okraj</em> = zamknutý proti posunu (ikonka zámku vpravo hore), <em>prerušovaný okraj</em> = vypnutý (<code>VYP</code>). Štítok pod uzlom mení čas zobrazenia priamo na mieste a kliknutie na koliesko rozbalí plávajúci riadok editora pre daný bod. Umiestnenie mimo trasy sa ukladá aj do projektov <code>.clink</code> (a plnohodnotne sa prehrá aj na mobile).<br>• <strong>Manuálne POI so sklonom (📐) & okno výpočtu 50 m / 100 m:</strong> V hlavičke <em>POI Editora</em>, priamo v plávajúcom riadku úprav na mape vedľa tlačidla <strong>📐</strong> (<code>50m / 100m</code>) aj na mobile v spodnej časti karty <em>Zoznam</em> prepínač <strong>📐 Sklon: 50m / 100m</strong> (predvolene <strong>50 m</strong>) určuje dĺžku úseku s jemným 3-bodovým vyhladením výšky pre automatické <em>Najprudšie stúpanie</em>, prehľad Min/Max sklonu aj manuálne sklonové body. Kliknutím na tlačidlo <strong>📐</strong> pri ľubovoľnom bode (v <em>POI Editore</em> aj v plávajúcom riadku na mape) aplikácia zmeria presný sklon trasy (stúpania aj zjazdy v %) v danom mieste a doplní ho do názvu; pri ťahaní takéhoto uzla po trase na mape sa percento sklonu <strong>prepočítava naživo</strong> (pravý klik na <strong>📐</strong> živý prepočet vypne). Vedľajší prepínač <strong>📏 Úsek: ZAP/VYP</strong> (v plávajúcom riadku na mape <code>/50m</code> alebo <code>/100m</code>) umožňuje doplniť do názvu sklonových POI aj údaj o dĺžke meraného úseku (napr. <em>Stúpanie (14.2 % / 50 m)</em>) bez vplyvu na zobrazenie reálnej nadmorskej výšky na 3D značke.
                 </div>
                 <div class="help-item">
@@ -17520,8 +18109,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.506M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.506M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.510M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.510M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -17727,7 +18316,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Body záujmu (sekcia 📍 Obsah → 📍 POI / 📍 POI Editor):</span>
-                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (vrcholy, údolia, stromy, chaty, hotely, altánky, lavičky, križovatky, parkoviská, fabriky, hrady, postavy a ďalšie — spolu 37 ikon) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> v sekcii <strong>📍 Obsah</strong> (kliknutím mimo trasy vytvoríte <strong>POI mimo trasy</strong> s prerušovaným lasom na posuvný spúšťací uzlík; v 3D je na mape vľavo hore pilulka <em>🧭 Zhora 0°</em>). Aktívne editory v sekcii <em>Obsah</em> vždy svietia jednotne nazeleno. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule s ikonou v hornom oblúčiku</strong> na bielej nožičke (pri voľbe ikony <em>🚫 Žiadna</em> zmizne aj horný oblúčik; 3D PIN aj ich farbu si môžete pohodlne zapnúť a predpripraviť <strong>už v 2D mape</strong>; pri prehrávaní v 2D sa vždy ukáže bežný horný banner) – každej tabuli môžete nastaviť vlastnú farbu aj <strong>2. riadok</strong> pod názvom (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text (max. 20 znakov) / Žiadny</em> – bez 2. riadku sa tabuľa automaticky zníži bez voľného miesta pod textom, platí aj pre 2D banner). Na počítači navyše kliknutím na zelené tlačidlo <strong>🖼️</strong> nastavíte každej fotke vlastnú <strong>veľkosť (20 – 100 %)</strong> aj <strong>miesto na obrazovke</strong> (<em>Auto / Pod banner / Pod profil / Stred</em>) počítané priamo pre <strong>fullscreen obrazovku</strong> bez prekrytia so štatistikou.
+                        Aplikácia sama nájde najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky aj extrémy teploty. Ďalšie miesta (rozhľadne, vyhliadky, sedlá, MTB traily, bikepacking stan, útulne, chaty, kostoly, kríže, hraničné priechody, pivovary, kaviarne, mosty, lanovky, hrady a ďalšie — spolu <strong>65 vektorových ikon + Nič</strong> vo vizuálnom výberníku s kategóriami, hľadaním a lištou naposledy použitých) pridáte v editore aj s fotkou, alebo na PC priamo klikaním do mapy cez tlačidlo <strong>📍 POI</strong> v sekcii <strong>📍 Obsah</strong> (kliknutím mimo trasy vytvoríte <strong>POI mimo trasy</strong> s prerušovaným lasom na posuvný spúšťací uzlík; v 3D je na mape vľavo hore pilulka <em>🧭 Zhora 0°</em>). Aktívne editory v sekcii <em>Obsah</em> vždy svietia jednotne nazeleno. Tlačidlom <strong>📐</strong> zmeriate sklon na ľubovoľnom mieste (úsek <strong>50 m / 100 m</strong>, voľba <strong>📏 Úsek</strong> doplní dĺžku do názvu). V 3D sa body zobrazujú ako <strong>3D tabule s ikonou v hornom oblúčiku</strong> na bielej nožičke (pri voľbe ikony <em>🚫 Nič</em> zmizne aj horný oblúčik; 3D PIN aj ich farbu si môžete pohodlne zapnúť a predpripraviť <strong>už v 2D mape</strong>; pri prehrávaní v 2D sa vždy ukáže bežný horný banner) – každej tabuli môžete nastaviť vlastnú farbu aj <strong>2. riadok</strong> pod názvom (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text (max. 20 znakov) / Nič</em> – bez 2. riadku sa tabuľa automaticky zníži bez voľného miesta pod textom, platí aj pre 2D banner). Na počítači navyše kliknutím na zelené tlačidlo <strong>🖼️</strong> nastavíte každej fotke vlastnú <strong>veľkosť (20 – 100 %)</strong> aj <strong>miesto na obrazovke</strong> (<em>Auto / Pod banner / Pod profil / Stred</em>) počítané priamo pre <strong>fullscreen obrazovku</strong> bez prekrytia so štatistikou.
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Záverečný súhrn (📋 SÚHRN) &amp; filmový 🎬 Záver 3D (Jastrab):</span>
@@ -17779,9 +18368,9 @@
         <div class="info-modal-body">
             <div class="info-app-heading">V3SOFT CARTOLINKA</div>
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
-            <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon</div>
+            <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.506</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.510</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -17868,6 +18457,24 @@
         <button type="button" id="btn-pphoto-cfg-delete" class="pphoto-cfg-delete-btn" title="Odstrániť fotografiu z tohto bodu">🗑️ Vymazať</button>
     </div>
 </div>
+<div id="poi-icon-picker-popover" role="dialog" aria-modal="false" aria-label="Výber ikony bodu záujmu">
+    <div class="pip-hdr">
+        <span class="pip-title" id="pip-title">🎨 Výber ikony (65 ikon)</span>
+        <button type="button" id="btn-close-poi-icon-picker" class="pip-close-btn" title="Zavrieť výberník ikon (Esc)">✕</button>
+    </div>
+    <div class="pip-search-row">
+        <input type="search" id="pip-search-input" placeholder="🔍 Hľadať ikonu (napr. trail, stan, útulňa, clo, rozhľadňa)..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="pip-quick-bar" id="pip-quick-bar">
+        <button type="button" id="pip-none-btn" class="pip-none-btn" title="Nič – bez ikony (na 3D tabuli zmizne horný oblúčik)">🚫 Nič</button>
+        <span class="pip-quick-sep" id="pip-quick-sep"></span>
+        <span class="pip-recent-lbl" id="pip-recent-lbl">Posledné:</span>
+        <div class="pip-recent-list" id="pip-recent-list"></div>
+    </div>
+    <div class="pip-cats-bar" id="pip-cats-bar"></div>
+    <div id="pip-grid-scroll"></div>
+</div>
+
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -21295,49 +21902,122 @@
         cadence: '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>',
         revolutions: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
         walking: '<svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM17.5 10.78c-1.23-.37-2.22-1.17-2.8-2.18l-1-1.6c-.41-.65-1.11-1-1.84-1-.78 0-1.59.5-1.78 1.44S7 23 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1 1.15 2.41 2.01 4 2.34V23H19V9h-1.5v1.78zM7.43 13.13l-2.12-.41c-.54-.11-.9-.63-.79-1.17l.76-3.93c.21-1.08 1.26-1.79 2.34-1.58l1.16.23-1.35 6.86z"/></svg>',
-        running: '<svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>'
+        running: '<svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>',
+        // Nové outdoor / MTB / turistické piktogramy (v2.510)
+        pass: '<svg viewBox="0 0 24 24"><path d="M1 19l5.5-12L12 13.8 17.5 7 23 19H1zm11-16l2.4 2.8h-1.5v3.4h-1.8V5.8H9.6L12 3z"/></svg>',
+        lookout: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8L5.2 6.8h13.6L12 1.8zM6.8 7.5h10.4v4.2H6.8V7.5zm1.8 1.2v1.8h2.2V8.7H8.6zm4.6 0v1.8h2.2V8.7h-2.2zM5.6 12.2h12.8v1.5H5.6v-1.5zm2 1.5h2.1l-.5 2.5h5.6l-.5-2.5h2.1l1.9 8.5h-2.2l-.8-4H8.7l-.8 4H5.7l1.9-8.5z"/></svg>',
+        viewpoint: '<svg viewBox="0 0 24 24"><path d="M4.5 3.2H9.3V5.0H4.5V3.2ZM14.7 3.2H19.5V5.0H14.7V3.2ZM10.8 6.4H13.2V13.4H10.8V6.4ZM8.5 8.8H15.5V11.0H8.5V8.8Z"/><path fill-rule="evenodd" d="M5.0 5.8H8.8L10.53 15.01A4.3 4.3 0 1 1 2.21 14.48ZM6.3 13.6A2.2 2.2 0 1 0 6.3 18.0A2.2 2.2 0 1 0 6.3 13.6ZM15.2 5.8H19.0L21.79 14.48A4.3 4.3 0 1 1 13.47 15.01ZM17.7 13.6A2.2 2.2 0 1 0 17.7 18.0A2.2 2.2 0 1 0 17.7 13.6Z"/></svg>',
+        rock: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 20L6.2 7.5 11.4 4l5.6 3.2L22 20H2zm6.4 0h7.2v-3.4c0-2.2-1.6-3.9-3.6-3.9s-3.6 1.7-3.6 3.9V20z"/></svg>',
+        lake: '<svg viewBox="0 0 24 24"><path d="M2 8.8c1.8 0 2.6-1.3 4.4-1.3s2.6 1.3 4.4 1.3 2.6-1.3 4.4-1.3 2.6 1.3 4.4 1.3c.9 0 1.7-.3 2.4-.8v2.3c-.7.5-1.5.8-2.4.8-1.8 0-2.6-1.3-4.4-1.3s-2.6 1.3-4.4 1.3-2.6-1.3-4.4-1.3-2.6 1.3-4.4 1.3V8.8zm0 4.8c1.8 0 2.6-1.3 4.4-1.3s2.6 1.3 4.4 1.3 2.6-1.3 4.4-1.3 2.6 1.3 4.4 1.3c.9 0 1.7-.3 2.4-.8v2.3c-.7.5-1.5.8-2.4.8-1.8 0-2.6-1.3-4.4-1.3s-2.6 1.3-4.4 1.3-2.6-1.3-4.4-1.3-2.6 1.3-4.4 1.3v-2.3zm0 4.8c1.8 0 2.6-1.3 4.4-1.3s2.6 1.3 4.4 1.3 2.6-1.3 4.4-1.3 2.6 1.3 4.4 1.3c.9 0 1.7-.3 2.4-.8v2.3c-.7.5-1.5.8-2.4.8-1.8 0-2.6-1.3-4.4-1.3s-2.6 1.3-4.4 1.3-2.6-1.3-4.4-1.3-2.6 1.3-4.4 1.3v-2.3z"/></svg>',
+        river: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M14.4 2.2C10.4 3.4 7.0 5.4 7.0 8.3C7.0 10.6 10.4 11.8 12.5 13.0C14.4 14.1 13.9 15.7 9.8 17.3C6.2 18.7 3.5 19.7 2.2 21.6H16.2C18.2 19.5 21.0 17.3 21.0 14.3C21.0 11.1 16.8 9.8 14.4 8.6C12.4 7.6 12.9 6.0 15.8 4.6C17.4 3.9 18.7 3.1 19.5 2.2H14.4ZM13.9 17.5C15.8 16.3 17.2 15.1 17.2 13.8C16.2 15.2 14.4 16.2 11.2 17.7C9.3 18.6 8.0 19.4 7.2 20.3H10.0C10.9 19.3 12.2 18.4 13.9 17.5Z"/><path d="M4.4 9.2L2.0 12.8H3.4L1.7 15.4H3.8V16.8H5.0V15.4H7.1L5.4 12.8H6.8L4.4 9.2Z"/></svg>',
+        wildlife: '<svg viewBox="0 0 24 24"><path d="M6.2 11.4c1.3 0 2.3-1.2 2.3-2.7S7.5 6 6.2 6 3.9 7.2 3.9 8.7s1 2.7 2.3 2.7zm4-2.4c1.3 0 2.3-1.3 2.3-2.8s-1-2.8-2.3-2.8-2.3 1.3-2.3 2.8 1 2.8 2.3 2.8zm4.8 0c1.3 0 2.3-1.3 2.3-2.8s-1-2.8-2.3-2.8-2.3 1.3-2.3 2.8 1 2.8 2.3 2.8zm3.8 2.4c1.3 0 2.3-1.2 2.3-2.7S20.1 6 18.8 6s-2.3 1.2-2.3 2.7 1 2.7 2.3 2.7zM12 11.2c-3.1 0-5.8 2.7-6.3 5.4-.4 2.1 1.3 3.9 3.4 3.4 1-.2 1.9-.4 2.9-.4s1.9.2 2.9.4c2.1.5 3.8-1.3 3.4-3.4-.5-2.7-3.2-5.4-6.3-5.4z"/></svg>',
+        church: '<svg viewBox="0 0 24 24"><path d="M11 2h2v2.2h2.2v1.8H13v2.1l5 3.2v2.1l3 1.8V22h-6.5v-4.5c0-1.4-1.1-2.5-2.5-2.5s-2.5 1.1-2.5 2.5V22H3v-6.8l3-1.8v-2.1l5-3.2V6H8.8V4.2H11V2zm1 8.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>',
+        cross: '<svg viewBox="0 0 24 24"><path d="M10.2 2h3.6v4.6h4.7v3.6h-4.7V17h3.2v2.2H19V22H5v-2.8h2V17h3.2v-6.8H5.5V6.6h4.7V2z"/></svg>',
+        transmitter: '<svg viewBox="0 0 24 24"><path d="M12 6.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3.8 1.5a4.5 4.5 0 0 0 0 1.4l-1.7.7a6.3 6.3 0 0 1 0-2.8l1.7.7zm7.6 0l1.7-.7a6.3 6.3 0 0 1 0 2.8l-1.7-.7a4.5 4.5 0 0 0 0-1.4zM5.6 5.4A8.6 8.6 0 0 0 5.6 12.2l-1.6.9a10.4 10.4 0 0 1 0-8.6l1.6.9zm12.8 0l1.6-.9a10.4 10.4 0 0 1 0 8.6l-1.6-.9a8.6 8.6 0 0 0 0-6.8zM10.7 12h2.6l2.9 10h-2.2l-.7-2.8h-2.6l-.7 2.8H7.8l2.9-10zm.6 5.3h1.4l-.7-2.9-.7 2.9z"/></svg>',
+        border: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.2 8.2A2.4 2.4 0 0 1 7.0 8.2V18.6H7.8V20.5H1.4V18.6H2.2V8.2ZM4.6 7.9A1.0 1.0 0 1 0 4.6 9.9A1.0 1.0 0 1 0 4.6 7.9Z"/><path fill-rule="evenodd" d="M6.6 7.4H22.2A0.6 0.6 0 0 1 22.8 8.0V10.6A0.6 0.6 0 0 1 22.2 11.2H6.6V7.4ZM9.8 8.2H11.9L10.9 10.4H8.8L9.8 8.2ZM14.0 8.2H16.1L15.1 10.4H13.0L14.0 8.2ZM18.2 8.2H20.3L19.3 10.4H17.2L18.2 8.2Z"/><path d="M19.0 12.0H21.4V18.6H22.4V20.5H18.0V18.6H19.0V12.0Z"/></svg>',
+        customs: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.0A11.0 11.0 0 1 0 12 23.0A11.0 11.0 0 1 0 12 1.0ZM12 3.1A8.9 8.9 0 1 1 12 20.9A8.9 8.9 0 1 1 12 3.1Z"/><path d="M3.0 11.3H21.0V12.7H3.0V11.3Z"/><path fill-rule="evenodd" d="M9.5 6.1H6.8V9.9H9.5V8.9H7.85V7.1H9.5V6.1ZM10.5 6.1H11.55V8.9H13.0V9.9H10.5V6.1ZM13.9 6.1H17.2V9.9H13.9V6.1ZM14.95 7.1V8.9H16.15V7.1H14.95Z"/><path fill-rule="evenodd" d="M5.9 14.0H8.4V14.9L7.0 16.7H8.4V17.6H5.9V16.7L7.3 14.9H5.9V14.0ZM9.2 14.0H12.2V17.6H9.2V14.0ZM10.15 14.9V16.7H11.25V14.9H10.15ZM13.0 14.0H13.95V16.7H15.1V17.6H13.0V14.0ZM15.9 14.0H16.85V16.7H18.0V17.6H15.9V14.0Z"/></svg>',
+        beer: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 7.5A3 3 0 0 1 7.6 4.6a3.5 3.5 0 0 1 6.4-.4A2.8 2.8 0 0 1 18 6.8V8h1.8A2.2 2.2 0 0 1 22 10.2v5.1a2.2 2.2 0 0 1-2.2 2.2H18v1.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7.5zm13 2.5v5.5h1.8v-5.5H18zM8.5 11v7h1.8v-7H8.5zm4.2 0v7h1.8v-7h-1.8z"/></svg>',
+        coffee: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 9h13.5A3.5 3.5 0 0 1 21 12.5 3.5 3.5 0 0 1 17.5 16H17a5 5 0 0 1-5 4H9a5 5 0 0 1-5-5V9zm13 2v3h.5a1.5 1.5 0 0 0 0-3H17zM3 21h16v1.8H3V21zm4.6-17.5c-.9 1.1-.8 2.1.2 3.1.8.8.8 1.3.2 2h1.9c.9-1.1.8-2.2-.2-3.2-.7-.7-.8-1.2-.2-1.9H7.6zm4.6 0c-.9 1.1-.8 2.1.2 3.1.8.8.8 1.3.2 2h1.9c.9-1.1.8-2.2-.2-3.2-.7-.7-.8-1.2-.2-1.9h-1.9z"/></svg>',
+        shop: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 4h18v2.5H3V4zm.8 3.5h16.4l1.3 4.8a2.3 2.3 0 0 1-2.2 2.7H19v6h-2v-6h-4v6H4v-6h-.3a2.3 2.3 0 0 1-2.2-2.7l1.3-4.8zM6 15v4h5v-4H6z"/></svg>',
+        campfire: '<svg viewBox="0 0 24 24"><path d="M12.3 2.4c.5 2.4-.7 3.8-1.9 5-1.1 1.1-1.9 2.3-1.9 3.9 0 2 1.5 3.5 3.5 3.5s3.5-1.5 3.5-3.5c0-1.3-.6-2.5-1.4-3.3.2 1.2-.3 2.1-1.1 2.5.4-1.5.5-4.8-.7-8.1zM4.2 16.2l15.6 4.2-.6 2.1-15.6-4.2.6-2.1zm15.6 0l.6 2.1-15.6 4.2-.6-2.1 15.6-4.2z"/></svg>',
+        mtb_trail: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M15.8 4.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8zm-4.5 1.8l2.5-.8c.7-.2 1.4 0 1.9.6l1.7 2.2 2.5.7-.5 1.8-3.1-.9-1.2-1.5-1.7 1.2 1.9 2.2-.8 3.4-1.9-.5.6-2.2-2.4-2.1c-.7-.6-.8-1.7-.1-2.5l1.2-1.6zM6.5 11.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm0 1.7a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm11.2 1.8a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm0 1.7a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM2 18.8l20 3.7v1.5L2 20.3v-1.5z"/></svg>',
+        bike: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm5.8-10l2.4-2.4.8.8c1.3 1.3 3 2.1 5.1 2.1V9c-1.5 0-2.7-.6-3.6-1.5l-1.9-1.9c-.5-.4-1-.6-1.6-.6s-1.1.2-1.4.6L7.8 8.4c-.4.4-.6.9-.6 1.4 0 .6.2 1.1.6 1.4L11 14v5h2v-6.2l-2.2-2.3zM19 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/></svg>',
+        service: '<svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>',
+        bridge: '<svg viewBox="0 0 24 24"><path d="M2 7h20v2.5H2V7zm0 3.5h20V19h-2.8v-2.2a2.7 2.7 0 0 0-5.4 0V19h-3.6v-2.2a2.7 2.7 0 0 0-5.4 0V19H2v-8.5z"/></svg>',
+        tunnel: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 19V11C2 6 6.5 3 12 3s10 3 10 8v8h-5.2v-5.5c0-2.6-2.1-4.7-4.8-4.7s-4.8 2.1-4.8 4.7V19H2zm9.1-4h1.8v2.2h-1.8V15zm0 3.2h1.8V21h-1.8v-2.8z"/></svg>',
+        train: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2c-4.4 0-8 .5-8 4v9.5C4 17.4 5.6 19 7.5 19L6 20.5V21h2.2l1.8-2h4l1.8 2H18v-.5L16.5 19c1.9 0 3.5-1.6 3.5-3.5V6c0-3.5-3.6-4-8-4zM6.5 6.5h11V11h-11V6.5zm1.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+        cablecar: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6.8L22 2.2v2L13 6.3v3h4.5c1.1 0 2 .9 2 2v7.2c0 1.1-.9 2-2 2h-11c-1.1 0-2-.9-2-2v-7.2c0-1.1.9-2 2-2H11V6.7L2 8.8v-2zm4.5 4.7v4.2h4.7v-4.2H6.5zm6.3 0v4.2h4.7v-4.2h-4.7z"/></svg>',
+        fuel: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.8 7.2l-3.7-3.7-1.1 1.1 2.1 2.1c-.9.4-1.6 1.3-1.6 2.3 0 1.4 1.1 2.5 2.5 2.5.4 0 .7-.1 1-.2v7.2c0 .6-.4 1-1 1s-1-.4-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V9c0-.7-.3-1.3-.7-1.8zM6 5h6v5H6V5z"/></svg>',
+        finish: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h2v18H4V3zm3 1h13v10H7V4zm0 0v3.3h3.25V4H7zm6.5 0v3.3h3.25V4H13.5zm-3.25 3.3v3.4H13.5V7.3h-3.25zm6.5 0v3.4H20V7.3h-3.25zM7 10.7V14h3.25v-3.3H7zm6.5 0V14h3.25v-3.3H13.5z"/></svg>',
+        warning: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2L1 21h22L12 2zm-1.1 7h2.2v5.6h-2.2V9zm0 7.2h2.2v2.2h-2.2v-2.2z"/></svg>',
+        tent: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.4 3.2L12 6.2L14.6 3.2L15.8 4.2L13.3 7.3L21.2 19H22.8V21H1.2V19H2.8L10.7 7.3L8.2 4.2Z M12 11.4L8.8 19H15.2Z"/></svg>',
+        shelter: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 7.8L1.4 13.0H3.1V18.4H12.1V13.0H13.8L7.6 7.8ZM6.2 14.0H9.0V16.6H6.2V14.0Z"/><path d="M18.3 3.2L15.1 8.0H16.8L14.4 12.0H16.3L14.0 16.2H17.4V18.4H19.2V16.2H22.6L20.3 12.0H22.2L19.8 8.0H21.5L18.3 3.2Z"/><path d="M1.4 19.9Q12.0 19.0 22.6 19.9V21.5H1.4V19.9Z"/></svg>'
     };
 
-    const POI_ICON_OPTIONS = [
-        { value: 'none', label: '🚫 Žiadna' },
-        { value: 'mountain', label: '⛰️ Hora' },
-        { value: 'valley', label: '🏞️ Údolie' },
-        { value: 'tree', label: '🌲 Strom' },
-        { value: 'water', label: '💧 Vodná kvapka' },
-        { value: 'food', label: '🍽️ Tanier s príborom' },
-        { value: 'hut', label: '🛖 Chata' },
-        { value: 'hotel', label: '🏨 Hotel' },
-        { value: 'gazebo', label: '⛺ Altánok' },
-        { value: 'bench', label: '🪑 Lavička' },
-        { value: 'crossroads', label: '🪧 Križovatka' },
-        { value: 'parking', label: '🅿️ Parkovisko' },
-        { value: 'village', label: '🏡 Dedina' },
-        { value: 'city', label: '🏙️ Mesto' },
-        { value: 'factory', label: '🏭 Fabrika' },
-        { value: 'castle', label: '🏰 Hrad' },
-        { value: 'photo', label: '📷 Fotopoint' },
-        { value: 'flag', label: '🚩 Vlajka' },
-        { value: 'monument', label: '🏛️ Pamiatka' },
-        { value: 'person', label: '🧍 Postava' },
-        { value: 'pin', label: '📍 Špendlík' },
-        { value: 'triangle', label: '🔺 Trojuholník' },
-        { value: 'triangle_down', label: '🔻 Trojuholník dole' },
-        { value: 'steep_climb', label: '⚠️ Prudké stúpanie' },
-        { value: 'speedometer', label: '⏱️ Tachometer' },
-        { value: 'pause', label: '⏸️ Pauza' },
-        { value: 'temp_high', label: '🔥 Max. teplota' },
-        { value: 'temp_low', label: '❄️ Min. teplota' },
-        { value: 'sun', label: '🌡️ Teplota (Slnko)' },
-        { value: 'distance', label: '📏 Vzdialenosť' },
-        { value: 'clock', label: '🕒 Čas jazdy' },
-        { value: 'stopwatch', label: '⏱️ Tempo (Stopky)' },
-        { value: 'heart', label: '❤️ Srdcový tep' },
-        { value: 'power', label: '⚡ Výkon (Watty)' },
-        { value: 'cadence', label: '🔄 Kadencia' },
-        { value: 'revolutions', label: '⚙️ Počet otáčok' },
-        { value: 'walking', label: '🥾 Chôdza' },
-        { value: 'running', label: '🏃 Beh' }
+    const POI_ICON_GROUPS = [
+        { id: 'nature',    label: 'Hory a príroda',                short: '⛰️ Príroda' },
+        { id: 'buildings', label: 'Stavby, pamiatky a obce',       short: '🏰 Stavby' },
+        { id: 'food',      label: 'Občerstvenie a oddych',         short: '🍺 Oddych' },
+        { id: 'transport', label: 'MTB, doprava a infraštruktúra', short: '🚵 MTB & Doprava' },
+        { id: 'markers',   label: 'Orientačné body a výstrahy',    short: '📍 Body' },
+        { id: 'stats',     label: 'Šport a štatistiky',            short: '📊 Šport' }
     ];
+
+    const POI_ICON_OPTIONS = [
+        { value: 'none', label: '🚫 Nič', shortLabel: 'Nič', group: 'none', keywords: 'nic ziadna bez ikony prazdna skryt none' },
+        // 1. Hory a príroda
+        { value: 'mountain',  label: '⛰️ Hora',              shortLabel: 'Hora',         group: 'nature', keywords: 'hora kopec vrchol stit mountain peak' },
+        { value: 'pass',      label: '⛰️ Sedlo / priesmyk',  shortLabel: 'Sedlo',        group: 'nature', keywords: 'sedlo priesmyk prechod hreben pass col' },
+        { value: 'lookout',   label: '🗼 Rozhľadňa',         shortLabel: 'Rozhľadňa',    group: 'nature', keywords: 'rozhladna veza vyhliadkova tower lookout' },
+        { value: 'viewpoint', label: '🔭 Vyhliadka',         shortLabel: 'Vyhliadka',    group: 'nature', keywords: 'vyhliadka dalekohlad panorama vyhlad viewpoint' },
+        { value: 'valley',    label: '🏞️ Údolie',            shortLabel: 'Údolie',       group: 'nature', keywords: 'udolie dolina tiesnava valley' },
+        { value: 'tree',      label: '🌲 Strom / les',       shortLabel: 'Strom',        group: 'nature', keywords: 'strom les borovica smrek pamatny tree forest' },
+        { value: 'rock',      label: '🪨 Skala / jaskyňa',   shortLabel: 'Skala',        group: 'nature', keywords: 'skala bralo jaskyna utvar rock cave' },
+        { value: 'water',     label: '💧 Prameň / voda',     shortLabel: 'Prameň',       group: 'nature', keywords: 'voda pramen studnicka kvapka pitna water spring' },
+        { value: 'lake',      label: '🌊 Jazero / priehrada',shortLabel: 'Jazero',       group: 'nature', keywords: 'jazero priehrada rieka pleso nadrz voda lake dam' },
+        { value: 'river',     label: '🏞️ Rieka / potok',     shortLabel: 'Rieka',        group: 'nature', keywords: 'rieka potok bystrina tok breh voda river stream' },
+        { value: 'wildlife',  label: '🐾 Zver / stopa',      shortLabel: 'Zver',         group: 'nature', keywords: 'zver medved stopa diviak jelen priroda wildlife bear' },
+        // 2. Stavby, pamiatky a obce
+        { value: 'hut',         label: '🛖 Chata',              shortLabel: 'Chata',       group: 'buildings', keywords: 'chata salas koliba horska hut cabin' },
+        { value: 'shelter',     label: '🏚️ Útulňa',             shortLabel: 'Útulňa',      group: 'buildings', keywords: 'utulna zrub bivak domcek les noclah osada shelter cabin' },
+        { value: 'hotel',       label: '🏨 Hotel / penzión',    shortLabel: 'Hotel',       group: 'buildings', keywords: 'hotel penzion ubytovanie noclah' },
+        { value: 'gazebo',      label: '⛺ Altánok / prístrešok',shortLabel: 'Altánok',    group: 'buildings', keywords: 'altanok pristresok gazebo shelter' },
+        { value: 'bench',       label: '🪑 Lavička',            shortLabel: 'Lavička',     group: 'buildings', keywords: 'lavicka oddych posedenie bench' },
+        { value: 'castle',      label: '🏰 Hrad / zámok',       shortLabel: 'Hrad',        group: 'buildings', keywords: 'hrad zamok zrucanina pevnost castle' },
+        { value: 'monument',    label: '🏛️ Pamiatka / múzeum',  shortLabel: 'Pamiatka',    group: 'buildings', keywords: 'pamiatka muzeum pamatnik socha monument' },
+        { value: 'church',      label: '⛪ Kostol / kaplnka',   shortLabel: 'Kostol',      group: 'buildings', keywords: 'kostol kaplnka zvonica chram klastor church chapel' },
+        { value: 'cross',       label: '✝️ Kríž / božie muky',  shortLabel: 'Kríž',        group: 'buildings', keywords: 'kriz bozie muky kalvaria cross' },
+        { value: 'transmitter', label: '📡 Vysielač',           shortLabel: 'Vysielač',    group: 'buildings', keywords: 'vysielac antena telekomunikacna veza transmitter' },
+        { value: 'border',      label: '🚧 Štátna hranica (Rampa)', shortLabel: 'Hranica', group: 'buildings', keywords: 'hranica statna priechod rampa zavora cesko polsko border' },
+        { value: 'customs',     label: '🛃 Clo / Zoll (Značka)',shortLabel: 'Clo / Zoll',  group: 'buildings', keywords: 'clo zoll hranica colnica priechod znacka statna border customs' },
+        { value: 'village',     label: '🏡 Dedina',             shortLabel: 'Dedina',      group: 'buildings', keywords: 'dedina obec osada chalupa village' },
+        { value: 'city',        label: '🏙️ Mesto',              shortLabel: 'Mesto',       group: 'buildings', keywords: 'mesto namestie centrum city town' },
+        { value: 'factory',     label: '🏭 Fabrika / priemysel',shortLabel: 'Fabrika',     group: 'buildings', keywords: 'fabrika tovaren priemysel elektraren factory' },
+        // 3. Občerstvenie a oddych
+        { value: 'food',     label: '🍽️ Jedlo / reštaurácia', shortLabel: 'Jedlo',     group: 'food', keywords: 'jedlo restauracia obed bufet koliba food restaurant' },
+        { value: 'beer',     label: '🍺 Pivo / pivovar',      shortLabel: 'Pivo',      group: 'food', keywords: 'pivo pivovar krcma pivaren hostinec kofola beer pub' },
+        { value: 'coffee',   label: '☕ Káva / kaviareň',     shortLabel: 'Káva',      group: 'food', keywords: 'kava kaviaren cukraren zakusok kolac coffee cafe' },
+        { value: 'shop',     label: '🛒 Obchod / potraviny',  shortLabel: 'Obchod',    group: 'food', keywords: 'obchod potraviny pekaren zasoby shop store' },
+        { value: 'campfire', label: '🔥 Ohnisko / táborisko', shortLabel: 'Ohnisko',   group: 'food', keywords: 'ohnisko taborisko opekanie bivak kemp campfire' },
+        { value: 'tent',     label: '🏕️ Stan / bikepacking',  shortLabel: 'Stan',      group: 'food', keywords: 'stan bikepacking noclah bivak kemp tabor stanovanie prespanie tent camp' },
+        // 4. MTB, doprava a infraštruktúra
+        { value: 'mtb_trail',  label: '🚵 MTB Trail',          shortLabel: 'MTB Trail',  group: 'transport', keywords: 'mtb trail singletrack zjazd enduro bike park flowtrail' },
+        { value: 'bike',       label: '🚲 Bicykel',            shortLabel: 'Bicykel',    group: 'transport', keywords: 'bicykel cyklo cyklotrasa bike cycling road' },
+        { value: 'service',    label: '🔧 Servis / náradie',   shortLabel: 'Servis',     group: 'transport', keywords: 'servis naradie kluc defekt oprava stojan pumpa service' },
+        { value: 'crossroads', label: '🪧 Križovatka / rázcestie', shortLabel: 'Križovatka', group: 'transport', keywords: 'krizovatka razcestie smerovnik odbocka crossroads' },
+        { value: 'parking',    label: '🅿️ Parkovisko',         shortLabel: 'Parkovisko', group: 'transport', keywords: 'parkovisko auto start parking' },
+        { value: 'bridge',     label: '🌉 Most / viadukt',     shortLabel: 'Most',       group: 'transport', keywords: 'most lavka viadukt premostenie bridge' },
+        { value: 'tunnel',     label: '🚇 Tunel',              shortLabel: 'Tunel',      group: 'transport', keywords: 'tunel podjazd cyklotunel tunnel' },
+        { value: 'train',      label: '🚆 Vlak / stanica',     shortLabel: 'Vlak',       group: 'transport', keywords: 'vlak stanica zeleznica kolaje train station' },
+        { value: 'cablecar',   label: '🚡 Lanovka',            shortLabel: 'Lanovka',    group: 'transport', keywords: 'lanovka sedacka vlek stredisko zjazdovka cablecar lift' },
+        { value: 'fuel',       label: '⛽ Čerpacia stanica',   shortLabel: 'Benzínka',   group: 'transport', keywords: 'cerpacia stanica benzinka palivo pumpa moto fuel gas' },
+        // 5. Orientačné body a výstrahy
+        { value: 'photo',       label: '📷 Fotopoint',         shortLabel: 'Fotopoint',  group: 'markers', keywords: 'fotopoint foto fotka kamera zaber photo' },
+        { value: 'pin',         label: '📍 Špendlík',          shortLabel: 'Špendlík',   group: 'markers', keywords: 'spendlik bod miesto znacka pin' },
+        { value: 'flag',        label: '🚩 Vlajka',            shortLabel: 'Vlajka',     group: 'markers', keywords: 'vlajka start checkpoint etapa flag' },
+        { value: 'finish',      label: '🏁 Cieľ (šachovnica)', shortLabel: 'Cieľ',       group: 'markers', keywords: 'ciel sachovnica koniec finish' },
+        { value: 'person',      label: '🧍 Postava',           shortLabel: 'Postava',    group: 'markers', keywords: 'postava clovek stretavka osoba person' },
+        { value: 'steep_climb', label: '⚠️ Prudké stúpanie',   shortLabel: 'Stúpanie',   group: 'markers', keywords: 'prudke stupanie sklon kopec strmy steep climb' },
+        { value: 'warning',     label: '❗ Pozor / výstraha',   shortLabel: 'Výstraha',   group: 'markers', keywords: 'pozor vystraha nebezpecenstvo uzavierka pad zakaz warning' },
+        { value: 'pause',       label: '⏸️ Prestávka',         shortLabel: 'Prestávka',  group: 'markers', keywords: 'prestavka pauza zastavka oddych pause' },
+        // 6. Šport a štatistiky
+        { value: 'triangle',      label: '🔺 Najvyšší bod',    shortLabel: 'Najvyšší',   group: 'stats', keywords: 'trojuholnik najvyssi bod maximum vyska triangle' },
+        { value: 'triangle_down', label: '🔻 Najnižší bod',    shortLabel: 'Najnižší',   group: 'stats', keywords: 'trojuholnik dole najnizsi bod minimum' },
+        { value: 'speedometer',   label: '⏱️ Max. rýchlosť',   shortLabel: 'Rýchlosť',   group: 'stats', keywords: 'tachometer rychlost kmh max speedometer' },
+        { value: 'temp_high',     label: '🔥 Max. teplota',    shortLabel: 'Horúčava',   group: 'stats', keywords: 'teplota max horucava teplo teplomer' },
+        { value: 'temp_low',      label: '❄️ Min. teplota',    shortLabel: 'Chlad',      group: 'stats', keywords: 'teplota min chlad mraz zima vlocka' },
+        { value: 'sun',           label: '🌡️ Teplota (Slnko)', shortLabel: 'Slnko',      group: 'stats', keywords: 'slnko teplota pocasie sun' },
+        { value: 'distance',      label: '📏 Vzdialenosť',     shortLabel: 'Vzdialenosť',group: 'stats', keywords: 'vzdialenost pravitko km dlzka distance' },
+        { value: 'clock',         label: '🕒 Čas jazdy',       shortLabel: 'Čas',        group: 'stats', keywords: 'cas hodiny trvanie clock' },
+        { value: 'stopwatch',     label: '⏱️ Tempo (Stopky)',  shortLabel: 'Tempo',      group: 'stats', keywords: 'tempo stopky minkm stopwatch pace' },
+        { value: 'heart',         label: '❤️ Srdcový tep',     shortLabel: 'Tep',        group: 'stats', keywords: 'srdce tep bpm pulz heart' },
+        { value: 'power',         label: '⚡ Výkon (Watty)',    shortLabel: 'Výkon',      group: 'stats', keywords: 'vykon watty blesk sila power' },
+        { value: 'cadence',       label: '🔄 Kadencia',        shortLabel: 'Kadencia',   group: 'stats', keywords: 'kadencia rpm slapanie cadence' },
+        { value: 'revolutions',   label: '⚙️ Počet otáčok',    shortLabel: 'Otáčky',     group: 'stats', keywords: 'otacky ozubene koleso prevod revolutions' },
+        { value: 'walking',       label: '🥾 Chôdza',          shortLabel: 'Chôdza',     group: 'stats', keywords: 'chodza turista pesi turistika walking hiking' },
+        { value: 'running',       label: '🏃 Beh',             shortLabel: 'Beh',        group: 'stats', keywords: 'beh bezec trailrun running' }
+    ];
+    const POI_ICON_META_MAP = new Map(POI_ICON_OPTIONS.map(o => [o.value, o]));
 
     let poiItems = []; // [{ id, km, name, icon, duration, photoData, enabled, isAuto, autoType, rawTempC, triggered }]
     let poiNextId = 1;
@@ -21366,13 +22046,423 @@
         { value: 'clock', label: '🕒 Čas (24h)' },
         { value: 'pause', label: '⏸️ Prestávka' },
         { value: 'custom', label: '✏️ Vlastný' },
-        { value: 'none', label: '🚫 Žiadny' }
+        { value: 'none', label: '🚫 Nič' }
     ];
     function normalizePoiIcon(val) {
         if (val === 'none') return 'none';
+        if (val === 'waterfall') return 'river';
+        if (val === 'hamlet') return 'shelter';
         return POI_ICONS_SVG[val] ? val : 'mountain';
     }
     const POI_VALID_SUBTYPES = new Set(['ele', 'km', 'clock', 'pause', 'custom', 'none']);
+
+    // =========================================================================
+    // VIZUÁLNY VÝBERNÍK SVG IKON S KATEGÓRIAMI, VYHĽADÁVANÍM A NAPOSLEDY POUŽITÝMI
+    // =========================================================================
+    const RECENT_POI_ICONS_STORAGE_KEY = 'cartolinka_recent_poi_icons_v1';
+    const RECENT_POI_ICONS_MAX = 5;
+    const POI_NONE_ICON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2c1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 0 1 4 12c0-4.42 3.58-8 8-8zm0 16c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0 1 20 12c0 4.42-3.58 8-8 8z"/></svg>';
+
+    let recentPoiIcons = (function loadRecentPoiIcons() {
+        try {
+            const raw = localStorage.getItem(RECENT_POI_ICONS_STORAGE_KEY);
+            if (raw) {
+                const arr = JSON.parse(raw);
+                if (Array.isArray(arr)) {
+                    return arr.filter(k => k && k !== 'none' && Boolean(POI_ICONS_SVG[k])).slice(0, RECENT_POI_ICONS_MAX);
+                }
+            }
+        } catch (e) {}
+        return ['mountain', 'lookout', 'mtb_trail', 'hut', 'beer'];
+    })();
+
+    function recordRecentPoiIcon(iconKey) {
+        if (!iconKey || iconKey === 'none' || !POI_ICONS_SVG[iconKey]) return;
+        recentPoiIcons = [iconKey, ...recentPoiIcons.filter(k => k !== iconKey)].slice(0, RECENT_POI_ICONS_MAX);
+        try {
+            localStorage.setItem(RECENT_POI_ICONS_STORAGE_KEY, JSON.stringify(recentPoiIcons));
+        } catch (e) {}
+    }
+
+    function stripDiacriticsForSearch(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function getPoiIconDisplayMeta(iconKey, allowNone = true) {
+        const key = allowNone ? normalizePoiIcon(iconKey) : (POI_ICONS_SVG[iconKey] ? iconKey : 'distance');
+        const meta = POI_ICON_META_MAP.get(key) || POI_ICON_META_MAP.get('mountain');
+        return {
+            key,
+            shortLabel: meta ? meta.shortLabel : 'Hora',
+            label: meta ? meta.label : '⛰️ Hora',
+            svg: key === 'none' ? POI_NONE_ICON_SVG : (POI_ICONS_SVG[key] || POI_ICONS_SVG.mountain)
+        };
+    }
+
+    function updateIconPickerTriggerBtn(btnEl, iconKey, allowNone = true) {
+        if (!btnEl) return;
+        const m = getPoiIconDisplayMeta(iconKey, allowNone);
+        btnEl.dataset.iconValue = m.key;
+        btnEl.innerHTML = `<span class="pip-btn-ico" aria-hidden="true">${m.svg}</span><span class="pip-btn-lbl"></span><span class="pip-btn-chev" aria-hidden="true">▾</span>`;
+        const lblSpan = btnEl.querySelector('.pip-btn-lbl');
+        if (lblSpan) lblSpan.textContent = m.shortLabel;
+    }
+
+    function populateIconSelectOptions(selectEl, allowNone = true) {
+        if (!selectEl) return;
+        const prev = selectEl.value;
+        selectEl.innerHTML = '';
+        POI_ICON_OPTIONS.forEach(opt => {
+            if (!allowNone && opt.value === 'none') return;
+            const o = document.createElement('option');
+            o.value = opt.value;
+            o.textContent = opt.label;
+            selectEl.appendChild(o);
+        });
+        const fallback = allowNone ? 'mountain' : 'distance';
+        const nextVal = (prev && ((allowNone && prev === 'none') || POI_ICONS_SVG[prev])) ? prev : fallback;
+        selectEl.value = nextVal;
+    }
+
+    const poiIconPickerPopoverEl = document.getElementById('poi-icon-picker-popover');
+    const pipTitleEl = document.getElementById('pip-title');
+    const btnClosePoiIconPickerEl = document.getElementById('btn-close-poi-icon-picker');
+    const pipSearchInputEl = document.getElementById('pip-search-input');
+    const pipQuickBarEl = document.getElementById('pip-quick-bar');
+    const pipNoneBtnEl = document.getElementById('pip-none-btn');
+    const pipQuickSepEl = document.getElementById('pip-quick-sep');
+    const pipRecentLblEl = document.getElementById('pip-recent-lbl');
+    const pipRecentListEl = document.getElementById('pip-recent-list');
+    const pipCatsBarEl = document.getElementById('pip-cats-bar');
+    const pipGridScrollEl = document.getElementById('pip-grid-scroll');
+    const btnPoiInputIconTriggerEl = document.getElementById('btn-poi-input-icon-trigger');
+    const btnSummaryInputIconTriggerEl = document.getElementById('btn-summary-input-icon-trigger');
+
+    let activeIconPickerCtx = null; // { anchorEl, currentValue, allowNone, onSelect }
+    let activeIconPickerCategory = 'all';
+
+    function syncFormIconPickerButtons() {
+        if (btnPoiInputIconTriggerEl && poiInputIcon) {
+            updateIconPickerTriggerBtn(btnPoiInputIconTriggerEl, poiInputIcon.value || 'mountain', true);
+        }
+        const sumSel = document.getElementById('summary-input-icon');
+        if (btnSummaryInputIconTriggerEl && sumSel) {
+            updateIconPickerTriggerBtn(btnSummaryInputIconTriggerEl, sumSel.value || 'distance', false);
+        }
+    }
+
+    function closePoiIconPicker() {
+        if (activeIconPickerCtx && activeIconPickerCtx.anchorEl) {
+            activeIconPickerCtx.anchorEl.classList.remove('picker-open');
+        }
+        activeIconPickerCtx = null;
+        if (poiIconPickerPopoverEl) {
+            poiIconPickerPopoverEl.classList.remove('open');
+        }
+    }
+
+    function positionPoiIconPicker(anchorEl) {
+        if (!poiIconPickerPopoverEl || IS_MOBILE_BROWSER || !anchorEl) return;
+        const rect = anchorEl.getBoundingClientRect();
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 720;
+        const popW = poiIconPickerPopoverEl.offsetWidth || 454;
+        const popH = poiIconPickerPopoverEl.offsetHeight || 480;
+        let left = rect.left;
+        if (left + popW > vw - 12) left = vw - popW - 12;
+        if (left < 10) left = 10;
+        let top = rect.bottom + 6;
+        if (top + popH > vh - 12) {
+            const aboveTop = rect.top - popH - 6;
+            top = aboveTop >= 10 ? aboveTop : Math.max(10, vh - popH - 12);
+        }
+        poiIconPickerPopoverEl.style.left = `${Math.round(left)}px`;
+        poiIconPickerPopoverEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function renderPoiIconPickerQuickBar() {
+        if (!activeIconPickerCtx || !pipQuickBarEl) return;
+        const { allowNone, currentValue } = activeIconPickerCtx;
+        if (pipNoneBtnEl) {
+            pipNoneBtnEl.style.display = allowNone ? '' : 'none';
+            pipNoneBtnEl.classList.toggle('selected', allowNone && currentValue === 'none');
+        }
+        if (pipQuickSepEl) {
+            pipQuickSepEl.style.display = (allowNone && recentPoiIcons.length > 0) ? '' : 'none';
+        }
+        if (pipRecentLblEl) {
+            pipRecentLblEl.style.display = recentPoiIcons.length > 0 ? '' : 'none';
+        }
+        if (pipRecentListEl) {
+            pipRecentListEl.innerHTML = '';
+            recentPoiIcons.forEach(key => {
+                const meta = POI_ICON_META_MAP.get(key);
+                if (!meta || !POI_ICONS_SVG[key]) return;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'pip-recent-btn' + (key === currentValue ? ' selected' : '');
+                b.title = `Naposledy použité: ${meta.shortLabel}`;
+                b.innerHTML = POI_ICONS_SVG[key];
+                b.addEventListener('click', e => {
+                    e.stopPropagation();
+                    selectIconFromPicker(key);
+                });
+                pipRecentListEl.appendChild(b);
+            });
+        }
+        pipQuickBarEl.style.display = (allowNone || recentPoiIcons.length > 0) ? 'flex' : 'none';
+    }
+
+    function renderPoiIconPickerCategories() {
+        if (!pipCatsBarEl) return;
+        pipCatsBarEl.innerHTML = '';
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'pip-cat-btn' + (activeIconPickerCategory === 'all' ? ' active' : '');
+        allBtn.textContent = 'Všetky';
+        allBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            activeIconPickerCategory = 'all';
+            renderPoiIconPickerCategories();
+            renderPoiIconPickerGrid();
+        });
+        pipCatsBarEl.appendChild(allBtn);
+
+        POI_ICON_GROUPS.forEach(grp => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pip-cat-btn' + (activeIconPickerCategory === grp.id ? ' active' : '');
+            b.textContent = grp.short;
+            b.title = grp.label;
+            b.addEventListener('click', e => {
+                e.stopPropagation();
+                activeIconPickerCategory = grp.id;
+                renderPoiIconPickerCategories();
+                renderPoiIconPickerGrid();
+            });
+            pipCatsBarEl.appendChild(b);
+        });
+    }
+
+    function selectIconFromPicker(iconKey) {
+        if (!activeIconPickerCtx) return;
+        const ctx = activeIconPickerCtx;
+        const finalKey = ctx.allowNone ? normalizePoiIcon(iconKey) : (POI_ICONS_SVG[iconKey] ? iconKey : 'distance');
+        if (finalKey !== 'none') recordRecentPoiIcon(finalKey);
+        updateIconPickerTriggerBtn(ctx.anchorEl, finalKey, ctx.allowNone);
+        const cb = ctx.onSelect;
+        closePoiIconPicker();
+        if (typeof cb === 'function') cb(finalKey);
+    }
+
+    function renderPoiIconPickerGrid() {
+        if (!pipGridScrollEl || !activeIconPickerCtx) return;
+        const { currentValue, allowNone } = activeIconPickerCtx;
+        const q = stripDiacriticsForSearch(pipSearchInputEl ? pipSearchInputEl.value.trim() : '');
+        pipGridScrollEl.innerHTML = '';
+
+        const groupsToRender = (activeIconPickerCategory === 'all' || q)
+            ? POI_ICON_GROUPS
+            : POI_ICON_GROUPS.filter(g => g.id === activeIconPickerCategory);
+
+        let totalShown = 0;
+
+        // Ak používateľ hľadá "nic" / "ziadna" / "bez" / "skryt", ukážeme aj voľbu Nič
+        if (allowNone && q && stripDiacriticsForSearch('nic ziadna bez ikony prazdna skryt none').includes(q)) {
+            const blk = document.createElement('div');
+            blk.className = 'pip-group-block';
+            const grid = document.createElement('div');
+            grid.className = 'pip-grid';
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'pip-tile' + (currentValue === 'none' ? ' selected' : '');
+            tile.title = 'Nič – bez ikony (bez horného oblúčika na 3D tabuli)';
+            tile.innerHTML = `<span class="pip-tile-ico">${POI_NONE_ICON_SVG}</span><span class="pip-tile-lbl">Nič</span>`;
+            tile.addEventListener('click', e => { e.stopPropagation(); selectIconFromPicker('none'); });
+            grid.appendChild(tile);
+            blk.appendChild(grid);
+            pipGridScrollEl.appendChild(blk);
+            totalShown++;
+        }
+
+        groupsToRender.forEach(grp => {
+            const items = POI_ICON_OPTIONS.filter(opt => {
+                if (opt.group !== grp.id) return false;
+                if (!q) return true;
+                const hay = stripDiacriticsForSearch(`${opt.shortLabel} ${opt.label} ${opt.keywords || ''} ${grp.label}`);
+                return hay.includes(q);
+            });
+            if (items.length === 0) return;
+
+            const blk = document.createElement('div');
+            blk.className = 'pip-group-block';
+            const hdr = document.createElement('div');
+            hdr.className = 'pip-group-hdr';
+            hdr.textContent = grp.label;
+            blk.appendChild(hdr);
+
+            const grid = document.createElement('div');
+            grid.className = 'pip-grid';
+            items.forEach(opt => {
+                const tile = document.createElement('button');
+                tile.type = 'button';
+                tile.className = 'pip-tile' + (opt.value === currentValue ? ' selected' : '');
+                tile.title = opt.label;
+                tile.innerHTML = `<span class="pip-tile-ico">${POI_ICONS_SVG[opt.value] || ''}</span><span class="pip-tile-lbl"></span>`;
+                tile.querySelector('.pip-tile-lbl').textContent = opt.shortLabel;
+                tile.addEventListener('click', e => {
+                    e.stopPropagation();
+                    selectIconFromPicker(opt.value);
+                });
+                grid.appendChild(tile);
+                totalShown++;
+            });
+            blk.appendChild(grid);
+            pipGridScrollEl.appendChild(blk);
+        });
+
+        if (totalShown === 0) {
+            const emp = document.createElement('div');
+            emp.className = 'pip-empty';
+            emp.textContent = 'Žiadna ikona nezodpovedá hľadaniu.';
+            pipGridScrollEl.appendChild(emp);
+        }
+    }
+
+    function openPoiIconPicker({ anchorEl, currentValue, allowNone = true, title = null, onSelect }) {
+        if (!poiIconPickerPopoverEl || !anchorEl) return;
+        if (activeIconPickerCtx && activeIconPickerCtx.anchorEl === anchorEl && poiIconPickerPopoverEl.classList.contains('open')) {
+            closePoiIconPicker();
+            return;
+        }
+        if (activeIconPickerCtx && activeIconPickerCtx.anchorEl) {
+            activeIconPickerCtx.anchorEl.classList.remove('picker-open');
+        }
+        const normVal = allowNone ? normalizePoiIcon(currentValue) : (POI_ICONS_SVG[currentValue] ? currentValue : 'distance');
+        activeIconPickerCtx = { anchorEl, currentValue: normVal, allowNone, onSelect };
+        activeIconPickerCategory = 'all';
+        anchorEl.classList.add('picker-open');
+
+        if (pipTitleEl) {
+            const countNum = POI_ICON_OPTIONS.length - 1;
+            pipTitleEl.textContent = title || (allowNone ? `🎨 Výber ikony (${countNum} ikon + Nič)` : `🎨 Výber ikony (${countNum} ikon)`);
+        }
+        if (pipSearchInputEl) pipSearchInputEl.value = '';
+        renderPoiIconPickerQuickBar();
+        renderPoiIconPickerCategories();
+        renderPoiIconPickerGrid();
+
+        poiIconPickerPopoverEl.classList.add('open');
+        if (typeof bringFloatingWindowToFront === 'function') {
+            bringFloatingWindowToFront(poiIconPickerPopoverEl);
+        }
+        positionPoiIconPicker(anchorEl);
+        if (pipGridScrollEl) pipGridScrollEl.scrollTop = 0;
+        if (!IS_MOBILE_BROWSER && pipSearchInputEl) {
+            setTimeout(() => { try { pipSearchInputEl.focus(); } catch (e) {} }, 0);
+        }
+    }
+
+    function createPoiIconPickerButton(currentValue, allowNone, titleText, onChange) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'poi-icon-picker-btn';
+        btn.title = titleText || 'Vybrať ikonu';
+        updateIconPickerTriggerBtn(btn, currentValue, allowNone);
+        btn.addEventListener('click', e => {
+            e.stopPropagation();
+            openPoiIconPicker({
+                anchorEl: btn,
+                currentValue: btn.dataset.iconValue || currentValue,
+                allowNone,
+                onSelect: newVal => {
+                    if (typeof onChange === 'function') onChange(newVal);
+                }
+            });
+        });
+        return btn;
+    }
+
+    // Naplnenie skrytých <select> pre formuláre POI a Súhrn a napojenie vizuálnych tlačidiel
+    populateIconSelectOptions(poiInputIcon, true);
+    const summaryInputIconInitEl = document.getElementById('summary-input-icon');
+    populateIconSelectOptions(summaryInputIconInitEl, false);
+    syncFormIconPickerButtons();
+
+    if (btnPoiInputIconTriggerEl && poiInputIcon) {
+        btnPoiInputIconTriggerEl.addEventListener('click', e => {
+            e.stopPropagation();
+            openPoiIconPicker({
+                anchorEl: btnPoiInputIconTriggerEl,
+                currentValue: poiInputIcon.value || 'mountain',
+                allowNone: true,
+                onSelect: newVal => {
+                    poiInputIcon.value = newVal;
+                    poiInputIcon.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            });
+        });
+        poiInputIcon.addEventListener('change', () => syncFormIconPickerButtons());
+    }
+    if (btnSummaryInputIconTriggerEl && summaryInputIconInitEl) {
+        btnSummaryInputIconTriggerEl.addEventListener('click', e => {
+            e.stopPropagation();
+            openPoiIconPicker({
+                anchorEl: btnSummaryInputIconTriggerEl,
+                currentValue: summaryInputIconInitEl.value || 'distance',
+                allowNone: false,
+                onSelect: newVal => {
+                    summaryInputIconInitEl.value = newVal;
+                    summaryInputIconInitEl.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            });
+        });
+        summaryInputIconInitEl.addEventListener('change', () => syncFormIconPickerButtons());
+    }
+    if (pipNoneBtnEl) {
+        pipNoneBtnEl.addEventListener('click', e => {
+            e.stopPropagation();
+            selectIconFromPicker('none');
+        });
+    }
+    if (btnClosePoiIconPickerEl) {
+        btnClosePoiIconPickerEl.addEventListener('click', e => {
+            e.stopPropagation();
+            closePoiIconPicker();
+        });
+    }
+    if (pipSearchInputEl) {
+        pipSearchInputEl.addEventListener('input', () => renderPoiIconPickerGrid());
+        pipSearchInputEl.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                e.stopPropagation();
+                closePoiIconPicker();
+            }
+        });
+    }
+    if (poiIconPickerPopoverEl) {
+        poiIconPickerPopoverEl.addEventListener('mousedown', e => e.stopPropagation());
+        poiIconPickerPopoverEl.addEventListener('click', e => e.stopPropagation());
+    }
+    document.addEventListener('mousedown', e => {
+        if (!poiIconPickerPopoverEl || !poiIconPickerPopoverEl.classList.contains('open')) return;
+        if (poiIconPickerPopoverEl.contains(e.target)) return;
+        if (activeIconPickerCtx && activeIconPickerCtx.anchorEl && activeIconPickerCtx.anchorEl.contains(e.target)) return;
+        closePoiIconPicker();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && poiIconPickerPopoverEl && poiIconPickerPopoverEl.classList.contains('open')) {
+            e.preventDefault();
+            e.stopPropagation();
+            closePoiIconPicker();
+        }
+    }, true);
+    window.addEventListener('resize', () => {
+        if (activeIconPickerCtx && poiIconPickerPopoverEl && poiIconPickerPopoverEl.classList.contains('open')) {
+            positionPoiIconPicker(activeIconPickerCtx.anchorEl);
+        }
+    });
+
     function normalizePoiSubType(val) {
         return (typeof val === 'string' && POI_VALID_SUBTYPES.has(val)) ? val : 'ele';
     }
@@ -24311,26 +25401,23 @@
                 savePoisToStorage();
             });
 
-            // 4. Výber ikony
-            const selectIcon = document.createElement('select');
-            selectIcon.title = 'Zmeniť ikonu bodu záujmu';
-            POI_ICON_OPTIONS.forEach(opt => {
-                const o = document.createElement('option');
-                o.value = opt.value;
-                o.innerText = opt.label;
-                if (opt.value === poi.icon) o.selected = true;
-                selectIcon.appendChild(o);
-            });
-            selectIcon.addEventListener('change', () => {
-                poi.icon = selectIcon.value;
-                savePoisToStorage();
-            });
+            // 4. Výber ikony (vizuálny SVG výberník s kategóriami a poslednými ikonami)
+            const selectIcon = createPoiIconPickerButton(
+                poi.icon,
+                true,
+                'Zmeniť ikonu bodu záujmu (vizuálny výberník)',
+                newVal => {
+                    poi.icon = newVal;
+                    savePoisToStorage();
+                    if (!IS_MOBILE_BROWSER && typeof syncPoiMapOverlayUI === 'function') syncPoiMapOverlayUI(false);
+                }
+            );
 
             // 4b. Sekundárny údaj (2. riadok pod názvom pre 3D tabuľu aj 2D banner)
             poi.subType = normalizePoiSubType(poi.subType);
             poi.subText = normalizePoiSubText(poi.subText);
             const selectSubType = document.createElement('select');
-            selectSubType.title = 'Sekundárny údaj pod názvom (3D tabuľa aj 2D banner): Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text / Žiadny';
+            selectSubType.title = 'Sekundárny údaj pod názvom (3D tabuľa aj 2D banner): Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text / Nič';
             POI_SUBTYPE_OPTIONS.forEach(opt => {
                 const o = document.createElement('option');
                 o.value = opt.value;
@@ -24678,7 +25765,8 @@
         const kmVal = parseKmValue(poiInputKm.value, true);
         const origKmVal = Math.max(0, Math.round(((mode === 'preserve') ? kmVal : (kmVal + trimOffsetDist)) * 100) / 100);
         const nameVal = poiInputName.value.trim() || `Bod ${kmVal.toFixed(2)} km`;
-        const iconVal = poiInputIcon.value || 'mountain';
+        const iconVal = normalizePoiIcon(poiInputIcon.value || 'mountain');
+        if (iconVal !== 'none' && typeof recordRecentPoiIcon === 'function') recordRecentPoiIcon(iconVal);
         const durVal = Math.max(0.5, parseFloat(poiInputDuration.value) || 4.0);
 
         const newPoi = {
@@ -24938,6 +26026,9 @@
         if (typeof closePcPhotoConfigPopover === 'function' && keepPanel !== poiEditorPanel) {
             closePcPhotoConfigPopover();
         }
+        if (typeof closePoiIconPicker === 'function') {
+            closePoiIconPicker();
+        }
         for (let i = 0; i < pairs.length; i++) {
             const [p, b] = pairs[i];
             if (p && p !== keepPanel && p.classList.contains('open')) {
@@ -24953,6 +26044,7 @@
         if (!target) return true;
         if (wrapper && wrapper.contains(target)) return true;
         if (typeof pcPhotoCfgPopoverEl !== 'undefined' && pcPhotoCfgPopoverEl && pcPhotoCfgPopoverEl.contains(target)) return true;
+        if (typeof poiIconPickerPopoverEl !== 'undefined' && poiIconPickerPopoverEl && poiIconPickerPopoverEl.contains(target)) return true;
         const mapCont = document.getElementById('map-container');
         if (mapCont && mapCont.contains(target)) return true;
         return false;
@@ -25274,6 +26366,7 @@
             }
             if (isFootActivity && poiInputIcon.value === 'speedometer') {
                 poiInputIcon.value = 'mountain';
+                if (typeof syncFormIconPickerButtons === 'function') syncFormIconPickerButtons();
             }
         }
         if (applyDefaults && poiItems && poiItems.length > 0) {
@@ -28706,20 +29799,16 @@
                 saveSummaryToStorage();
             });
 
-            // 4. Výber ikony
-            const selectIcon = document.createElement('select');
-            selectIcon.title = 'Zmeniť ikonu položky súhrnu';
-            POI_ICON_OPTIONS.filter(opt => opt.value !== 'none').forEach(opt => {
-                const o = document.createElement('option');
-                o.value = opt.value;
-                o.innerText = opt.label;
-                if (opt.value === item.icon) o.selected = true;
-                selectIcon.appendChild(o);
-            });
-            selectIcon.addEventListener('change', () => {
-                item.icon = selectIcon.value;
-                saveSummaryToStorage();
-            });
+            // 4. Výber ikony (vizuálny SVG výberník)
+            const selectIcon = createPoiIconPickerButton(
+                item.icon,
+                false,
+                'Zmeniť ikonu položky súhrnu (vizuálny výberník)',
+                newVal => {
+                    item.icon = newVal;
+                    saveSummaryToStorage();
+                }
+            );
 
             // 5. Čas zobrazenia (s)
             const inputDur = document.createElement('input');
@@ -28799,7 +29888,8 @@
 
     function addNewSummaryFromForm() {
         const nameVal = summaryInputName.value.trim() || 'Štatistika jazdy';
-        const iconVal = summaryInputIcon.value || 'distance';
+        const iconVal = POI_ICONS_SVG[summaryInputIcon.value] ? summaryInputIcon.value : 'distance';
+        if (typeof recordRecentPoiIcon === 'function') recordRecentPoiIcon(iconVal);
         const durVal = Math.max(0.5, parseFloat(summaryInputDuration.value) || 5.0);
 
         summaryItems.push({
@@ -32415,7 +33505,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.506M' : 'v2.506',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.510M' : 'v2.510',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -45709,14 +46799,15 @@
                 }
             }
             if (s.poiInputIcon !== undefined) {
-                document.getElementById('poi-input-icon').value = s.poiInputIcon;
+                document.getElementById('poi-input-icon').value = normalizePoiIcon(s.poiInputIcon);
             }
             if (s.poiInputDuration !== undefined) {
                 document.getElementById('poi-input-duration').value = s.poiInputDuration;
             }
             if (s.summaryInputIcon !== undefined) {
-                document.getElementById('summary-input-icon').value = s.summaryInputIcon;
+                document.getElementById('summary-input-icon').value = POI_ICONS_SVG[s.summaryInputIcon] ? s.summaryInputIcon : 'distance';
             }
+            if (typeof syncFormIconPickerButtons === 'function') syncFormIconPickerButtons();
             if (s.summaryInputDuration !== undefined) {
                 document.getElementById('summary-input-duration').value = s.summaryInputDuration;
             }
@@ -51728,6 +52819,7 @@
     }
 
     function closePoiMapInlineEditor() {
+        if (typeof closePoiIconPicker === 'function') closePoiIconPicker();
         poiMapSelectedId = null;
         if (poiMapInlineEditorEl) {
             poiMapInlineEditorEl.classList.remove('open');
@@ -51835,21 +52927,18 @@
             }
         });
 
-        const selIcon = document.createElement('select');
-        selIcon.className = 'pmap-ed-icon';
-        selIcon.title = 'Vybrať ikonu bodu záujmu';
-        POI_ICON_OPTIONS.forEach(opt => {
-            const o = document.createElement('option');
-            o.value = opt.value;
-            o.textContent = opt.label;
-            if (opt.value === poi.icon) o.selected = true;
-            selIcon.appendChild(o);
-        });
-        selIcon.addEventListener('change', () => {
-            poi.icon = selIcon.value;
-            savePoisToStorage();
-            renderPoiList();
-        });
+        const selIcon = createPoiIconPickerButton(
+            poi.icon,
+            true,
+            'Vybrať ikonu bodu záujmu (vizuálny výberník)',
+            newVal => {
+                poi.icon = newVal;
+                savePoisToStorage();
+                renderPoiList();
+                if (typeof syncPoiMapOverlayUI === 'function') syncPoiMapOverlayUI(false);
+            }
+        );
+        selIcon.classList.add('pmap-ed-icon');
 
         poi.subType = normalizePoiSubType(poi.subType);
         poi.subText = normalizePoiSubText(poi.subText);
@@ -59760,7 +60849,7 @@
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.506M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.510M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
