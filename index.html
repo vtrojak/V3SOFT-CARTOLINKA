@@ -10,8 +10,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.566</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <title>V3SOFT CartoLinka v2.571</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
     <style>
         :root {
             --hud-font-size: 40px;
@@ -1641,7 +1641,8 @@
         body.is-mobile-browser #clink-export-popover .clink-mode-btn,
         body.is-mobile-browser #clink-export-popover #clink-export-filename,
         body.is-mobile-browser #clink-export-popover .clink-ext-badge,
-        body.is-mobile-browser #clink-export-popover #btn-clink-do-export {
+        body.is-mobile-browser #clink-export-popover #btn-clink-do-export,
+        body.is-mobile-browser #clink-export-popover #btn-clink-do-share {
             height: 36px !important;
             font-size: 13px !important;
         }
@@ -1835,7 +1836,15 @@
             flex-shrink: 0;
             box-sizing: border-box;
         }
+        .clink-export-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
         #btn-clink-do-export {
+            flex: 1 1 0;
+            min-width: 0;
             width: 100%;
             height: 34px;
             justify-content: center;
@@ -1855,6 +1864,33 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
                         0 3px 8px rgba(0, 0, 0, 0.6),
                         0 0 14px rgba(102, 187, 106, 0.65);
+        }
+        #btn-clink-do-share {
+            display: none;
+            flex: 0.92 1 0;
+            min-width: 0;
+            height: 34px;
+            padding: 0 10px;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            background: linear-gradient(180deg, #0288d1 0%, #01579b 100%);
+            border: 1px solid #4fc3f7;
+            border-bottom-color: #003c6c;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 3px 6px rgba(0, 0, 0, 0.5),
+                        0 0 10px rgba(2, 136, 209, 0.45);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+        }
+        .clink-export-actions-row.share-supported #btn-clink-do-share {
+            display: inline-flex;
+        }
+        #btn-clink-do-share:hover:not(:disabled) {
+            background: linear-gradient(180deg, #039be5 0%, #0277bd 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                        0 3px 8px rgba(0, 0, 0, 0.6),
+                        0 0 14px rgba(79, 195, 247, 0.65);
         }
         #clink-status-toast {
             background: rgba(18, 18, 18, 0.88);
@@ -1944,6 +1980,7 @@
         /* Téma RETRO pre plávajúci EXPORT widget */
         #clink-export-wrapper.retro-theme #btn-clink-export,
         #clink-export-wrapper.retro-theme #btn-clink-do-export,
+        #clink-export-wrapper.retro-theme #btn-clink-do-share,
         #clink-export-wrapper.retro-theme #btn-close-clink-export,
         #clink-export-wrapper.retro-theme .clink-mode-btn {
             background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%);
@@ -2330,7 +2367,7 @@
         }
         .poi-row-item {
             display: grid;
-            grid-template-columns: 46px 66px minmax(150px, 1fr) 114px 98px 44px 62px 30px 30px 30px 30px 30px 30px;
+            grid-template-columns: 46px 66px minmax(132px, 1fr) 114px 98px 44px 62px 30px 30px 30px 30px 30px 30px 30px;
             gap: 5px;
             align-items: center;
             background: #262626;
@@ -9365,7 +9402,39 @@
         .pmap-node-wrap.pmap-node-dragging .pmap-live-slope-tag.has-live-text {
             display: block;
         }
-        body.is-mobile-browser .poi-list-wrap .mob-card-row-1 .btn-poi-slope-calc {
+        .btn-poi-cycle-next {
+            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%) !important;
+            border: 1px solid #4dd0e1 !important;
+            border-bottom-color: #004d40 !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.38);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+        }
+        .btn-poi-cycle-next:hover:not(:disabled) {
+            background: linear-gradient(180deg, #26c6da 0%, #00897b 100%) !important;
+            border-color: #b2ebf2 !important;
+            box-shadow: 0 0 11px rgba(0, 229, 255, 0.60);
+        }
+        #poi-map-inline-editor .pmap-ed-cycle-next {
+            width: auto !important;
+            min-width: auto !important;
+            padding: 0 8px !important;
+            font-size: 10.5px !important;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        #controls.retro-theme .btn-poi-cycle-next,
+        #poi-map-inline-editor.retro-theme .btn-poi-cycle-next {
+            background: linear-gradient(180deg, var(--retro-btn-grad-top) 0%, var(--retro-btn-grad-btm) 100%) !important;
+            border-color: var(--retro-border) !important;
+            border-bottom-color: var(--retro-btn-btm) !important;
+            color: var(--retro-bright) !important;
+            box-shadow: 0 0 8px var(--retro-glow-45) !important;
+            text-shadow: 0 0 6px var(--retro-glow-65) !important;
+        }
+        body.is-mobile-browser .poi-list-wrap .mob-card-row-1 .btn-poi-slope-calc,
+        body.is-mobile-browser .poi-list-wrap .mob-card-row-1 .btn-poi-cycle-next {
             width: 34px !important;
             min-width: 34px !important;
             height: 34px !important;
@@ -11767,7 +11836,8 @@
         .tempo-row-item.tempo-locked {
             border-color: rgba(138, 146, 158, 0.72);
         }
-        .climb-row-item.climb-locked {
+        .climb-row-item.climb-locked,
+        .poi-row-item.poi-locked {
             border-color: rgba(138, 146, 158, 0.72);
         }
         .btn-seg-row-lock {
@@ -13041,6 +13111,22 @@
             min-width: 30px !important;
             padding: 0 !important;
             font-size: 13px !important;
+        }
+        .cp-undo-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        #btn-undo,
+        #btn-redo {
+            font-size: 14px !important;
+            font-weight: 900 !important;
+        }
+        #btn-undo:disabled,
+        #btn-redo:disabled {
+            opacity: 0.34 !important;
+            cursor: not-allowed !important;
         }
 
         .cp-file-pill {
@@ -15584,7 +15670,7 @@
         body.pc-studio-cp.cp-theme-ice .btn-poi-small:not(.active-toggle):not(.btn-poi-clear):not(.btn-poi-recreate):not(#btn-close-poi-editor):not(#btn-close-summary-editor):not(#btn-close-climb-editor):not(#btn-close-tempo-editor):not(#btn-close-grad-config):not(#btn-auto-grad-config):not(#btn-poi-add-on-map):not(#btn-auto-pois):not(#btn-toggle-poi-slope-win):not(#btn-climb-auto-detect):not(.btn-win-collapse),
         body.pc-studio-cp.cp-theme-ice .btn-grad-row-reset:not(.fix-flash),
         body.pc-studio-cp.cp-theme-ice .btn-poi-photo:not(.has-photo):not(.has-confetti),
-        body.pc-studio-cp.cp-theme-ice .btn-poi-icon-action:not(.has-photo):not(.has-confetti):not(.btn-poi-delete):not(.btn-poi-slope-calc.has-slope):not(.btn-climb-preview.is-previewing) {
+        body.pc-studio-cp.cp-theme-ice .btn-poi-icon-action:not(.has-photo):not(.has-confetti):not(.btn-poi-delete):not(.btn-poi-slope-calc.has-slope):not(.btn-poi-cycle-next):not(.btn-climb-preview.is-previewing) {
             background: #e8eef5 !important;
             border: 1px solid #cbd5e1 !important;
             color: #1e293b !important;
@@ -15663,7 +15749,7 @@
         }
 
         /* =========================================================================
-           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.566)
+           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.571)
            Prísna 2-farebná paleta: ČISTÁ ČIERNA + FARBA VÝBERU
            - Neaktívne / pasívne tlačidlá: čierne s farebným lemovaním
            - Aktívne tlačidlá: celofarebné so svetelným efektom (fosforová žiara)
@@ -16348,6 +16434,7 @@
         body.pc-studio-cp.cp-theme-retro #activity-menu-panel .activity-opt-btn.selected,
         body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-mode-btn.selected,
         body.pc-studio-cp.cp-theme-retro #clink-export-popover #btn-clink-do-export:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover #btn-clink-do-share:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.active:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.active-toggle:not(.inactive):not(:disabled),
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover .btn-poi-row-toggle:not(.inactive):not(:disabled),
@@ -16404,7 +16491,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.566M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.571M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -16546,6 +16633,37 @@
             min-width: 34px !important;
             padding: 0 !important;
             font-size: 15px !important;
+        }
+        #mob-btn-undo {
+            display: none !important;
+            font-size: 15px !important;
+            font-weight: 900 !important;
+        }
+        #mob-btn-undo.has-undo {
+            display: inline-flex !important;
+        }
+        #mob-btn-undo:disabled {
+            opacity: 0.38 !important;
+        }
+        @media (max-width: 410px) {
+            body.is-mobile-browser.mob-studio-v25 .mob-s-top-right {
+                gap: 4px;
+            }
+            body.is-mobile-browser.mob-studio-v25 .mob-s-top-btn {
+                padding: 0 7px !important;
+                font-size: 11px !important;
+                gap: 3px !important;
+            }
+            body.is-mobile-browser.mob-studio-v25 #controls #btn-clink-export {
+                padding: 0 7px !important;
+                font-size: 11px !important;
+                gap: 3px !important;
+            }
+            body.is-mobile-browser.mob-studio-v25 .mob-s-top-icon-btn {
+                width: 31px !important;
+                min-width: 31px !important;
+                padding: 0 !important;
+            }
         }
         body.is-mobile-browser.mob-studio-v25 #controls #btn-clink-export {
             height: 34px !important;
@@ -17532,7 +17650,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.566 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
+           V3SOFT CARTOLINKA v2.571 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
            ========================================================================= */
         .poi-icon-select-hidden {
             display: none !important;
@@ -18126,13 +18244,13 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.566</span>
+                <span class="app-version-num">v2.571</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
             <div class="control-group">
                 <label id="lbl-gpx-file">FIT / GPX / TCX / CLINK</label>
-                <input type="file" id="gpx-file" accept=".fit,.gpx,.tcx,.clink" style="width: 165px;" title="Nahrať záznam trasy (.fit – odporúčaný, .gpx, .tcx) alebo uložený projekt / štýl CartoLinky (.clink)">
+                <input type="file" id="gpx-file" accept=".fit,.gpx,.tcx,.clink,.txt" style="width: 165px;" title="Nahrať záznam trasy (.fit – odporúčaný, .gpx, .tcx) alebo uložený projekt / štýl CartoLinky (.clink)">
             </div>
             <div class="control-group" id="cg-trim">
                 <label>Orezanie trasy (<span id="lbl-trim-start">0</span>% – <span id="lbl-trim-end">100</span>%)</label>
@@ -19202,7 +19320,10 @@
                         <span class="clink-ext-badge">.clink</span>
                     </div>
                 </div>
-                <button type="button" id="btn-clink-do-export" title="Bezstratovo skomprimovať (GZIP) a stiahnuť súbor .clink na disk">💾 Stiahnuť .clink</button>
+                <div class="clink-export-actions-row" id="clink-export-actions-row">
+                    <button type="button" id="btn-clink-do-export" title="Bezstratovo skomprimovať (GZIP) a stiahnuť súbor .clink na disk">💾 Stiahnuť .clink</button>
+                    <button type="button" id="btn-clink-do-share" title="Zdieľať projekt alebo štýl priamo do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk...)">📤 Zdieľať</button>
+                </div>
             </div>
             <div id="clink-status-toast" role="status" aria-live="polite"></div>
         </div>
@@ -19765,7 +19886,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.566</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.571</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -19785,9 +19906,9 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.566):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.571):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
-                    <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru) a <strong>💾 Export .clink</strong>; v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
+                    <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru), <strong>💾 Export .clink</strong> a tlačidlá histórie <strong>↩ / ↪ Späť / Znova</strong> (klávesy <code>Ctrl+Z</code> / <code>Ctrl+Y</code>, až 30 krokov pre POI, orezanie, súhrn, Climber, Tempo, Kombo aj Vlastnú dráhu); v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 6</code>):</strong> Prepína šesť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>), <strong>📍 Obsah</strong> (<code>5</code>) a <strong>🎒 Etapy</strong> (<code>6</code>, viacdňové výlety / Bikepacking). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
                     <br>• <strong>Bočný Inšpektor so skladacími kartami:</strong> Zobrazuje vždy iba karty zvolenej sekcie. V 2D režime automaticky skrýva 3D karty (po prepnutí na <strong>3D</strong> sa okamžite sprístupnia). <strong>Dvojklik na ľubovoľný posuvník</strong> v Inšpektore vráti jeho predvolenú hodnotu.
                     <br>• <strong>Spodná NLE časová os:</strong> Po načítaní trasy je pevne ukotvená na celú šírku priamo pod mapou bez zakrývania HUD okien.
@@ -20194,6 +20315,7 @@
                     Na PC cez tlačidlo <strong>💾 Export .clink</strong> a na mobile cez tlačidlo <strong>💾 Uložiť</strong> (obe v hornej lište hneď vedľa <em>📂 Otvoriť</em>) môžete archivovať vyladenú scénu s vlastným názvom súboru a bezstratovou GZIP kompresiou (0 % strata kvality fotografií). <strong>Indikátor neuložených zmien:</strong> Akonáhle po načítaní trasy alebo projektu vykonáte akúkoľvek zmenu, tlačidlo <strong>💾 Export .clink</strong> (na mobile <strong>💾 Uložiť</strong>) sa okamžite rozsvieti <strong>jasne nazeleno</strong> ako upozornenie na uloženie aktuálneho stavu do <code>.clink</code> (po exporte sa vráti do pôvodného stavu):
                     <br>• <em>📦 Komplexný projekt (.clink):</em> Do jedného súboru zabalí samotné GPX / TCX dáta, orezanie, typ aktivity, nastavenia 2D aj 3D kamery vrátane vlastnej dráhy kamery (body, výšky dronu aj posunuté terčíky), farby a farebné pásma, HUD, všetky POI body (vrátane fotografií, farieb 3D tabúľ a 2. riadku), <strong>Zóny tempa</strong> (prehrávané aj na mobile), <strong>stúpania Climber</strong> (PC), záverečný súhrn (vrátane bodu a intervalu 3D efektu <strong>🦅 Jastrab</strong>) aj kompletné viacdňové <strong>🎒 Bikepacking projekty</strong> (všetky etapy, ich orezania, prechody, výšky, tvarované presunové trasy a vodiace hlavičky). Pôvodné fotky ani GPX nemusia zostať na rovnakom mieste a po načítaní cez <em>📂 Otvoriť</em> (na PC aj na mobile) sa scéna obnoví 1:1.
                     <br>• <em>🎨 Len štýl (.clink):</em> Uloží výhradne vizuálny a kamerový setup (mapový podklad, stmavenie, farbenie a pásma, hrúbku, neón, stopu, 2D/3D kameru, efekty a HUD) bez viazanosti na konkrétnu trasu – po načítaní sa aplikuje na aktuálnu alebo budúcu trasu.
+                    <br>• <em>📤 Zdieľanie do aplikácií (Web Share – Mobil & podporované PC):</em> Priamo v menu tlačidla <strong>💾 Uložiť</strong> (na PC <strong>💾 Export .clink</strong>) sa v podporovaných prehliadačoch zobrazí aj tlačidlo <strong>📤 Zdieľať</strong> na priame odoslanie súboru do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk a pod.). Ak prehliadač na Androide alebo Windows z bezpečnostných dôvodov nepovolí zdieľať príponu <code>.clink</code>, aplikácia súbor automaticky odošle ako <code>.clink.txt</code>, ktorý CartoLinka na PC aj mobile opäť priamo otvorí cez <em>📂 Otvoriť</em>.
                     <br>• <em>Obojsmerná kompatibilita PC ↔ Mobil & Bezpečnosť:</em> Jeden a ten istý súbor <code>.clink</code> funguje na PC aj v mobile. Export aj import medzi PC a mobilom prenáša kompletne všetky 2D aj 3D nastavenia (vrátane Intro, Hillshade, Nálady oblohy, 3D Radaru, 3D POI špendlíkov a filmového 3D záveru). Export z mobilu pritom na PC neprepíše čisto displejové nastavenia (MINI HUD, mierku/priehľadnosť/písmo PC HUD, logo Mapy.com a Buffer) a mobil bezpečne zastropuje náklon na 68°. <strong>Mapy.com API Kľúč</strong> sa do <code>.clink</code> nikdy neukladá a import neprepíše štýl horného panela ani vlastné uložené predvolené pásma (<em>ULOŽIŤ</em> v <em>⚙️ Config</em>).
                 </div>
             </div>
@@ -20201,8 +20323,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.566M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.566M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.571M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.571M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -20444,7 +20566,7 @@
                     <h3>💾 6. Ukladanie (.clink), vzhľad panela (ICE), mobil a tip pre video</h3>
                     <div class="help-item">
                         <span class="help-item-title">Export a zdieľanie (.clink):</span>
-                        Tlačidlom <strong>💾 Export .clink</strong> v hornej lište vľavo (na mobile <strong>💾 Uložiť</strong> v hornej lište) uložíte buď <strong>📦 Komplexný projekt</strong> (celú trasu alebo viacdňové etapy s presunmi, fotky, body záujmu, vlastnú dráhu, zóny tempa, stúpania <em>Climber</em> aj nastavenia do jedného súboru), alebo <strong>🎨 Len štýl</strong> (vzhľad mapy a čiary pre ďalšie trasy). Keď v projekte urobíte akúkoľvek zmenu, tlačidlo sa <strong>rozsvieti jasne nazeleno</strong>, aby vám pripomenulo uložiť zmeny (po exporte zhasne). Súbor <code>.clink</code> otvoríte na PC aj na mobile rovnako cez tlačidlo <strong>📂 Otvoriť</strong> v hornej lište.
+                        Omylom zmazaný bod záujmu, stúpanie či potiahnuté orezanie okamžite vrátite tlačidlami <strong>↩ / ↪</strong> vedľa exportu (klávesy <code>Ctrl+Z</code> / <code>Ctrl+Y</code>, na mobile tlačidlo <strong>↩</strong> v hornej lište). Tlačidlom <strong>💾 Export .clink</strong> v hornej lište vľavo (na mobile <strong>💾 Uložiť</strong> v hornej lište) uložíte buď <strong>📦 Komplexný projekt</strong> (celú trasu alebo viacdňové etapy s presunmi, fotky, body záujmu, vlastnú dráhu, zóny tempa, stúpania <em>Climber</em> aj nastavenia do jedného súboru), alebo <strong>🎨 Len štýl</strong> (vzhľad mapy a čiary pre ďalšie trasy). Keď v projekte urobíte akúkoľvek zmenu, tlačidlo sa <strong>rozsvieti jasne nazeleno</strong>, aby vám pripomenulo uložiť zmeny (po exporte zhasne). V podporovaných mobilných aj PC prehliadačoch nájdete priamo v tomto okne aj tlačidlo <strong>📤 Zdieľať</strong> na okamžité poslanie súboru do WhatsAppu, Telegramu, e-mailu či cloudu. Súbor <code>.clink</code> (prípadne zdieľaný <code>.clink.txt</code>) otvoríte na PC aj na mobile rovnako cez tlačidlo <strong>📂 Otvoriť</strong> v hornej lište.
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">⚙️ Nastavenia – denný štýl ICE, pamäť (RESET) a mobilné ovládanie:</span>
@@ -20482,7 +20604,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.566</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.571</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -20607,7 +20729,8 @@
 </div>
 
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>if(typeof window.L==='undefined'){document.write('<scr'+'ipt src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""><\/scr'+'ipt>');}</script>
 <script>
     // =========================================================================
     // 0. DETEKCIA MOBILNÉHO PREHLIADAČA A OZNAČENIE VERZIE (SUFFIX 'M')
@@ -20649,9 +20772,43 @@
     // =========================================================================
     // 0b. POČIATOČNÝ STAV 3D MODULU (DEKLAROVANÝ HORE PROTI TDZ CHYBE PRI ŠTARTE)
     // =========================================================================
-    const MAPLIBRE_CSS_URL = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css';
-    const MAPLIBRE_JS_URL = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js';
+    const MAPLIBRE_VERSION = '5.24.1';
+    const MAPLIBRE_CSS_URL = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.css`;
+    const MAPLIBRE_CSS_FALLBACK_URL = `https://cdn.jsdelivr.net/npm/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.css`;
+    const MAPLIBRE_JS_URL = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
+    const MAPLIBRE_JS_FALLBACK_URL = `https://cdn.jsdelivr.net/npm/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
     const TERRAIN_DEM_TILES_MAPTERHORN = ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'];
+    const MAX_TRACK_FILE_BYTES = 50 * 1024 * 1024;
+    const MAX_CLINK_DECOMPRESSED_BYTES = 100 * 1024 * 1024;
+
+    function parseFiniteFloat(val, fallback) {
+        const n = parseFloat(val);
+        return Number.isFinite(n) ? n : fallback;
+    }
+
+    let lastStorageQuotaToastMs = 0;
+    function safeLocalStorageSetItem(key, value, label = 'dáta', opts = {}) {
+        try {
+            localStorage.setItem(key, value);
+            return true;
+        } catch (err) {
+            console.warn(`LocalStorage uloženie zlyhalo (${label}):`, err);
+            if (!opts.silent) {
+                const nowMs = Date.now();
+                if (nowMs - lastStorageQuotaToastMs >= 6000) {
+                    lastStorageQuotaToastMs = nowMs;
+                    const isQuota = Boolean(err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014));
+                    const msg = isQuota
+                        ? `⚠️ Pamäť prehliadača je plná – ${label} sa nepodarilo uložiť. Exportujte projekt (.clink) alebo vyčistite pamäť cez RESET.`
+                        : `⚠️ Nepodarilo sa uložiť ${label} do pamäte prehliadača.`;
+                    if (typeof showClinkToast === 'function') {
+                        showClinkToast(msg, 5200);
+                    }
+                }
+            }
+            return false;
+        }
+    }
 
     let currentViewMode = '2d'; // Predvolene vždy 2D (3D sa na PC aj mobile načítava až na vyžiadanie)
     let map3d = null;
@@ -20754,13 +20911,21 @@
     const btnClinkModeStyleEl = document.getElementById('btn-clink-mode-style');
     const clinkExportInfoEl = document.getElementById('clink-export-info');
     const clinkExportFilenameEl = document.getElementById('clink-export-filename');
+    const clinkExportActionsRowEl = document.getElementById('clink-export-actions-row');
     const btnClinkDoExportEl = document.getElementById('btn-clink-do-export');
+    const btnClinkDoShareEl = document.getElementById('btn-clink-do-share');
     const clinkStatusToastEl = document.getElementById('clink-status-toast');
     let clinkSelectedExportMode = 'style';
     let clinkFilenameUserEdited = false;
     let clinkToastTimeout = null;
     let clinkProjectDirty = false;
     let clinkDirtySuspendDepth = 0;
+    const UNDO_MAX_STEPS = 30;
+    let undoStack = [];
+    let redoStack = [];
+    let isApplyingUndoRedo = false;
+    let undoCaptureTimer = null;
+    let isRestoringUserSettings = false;
 
     // Dátový model pre Vlastnú dráhu kamery (v2.293, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
@@ -22796,7 +22961,7 @@
     let currentTileLayer = null;
     let lastLoadedTrackRawText = '';
     let lastLoadedTrackFileName = '';
-    // Bikepacking (v2.566 – Fáza 1, výhradne PC): správa viacerých etáp & sólo/celok prepínanie
+    // Bikepacking (v2.571 – Fáza 1, výhradne PC): správa viacerých etáp & sólo/celok prepínanie
     const bikepackingState = {
         stages: [],
         nextStageId: 1,
@@ -25128,7 +25293,7 @@
         revolutions: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
         walking: '<svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM17.5 10.78c-1.23-.37-2.22-1.17-2.8-2.18l-1-1.6c-.41-.65-1.11-1-1.84-1-.78 0-1.59.5-1.78 1.44S7 23 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1 1.15 2.41 2.01 4 2.34V23H19V9h-1.5v1.78zM7.43 13.13l-2.12-.41c-.54-.11-.9-.63-.79-1.17l.76-3.93c.21-1.08 1.26-1.79 2.34-1.58l1.16.23-1.35 6.86z"/></svg>',
         running: '<svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>',
-        // Nové outdoor / MTB / turistické piktogramy (v2.566)
+        // Nové outdoor / MTB / turistické piktogramy (v2.571)
         pass: '<svg viewBox="0 0 24 24"><path d="M1 19l5.5-12L12 13.8 17.5 7 23 19H1zm11-16l2.4 2.8h-1.5v3.4h-1.8V5.8H9.6L12 3z"/></svg>',
         lookout: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8L5.2 6.8h13.6L12 1.8zM6.8 7.5h10.4v4.2H6.8V7.5zm1.8 1.2v1.8h2.2V8.7H8.6zm4.6 0v1.8h2.2V8.7h-2.2zM5.6 12.2h12.8v1.5H5.6v-1.5zm2 1.5h2.1l-.5 2.5h5.6l-.5-2.5h2.1l1.9 8.5h-2.2l-.8-4H8.7l-.8 4H5.7l1.9-8.5z"/></svg>',
         viewpoint: '<svg viewBox="0 0 24 24"><path d="M4.5 3.2H9.3V5.0H4.5V3.2ZM14.7 3.2H19.5V5.0H14.7V3.2ZM10.8 6.4H13.2V13.4H10.8V6.4ZM8.5 8.8H15.5V11.0H8.5V8.8Z"/><path fill-rule="evenodd" d="M5.0 5.8H8.8L10.53 15.01A4.3 4.3 0 1 1 2.21 14.48ZM6.3 13.6A2.2 2.2 0 1 0 6.3 18.0A2.2 2.2 0 1 0 6.3 13.6ZM15.2 5.8H19.0L21.79 14.48A4.3 4.3 0 1 1 13.47 15.01ZM17.7 13.6A2.2 2.2 0 1 0 17.7 18.0A2.2 2.2 0 1 0 17.7 13.6Z"/></svg>',
@@ -25954,19 +26119,36 @@
 
     function recalculatePoisForSlopeWindow() {
         if (!rawPoints || rawPoints.length < 2) return;
-        const freshAuto = analyzeTrackAutoPois(rawPoints);
-        const freshSteep = freshAuto.find(f => f.autoType === 'steepest_climb');
+        const slopeWinM = clampPoiSlopeWindowM(poiSlopeWindowM);
+        const climbCands = findSteepestClimbCandidates(rawPoints, slopeWinM, 10);
         let changed = false;
 
         for (let i = 0; i < poiItems.length; i++) {
             const p = poiItems[i];
-            if (p.isAuto && p.autoType === 'steepest_climb' && freshSteep) {
+            if (p.isAuto && p.autoType === 'steepest_climb' && climbCands.length > 0) {
+                let chosen = climbCands[0];
+                let chosenIdx = 0;
+                if (Number.isInteger(p.autoCandidateIdx) && p.autoCandidateIdx > 0) {
+                    const curRel = Math.max(0, (Number.isFinite(p.origKm) ? p.origKm : p.km) - trimOffsetDist);
+                    let nearIdx = -1;
+                    let nearDiff = 0.30;
+                    for (let ci = 0; ci < climbCands.length; ci++) {
+                        const d = Math.abs(climbCands[ci].relKm - curRel);
+                        if (d < nearDiff) {
+                            nearDiff = d;
+                            nearIdx = ci;
+                        }
+                    }
+                    chosenIdx = (nearIdx >= 0) ? nearIdx : Math.min(p.autoCandidateIdx, climbCands.length - 1);
+                    chosen = climbCands[chosenIdx];
+                }
+                p.autoCandidateIdx = chosenIdx;
                 if (!p.customKm) {
-                    p.km = freshSteep.km;
-                    p.origKm = freshSteep.origKm;
+                    p.origKm = Math.round((trimOffsetDist + chosen.relKm) * 100) / 100;
+                    p.km = Math.round(getDisplayDist(chosen.relKm) * 100) / 100;
                 }
                 if (!p.customName) {
-                    p.name = freshSteep.name;
+                    p.name = `Najprudšie stúpanie ${formatSlopeParenText(chosen.gradePct, slopeWinM, poiSlopeShowSpan)}`;
                 }
                 changed = true;
             } else if (p.isSlopePoi) {
@@ -26209,7 +26391,7 @@
     const poiPhotoHudEl = document.getElementById('poi-photo-hud');
 
     // =========================================================================
-    // OFFLINE EXIF GPS & ČAS PARSER PRE FOTOGRAFIE POI (v2.566 – BEZ KNIŽNÍC)
+    // OFFLINE EXIF GPS & ČAS PARSER PRE FOTOGRAFIE POI (v2.571 – BEZ KNIŽNÍC)
     // Číta surový JPEG ArrayBuffer ešte pred Canvas kompresiou
     // =========================================================================
     const POI_PHOTO_GPS_PERIMETER_M = 30;
@@ -26951,6 +27133,7 @@
                 subText: normalizePoiSubText(p.subText),
                 isAuto: Boolean(p.isAuto),
                 autoType: p.autoType || null,
+                autoCandidateIdx: (Number.isInteger(p.autoCandidateIdx) && p.autoCandidateIdx > 0) ? p.autoCandidateIdx : 0,
                 rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
                 offRoute: Boolean(p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)),
                 lat: (p.offRoute && Number.isFinite(p.lat)) ? Math.round(p.lat * 1e6) / 1e6 : null,
@@ -27008,6 +27191,7 @@
                     subText: normalizePoiSubText(item.subText),
                     isAuto: Boolean(item.isAuto),
                     autoType: item.autoType || null,
+                    autoCandidateIdx: (Number.isInteger(item.autoCandidateIdx) && item.autoCandidateIdx > 0) ? item.autoCandidateIdx : 0,
                     rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
                     offRoute: Boolean(item.offRoute && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lon))),
                     lat: (item.offRoute && Number.isFinite(Number(item.lat))) ? Number(item.lat) : null,
@@ -27184,6 +27368,382 @@
         }
     }
 
+    function getSteepestClimbActivityLimits() {
+        const act = (typeof currentTrackActivity === 'string') ? currentTrackActivity : 'mtb';
+        if (act === 'road') return { maxGradePct: 28, maxVamMs: 2.2, minMoveKmh: 0.8 };
+        if (act === 'moto') return { maxGradePct: 30, maxVamMs: 6.0, minMoveKmh: 1.5 };
+        if (act === 'mtb') return { maxGradePct: 38, maxVamMs: 2.2, minMoveKmh: 0.8 };
+        return { maxGradePct: 48, maxVamMs: 2.2, minMoveKmh: 0.5 };
+    }
+
+    function getMaxSpeedActivityLimit() {
+        const act = (typeof currentTrackActivity === 'string') ? currentTrackActivity : 'mtb';
+        if (act === 'turistika') return 18;
+        if (act === 'beh') return 32;
+        if (act === 'mtb') return 85;
+        if (act === 'road') return 105;
+        if (act === 'moto') return 220;
+        return 120;
+    }
+
+    function findSteepestClimbCandidates(points, slopeWinMOverride = null, maxCandidates = 10) {
+        if (!points || points.length < 2) return [];
+        const isTrimmedPts = typeof points[points.length - 1].cumDist === 'number';
+        const ptRelDist = p => isTrimmedPts ? p.cumDist : (p.origCumDist || 0);
+        const slopeWinM = clampPoiSlopeWindowM(slopeWinMOverride !== null ? slopeWinMOverride : poiSlopeWindowM);
+        const slopeWinKm = slopeWinM / 1000;
+        const totalDist = ptRelDist(points[points.length - 1]);
+        if (totalDist < slopeWinKm) return [];
+
+        const smEleArr = getSmoothedTrackEleArray(points);
+        const limits = getSteepestClimbActivityLimits();
+        const firstTimeMs = (points[0] && points[0].timeMs) ? points[0].timeMs : null;
+        const lastTimeMs = (points[points.length - 1] && points[points.length - 1].timeMs) ? points[points.length - 1].timeMs : null;
+        const totalDurSec = (firstTimeMs && lastTimeMs && lastTimeMs > firstTimeMs) ? (lastTimeMs - firstTimeMs) / 1000 : 0;
+
+        const scanPass = (strictMode) => {
+            const startGuardKm = (strictMode && totalDist >= 0.40) ? Math.min(0.12, totalDist * 0.08) : 0;
+            const endGuardKm = (strictMode && totalDist >= 0.40) ? Math.min(0.05, totalDist * 0.04) : 0;
+            const startGuardSec = (strictMode && totalDurSec >= 90) ? 15 : 0;
+            const minStraightRatio = (slopeWinM >= 100) ? 0.42 : 0.48;
+
+            const rawWins = [];
+            let climbFwdIdx = 0;
+
+            for (let i = 0; i < points.length - 1; i++) {
+                const pStart = points[i];
+                const startDist = ptRelDist(pStart);
+                const targetEndDist = startDist + slopeWinKm;
+                if (targetEndDist > totalDist - endGuardKm) break;
+                if (startDist < startGuardKm) continue;
+                if (startGuardSec > 0 && firstTimeMs && pStart.timeMs && ((pStart.timeMs - firstTimeMs) / 1000) < startGuardSec) {
+                    continue;
+                }
+
+                if (climbFwdIdx < i) climbFwdIdx = i;
+                while (climbFwdIdx < points.length - 1 && ptRelDist(points[climbFwdIdx + 1]) < targetEndDist) {
+                    climbFwdIdx++;
+                }
+
+                const endNextIdx = Math.min(points.length - 1, climbFwdIdx + 1);
+                const p0 = points[climbFwdIdx];
+                const p1 = points[endNextIdx];
+                const d0 = ptRelDist(p0);
+                const d1 = ptRelDist(p1);
+                if (d1 < targetEndDist) continue;
+
+                const e0 = smEleArr[climbFwdIdx];
+                const e1 = smEleArr[endNextIdx];
+                const startEle = smEleArr[i];
+                if (!Number.isFinite(e0) || !Number.isFinite(e1) || !Number.isFinite(startEle)) continue;
+
+                const frac = (d1 > d0) ? (targetEndDist - d0) / (d1 - d0) : 0;
+                const endEle = e0 + (e1 - e0) * frac;
+                const deltaEleMeters = endEle - startEle;
+                const gradePct = (deltaEleMeters / slopeWinM) * 100;
+                if (!Number.isFinite(gradePct) || gradePct <= 0.5 || gradePct > limits.maxGradePct) continue;
+
+                // Kontrola zlomov etáp, pauzy a skokových anomálií výšky vnútri okna
+                let invalidWin = false;
+                for (let k = i + 1; k <= endNextIdx; k++) {
+                    const pk = points[k];
+                    const pkPrev = points[k - 1];
+                    if (pk.bpStageBreakBefore || pk.bpArcBefore) {
+                        invalidWin = true;
+                        break;
+                    }
+                    if (strictMode) {
+                        const stepEle = (Number.isFinite(pk.ele) && Number.isFinite(pkPrev.ele)) ? (pk.ele - pkPrev.ele) : 0;
+                        const stepDistM = Math.max(0, (ptRelDist(pk) - ptRelDist(pkPrev)) * 1000);
+                        if (pk.timeMs && pkPrev.timeMs && pk.timeMs > pkPrev.timeMs) {
+                            const dtSec = (pk.timeMs - pkPrev.timeMs) / 1000;
+                            if (dtSec > 25) {
+                                invalidWin = true;
+                                break;
+                            }
+                            if (stepEle > 2.5 && (stepEle / dtSec) > limits.maxVamMs) {
+                                invalidWin = true;
+                                break;
+                            }
+                        } else if (stepEle > 5.0 && stepDistM < 15) {
+                            invalidWin = true;
+                            break;
+                        }
+                    }
+                }
+                if (invalidWin) continue;
+
+                if (strictMode) {
+                    // Detekcia rozhľadne / tancovania GPS na jednom mieste (pomer vzdušnej čiary k dĺžke okna)
+                    const endLat = p0.lat + (p1.lat - p0.lat) * frac;
+                    const endLon = p0.lon + (p1.lon - p0.lon) * frac;
+                    const straightKm = getDistance(pStart.lat, pStart.lon, endLat, endLon);
+                    if ((straightKm / slopeWinKm) < minStraightRatio) continue;
+
+                    // Zákaz státia na mieste / pomalého lezenia po schodoch rozhľadne
+                    if (pStart.timeMs && p0.timeMs && p1.timeMs) {
+                        const endTimeMs = p0.timeMs + (p1.timeMs - p0.timeMs) * frac;
+                        const winDtHours = (endTimeMs - pStart.timeMs) / 3600000;
+                        if (winDtHours > 1e-6) {
+                            const winSpdKmh = slopeWinKm / winDtHours;
+                            if (winSpdKmh < limits.minMoveKmh) continue;
+                        }
+                    }
+                }
+
+                rawWins.push({
+                    relKm: startDist + slopeWinKm * 0.5,
+                    gradePct: gradePct
+                });
+            }
+
+            if (rawWins.length === 0) return [];
+            rawWins.sort((a, b) => b.gradePct - a.gradePct);
+            const minSepKm = Math.max(0.15, Math.min(0.35, totalDist * 0.12));
+            const picked = [];
+            for (let wi = 0; wi < rawWins.length && picked.length < maxCandidates; wi++) {
+                const cand = rawWins[wi];
+                let tooClose = false;
+                for (let pi = 0; pi < picked.length; pi++) {
+                    if (Math.abs(picked[pi].relKm - cand.relKm) < minSepKm) {
+                        tooClose = true;
+                        break;
+                    }
+                }
+                if (!tooClose) picked.push(cand);
+            }
+            return picked;
+        };
+
+        const strictRes = scanPass(true);
+        if (strictRes.length > 0) return strictRes;
+        return scanPass(false);
+    }
+
+    function findMaxSpeedCandidates(points, maxCandidates = 10) {
+        if (!points || points.length < 2 || !hasTimeData) return [];
+        const isTrimmedPts = typeof points[points.length - 1].cumDist === 'number';
+        const ptRelDist = p => isTrimmedPts ? p.cumDist : (p.origCumDist || 0);
+        const totalDist = ptRelDist(points[points.length - 1]);
+        if (totalDist < 0.04) return [];
+
+        const maxAllowedKmh = getMaxSpeedActivityLimit();
+
+        const scanPass = (strictMode) => {
+            const startGuardKm = (strictMode && totalDist >= 0.35) ? Math.min(0.10, totalDist * 0.06) : 0;
+            const rawWins = [];
+            let backIdx = 0;
+            let fwdIdx = 0;
+
+            for (let i = 0; i < points.length; i++) {
+                const d = ptRelDist(points[i]);
+                if (d < startGuardKm) continue;
+                const winBack = Math.max(0, d - 0.08);
+                const winFwd = Math.min(totalDist, d + 0.08);
+
+                while (backIdx < i && ptRelDist(points[backIdx + 1]) <= winBack) {
+                    backIdx++;
+                }
+                if (fwdIdx < i) fwdIdx = i;
+                while (fwdIdx < points.length - 1 && ptRelDist(points[fwdIdx]) < winFwd) {
+                    fwdIdx++;
+                }
+
+                const pB = points[backIdx];
+                const pF = points[fwdIdx];
+                if (!pB.timeMs || !pF.timeMs || pF.timeMs <= pB.timeMs) continue;
+
+                const dtSec = (pF.timeMs - pB.timeMs) / 1000;
+                const distKm = ptRelDist(pF) - ptRelDist(pB);
+                if (strictMode && (dtSec < 3.0 || distKm < 0.06)) continue;
+                if (!strictMode && (dtSec <= 0.05 || distKm < 0.02)) continue;
+
+                const spd = distKm / (dtSec / 3600);
+                if (!Number.isFinite(spd) || spd <= 0.5 || spd > maxAllowedKmh) continue;
+
+                // Kontrola zlomov etáp, pauzy a GPS teleportov vnútri okna
+                let invalidWin = false;
+                for (let k = backIdx + 1; k <= fwdIdx; k++) {
+                    const pk = points[k];
+                    const pkPrev = points[k - 1];
+                    if (pk.bpStageBreakBefore || pk.bpArcBefore) {
+                        invalidWin = true;
+                        break;
+                    }
+                    if (strictMode && pk.timeMs && pkPrev.timeMs) {
+                        const stepDt = (pk.timeMs - pkPrev.timeMs) / 1000;
+                        if (stepDt > 15) {
+                            invalidWin = true;
+                            break;
+                        }
+                        const stepDistKm = Math.max(0, ptRelDist(pk) - ptRelDist(pkPrev));
+                        if (stepDt > 0 && stepDistKm > 0.04) {
+                            const stepSpd = stepDistKm / (stepDt / 3600);
+                            if (stepSpd > maxAllowedKmh * 1.35 || (stepDistKm > 0.15 && stepDt < 2.0)) {
+                                invalidWin = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (invalidWin) continue;
+
+                if (strictMode) {
+                    const straightKm = getDistance(pB.lat, pB.lon, pF.lat, pF.lon);
+                    if ((straightKm / distKm) < 0.58) continue;
+                }
+
+                rawWins.push({
+                    relKm: d,
+                    speedKmh: spd
+                });
+            }
+
+            if (rawWins.length === 0) return [];
+            rawWins.sort((a, b) => b.speedKmh - a.speedKmh);
+            const minSepKm = Math.max(0.15, Math.min(0.35, totalDist * 0.12));
+            const picked = [];
+            for (let wi = 0; wi < rawWins.length && picked.length < maxCandidates; wi++) {
+                const cand = rawWins[wi];
+                let tooClose = false;
+                for (let pi = 0; pi < picked.length; pi++) {
+                    if (Math.abs(picked[pi].relKm - cand.relKm) < minSepKm) {
+                        tooClose = true;
+                        break;
+                    }
+                }
+                if (!tooClose) picked.push(cand);
+            }
+            return picked;
+        };
+
+        const strictRes = scanPass(true);
+        if (strictRes.length > 0) return strictRes;
+        return scanPass(false);
+    }
+
+    function isCyclableAutoPoi(poi) {
+        return Boolean(poi && poi.isAuto && (poi.autoType === 'steepest_climb' || poi.autoType === 'max_speed'));
+    }
+
+    function panMapToRelKmIfNeeded(relKm) {
+        const pts = (rawPoints && rawPoints.length >= 2) ? rawPoints : originalRawPoints;
+        if (!pts || pts.length < 2) return;
+        const totalKm = pts[pts.length - 1].cumDist || pts[pts.length - 1].origCumDist || 0;
+        const clamped = Math.max(0, Math.min(totalKm, relKm));
+        const pos = findIndexByDistance(pts, clamped, 0);
+        const pt = pts[pos.index];
+        if (!pt || !Number.isFinite(pt.lat) || !Number.isFinite(pt.lon)) return;
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && map3d && map3dReady) {
+            try { map3d.easeTo({ center: [pt.lon, pt.lat], duration: 420 }); } catch (e) {}
+        } else if (map) {
+            try {
+                const b = map.getBounds();
+                if (!b || !b.pad(-0.15).contains([pt.lat, pt.lon])) {
+                    map.panTo([pt.lat, pt.lon], { animate: true });
+                }
+            } catch (e) {
+                try { map.panTo([pt.lat, pt.lon], { animate: true }); } catch (e2) {}
+            }
+        }
+    }
+
+    function cycleAutoPoiCandidate(poi, opts = {}) {
+        if (!isCyclableAutoPoi(poi)) return false;
+        if (!IS_MOBILE_BROWSER && poi.locked) {
+            if (typeof showClinkToast === 'function') {
+                showClinkToast('🔒 Tento bod je zamknutý – najskôr ho odomknite kliknutím na 🔒.', 2800);
+            }
+            return false;
+        }
+        const pts = (rawPoints && rawPoints.length >= 2) ? rawPoints : originalRawPoints;
+        if (!pts || pts.length < 2) return false;
+        const isTrimmedPts = typeof pts[pts.length - 1].cumDist === 'number';
+        const slopeWinM = clampPoiSlopeWindowM(poiSlopeWindowM);
+        const isClimb = (poi.autoType === 'steepest_climb');
+        const cands = isClimb
+            ? findSteepestClimbCandidates(pts, slopeWinM, 10)
+            : findMaxSpeedCandidates(pts, 10);
+
+        if (cands.length <= 1) {
+            if (typeof showClinkToast === 'function') {
+                showClinkToast(
+                    isClimb
+                        ? 'ℹ️ Na tejto trase sa nenašlo žiadne ďalšie oddelené stúpanie.'
+                        : 'ℹ️ Na tejto trase sa nenašla žiadna ďalšia oddelená rýchlostná špička.',
+                    3000
+                );
+            }
+            return false;
+        }
+
+        const curRelKm = Math.max(0, (Number.isFinite(poi.origKm) ? poi.origKm : poi.km) - (isTrimmedPts ? trimOffsetDist : 0));
+        let curIdx = -1;
+        if (Number.isInteger(poi.autoCandidateIdx) && poi.autoCandidateIdx >= 0 && poi.autoCandidateIdx < cands.length) {
+            if (Math.abs(cands[poi.autoCandidateIdx].relKm - curRelKm) <= 0.15) {
+                curIdx = poi.autoCandidateIdx;
+            }
+        }
+        if (curIdx < 0) {
+            let bestDiff = Infinity;
+            for (let i = 0; i < cands.length; i++) {
+                const diff = Math.abs(cands[i].relKm - curRelKm);
+                if (diff < bestDiff) {
+                    bestDiff = diff;
+                    curIdx = i;
+                }
+            }
+            if (bestDiff > 0.25) curIdx = -1;
+        }
+
+        const nextIdx = (curIdx + 1) % cands.length;
+        const chosen = cands[nextIdx];
+        const nextOrigKm = Math.round(((isTrimmedPts ? trimOffsetDist : 0) + chosen.relKm) * 100) / 100;
+        const nextKm = Math.round((isTrimmedPts ? getDisplayDist(chosen.relKm) : chosen.relKm) * 100) / 100;
+
+        poi.autoCandidateIdx = nextIdx;
+        poi.origKm = nextOrigKm;
+        poi.km = nextKm;
+        poi.customKm = false;
+        poi.offRoute = false;
+        poi.lat = null;
+        poi.lon = null;
+        poi.bpArcKey = null;
+        poi.bpArcU = null;
+
+        if (!poi.customName) {
+            poi.name = isClimb
+                ? `Najprudšie stúpanie ${formatSlopeParenText(chosen.gradePct, slopeWinM, poiSlopeShowSpan)}`
+                : `Max. rýchlosť (${Math.round(chosen.speedKmh)} km/h)`;
+        }
+
+        sortPoisByKm();
+        savePoisToStorage();
+        renderPoiList();
+
+        if (!IS_MOBILE_BROWSER && opts.fromMapInline) {
+            panMapToRelKmIfNeeded(chosen.relKm);
+            if (typeof openPoiMapInlineEditor === 'function') {
+                setTimeout(() => {
+                    if (poiMapEditMode && poiItems.some(item => item.id === poi.id)) {
+                        openPoiMapInlineEditor(poi, false);
+                    }
+                }, 40);
+            }
+        }
+
+        if (typeof showClinkToast === 'function') {
+            const rankStr = `${nextIdx + 1}/${cands.length}`;
+            const topTag = (nextIdx === 0) ? (isClimb ? ' (najprudšie)' : ' (najvyššia)') : '';
+            const valStr = isClimb
+                ? `${chosen.gradePct.toFixed(1)} %`
+                : `${Math.round(chosen.speedKmh)} km/h`;
+            const iconPrefix = isClimb ? '⛰️ Stúpanie' : '⚡ Rýchlosť';
+            showClinkToast(`${iconPrefix} ${rankStr}${topTag}: ${valStr} na ${nextKm.toFixed(2)} km`, 3200);
+        }
+        return true;
+    }
+
     function analyzeTrackAutoPois(points) {
         const result = [];
         if (!points || points.length < 2) return result;
@@ -27245,112 +27805,45 @@
             });
         }
 
-        // 3. Najprudšie stúpanie (sklon v %) počítané v zvolenom okne (50 m alebo 100 m) s jemným 3-bodovým vyhladením výšky
+        // 3. Najprudšie stúpanie (sklon v %) s inteligentnou filtráciou skokov na štarte, pauzy a rozhľadní
         const slopeWinM = clampPoiSlopeWindowM(poiSlopeWindowM);
-        const slopeWinKm = slopeWinM / 1000;
         const totalDist = ptRelDist(points[points.length - 1]);
-        if (totalDist >= slopeWinKm) {
-            const smEleArr = getSmoothedTrackEleArray(points);
-            let maxGradePct = -Infinity;
-            let bestClimbKm = 0;
-            let climbFwdIdx = 0;
-
-            for (let i = 0; i < points.length - 1; i++) {
-                const startDist = ptRelDist(points[i]);
-                const targetEndDist = startDist + slopeWinKm;
-                if (targetEndDist > totalDist) break;
-
-                if (climbFwdIdx < i) climbFwdIdx = i;
-                while (climbFwdIdx < points.length - 1 && ptRelDist(points[climbFwdIdx + 1]) < targetEndDist) {
-                    climbFwdIdx++;
-                }
-
-                const p0 = points[climbFwdIdx];
-                const p1 = points[Math.min(points.length - 1, climbFwdIdx + 1)];
-                const d0 = ptRelDist(p0);
-                const d1 = ptRelDist(p1);
-                if (d1 < targetEndDist) continue;
-
-                const e0 = smEleArr[climbFwdIdx];
-                const e1 = smEleArr[Math.min(points.length - 1, climbFwdIdx + 1)];
-                const startEle = smEleArr[i];
-                if (!Number.isFinite(e0) || !Number.isFinite(e1) || !Number.isFinite(startEle)) continue;
-
-                const frac = (d1 > d0) ? (targetEndDist - d0) / (d1 - d0) : 0;
-                const endEle = e0 + (e1 - e0) * frac;
-                const deltaEleMeters = endEle - startEle;
-                const gradePct = (deltaEleMeters / slopeWinM) * 100;
-
-                if (gradePct > maxGradePct && gradePct <= 55) {
-                    maxGradePct = gradePct;
-                    bestClimbKm = startDist + slopeWinKm * 0.5;
-                }
-            }
-
-            if (maxGradePct > 0.5 && isFinite(maxGradePct)) {
-                result.push({
-                    id: poiNextId++,
-                    ...toPoiKm(bestClimbKm),
-                    name: `Najprudšie stúpanie ${formatSlopeParenText(maxGradePct, slopeWinM, poiSlopeShowSpan)}`,
-                    icon: 'steep_climb',
-                    duration: 4.0,
-                    photoData: null,
-                    enabled: true,
-                    isAuto: true,
-                    autoType: 'steepest_climb',
-                    pin3d: true,
-                    triggered: false
-                });
-            }
+        const climbCands = findSteepestClimbCandidates(points, slopeWinM, 10);
+        if (climbCands.length > 0) {
+            const topClimb = climbCands[0];
+            result.push({
+                id: poiNextId++,
+                ...toPoiKm(topClimb.relKm),
+                name: `Najprudšie stúpanie ${formatSlopeParenText(topClimb.gradePct, slopeWinM, poiSlopeShowSpan)}`,
+                icon: 'steep_climb',
+                duration: 4.0,
+                photoData: null,
+                enabled: true,
+                isAuto: true,
+                autoType: 'steepest_climb',
+                autoCandidateIdx: 0,
+                pin3d: true,
+                triggered: false
+            });
         }
 
-        // 4. Maximálna rýchlosť na trase (vyhladené priestorovo-časové okno ~160 m rovnako ako v HUD animácii)
+        // 4. Maximálna rýchlosť na trase (vyhladené ~160 m okno s filtráciou GPS teleportov, pauzy a štartu)
         if (hasTimeData) {
-            let maxSpeedKmh = 0;
-            let maxSpeedIdx = -1;
-            let backIdx = 0;
-            let fwdIdx = 0;
-
-            for (let i = 0; i < points.length; i++) {
-                const d = ptRelDist(points[i]);
-                const winBack = Math.max(0, d - 0.08);
-                const winFwd = Math.min(totalDist, d + 0.08);
-
-                while (backIdx < i && ptRelDist(points[backIdx + 1]) <= winBack) {
-                    backIdx++;
-                }
-                if (fwdIdx < i) fwdIdx = i;
-                while (fwdIdx < points.length - 1 && ptRelDist(points[fwdIdx]) < winFwd) {
-                    fwdIdx++;
-                }
-
-                const pB = points[backIdx];
-                const pF = points[fwdIdx];
-                if (pB.timeMs && pF.timeMs && pF.timeMs > pB.timeMs) {
-                    const dtHours = (pF.timeMs - pB.timeMs) / 3600000;
-                    const distKm = ptRelDist(pF) - ptRelDist(pB);
-                    if (dtHours > 1e-5 && distKm >= 0.02) {
-                        const spd = distKm / dtHours;
-                        if (spd > maxSpeedKmh && spd <= 130) {
-                            maxSpeedKmh = spd;
-                            maxSpeedIdx = i;
-                        }
-                    }
-                }
-            }
-
-            if (maxSpeedIdx !== -1 && maxSpeedKmh > 0.5) {
+            const speedCands = findMaxSpeedCandidates(points, 10);
+            if (speedCands.length > 0) {
+                const topSpd = speedCands[0];
                 const isFootAct = (typeof currentTrackActivity !== 'undefined') && (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
                 result.push({
                     id: poiNextId++,
-                    ...toPoiKm(ptRelDist(points[maxSpeedIdx])),
-                    name: `Max. rýchlosť (${Math.round(maxSpeedKmh)} km/h)`,
+                    ...toPoiKm(topSpd.relKm),
+                    name: `Max. rýchlosť (${Math.round(topSpd.speedKmh)} km/h)`,
                     icon: 'speedometer',
                     duration: 4.0,
                     photoData: null,
                     enabled: !isFootAct,
                     isAuto: true,
                     autoType: 'max_speed',
+                    autoCandidateIdx: 0,
                     pin3d: false,
                     triggered: false
                 });
@@ -27649,10 +28142,31 @@
                         continue;
                     }
                 } else {
+                    if ((p.autoType === 'steepest_climb' || p.autoType === 'max_speed') && Number.isInteger(p.autoCandidateIdx) && p.autoCandidateIdx > 0) {
+                        const isClimb = (p.autoType === 'steepest_climb');
+                        const slopeWinM = clampPoiSlopeWindowM(poiSlopeWindowM);
+                        const cands = isClimb
+                            ? findSteepestClimbCandidates(rawPoints, slopeWinM, 10)
+                            : findMaxSpeedCandidates(rawPoints, 10);
+                        if (cands.length > 0) {
+                            const idx = Math.min(p.autoCandidateIdx, cands.length - 1);
+                            const ch = cands[idx];
+                            p.autoCandidateIdx = idx;
+                            p.origKm = Math.round((trimOffsetDist + ch.relKm) * 100) / 100;
+                            p.km = Math.round(getDisplayDist(ch.relKm) * 100) / 100;
+                            if (!p.customName) {
+                                p.name = isClimb
+                                    ? `Najprudšie stúpanie ${formatSlopeParenText(ch.gradePct, slopeWinM, poiSlopeShowSpan)}`
+                                    : `Max. rýchlosť (${Math.round(ch.speedKmh)} km/h)`;
+                            }
+                            continue;
+                        }
+                    }
                     const fresh = freshAuto.find(f => f.autoType === p.autoType);
                     if (fresh) {
                         p.origKm = fresh.origKm;
                         p.km = fresh.km;
+                        if (typeof fresh.autoCandidateIdx === 'number') p.autoCandidateIdx = fresh.autoCandidateIdx;
                         if (!p.customName) p.name = fresh.name;
                         if (typeof fresh.rawTempC === 'number') {
                             p.rawTempC = fresh.rawTempC;
@@ -28652,7 +29166,7 @@
                 if (typeof syncMobilePortraitPoiHudTopOffset === 'function') {
                     syncMobilePortraitPoiHudTopOffset();
                 }
-                const poiBaseTopPx = (poiHudEl && poiHudEl.style.top) ? (parseFloat(poiHudEl.style.top) || 20) : 20;
+                const poiBaseTopPx = (poiHudEl && poiHudEl.style.top) ? parseFiniteFloat(poiHudEl.style.top, 20) : 20;
                 const has2DPoiBanner = poiHudEl && poiHudEl.childElementCount > 0;
                 const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
                 const scaledPoiHeight = poiUnscaledH * scaleVal;
@@ -29354,7 +29868,7 @@
 
         poiItems.forEach(poi => {
             const row = document.createElement('div');
-            row.className = 'poi-row-item' + (poi.enabled ? '' : ' poi-disabled') + (poi.isAuto ? ' poi-auto' : '');
+            row.className = 'poi-row-item' + (poi.enabled ? '' : ' poi-disabled') + (poi.isAuto ? ' poi-auto' : '') + (poi.locked ? ' poi-locked' : '');
 
             // 1. ZAP / VYP prepínač
             const btnToggle = document.createElement('button');
@@ -29379,13 +29893,20 @@
             const minTrackDispKm = hasActiveTrackBounds ? getDisplayDist(0) : -Infinity;
             const maxTrackDispKm = hasActiveTrackBounds ? getDisplayDist(rawPoints[rawPoints.length - 1].cumDist) : Infinity;
             const isOutOfTrimRange = hasActiveTrackBounds && (poi.km < minTrackDispKm - 0.005 || poi.km > maxTrackDispKm + 0.005);
-            if (isOutOfTrimRange) {
+            if (!IS_MOBILE_BROWSER && poi.locked) {
+                inputKm.disabled = true;
+                inputKm.title = 'Zamknutý bod záujmu (odomknite cez 🔒)';
+            } else if (isOutOfTrimRange) {
                 inputKm.style.borderColor = '#ef5350';
                 inputKm.title = `Kilometer (${poi.km.toFixed(2)} km) leží mimo aktuálneho orezaného úseku trasy (${minTrackDispKm.toFixed(2)} – ${maxTrackDispKm.toFixed(2)} km)`;
             } else {
                 inputKm.title = 'Kilometer na trase (napr. 10.84)';
             }
             inputKm.addEventListener('change', () => {
+                if (!IS_MOBILE_BROWSER && poi.locked) {
+                    inputKm.value = poi.km.toFixed(2);
+                    return;
+                }
                 const mode = document.getElementById('trim-stats-mode').value;
                 poi.km = parseKmValue(inputKm.value, true);
                 poi.origKm = Math.max(0, Math.round(((mode === 'preserve') ? poi.km : (poi.km + trimOffsetDist)) * 100) / 100);
@@ -29689,37 +30210,74 @@
                 }
             });
 
-            // 6b. Tlačidlo výpočtu sklonu v tomto mieste (📐 %) – PC aj Mobil
-            const btnSlope = document.createElement('button');
-            btnSlope.type = 'button';
-            btnSlope.className = 'btn-poi-icon-action btn-poi-slope-calc' + (poi.isSlopePoi ? ' has-slope' : '');
-            btnSlope.innerText = '📐';
-            btnSlope.title = poi.isSlopePoi
-                ? `Živý sklon zapnutý (${poiSlopeWindowM} m okno) • Klik = prepočítať sklon • Pravý klik = vypnúť živý prepočet`
-                : `Vypočítať sklon trasy (%) na tomto kilometri (${poiSlopeWindowM} m okno) a doplniť do názvu POI`;
-            btnSlope.addEventListener('click', e => {
-                if (e.shiftKey && poi.isSlopePoi) {
-                    poi.isSlopePoi = false;
+            // 6b. Pre auto-POI Najprudšie stúpanie / Max. rýchlosť: tlačidlo ⏭ Nájdi ďalšie; pre ostatné: 📐 výpočet sklonu
+            let btnSlope = null;
+            if (isCyclableAutoPoi(poi)) {
+                btnSlope = document.createElement('button');
+                btnSlope.type = 'button';
+                btnSlope.className = 'btn-poi-icon-action btn-poi-cycle-next';
+                btnSlope.innerText = '⏭';
+                const rankHint = (Number.isInteger(poi.autoCandidateIdx) && poi.autoCandidateIdx > 0)
+                    ? ` (aktuálne #${poi.autoCandidateIdx + 1})`
+                    : ' (aktuálne #1)';
+                btnSlope.title = (poi.autoType === 'steepest_climb')
+                    ? `Nájdi ďalšie najprudšie stúpanie na trase${rankHint} • Preskočí falošné alebo nechcené miesto`
+                    : `Nájdi ďalšiu maximálnu rýchlosť na trase${rankHint} • Preskočí falošný skok alebo nechcené miesto`;
+                btnSlope.addEventListener('click', () => {
+                    cycleAutoPoiCandidate(poi, { fromMapInline: false });
+                });
+            } else {
+                btnSlope = document.createElement('button');
+                btnSlope.type = 'button';
+                btnSlope.className = 'btn-poi-icon-action btn-poi-slope-calc' + (poi.isSlopePoi ? ' has-slope' : '');
+                btnSlope.innerText = '📐';
+                btnSlope.title = poi.isSlopePoi
+                    ? `Živý sklon zapnutý (${poiSlopeWindowM} m okno) • Klik = prepočítať sklon • Pravý klik = vypnúť živý prepočet`
+                    : `Vypočítať sklon trasy (%) na tomto kilometri (${poiSlopeWindowM} m okno) a doplniť do názvu POI`;
+                btnSlope.addEventListener('click', e => {
+                    if (e.shiftKey && poi.isSlopePoi) {
+                        poi.isSlopePoi = false;
+                        savePoisToStorage();
+                        renderPoiList();
+                        return;
+                    }
+                    const res = applySlopeMeasurementToPoi(poi, true);
+                    if (!res) {
+                        if (typeof showClinkToast === 'function') showClinkToast('⚠️ Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.', 3600); else alert('Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.');
+                        return;
+                    }
                     savePoisToStorage();
                     renderPoiList();
-                    return;
-                }
-                const res = applySlopeMeasurementToPoi(poi, true);
-                if (!res) {
-                    alert('Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.');
-                    return;
-                }
-                savePoisToStorage();
-                renderPoiList();
-            });
-            btnSlope.addEventListener('contextmenu', e => {
-                if (poi.isSlopePoi) {
-                    e.preventDefault();
-                    poi.isSlopePoi = false;
+                });
+                btnSlope.addEventListener('contextmenu', e => {
+                    if (poi.isSlopePoi) {
+                        e.preventDefault();
+                        poi.isSlopePoi = false;
+                        savePoisToStorage();
+                        renderPoiList();
+                    }
+                });
+            }
+
+            // 6c. Tlačidlo zámku proti náhodnej zmene pozície (iba v PC režime – rovnaký štýl ako Climber & Tempo)
+            let btnLock = null;
+            if (!IS_MOBILE_BROWSER) {
+                btnLock = document.createElement('button');
+                btnLock.type = 'button';
+                btnLock.className = 'btn-poi-icon-action btn-seg-row-lock' + (poi.locked ? ' is-locked' : '');
+                btnLock.innerText = poi.locked ? '🔒' : '🔓';
+                btnLock.title = poi.locked
+                    ? 'Odomknúť bod záujmu (povolí zmenu kilometra a posúvanie uzla na mape)'
+                    : 'Zamknúť bod záujmu proti náhodnej zmene kilometra a posunutiu uzla na mape';
+                btnLock.addEventListener('click', () => {
+                    poi.locked = !poi.locked;
                     savePoisToStorage();
                     renderPoiList();
-                }
-            });
+                    if (typeof poiMapSelectedId !== 'undefined' && poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open') && typeof openPoiMapInlineEditor === 'function') {
+                        openPoiMapInlineEditor(poi, false);
+                    }
+                });
+            }
 
             // 7. Tlačidlo živého náhľadu na mape (iba v PC režime)
             let btnPreview = null;
@@ -29816,6 +30374,7 @@
                 row.appendChild(btnSlope);
                 row.appendChild(rowFileInput);
                 row.appendChild(btnPhoto);
+                if (btnLock) row.appendChild(btnLock);
                 if (btnPreview) row.appendChild(btnPreview);
                 row.appendChild(btnDel);
                 row.appendChild(inputSubText);
@@ -30212,8 +30771,8 @@
             if (poiEditorPanel.style.position === 'fixed') {
                 const w = poiEditorPanel.offsetWidth || 680;
                 const h = poiEditorPanel.offsetHeight || 420;
-                const curL = parseFloat(poiEditorPanel.style.left) || 12;
-                const curT = parseFloat(poiEditorPanel.style.top) || 60;
+                const curL = parseFiniteFloat(poiEditorPanel.style.left, 12);
+                const curT = parseFiniteFloat(poiEditorPanel.style.top, 60);
                 poiEditorPanel.style.left = Math.max(8, Math.min(Math.max(8, window.innerWidth - w - 8), curL)) + 'px';
                 poiEditorPanel.style.top = Math.max(8, Math.min(Math.max(8, window.innerHeight - h - 8), curT)) + 'px';
             } else {
@@ -30751,9 +31310,10 @@
                 activity: currentTrackActivity,
                 isManual: Boolean(currentActivityIsManual)
             };
-            localStorage.setItem(currentActivityStorageKey, JSON.stringify(payload));
-            if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
-            if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            if (safeLocalStorageSetItem(currentActivityStorageKey, JSON.stringify(payload), 'aktivitu trasy')) {
+                if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+                if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            }
         } catch (err) {
             console.warn('Chyba pri ukladaní aktivity do LocalStorage:', err);
         }
@@ -31947,8 +32507,10 @@
     function saveHawkTargetToStorage() {
         if (!currentHawkStorageKey) return;
         try {
-            localStorage.setItem(currentHawkStorageKey, JSON.stringify(serializeHawkTrackData()));
-            if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+            if (safeLocalStorageSetItem(currentHawkStorageKey, JSON.stringify(serializeHawkTrackData()), 'cieľ efektu Jastrab')) {
+                if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+                if (typeof scheduleUndoSnapshot === 'function') scheduleUndoSnapshot(false);
+            }
         } catch (e) {}
     }
 
@@ -33250,9 +33812,15 @@
             finalSummaryHudEl.classList.add('preview-layer-top');
             if (finalSummaryBannerEl) finalSummaryBannerEl.classList.add('preview-layer-top');
             if (typeof syncPreviewTopLayerState === 'function') syncPreviewTopLayerState();
-            const maxDurSec = activeList.length > 0
-                ? Math.max(...activeList.map(i => parseFloat(i.duration) || 5.0), 5.0)
-                : (parseFloat(document.getElementById('summary-input-duration')?.value) || 5.0);
+            let maxDurSec = 5.0;
+            if (activeList.length > 0) {
+                for (let di = 0; di < activeList.length; di++) {
+                    const dVal = parseFloat(activeList[di].duration) || 5.0;
+                    if (dVal > maxDurSec) maxDurSec = dVal;
+                }
+            } else {
+                maxDurSec = parseFloat(document.getElementById('summary-input-duration')?.value) || 5.0;
+            }
             finalSummaryHideTimeout = setTimeout(() => {
                 finalSummaryHudEl.classList.remove('final-summary-visible');
                 if (finalSummaryBannerEl) finalSummaryBannerEl.classList.remove('final-summary-visible');
@@ -33598,7 +34166,8 @@
                 autoType: s.autoType || null,
                 rawTempC: (typeof s.rawTempC === 'number' && !isNaN(s.rawTempC)) ? s.rawTempC : null
             }));
-            localStorage.setItem(currentSummaryStorageKey, JSON.stringify(serializable));
+            const ok = safeLocalStorageSetItem(currentSummaryStorageKey, JSON.stringify(serializable), 'záverečný súhrn');
+            if (!ok) return false;
             if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
             if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
             return true;
@@ -35490,7 +36059,7 @@
     }
 
     // =========================================================================
-    // AUTOMATICKÝ VÝPOČET PÁSIEM MIN / MID / MAX Z AKTUÁLNEJ TRASY (v2.566)
+    // AUTOMATICKÝ VÝPOČET PÁSIEM MIN / MID / MAX Z AKTUÁLNEJ TRASY (v2.571)
     // - 50 m kĺzavý priemer (pre Tep/Výkon aj >= 10 s okno) + P2/P98 poistka proti úletom
     // - Sklon: fixné MID (-3/+3 pešie, -1/+1 bike/moto), MIN/MAX = 50 % z 50 m extrémov
     // - Ostatné metriky: stred = medián P50, MID = P42–P58, MIN/MAX = 50 % cesty k P2/P98
@@ -36673,22 +37242,16 @@
 
     document.getElementById('map-style').addEventListener('change', updateMapLayer);
     mapyKeyInput.addEventListener('input', () => {
-        try {
-            localStorage.setItem('mapy_com_api_key', mapyKeyInput.value.trim());
+        if (safeLocalStorageSetItem('mapy_com_api_key', mapyKeyInput.value.trim(), 'Mapy.com API kľúč')) {
             if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
-        } catch (err) {
-            console.warn('LocalStorage nie je dostupné:', err);
         }
         if (typeof clearMapyOutdoorLockCaches === 'function') clearMapyOutdoorLockCaches();
         updateMapLayer();
     });
     if (esriKeyInput) {
         esriKeyInput.addEventListener('input', () => {
-            try {
-                localStorage.setItem('arcgis_esri_api_key', esriKeyInput.value.trim());
+            if (safeLocalStorageSetItem('arcgis_esri_api_key', esriKeyInput.value.trim(), 'ArcGIS API kľúč')) {
                 if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
-            } catch (err) {
-                console.warn('LocalStorage nie je dostupné:', err);
             }
             updateMapLayer();
         });
@@ -38584,6 +39147,40 @@
         }, durationMs);
     }
 
+    function isClinkFileName(fileName) {
+        const lower = String(fileName || '').toLowerCase();
+        return lower.endsWith('.clink') || lower.endsWith('.clink.txt');
+    }
+
+    function getClinkWebShareCapability() {
+        if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function' || typeof File !== 'function') {
+            return 'none';
+        }
+        try {
+            const probeClink = new File(['{}'], 'probe.clink', { type: 'application/octet-stream' });
+            if (navigator.canShare({ files: [probeClink] })) return 'clink';
+        } catch (e) {}
+        try {
+            const probeTxt = new File(['{}'], 'probe.clink.txt', { type: 'text/plain' });
+            if (navigator.canShare({ files: [probeTxt] })) return 'clink_txt';
+        } catch (e) {}
+        return 'none';
+    }
+
+    function syncClinkShareButtonVisibility() {
+        const cap = getClinkWebShareCapability();
+        const supported = (cap !== 'none');
+        if (clinkExportActionsRowEl) {
+            clinkExportActionsRowEl.classList.toggle('share-supported', supported);
+        }
+        if (btnClinkDoShareEl) {
+            btnClinkDoShareEl.title = (cap === 'clink')
+                ? 'Zdieľať súbor .clink priamo do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk...)'
+                : 'Zdieľať projekt/štýl priamo do aplikácií v zariadení (odošle sa ako .clink.txt pre kompatibilitu s prehliadačom; CartoLinka ho otvorí priamo)';
+        }
+        return cap;
+    }
+
     function formatClinkByteSize(bytes) {
         if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
         if (bytes < 1024) return bytes + ' B';
@@ -38636,6 +39233,7 @@
                 clinkExportInfoEl.textContent = `🎨 Mapa + čiara + farebné pásma + ${dimLabel} kamera/efekty + HUD • prenosný štýl bez GPX, POI, súhrnu a bez API kľúča.`;
             }
         }
+        syncClinkShareButtonVisibility();
     }
 
     function setClinkProjectDirty(isDirty) {
@@ -38648,18 +39246,430 @@
         }
     }
 
+    window.addEventListener('beforeunload', (e) => {
+        if (clinkProjectDirty && originalRawPoints && originalRawPoints.length > 1) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    // =========================================================================
+    // UNDO / REDO HISTÓRIA ÚPRAV PROJEKTU (v2.571 – PC Ctrl+Z / Ctrl+Y aj Mobil)
+    // (Stavové premenné UNDO_MAX_STEPS, undoStack, redoStack, isApplyingUndoRedo,
+    //  undoCaptureTimer sú deklarované hore v sekcii 0b proti TDZ chybe pri štarte)
+    // =========================================================================
+    function buildPhotoSigHint(photoData) {
+        if (typeof photoData !== 'string' || !photoData) return '';
+        const len = photoData.length;
+        if (len <= 48) return `${len}:${photoData}`;
+        return `${len}:${photoData.slice(0, 24)}:${photoData.slice(-24)}`;
+    }
+
+    function captureUndoStateSnapshot() {
+        if (!originalRawPoints || originalRawPoints.length < 2) return null;
+        const tsRaw = parseFloat(trimStartInput ? trimStartInput.value : 0);
+        const teRaw = parseFloat(trimEndInput ? trimEndInput.value : 100);
+        const trimStart = Number.isFinite(tsRaw) ? Math.max(0, Math.min(99.9, Math.round(tsRaw * 10) / 10)) : 0;
+        const trimEnd = Number.isFinite(teRaw) ? Math.max(trimStart + 0.1, Math.min(100, Math.round(teRaw * 10) / 10)) : 100;
+        const trimStatsMode = document.getElementById('trim-stats-mode')?.value || 'preserve';
+
+        const pois = (poiItems || []).map(p => ({
+            km: p.km,
+            origKm: (typeof p.origKm === 'number' && !isNaN(p.origKm)) ? p.origKm : p.km,
+            customKm: Boolean(p.customKm),
+            customName: Boolean(p.customName),
+            name: String(p.name || 'Bod záujmu'),
+            icon: p.icon,
+            duration: p.duration,
+            photoData: p.photoData || null,
+            photoPos: normalizePoiPhotoPos(p.photoPos),
+            photoScale: normalizePoiPhotoScale(p.photoScale),
+            photoLat: (p.photoData ? normalizePoiPhotoCoord(p.photoLat, 90) : null),
+            photoLon: (p.photoData ? normalizePoiPhotoCoord(p.photoLon, 180) : null),
+            photoTimeMs: (p.photoData ? normalizePoiPhotoTimeMs(p.photoTimeMs) : null),
+            enabled: p.enabled !== false,
+            pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
+            pinColor: normalizePoiPinColor(p.pinColor),
+            pinConfetti: Boolean(p.pinConfetti),
+            subType: normalizePoiSubType(p.subType),
+            subText: normalizePoiSubText(p.subText),
+            isAuto: Boolean(p.isAuto),
+            autoType: p.autoType || null,
+            autoCandidateIdx: (Number.isInteger(p.autoCandidateIdx) && p.autoCandidateIdx > 0) ? p.autoCandidateIdx : 0,
+            rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
+            offRoute: Boolean(p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)),
+            lat: (p.offRoute && Number.isFinite(p.lat)) ? p.lat : null,
+            lon: (p.offRoute && Number.isFinite(p.lon)) ? p.lon : null,
+            bpArcKey: (p.bpArcKey && Number.isFinite(p.bpArcU)) ? String(p.bpArcKey) : null,
+            bpArcU: (p.bpArcKey && Number.isFinite(p.bpArcU)) ? Math.max(0, Math.min(1, Math.round(p.bpArcU * 10000) / 10000)) : null,
+            locked: Boolean(p.locked),
+            isSlopePoi: Boolean(p.isSlopePoi)
+        }));
+
+        const summary = (summaryItems || []).map(s => ({
+            km: s.km,
+            name: String(s.name || 'Štatistika jazdy'),
+            icon: s.icon,
+            duration: s.duration,
+            enabled: s.enabled !== false,
+            isAuto: Boolean(s.isAuto),
+            autoType: s.autoType || null,
+            rawTempC: (typeof s.rawTempC === 'number' && !isNaN(s.rawTempC)) ? s.rawTempC : null
+        }));
+
+        const hawkOutro = (typeof serializeHawkTrackData === 'function') ? serializeHawkTrackData() : null;
+        const customCam = (typeof serializeCustomCamTrackData === 'function') ? serializeCustomCamTrackData() : null;
+        const climbs = (!IS_MOBILE_BROWSER && typeof serializeClimbTrackData === 'function') ? serializeClimbTrackData() : null;
+        const tempoZonesData = (typeof serializeTempoTrackData === 'function') ? serializeTempoTrackData() : null;
+        const comboZonesData = (typeof serializeComboZonesTrackData === 'function') ? serializeComboZonesTrackData() : null;
+
+        const sigObj = {
+            ts: trimStart,
+            te: trimEnd,
+            tm: trimStatsMode,
+            pois: pois.map(p => ({ ...p, photoData: buildPhotoSigHint(p.photoData) })),
+            summary,
+            hawkOutro,
+            customCam,
+            climbs,
+            tempoZonesData,
+            comboZonesData
+        };
+        const sig = JSON.stringify(sigObj);
+        return {
+            sig,
+            trimStart,
+            trimEnd,
+            trimStatsMode,
+            pois,
+            summary,
+            hawkOutro,
+            customCam,
+            climbs,
+            tempoZones: tempoZonesData,
+            comboZones: comboZonesData
+        };
+    }
+
+    function syncUndoRedoButtonsUI() {
+        const busy = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning || isApplyingUndoRedo);
+        const canUndo = !busy && (undoStack.length > 1 || Boolean(undoCaptureTimer));
+        const canRedo = !busy && redoStack.length > 0;
+        const undoSteps = Math.max(0, undoStack.length - 1);
+        const redoSteps = redoStack.length;
+
+        const btnUndoPc = document.getElementById('btn-undo');
+        const btnRedoPc = document.getElementById('btn-redo');
+        if (btnUndoPc) {
+            btnUndoPc.disabled = !canUndo;
+            btnUndoPc.title = canUndo
+                ? `Späť o 1 krok (Ctrl+Z) • v histórii: ${undoSteps}`
+                : 'Späť (Ctrl+Z) – zatiaľ bez úprav';
+        }
+        if (btnRedoPc) {
+            btnRedoPc.disabled = !canRedo;
+            btnRedoPc.title = canRedo
+                ? `Znova o 1 krok (Ctrl+Y / Ctrl+Shift+Z) • krokov: ${redoSteps}`
+                : 'Znova (Ctrl+Y / Ctrl+Shift+Z)';
+        }
+        const btnUndoMob = document.getElementById('mob-btn-undo');
+        if (btnUndoMob) {
+            const showMob = (undoStack.length > 1 || Boolean(undoCaptureTimer));
+            btnUndoMob.classList.toggle('has-undo', showMob);
+            btnUndoMob.disabled = !canUndo;
+            btnUndoMob.title = canUndo ? `Späť o 1 krok (${undoSteps})` : 'Späť';
+        }
+    }
+
+    function commitUndoSnapshotNow() {
+        if (undoCaptureTimer) {
+            clearTimeout(undoCaptureTimer);
+            undoCaptureTimer = null;
+        }
+        if (isApplyingUndoRedo || clinkDirtySuspendDepth > 0 || isRestoringUserSettings || isRestoringCustomCam) {
+            syncUndoRedoButtonsUI();
+            return false;
+        }
+        const snap = captureUndoStateSnapshot();
+        if (!snap) {
+            syncUndoRedoButtonsUI();
+            return false;
+        }
+        const top = undoStack.length > 0 ? undoStack[undoStack.length - 1] : null;
+        if (top && top.sig === snap.sig) {
+            syncUndoRedoButtonsUI();
+            return false;
+        }
+        undoStack.push(snap);
+        if (undoStack.length > UNDO_MAX_STEPS + 1) {
+            undoStack.shift();
+        }
+        redoStack = [];
+        syncUndoRedoButtonsUI();
+        return true;
+    }
+
+    function scheduleUndoSnapshot(immediate = false) {
+        if (isApplyingUndoRedo || clinkDirtySuspendDepth > 0 || isRestoringUserSettings || isRestoringCustomCam) return;
+        if (!originalRawPoints || originalRawPoints.length < 2) return;
+        if (immediate) {
+            commitUndoSnapshotNow();
+            return;
+        }
+        if (undoCaptureTimer) clearTimeout(undoCaptureTimer);
+        undoCaptureTimer = setTimeout(() => {
+            undoCaptureTimer = null;
+            commitUndoSnapshotNow();
+        }, 320);
+        syncUndoRedoButtonsUI();
+    }
+
+    function resetUndoHistoryForCurrentTrack() {
+        if (undoCaptureTimer) {
+            clearTimeout(undoCaptureTimer);
+            undoCaptureTimer = null;
+        }
+        undoStack = [];
+        redoStack = [];
+        const baseSnap = captureUndoStateSnapshot();
+        if (baseSnap) {
+            undoStack.push(baseSnap);
+        }
+        syncUndoRedoButtonsUI();
+    }
+
+    function applyUndoStateSnapshot(snap, toastPrefix = '↩ Späť') {
+        if (!snap || !originalRawPoints || originalRawPoints.length < 2) return false;
+        isApplyingUndoRedo = true;
+        clinkDirtySuspendDepth++;
+        try {
+            if (typeof stopCurrentAnimation === 'function') stopCurrentAnimation();
+            if (!IS_MOBILE_BROWSER) {
+                if (typeof closePoiMapInlineEditor === 'function') closePoiMapInlineEditor();
+                if (typeof closePcPhotoConfigPopover === 'function') closePcPhotoConfigPopover();
+                if (typeof closeTempoPillMenu === 'function') closeTempoPillMenu();
+            }
+
+            // 1. Orezanie trasy (len ak sa zmenilo)
+            const curTs = parseFloat(trimStartInput ? trimStartInput.value : 0) || 0;
+            const curTe = parseFloat(trimEndInput ? trimEndInput.value : 100) || 100;
+            const curTm = document.getElementById('trim-stats-mode')?.value || 'preserve';
+            const trimChanged = (
+                Math.abs(curTs - snap.trimStart) > 0.01 ||
+                Math.abs(curTe - snap.trimEnd) > 0.01 ||
+                curTm !== snap.trimStatsMode
+            );
+            if (trimChanged) {
+                if (trimStartInput) trimStartInput.value = snap.trimStart;
+                if (trimEndInput) trimEndInput.value = snap.trimEnd;
+                if (lblTrimStart) lblTrimStart.innerText = Number.isInteger(snap.trimStart) ? snap.trimStart : snap.trimStart.toFixed(1);
+                if (lblTrimEnd) lblTrimEnd.innerText = Number.isInteger(snap.trimEnd) ? snap.trimEnd : snap.trimEnd.toFixed(1);
+                const trimModeEl = document.getElementById('trim-stats-mode');
+                if (trimModeEl) {
+                    trimModeEl.value = snap.trimStatsMode;
+                    cachedTrimStatsMode = snap.trimStatsMode;
+                }
+                applyGpxTrim(false, true);
+            }
+
+            // 2. Body záujmu (POI)
+            poiItems = (snap.pois || []).map(item => ({
+                id: poiNextId++,
+                km: item.km,
+                origKm: item.origKm,
+                customKm: Boolean(item.customKm),
+                customName: Boolean(item.customName),
+                name: String(item.name || 'Bod záujmu'),
+                icon: normalizePoiIcon(item.icon),
+                duration: Math.max(0.5, parseFloat(item.duration) || 4.0),
+                photoData: item.photoData || null,
+                photoPos: normalizePoiPhotoPos(item.photoPos),
+                photoScale: normalizePoiPhotoScale(item.photoScale),
+                photoLat: (item.photoData ? normalizePoiPhotoCoord(item.photoLat, 90) : null),
+                photoLon: (item.photoData ? normalizePoiPhotoCoord(item.photoLon, 180) : null),
+                photoTimeMs: (item.photoData ? normalizePoiPhotoTimeMs(item.photoTimeMs) : null),
+                enabled: item.enabled !== false,
+                pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
+                pinColor: normalizePoiPinColor(item.pinColor),
+                pinConfetti: Boolean(item.pinConfetti),
+                subType: normalizePoiSubType(item.subType),
+                subText: normalizePoiSubText(item.subText),
+                isAuto: Boolean(item.isAuto),
+                autoType: item.autoType || null,
+                autoCandidateIdx: (Number.isInteger(item.autoCandidateIdx) && item.autoCandidateIdx > 0) ? item.autoCandidateIdx : 0,
+                rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
+                offRoute: Boolean(item.offRoute && Number.isFinite(item.lat) && Number.isFinite(item.lon)),
+                lat: (item.offRoute && Number.isFinite(item.lat)) ? item.lat : null,
+                lon: (item.offRoute && Number.isFinite(item.lon)) ? item.lon : null,
+                bpArcKey: (item.bpArcKey && Number.isFinite(item.bpArcU)) ? String(item.bpArcKey) : null,
+                bpArcU: (item.bpArcKey && Number.isFinite(item.bpArcU)) ? item.bpArcU : null,
+                locked: Boolean(item.locked),
+                isSlopePoi: Boolean(item.isSlopePoi),
+                triggered: false
+            }));
+            sortPoisByKm();
+            savePoisToStorage(true);
+            renderPoiList();
+
+            // 3. Záverečný súhrn
+            summaryItems = (snap.summary || []).map(item => ({
+                id: summaryNextId++,
+                km: item.km,
+                name: String(item.name || 'Štatistika jazdy'),
+                icon: POI_ICONS_SVG[item.icon] ? item.icon : 'distance',
+                duration: Math.max(0.5, parseFloat(item.duration) || 5.0),
+                enabled: item.enabled !== false,
+                isAuto: Boolean(item.isAuto),
+                autoType: item.autoType || null,
+                rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
+                triggered: false
+            }));
+            saveSummaryToStorage();
+            renderSummaryList();
+
+            // 4. Cieľ efektu Jastrab
+            if (snap.hawkOutro && typeof applyHawkTrackDataObject === 'function') {
+                applyHawkTrackDataObject(snap.hawkOutro);
+                saveHawkTargetToStorage();
+                if (typeof invalidateHawkEvalCache === 'function') invalidateHawkEvalCache();
+                if (typeof syncSummary3DOutroUI === 'function') syncSummary3DOutroUI(true);
+            }
+
+            // 5. Vlastná dráha kamery
+            if (snap.customCam && typeof applyCustomCamTrackData === 'function') {
+                applyCustomCamTrackData(snap.customCam, { saveAfter: true });
+                const camSelUndo = document.getElementById('camera-mode');
+                if (camSelUndo && camSelUndo.value === 'custom' && typeof hasValidCustomCamPathPC === 'function' && !hasValidCustomCamPathPC()) {
+                    camSelUndo.value = 'follow';
+                    if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
+                    if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
+                    if (!IS_MOBILE_BROWSER && typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+                }
+            }
+
+            // 6. Climber (len PC)
+            if (!IS_MOBILE_BROWSER && Array.isArray(snap.climbs)) {
+                climbItems = snap.climbs.map(item => ({
+                    id: climbNextId++,
+                    startKm: Number(item.startKm) || 0,
+                    endKm: Number(item.endKm) || 0,
+                    origStartKm: (typeof item.origStartKm === 'number' && Number.isFinite(item.origStartKm)) ? item.origStartKm : null,
+                    origEndKm: (typeof item.origEndKm === 'number' && Number.isFinite(item.origEndKm)) ? item.origEndKm : null,
+                    name: sanitizeClimbName(item.name, 'Stúpanie'),
+                    category: CLIMB_CATEGORIES.has(item.category) ? item.category : 'auto',
+                    enabled: item.enabled !== false,
+                    isAuto: Boolean(item.isAuto),
+                    locked: Boolean(item.locked),
+                    resolvedCat: '4',
+                    _stats: null
+                }));
+                recomputeAllClimbStats();
+                saveClimbsToStorage();
+                renderClimbList();
+                syncClimbEditorUI();
+                if (typeof syncClimbMapOverlayUI === 'function') syncClimbMapOverlayUI();
+            }
+
+            // 7. Zóny tempa
+            if (snap.tempoZones && typeof applyTempoTrackDataObject === 'function') {
+                applyTempoTrackDataObject(snap.tempoZones);
+                if (!IS_MOBILE_BROWSER) saveTempoZonesToStorage();
+                rebuildTempoTimeMap(true);
+                if (!IS_MOBILE_BROWSER) {
+                    renderTempoZonesList();
+                    syncTempoEditorUI();
+                    syncTempoMapOverlayUI();
+                }
+            }
+
+            // 8. Ručné Kombo úseky
+            if (snap.comboZones) {
+                comboZonesAreManual = Boolean(snap.comboZones.manual);
+                comboManualZones = comboZonesAreManual ? sanitizeComboManualZones(snap.comboZones.zones || [], true) : [];
+                saveComboZonesToStorage();
+                if (typeof refreshAllAfterComboZonesChange === 'function') refreshAllAfterComboZonesChange(false);
+            }
+
+            // 9. Globálna obnova mapových náhľadov a časovej osi
+            if (typeof syncTrimMapOverlayUI === 'function') syncTrimMapOverlayUI();
+            if (typeof renderTrimmedRoutePreview === 'function') renderTrimmedRoutePreview();
+            if (!IS_MOBILE_BROWSER && typeof syncTimelineBarUI === 'function') syncTimelineBarUI(true);
+            if (!IS_MOBILE_BROWSER && typeof rebuildTimelineMarkers === 'function') rebuildTimelineMarkers();
+            if (typeof is3DModeActive === 'function' && is3DModeActive()) {
+                if (typeof sync3DRouteStyles === 'function') sync3DRouteStyles();
+                if (!IS_MOBILE_BROWSER && typeof syncCustomCam3DLayers === 'function') syncCustomCam3DLayers(true);
+                if (!IS_MOBILE_BROWSER && typeof renderCustomCamOverlayPositions === 'function') renderCustomCamOverlayPositions();
+            }
+            return true;
+        } catch (undoErr) {
+            console.error('Chyba pri obnove kroku Undo/Redo:', undoErr);
+            return false;
+        } finally {
+            clinkDirtySuspendDepth = Math.max(0, clinkDirtySuspendDepth - 1);
+            isApplyingUndoRedo = false;
+            setClinkProjectDirty(true);
+            syncUndoRedoButtonsUI();
+        }
+    }
+
+    function performUndo() {
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning || isApplyingUndoRedo) return false;
+        if (!originalRawPoints || originalRawPoints.length < 2) return false;
+        if (undoCaptureTimer) {
+            commitUndoSnapshotNow();
+        }
+        if (undoStack.length <= 1) {
+            syncUndoRedoButtonsUI();
+            return false;
+        }
+        const currentSnap = undoStack.pop();
+        redoStack.push(currentSnap);
+        if (redoStack.length > UNDO_MAX_STEPS) {
+            redoStack.shift();
+        }
+        const targetSnap = undoStack[undoStack.length - 1];
+        const ok = applyUndoStateSnapshot(targetSnap);
+        if (ok && typeof showClinkToast === 'function') {
+            const left = Math.max(0, undoStack.length - 1);
+            showClinkToast(left > 0 ? `↩ Krok späť (zostáva ${left})` : '↩ Krok späť (pôvodný stav)', 2200);
+        }
+        return ok;
+    }
+
+    function performRedo() {
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning || isApplyingUndoRedo) return false;
+        if (!originalRawPoints || originalRawPoints.length < 2) return false;
+        if (redoStack.length === 0) {
+            syncUndoRedoButtonsUI();
+            return false;
+        }
+        const targetSnap = redoStack.pop();
+        undoStack.push(targetSnap);
+        if (undoStack.length > UNDO_MAX_STEPS + 1) {
+            undoStack.shift();
+        }
+        const ok = applyUndoStateSnapshot(targetSnap);
+        if (ok && typeof showClinkToast === 'function') {
+            const left = redoStack.length;
+            showClinkToast(left > 0 ? `↪ Krok vpred (zostáva ${left})` : '↪ Krok vpred (najnovší stav)', 2200);
+        }
+        return ok;
+    }
+
     function markClinkProjectDirty() {
         if (clinkDirtySuspendDepth > 0 || isRestoringUserSettings) return;
         if (!originalRawPoints || originalRawPoints.length <= 1) return;
         if (!clinkProjectDirty) {
             setClinkProjectDirty(true);
         }
+        scheduleUndoSnapshot(false);
     }
 
     function syncExportWidgetState() {
         if (btnClinkExportEl) {
             btnClinkExportEl.classList.toggle('clink-dirty', Boolean(clinkProjectDirty && originalRawPoints && originalRawPoints.length > 1));
         }
+        if (typeof syncUndoRedoButtonsUI === 'function') syncUndoRedoButtonsUI();
         if (IS_MOBILE_BROWSER) {
             const busy = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning);
             if (btnClinkExportEl) {
@@ -38884,7 +39894,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.566M' : 'v2.566',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.571M' : 'v2.571',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -38944,6 +39954,7 @@
                     subText: normalizePoiSubText(p.subText),
                     isAuto: Boolean(p.isAuto),
                     autoType: p.autoType || null,
+                    autoCandidateIdx: (Number.isInteger(p.autoCandidateIdx) && p.autoCandidateIdx > 0) ? p.autoCandidateIdx : 0,
                     rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
                     offRoute: Boolean(p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)),
                     lat: (p.offRoute && Number.isFinite(p.lat)) ? Math.round(p.lat * 1e6) / 1e6 : null,
@@ -39006,8 +40017,32 @@
                 throw new Error('Tento prehliadač nepodporuje natívnu GZIP dekompresiu (.clink).');
             }
             const decompressedStream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-            jsonText = await new Response(decompressedStream).text();
+            const reader = decompressedStream.getReader();
+            const chunks = [];
+            let totalBytes = 0;
+            while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                if (value && value.byteLength) {
+                    totalBytes += value.byteLength;
+                    if (totalBytes > MAX_CLINK_DECOMPRESSED_BYTES) {
+                        try { await reader.cancel(); } catch (cancelErr) {}
+                        throw new Error('Rozbalený súbor .clink presahuje bezpečný limit veľkosti (100 MB).');
+                    }
+                    chunks.push(value);
+                }
+            }
+            const combined = new Uint8Array(totalBytes);
+            let offset = 0;
+            for (let ci = 0; ci < chunks.length; ci++) {
+                combined.set(chunks[ci], offset);
+                offset += chunks[ci].byteLength;
+            }
+            jsonText = new TextDecoder('utf-8').decode(combined);
         } else {
+            if (bytes.byteLength > MAX_CLINK_DECOMPRESSED_BYTES) {
+                throw new Error('Súbor .clink presahuje bezpečný limit veľkosti (100 MB).');
+            }
             jsonText = new TextDecoder('utf-8').decode(bytes);
         }
         const parsed = JSON.parse(jsonText);
@@ -39055,6 +40090,100 @@
             if (btnClinkDoExportEl) {
                 btnClinkDoExportEl.disabled = false;
                 btnClinkDoExportEl.textContent = '💾 Stiahnuť .clink';
+            }
+            if (btnClinkDoShareEl) {
+                btnClinkDoShareEl.disabled = false;
+            }
+        }
+    }
+
+    async function triggerClinkExportShare() {
+        const cap = syncClinkShareButtonVisibility();
+        if (cap === 'none') {
+            showClinkToast('⚠️ Tento prehliadač nepodporuje zdieľanie súborov. Použite 💾 Stiahnuť .clink.', 4200);
+            return;
+        }
+        const mode = (clinkSelectedExportMode === 'project' && originalRawPoints.length > 1 && lastLoadedTrackRawText) ? 'project' : 'style';
+        const fallbackBase = getDefaultClinkBaseName(mode);
+        const rawInputName = clinkExportFilenameEl ? clinkExportFilenameEl.value : fallbackBase;
+        const safeBaseName = sanitizeExportFileName(rawInputName, fallbackBase);
+        const clinkFileName = safeBaseName + '.clink';
+
+        if (btnClinkDoExportEl) btnClinkDoExportEl.disabled = true;
+        if (btnClinkDoShareEl) {
+            btnClinkDoShareEl.disabled = true;
+            btnClinkDoShareEl.textContent = '⏳ Pripravujem...';
+        }
+        try {
+            const exportObj = buildClinkExportObject(mode);
+            const jsonStr = JSON.stringify(exportObj);
+
+            let shareFile = null;
+            let sharedFileName = clinkFileName;
+
+            if (cap === 'clink') {
+                const blob = await compressJsonStringToClinkBlob(jsonStr);
+                const candidate = new File([blob], clinkFileName, { type: 'application/octet-stream' });
+                try {
+                    if (navigator.canShare({ files: [candidate] })) {
+                        shareFile = candidate;
+                    }
+                } catch (e) {}
+            }
+
+            if (!shareFile) {
+                sharedFileName = clinkFileName + '.txt';
+                const candidateTxt = new File([jsonStr], sharedFileName, { type: 'text/plain' });
+                if (candidateTxt.size > 50 * 1024 * 1024) {
+                    showClinkToast('⚠️ Súbor presahuje limit zdieľania prehliadača (50 MB). Použite 💾 Stiahnuť .clink.', 4800);
+                    return;
+                }
+                if (navigator.canShare({ files: [candidateTxt] })) {
+                    shareFile = candidateTxt;
+                }
+            }
+
+            if (!shareFile) {
+                showClinkToast('⚠️ Zariadenie nepovolilo zdieľanie tohto typu súboru. Použite 💾 Stiahnuť .clink.', 4500);
+                return;
+            }
+
+            const shareTitle = (mode === 'project')
+                ? `V3SOFT CartoLinka – projekt ${safeBaseName}`
+                : `V3SOFT CartoLinka – štýl ${safeBaseName}`;
+            const shareText = (mode === 'project')
+                ? 'Projekt trasy pre V3SOFT CartoLinka (otvorte cez 📂 Otvoriť).'
+                : 'Štýl mapy a animácie pre V3SOFT CartoLinka (otvorte cez 📂 Otvoriť).';
+
+            await navigator.share({
+                files: [shareFile],
+                title: shareTitle,
+                text: shareText
+            });
+
+            if (clinkExportPopoverEl && btnClinkExportEl) {
+                setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
+            }
+            if (mode === 'project') {
+                setClinkProjectDirty(false);
+            }
+            const prefix = (mode === 'project') ? '📤 Projekt zdieľaný: ' : '📤 Štýl zdieľaný: ';
+            showClinkToast(`${prefix}${sharedFileName} (${formatClinkByteSize(shareFile.size)})`, 3800);
+        } catch (err) {
+            if (err && err.name === 'AbortError') {
+                // Používateľ zrušil systémové okno zdieľania – nie je to chyba
+                return;
+            }
+            console.error('Chyba pri zdieľaní .clink:', err);
+            showClinkToast('⚠️ Zdieľanie sa nepodarilo – skúste 💾 Stiahnuť .clink.', 4500);
+        } finally {
+            if (btnClinkDoExportEl) {
+                btnClinkDoExportEl.disabled = false;
+                btnClinkDoExportEl.textContent = '💾 Stiahnuť .clink';
+            }
+            if (btnClinkDoShareEl) {
+                btnClinkDoShareEl.disabled = false;
+                btnClinkDoShareEl.textContent = '📤 Zdieľať';
             }
         }
     }
@@ -39250,9 +40379,16 @@
         }
         if (btnClinkDoExportEl) {
             btnClinkDoExportEl.addEventListener('click', () => {
+                if (btnClinkDoShareEl) btnClinkDoShareEl.disabled = true;
                 triggerClinkExportDownload();
             });
         }
+        if (btnClinkDoShareEl) {
+            btnClinkDoShareEl.addEventListener('click', () => {
+                triggerClinkExportShare();
+            });
+        }
+        syncClinkShareButtonVisibility();
         document.addEventListener('click', e => {
             if (clinkExportPopoverEl.classList.contains('open')) {
                 const insidePop = clinkExportPopoverEl.contains(e.target);
@@ -39642,6 +40778,7 @@
                                 subText: normalizePoiSubText(item.subText),
                                 isAuto: Boolean(item.isAuto),
                                 autoType: item.autoType || null,
+                                autoCandidateIdx: (Number.isInteger(item.autoCandidateIdx) && item.autoCandidateIdx > 0) ? item.autoCandidateIdx : 0,
                                 rawTempC: (typeof item.rawTempC === 'number' && !isNaN(item.rawTempC)) ? item.rawTempC : null,
                                 offRoute: Boolean(item.offRoute && Number.isFinite(Number(item.lat)) && Number.isFinite(Number(item.lon))),
                                 lat: (item.offRoute && Number.isFinite(Number(item.lat))) ? Number(item.lat) : null,
@@ -39734,6 +40871,7 @@
                         initHawkOutroForLoadedTrack('gpx_v2_hawk_' + trackStorageId, tr.hawkOutro || null, true);
                     }
                     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
+                    if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
                     return true;
                 }
 
@@ -39974,13 +41112,14 @@
                     initHawkOutroForLoadedTrack('gpx_v2_hawk_' + trackStorageId, null);
                 }
                 if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
+                if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
                 return true;
             }
             return false;
     }
 
     // =========================================================================
-    // NATÍVNY OFFLINE DEKÓDER GARMIN .FIT SÚBOROV (v2.566 – PC aj Mobil)
+    // NATÍVNY OFFLINE DEKÓDER GARMIN .FIT SÚBOROV (v2.571 – PC aj Mobil)
     // Extrahuje GPS súradnice, výšku (vrátane enhanced_altitude), čas, tep (HR),
     // výkon (W), teplotu (°C), kadenciu aj typ aktivity / multišportové sedenia
     // a prevedie ich do kompaktného GPX 1.1 XML pre 100% kompatibilitu s .clink.
@@ -40584,6 +41723,7 @@
                 subText: normalizePoiSubText(p.subText),
                 isAuto: Boolean(p.isAuto),
                 autoType: p.autoType || null,
+                autoCandidateIdx: (Number.isInteger(p.autoCandidateIdx) && p.autoCandidateIdx > 0) ? p.autoCandidateIdx : 0,
                 rawTempC: (typeof p.rawTempC === 'number' && !isNaN(p.rawTempC)) ? p.rawTempC : null,
                 offRoute: Boolean(p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)),
                 lat: (p.offRoute && Number.isFinite(p.lat)) ? p.lat : null,
@@ -42807,6 +43947,7 @@
         } finally {
             clinkDirtySuspendDepth = Math.max(0, clinkDirtySuspendDepth - 1);
             bikepackingState.isSwitching = false;
+            if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
         }
     }
 
@@ -43224,7 +44365,6 @@
     }
 
     async function readSingleTrackFileToXmlText(file) {
-        const MAX_TRACK_FILE_BYTES = 50 * 1024 * 1024;
         if (file.size > MAX_TRACK_FILE_BYTES) {
             throw new Error(`Súbor „${file.name}“ presahuje limit 50 MB.`);
         }
@@ -43368,16 +44508,29 @@
 
         // PC režim: podpora viacerých súborov naraz aj postupného pridávania do Bikepacking projektu
         if (!IS_MOBILE_BROWSER) {
-            const firstLower = String(selectedFiles[0].name || '').toLowerCase();
-            if (selectedFiles.length === 1 && firstLower.endsWith('.clink')) {
+            const firstFile = selectedFiles[0];
+            const firstLower = String(firstFile.name || '').toLowerCase();
+            let treatFirstAsClink = isClinkFileName(firstLower);
+            if (!treatFirstAsClink && selectedFiles.length === 1 && firstLower.endsWith('.txt')) {
                 try {
-                    await importClinkFile(selectedFiles[0]);
+                    const headBuf = await firstFile.slice(0, 512).arrayBuffer();
+                    const headBytes = new Uint8Array(headBuf);
+                    const isGzipMagic = (headBytes.length >= 2 && headBytes[0] === 0x1f && headBytes[1] === 0x8b);
+                    const headText = isGzipMagic ? '' : new TextDecoder('utf-8', { fatal: false }).decode(headBytes).trim();
+                    if (isGzipMagic || (headText.startsWith('{') && headText.includes('V3SOFT CartoLinka'))) {
+                        treatFirstAsClink = true;
+                    }
+                } catch (sniffTxtErr) {}
+            }
+            if (selectedFiles.length === 1 && treatFirstAsClink) {
+                try {
+                    await importClinkFile(firstFile);
                 } finally {
                     e.target.value = '';
                 }
                 return;
             }
-            const trackFiles = selectedFiles.filter(f => !String(f.name || '').toLowerCase().endsWith('.clink'));
+            const trackFiles = selectedFiles.filter(f => !isClinkFileName(f.name));
             e.target.value = '';
             if (trackFiles.length === 0) return;
 
@@ -43407,7 +44560,6 @@
 
         const file = selectedFiles[0];
         if (!file) return;
-        const MAX_TRACK_FILE_BYTES = 50 * 1024 * 1024;
         if (file.size > MAX_TRACK_FILE_BYTES) {
             alert('Súbor je príliš veľký. Maximálna podporovaná veľkosť je 50 MB.');
             e.target.value = '';
@@ -43415,7 +44567,7 @@
         }
 
         const lowerName = String(file.name || '').toLowerCase();
-        if (lowerName.endsWith('.clink')) {
+        if (isClinkFileName(lowerName)) {
             try {
                 await importClinkFile(file);
             } finally {
@@ -43513,25 +44665,45 @@
                 const link = document.createElement('link');
                 link.rel = 'stylesheet';
                 link.href = MAPLIBRE_CSS_URL;
+                link.crossOrigin = 'anonymous';
                 link.setAttribute('data-maplibre-css', '1');
+                link.onerror = () => {
+                    if (link.href !== MAPLIBRE_CSS_FALLBACK_URL) {
+                        link.onerror = null;
+                        link.href = MAPLIBRE_CSS_FALLBACK_URL;
+                    }
+                };
                 document.head.appendChild(link);
             }
-            const script = document.createElement('script');
-            script.src = MAPLIBRE_JS_URL;
-            script.async = true;
-            script.onload = () => {
-                if (typeof window.maplibregl !== 'undefined') {
-                    resolve(window.maplibregl);
-                } else {
-                    maplibreLoadPromise = null;
-                    reject(new Error('Knižnica MapLibre GL JS sa nenačítala správne.'));
-                }
+            const jsUrls = [MAPLIBRE_JS_URL, MAPLIBRE_JS_FALLBACK_URL];
+            const tryLoadScript = (idx) => {
+                const script = document.createElement('script');
+                script.src = jsUrls[idx];
+                script.crossOrigin = 'anonymous';
+                script.async = true;
+                script.onload = () => {
+                    if (typeof window.maplibregl !== 'undefined') {
+                        resolve(window.maplibregl);
+                    } else if (idx + 1 < jsUrls.length) {
+                        script.remove();
+                        tryLoadScript(idx + 1);
+                    } else {
+                        maplibreLoadPromise = null;
+                        reject(new Error('Knižnica MapLibre GL JS sa nenačítala správne.'));
+                    }
+                };
+                script.onerror = () => {
+                    script.remove();
+                    if (idx + 1 < jsUrls.length) {
+                        tryLoadScript(idx + 1);
+                    } else {
+                        maplibreLoadPromise = null;
+                        reject(new Error('Nepodarilo sa stiahnuť MapLibre GL JS (skontrolujte internetové pripojenie).'));
+                    }
+                };
+                document.head.appendChild(script);
             };
-            script.onerror = () => {
-                maplibreLoadPromise = null;
-                reject(new Error('Nepodarilo sa stiahnuť MapLibre GL JS (skontrolujte internetové pripojenie).'));
-            };
-            document.head.appendChild(script);
+            tryLoadScript(0);
         });
         return maplibreLoadPromise;
     }
@@ -43714,11 +44886,73 @@
     const TOPO_LOCK_PROTOCOL = 'topolock';
     const TOPO_LOCK_RAW_CACHE_MAX = 800;
     const TOPO_LOCK_STITCHED_CACHE_MAX = 300;
+    const TOPO_LOCK_NEG_CACHE_MAX = 400;
+    const TOPO_LOCK_NEG_TTL_MS = 60000;
+    const TILE_FETCH_TIMEOUT_MS = 8000;
     const topoLockRawTileCache = new Map();
     const topoLockStitchedCache = new Map();
+    const topoLockNegCache = new Map();
     const topoLockInFlight = new Map();
     const topoLockQueues = new Map();
     let topoLockProtocolRegistered = false;
+
+    async function fetchTileWithTimeoutAndRetry(url, opts = {}) {
+        const timeoutMs = Number.isFinite(opts.timeoutMs) ? opts.timeoutMs : TILE_FETCH_TIMEOUT_MS;
+        const maxRetries = Number.isFinite(opts.maxRetries) ? opts.maxRetries : 2;
+        const baseBackoffMs = Number.isFinite(opts.baseBackoffMs) ? opts.baseBackoffMs : 280;
+        const extSignal = opts.signal || null;
+
+        let lastErr = null;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            if (extSignal && extSignal.aborted) {
+                throw new DOMException('Aborted', 'AbortError');
+            }
+            const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+            let timerId = null;
+            const onExtAbort = () => { if (ctrl) ctrl.abort(); };
+            if (ctrl) {
+                if (extSignal) extSignal.addEventListener('abort', onExtAbort, { once: true });
+                timerId = setTimeout(() => ctrl.abort(), timeoutMs);
+            }
+            try {
+                const res = await fetch(url, {
+                    mode: 'cors',
+                    credentials: 'omit',
+                    signal: ctrl ? ctrl.signal : (extSignal || undefined)
+                });
+                if (timerId !== null) clearTimeout(timerId);
+                if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+                if (res && res.ok) return res;
+                const status = res ? res.status : 0;
+                const retryableHttp = (status === 429 || status >= 500 || status === 0);
+                lastErr = new Error('HTTP ' + status);
+                if (!retryableHttp || attempt >= maxRetries) throw lastErr;
+            } catch (err) {
+                if (timerId !== null) clearTimeout(timerId);
+                if (extSignal) extSignal.removeEventListener('abort', onExtAbort);
+                if (extSignal && extSignal.aborted) throw err;
+                lastErr = err;
+                if (attempt >= maxRetries) throw lastErr;
+            }
+            const waitMs = Math.round(baseBackoffMs * Math.pow(2, attempt) + Math.random() * 120);
+            await new Promise((resolve, reject) => {
+                if (extSignal && extSignal.aborted) {
+                    reject(new DOMException('Aborted', 'AbortError'));
+                    return;
+                }
+                const wId = setTimeout(() => {
+                    if (extSignal) extSignal.removeEventListener('abort', onWaitAbort);
+                    resolve();
+                }, waitMs);
+                function onWaitAbort() {
+                    clearTimeout(wId);
+                    reject(new DOMException('Aborted', 'AbortError'));
+                }
+                if (extSignal) extSignal.addEventListener('abort', onWaitAbort, { once: true });
+            });
+        }
+        throw lastErr || new Error('Tile fetch failed');
+    }
 
     const TOPO_LOCK_PROVIDERS = {
         mapy_outdoor: {
@@ -43762,6 +44996,7 @@
         if (!providerFilter) {
             topoLockRawTileCache.clear();
             topoLockStitchedCache.clear();
+            topoLockNegCache.clear();
             topoLockInFlight.clear();
             return;
         }
@@ -43771,6 +45006,9 @@
         }
         for (const k of Array.from(topoLockStitchedCache.keys())) {
             if (k.startsWith(pref)) topoLockStitchedCache.delete(k);
+        }
+        for (const k of Array.from(topoLockNegCache.keys())) {
+            if (k.startsWith(pref)) topoLockNegCache.delete(k);
         }
         for (const k of Array.from(topoLockInFlight.keys())) {
             if (k.startsWith(pref)) topoLockInFlight.delete(k);
@@ -43867,21 +45105,36 @@
             topoLockRawTileCache.set(cacheKey, hit);
             return Promise.resolve(hit);
         }
+        const negExp = topoLockNegCache.get(cacheKey);
+        if (negExp && negExp > Date.now()) {
+            return Promise.reject(new Error('Tile temporarily unavailable (cached)'));
+        } else if (negExp) {
+            topoLockNegCache.delete(cacheKey);
+        }
         if (topoLockInFlight.has(cacheKey)) {
             return topoLockInFlight.get(cacheKey);
         }
         const url = pCfg.buildUrl(tz, wx, wy, apiKey);
+        const retryBaseMs = Number.isFinite(pCfg.retryDelayMs) ? pCfg.retryDelayMs : 250;
         const p = runWithTopoLockConcurrency(provider, pCfg.maxConcurrent, () =>
-            fetch(url, { mode: 'cors', credentials: 'omit' })
-                .then(res => {
-                    if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
-                    return res.arrayBuffer();
-                })
+            fetchTileWithTimeoutAndRetry(url, {
+                timeoutMs: TILE_FETCH_TIMEOUT_MS,
+                maxRetries: 2,
+                baseBackoffMs: retryBaseMs
+            })
+                .then(res => res.arrayBuffer())
                 .then(buf => {
                     if (buf && buf.byteLength > 0) {
                         lruMapSet(topoLockRawTileCache, cacheKey, buf, TOPO_LOCK_RAW_CACHE_MAX);
+                        topoLockNegCache.delete(cacheKey);
                     }
                     return buf;
+                })
+                .catch(err => {
+                    if (!err || err.name !== 'AbortError') {
+                        lruMapSet(topoLockNegCache, cacheKey, Date.now() + TOPO_LOCK_NEG_TTL_MS, TOPO_LOCK_NEG_CACHE_MAX);
+                    }
+                    throw err;
                 })
         ).finally(() => {
             topoLockInFlight.delete(cacheKey);
@@ -44451,7 +45704,7 @@
                     if (signal && signal.aborted) return;
                     const url = urls[nextIdx++];
                     try {
-                        const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal });
+                        const res = await fetchTileWithTimeoutAndRetry(url, { timeoutMs: TILE_FETCH_TIMEOUT_MS, maxRetries: 1, baseBackoffMs: 250, signal });
                         if (res && res.ok) {
                             const buf = await res.arrayBuffer();
                             if (cfg.isTopoSingleLayer && cfg.topoLockProvider && buf && buf.byteLength > 0) {
@@ -44529,7 +45782,7 @@
                 while (idx < urls.length) {
                     const u = urls[idx++];
                     try {
-                        const res = await fetch(u, { mode: 'cors', credentials: 'omit' });
+                        const res = await fetchTileWithTimeoutAndRetry(u, { timeoutMs: TILE_FETCH_TIMEOUT_MS, maxRetries: 1, baseBackoffMs: 250 });
                         if (res && res.ok) {
                             const buf = await res.arrayBuffer();
                             if (cfg.isTopoSingleLayer && cfg.topoLockProvider && buf && buf.byteLength > 0) {
@@ -44595,7 +45848,7 @@
                 while (idx < urls.length) {
                     const u = urls[idx++];
                     try {
-                        const res = await fetch(u, { mode: 'cors', credentials: 'omit' });
+                        const res = await fetchTileWithTimeoutAndRetry(u, { timeoutMs: TILE_FETCH_TIMEOUT_MS, maxRetries: 1, baseBackoffMs: 250 });
                         if (res && res.ok) await res.arrayBuffer();
                     } catch (e) {}
                 }
@@ -49356,7 +50609,7 @@
     }
 
     // =========================================================================
-    // GEJZÍR S KONFETAMI PRI ZJAVENÍ 3D PIN ZNAČKY (v2.566 – PC aj Mobil)
+    // GEJZÍR S KONFETAMI PRI ZJAVENÍ 3D PIN ZNAČKY (v2.571 – PC aj Mobil)
     // Ľahký 2D canvas ukotvený na 3D súradnice špendlíka, 0 % záťaž mimo výbuchu
     // =========================================================================
     const poi3DConfettiCanvasEl = document.getElementById('poi-3d-confetti-canvas');
@@ -57310,7 +58563,6 @@
     initHudItemsDragAndDrop();
 
     const USER_SETTINGS_STORAGE_KEY = 'cartolinka_user_settings';
-    let isRestoringUserSettings = false;
 
     const DEFAULT_USER_SETTINGS = {
         panelStyle: 'ice',
@@ -57521,9 +58773,10 @@
                 climbSegmentMode: climbSegmentMode,
                 climbCardPos: climbCardPos
             };
-            localStorage.setItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify(settings));
-            if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
-            if (markDirty && typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            if (safeLocalStorageSetItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify(settings), 'používateľské nastavenia')) {
+                if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+                if (markDirty && typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            }
         } catch (err) {
             console.warn('LocalStorage nie je dostupné pre uloženie nastavení:', err);
         }
@@ -63272,7 +64525,7 @@
                 localStorage.removeItem(currentCustomCamStorageKey);
             } else {
                 const payload = serializeCustomCamTrackData();
-                localStorage.setItem(currentCustomCamStorageKey, JSON.stringify(payload));
+                if (!safeLocalStorageSetItem(currentCustomCamStorageKey, JSON.stringify(payload), 'vlastnú dráhu kamery')) return;
             }
             if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
             if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
@@ -64589,6 +65842,23 @@
             renderPoiList();
         });
 
+        let btnCycleNext = null;
+        if (isCyclableAutoPoi(poi)) {
+            btnCycleNext = document.createElement('button');
+            btnCycleNext.type = 'button';
+            btnCycleNext.className = 'btn-poi-icon-action btn-poi-cycle-next pmap-ed-cycle-next';
+            const rankLbl = (Number.isInteger(poi.autoCandidateIdx) && poi.autoCandidateIdx > 0)
+                ? ` (#${poi.autoCandidateIdx + 1})`
+                : '';
+            btnCycleNext.textContent = `⏭ Ďalšie${rankLbl}`;
+            btnCycleNext.title = (poi.autoType === 'steepest_climb')
+                ? 'Preskočiť na ďalšie najprudšie stúpanie na trase (preskočí falošný skok alebo rozhľadňu)'
+                : 'Preskočiť na ďalšiu maximálnu rýchlosť na trase (preskočí GPS špičku alebo nechcené miesto)';
+            btnCycleNext.addEventListener('click', () => {
+                cycleAutoPoiCandidate(poi, { fromMapInline: true });
+            });
+        }
+
         const btnSlope = document.createElement('button');
         btnSlope.type = 'button';
         btnSlope.className = 'btn-poi-icon-action btn-poi-slope-calc' + (poi.isSlopePoi ? ' has-slope' : '');
@@ -64606,7 +65876,7 @@
             }
             const res = applySlopeMeasurementToPoi(poi, true);
             if (!res) {
-                alert('Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.');
+                if (typeof showClinkToast === 'function') showClinkToast('⚠️ Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.', 3600); else alert('Na tomto mieste nie sú k dispozícii výškové dáta pre výpočet sklonu.');
                 return;
             }
             inpName.value = poi.name;
@@ -64653,14 +65923,15 @@
 
         const btnLock = document.createElement('button');
         btnLock.type = 'button';
-        btnLock.className = 'btn-poi-icon-action';
+        btnLock.className = 'btn-poi-icon-action btn-seg-row-lock' + (poi.locked ? ' is-locked' : '');
         btnLock.textContent = poi.locked ? '🔒' : '🔓';
         btnLock.title = poi.locked ? 'Odomknúť uzol pre posúvanie myšou' : 'Zamknúť uzol proti nechcenému posunutiu (sivý okraj)';
         btnLock.addEventListener('click', () => {
             poi.locked = !poi.locked;
             btnLock.textContent = poi.locked ? '🔒' : '🔓';
+            btnLock.classList.toggle('is-locked', Boolean(poi.locked));
             savePoisToStorage();
-            syncPoiMapOverlayUI(true);
+            renderPoiList();
         });
 
         const fileInp = document.createElement('input');
@@ -64793,7 +66064,8 @@
         row2.appendChild(btnPin3D);
         row2.appendChild(inpPinColor);
         row2.appendChild(btnConfettiEd);
-        row2.appendChild(btnSlope);
+        if (btnCycleNext) row2.appendChild(btnCycleNext);
+        else row2.appendChild(btnSlope);
         row2.appendChild(btnSlopeWin);
         row2.appendChild(btnSlopeSpan);
         row2.appendChild(btnLock);
@@ -65185,7 +66457,11 @@
                 poiMapSuppressClickUntilMs = performance.now() + 180;
                 poi.locked = !poi.locked;
                 savePoisToStorage();
-                applyPoiMapNodeVisualClasses(poi, poiMapNodeMap.get(poi.id));
+                if (poiEditorPanel && poiEditorPanel.classList.contains('open')) {
+                    renderPoiList();
+                } else {
+                    applyPoiMapNodeVisualClasses(poi, poiMapNodeMap.get(poi.id));
+                }
                 if (poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
                     openPoiMapInlineEditor(poi, false);
                 }
@@ -67006,6 +68282,20 @@ Klik = presunúť POI na presné súradnice fotky`;
             const tag = (activeEl && activeEl.tagName) ? activeEl.tagName.toLowerCase() : '';
             if (tag === 'input' || tag === 'textarea' || tag === 'select' || (activeEl && activeEl.isContentEditable)) return;
 
+            if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+                const kLow = (e.key || '').toLowerCase();
+                if (kLow === 'z' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (typeof performUndo === 'function') performUndo();
+                    return;
+                }
+                if ((kLow === 'z' && e.shiftKey) || (kLow === 'y' && !e.shiftKey)) {
+                    e.preventDefault();
+                    if (typeof performRedo === 'function') performRedo();
+                    return;
+                }
+            }
+
             if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 e.preventDefault();
                 toggleTimelinePlayPause();
@@ -67520,9 +68810,10 @@ Klik = presunúť POI na presné súradnice fotky`;
     function saveClimbsToStorage() {
         if (IS_MOBILE_BROWSER || !currentClimbStorageKey) return;
         try {
-            localStorage.setItem(currentClimbStorageKey, JSON.stringify(serializeClimbTrackData()));
-            if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
-            if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            if (safeLocalStorageSetItem(currentClimbStorageKey, JSON.stringify(serializeClimbTrackData()), 'úseky Climber')) {
+                if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+                if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            }
         } catch (err) {
             console.warn('Nepodarilo sa uložiť stúpania do LocalStorage:', err);
         }
@@ -70216,9 +71507,10 @@ Klik = presunúť POI na presné súradnice fotky`;
     function saveTempoZonesToStorage() {
         if (IS_MOBILE_BROWSER || !currentTempoStorageKey) return;
         try {
-            localStorage.setItem(currentTempoStorageKey, JSON.stringify(serializeTempoTrackData()));
-            if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
-            if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            if (safeLocalStorageSetItem(currentTempoStorageKey, JSON.stringify(serializeTempoTrackData()), 'zóny tempa')) {
+                if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+                if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            }
         } catch (err) {
             console.warn('Nepodarilo sa uložiť zóny tempa do LocalStorage:', err);
         }
@@ -71849,7 +73141,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                 const sDisp = parseFloat(tempoInputStartKmEl?.value);
                 const eDisp = parseFloat(tempoInputEndKmEl?.value);
                 if (!Number.isFinite(sDisp) || !Number.isFinite(eDisp) || eDisp <= sDisp + 0.08) {
-                    alert('Koncový kilometer (Do) musí byť aspoň o 0.1 km väčší než začiatočný (Od).');
+                    if (typeof showClinkToast === 'function') showClinkToast('⚠️ Koncový kilometer (Do) musí byť aspoň o 0.1 km väčší než začiatočný (Od).', 3400); else alert('Koncový kilometer (Do) musí byť aspoň o 0.1 km väčší než začiatočný (Od).');
                     return;
                 }
                 const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
@@ -72736,7 +74028,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     // =========================================================================
-    // KROK 3 (v2.566): RUČNÉ VYZNAČOVANIE A OPRAVA KOMBO ÚSEKOV (OD -> DO, LEN PC)
+    // KROK 3 (v2.571): RUČNÉ VYZNAČOVANIE A OPRAVA KOMBO ÚSEKOV (OD -> DO, LEN PC)
     // - Ukladanie do LocalStorage a .clink (prehráva sa aj na mobile!)
     // - 2 kliknutia na trasu (OD -> DO), ťahanie hraníc, klik na pilulku mení aktivitu
     // =========================================================================
@@ -72829,7 +74121,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             if (!comboZonesAreManual) {
                 localStorage.removeItem(currentComboZonesStorageKey);
             } else {
-                localStorage.setItem(currentComboZonesStorageKey, JSON.stringify(serializeComboZonesTrackData()));
+                if (!safeLocalStorageSetItem(currentComboZonesStorageKey, JSON.stringify(serializeComboZonesTrackData()), 'Kombo úseky')) return;
             }
             if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
         } catch (err) {
@@ -74130,7 +75422,7 @@ Potiahnite po trase pre posunutie`;
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.566M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.571M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
@@ -74321,9 +75613,9 @@ Potiahnite po trase pre posunutie`;
             const stepBy = dir => {
                 if (slider.disabled) return;
                 const step = parseFloat(slider.step) || 1;
-                const min = parseFloat(slider.min) || 0;
-                const max = parseFloat(slider.max) || 100;
-                const cur = parseFloat(slider.value) || 0;
+                const min = parseFiniteFloat(slider.min, 0);
+                const max = parseFiniteFloat(slider.max, 100);
+                const cur = parseFiniteFloat(slider.value, 0);
                 const next = Math.max(min, Math.min(max, Math.round((cur + dir * step) * 100) / 100));
                 slider.value = next;
                 slider.dispatchEvent(new Event('input', { bubbles: true }));
@@ -74478,6 +75770,19 @@ Potiahnite po trase pre posunutie`;
             mobGpxInput.classList.add('mob-hidden-file');
             topLeft.appendChild(mobGpxInput);
         }
+
+        const btnMobUndo = document.createElement('button');
+        btnMobUndo.type = 'button';
+        btnMobUndo.id = 'mob-btn-undo';
+        btnMobUndo.className = 'mob-s-top-btn mob-s-top-icon-btn';
+        btnMobUndo.textContent = '↩';
+        btnMobUndo.title = 'Späť o 1 krok';
+        btnMobUndo.disabled = true;
+        btnMobUndo.addEventListener('click', () => {
+            if (typeof performUndo === 'function') performUndo();
+        });
+        topRight.appendChild(btnMobUndo);
+        if (typeof syncUndoRedoButtonsUI === 'function') syncUndoRedoButtonsUI();
 
         const btnMobOpen = document.createElement('button');
         btnMobOpen.type = 'button';
@@ -75299,6 +76604,34 @@ Potiahnite po trase pre posunutie`;
             btnClinkExportEl.innerHTML = '<span>💾</span><span>Export .clink</span>';
             topLeft.appendChild(btnClinkExportEl);
         }
+
+        const undoGroup = document.createElement('div');
+        undoGroup.id = 'cp-undo-redo-group';
+        undoGroup.className = 'cp-undo-group';
+        const btnUndoPc = document.createElement('button');
+        btnUndoPc.type = 'button';
+        btnUndoPc.id = 'btn-undo';
+        btnUndoPc.className = 'cp-top-btn cp-top-icon-btn';
+        btnUndoPc.textContent = '↩';
+        btnUndoPc.title = 'Späť (Ctrl+Z) – zatiaľ bez úprav';
+        btnUndoPc.disabled = true;
+        btnUndoPc.addEventListener('click', () => {
+            if (typeof performUndo === 'function') performUndo();
+        });
+        const btnRedoPc = document.createElement('button');
+        btnRedoPc.type = 'button';
+        btnRedoPc.id = 'btn-redo';
+        btnRedoPc.className = 'cp-top-btn cp-top-icon-btn';
+        btnRedoPc.textContent = '↪';
+        btnRedoPc.title = 'Znova (Ctrl+Y / Ctrl+Shift+Z)';
+        btnRedoPc.disabled = true;
+        btnRedoPc.addEventListener('click', () => {
+            if (typeof performRedo === 'function') performRedo();
+        });
+        undoGroup.appendChild(btnUndoPc);
+        undoGroup.appendChild(btnRedoPc);
+        topLeft.appendChild(undoGroup);
+        if (typeof syncUndoRedoButtonsUI === 'function') syncUndoRedoButtonsUI();
 
         // Stred: pilulkový prepínač 2D | 3D
         const dimSwitch = document.createElement('div');
