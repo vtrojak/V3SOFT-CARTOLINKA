@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.571</title>
+    <title>V3SOFT CartoLinka v2.574</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
     <style>
         :root {
@@ -1640,11 +1640,21 @@
         }
         body.is-mobile-browser #clink-export-popover .clink-mode-btn,
         body.is-mobile-browser #clink-export-popover #clink-export-filename,
+        body.is-mobile-browser #clink-export-popover #btn-clink-clear-filename,
         body.is-mobile-browser #clink-export-popover .clink-ext-badge,
         body.is-mobile-browser #clink-export-popover #btn-clink-do-export,
         body.is-mobile-browser #clink-export-popover #btn-clink-do-share {
             height: 36px !important;
             font-size: 13px !important;
+        }
+        body.is-mobile-browser #clink-export-popover #btn-clink-do-export,
+        body.is-mobile-browser #clink-export-popover #btn-clink-do-share {
+            padding: 0 6px !important;
+            font-size: 12.5px !important;
+        }
+        body.is-mobile-browser #clink-export-popover #btn-clink-clear-filename {
+            width: 36px !important;
+            min-width: 36px !important;
         }
         body.is-mobile-browser #clink-export-popover #btn-close-clink-export {
             height: 30px !important;
@@ -1819,6 +1829,31 @@
             font-size: 12px;
             box-sizing: border-box;
         }
+        #btn-clink-clear-filename {
+            width: 30px;
+            min-width: 30px;
+            height: 30px;
+            padding: 0;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #cccccc;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+        #btn-clink-clear-filename:hover:not(:disabled) {
+            background: rgba(255, 82, 82, 0.25);
+            border-color: rgba(255, 82, 82, 0.55);
+            color: #ffffff;
+        }
+        #btn-clink-clear-filename:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
         .clink-ext-badge {
             height: 30px;
             padding: 0 8px;
@@ -1847,8 +1882,9 @@
             min-width: 0;
             width: 100%;
             height: 34px;
+            padding: 0 8px;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
             border: 1px solid #66bb6a;
@@ -1867,12 +1903,12 @@
         }
         #btn-clink-do-share {
             display: none;
-            flex: 0.92 1 0;
+            flex: 1 1 0;
             min-width: 0;
             height: 34px;
-            padding: 0 10px;
+            padding: 0 8px;
             justify-content: center;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             background: linear-gradient(180deg, #0288d1 0%, #01579b 100%);
             border: 1px solid #4fc3f7;
@@ -15635,6 +15671,18 @@
             color: #0369a1 !important;
             border-bottom-color: #d5dfe9 !important;
         }
+        body.pc-studio-cp.cp-theme-ice #btn-clink-clear-filename {
+            background: #e8eef5 !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #334155 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #btn-clink-clear-filename:hover:not(:disabled) {
+            background: #fee2e2 !important;
+            border-color: #fca5a5 !important;
+            color: #b91c1c !important;
+        }
         body.pc-studio-cp.cp-theme-ice .poi-3d-pins-bar-badge,
         body.pc-studio-cp.cp-theme-ice .clink-ext-badge,
         body.pc-studio-cp.cp-theme-ice .tempo-summary-pill,
@@ -15749,7 +15797,7 @@
         }
 
         /* =========================================================================
-           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.571)
+           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.574)
            Prísna 2-farebná paleta: ČISTÁ ČIERNA + FARBA VÝBERU
            - Neaktívne / pasívne tlačidlá: čierne s farebným lemovaním
            - Aktívne tlačidlá: celofarebné so svetelným efektom (fosforová žiara)
@@ -16491,7 +16539,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.571M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.574M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -17550,6 +17598,16 @@
             border-color: #cbd5e1 !important;
             color: #0f172a !important;
         }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #btn-clink-clear-filename {
+            background: #edf2f8 !important;
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #clink-export-popover .clink-ext-badge {
+            background: #e0f2fe !important;
+            border-color: #7dd3fc !important;
+            color: #0369a1 !important;
+        }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .poi-editor-popover label,
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .mob-card-mini-lbl,
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .mob-summary-visual-hint,
@@ -17650,7 +17708,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.571 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
+           V3SOFT CARTOLINKA v2.574 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
            ========================================================================= */
         .poi-icon-select-hidden {
             display: none !important;
@@ -18244,7 +18302,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.571</span>
+                <span class="app-version-num">v2.574</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -19314,15 +19372,16 @@
                 </div>
                 <div id="clink-export-info" class="clink-info-box"></div>
                 <div class="clink-filename-group">
-                    <label for="clink-export-filename">Názov súboru</label>
+                    <label for="clink-export-filename">Názov súboru (možno premenovať)</label>
                     <div class="clink-filename-input-row">
-                        <input type="text" id="clink-export-filename" maxlength="96" spellcheck="false" autocomplete="off" placeholder="cartolinka_styl" title="Zadajte vlastný názov exportovaného súboru (prípona .clink sa doplní automaticky)">
+                        <input type="text" id="clink-export-filename" maxlength="96" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="cartolinka_styl" title="Zadajte vlastný názov exportovaného súboru (prípona .clink sa doplní automaticky)">
+                        <button type="button" id="btn-clink-clear-filename" title="Vymazať názov a napísať nový" aria-label="Vymazať názov súboru">✕</button>
                         <span class="clink-ext-badge">.clink</span>
                     </div>
                 </div>
                 <div class="clink-export-actions-row" id="clink-export-actions-row">
-                    <button type="button" id="btn-clink-do-export" title="Bezstratovo skomprimovať (GZIP) a stiahnuť súbor .clink na disk">💾 Stiahnuť .clink</button>
-                    <button type="button" id="btn-clink-do-share" title="Zdieľať projekt alebo štýl priamo do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk...)">📤 Zdieľať</button>
+                    <button type="button" id="btn-clink-do-export" title="Bezstratovo skomprimovať (GZIP) a stiahnuť prenosný štýl (.clink) na disk">💾 Stiahnuť štýl</button>
+                    <button type="button" id="btn-clink-do-share" title="Zdieľať prenosný štýl do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk...)">📤 Zdieľať štýl</button>
                 </div>
             </div>
             <div id="clink-status-toast" role="status" aria-live="polite"></div>
@@ -19886,7 +19945,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.571</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.574</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -19906,7 +19965,7 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.571):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.574):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
                     <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru), <strong>💾 Export .clink</strong> a tlačidlá histórie <strong>↩ / ↪ Späť / Znova</strong> (klávesy <code>Ctrl+Z</code> / <code>Ctrl+Y</code>, až 30 krokov pre POI, orezanie, súhrn, Climber, Tempo, Kombo aj Vlastnú dráhu); v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 6</code>):</strong> Prepína šesť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>), <strong>📍 Obsah</strong> (<code>5</code>) a <strong>🎒 Etapy</strong> (<code>6</code>, viacdňové výlety / Bikepacking). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
@@ -20315,7 +20374,7 @@
                     Na PC cez tlačidlo <strong>💾 Export .clink</strong> a na mobile cez tlačidlo <strong>💾 Uložiť</strong> (obe v hornej lište hneď vedľa <em>📂 Otvoriť</em>) môžete archivovať vyladenú scénu s vlastným názvom súboru a bezstratovou GZIP kompresiou (0 % strata kvality fotografií). <strong>Indikátor neuložených zmien:</strong> Akonáhle po načítaní trasy alebo projektu vykonáte akúkoľvek zmenu, tlačidlo <strong>💾 Export .clink</strong> (na mobile <strong>💾 Uložiť</strong>) sa okamžite rozsvieti <strong>jasne nazeleno</strong> ako upozornenie na uloženie aktuálneho stavu do <code>.clink</code> (po exporte sa vráti do pôvodného stavu):
                     <br>• <em>📦 Komplexný projekt (.clink):</em> Do jedného súboru zabalí samotné GPX / TCX dáta, orezanie, typ aktivity, nastavenia 2D aj 3D kamery vrátane vlastnej dráhy kamery (body, výšky dronu aj posunuté terčíky), farby a farebné pásma, HUD, všetky POI body (vrátane fotografií, farieb 3D tabúľ a 2. riadku), <strong>Zóny tempa</strong> (prehrávané aj na mobile), <strong>stúpania Climber</strong> (PC), záverečný súhrn (vrátane bodu a intervalu 3D efektu <strong>🦅 Jastrab</strong>) aj kompletné viacdňové <strong>🎒 Bikepacking projekty</strong> (všetky etapy, ich orezania, prechody, výšky, tvarované presunové trasy a vodiace hlavičky). Pôvodné fotky ani GPX nemusia zostať na rovnakom mieste a po načítaní cez <em>📂 Otvoriť</em> (na PC aj na mobile) sa scéna obnoví 1:1.
                     <br>• <em>🎨 Len štýl (.clink):</em> Uloží výhradne vizuálny a kamerový setup (mapový podklad, stmavenie, farbenie a pásma, hrúbku, neón, stopu, 2D/3D kameru, efekty a HUD) bez viazanosti na konkrétnu trasu – po načítaní sa aplikuje na aktuálnu alebo budúcu trasu.
-                    <br>• <em>📤 Zdieľanie do aplikácií (Web Share – Mobil & podporované PC):</em> Priamo v menu tlačidla <strong>💾 Uložiť</strong> (na PC <strong>💾 Export .clink</strong>) sa v podporovaných prehliadačoch zobrazí aj tlačidlo <strong>📤 Zdieľať</strong> na priame odoslanie súboru do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk a pod.). Ak prehliadač na Androide alebo Windows z bezpečnostných dôvodov nepovolí zdieľať príponu <code>.clink</code>, aplikácia súbor automaticky odošle ako <code>.clink.txt</code>, ktorý CartoLinka na PC aj mobile opäť priamo otvorí cez <em>📂 Otvoriť</em>.
+                    <br>• <em>📤 Zdieľanie do aplikácií (Web Share – Mobil & podporované PC):</em> Priamo v menu tlačidla <strong>💾 Uložiť</strong> (na PC <strong>💾 Export .clink</strong>) sa v podporovaných prehliadačoch zobrazí aj tlačidlo <strong>📤 Zdieľať</strong> na priame odoslanie súboru do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk a pod.). Z bezpečnostných dôvodov prehliadačov (Chrome, Edge, Android, Windows) sa súbor pri zdieľaní odosiela s príponou <code>.clink.txt</code> (bežný textový formát podporovaný vo všetkých aplikáciách), pričom CartoLinka na PC aj mobile ho opäť priamo otvorí cez <em>📂 Otvoriť</em>. Zdieľanie funguje na zabezpečenej adrese <strong>HTTPS</strong> (web alebo nainštalovaná PWA aplikácia).
                     <br>• <em>Obojsmerná kompatibilita PC ↔ Mobil & Bezpečnosť:</em> Jeden a ten istý súbor <code>.clink</code> funguje na PC aj v mobile. Export aj import medzi PC a mobilom prenáša kompletne všetky 2D aj 3D nastavenia (vrátane Intro, Hillshade, Nálady oblohy, 3D Radaru, 3D POI špendlíkov a filmového 3D záveru). Export z mobilu pritom na PC neprepíše čisto displejové nastavenia (MINI HUD, mierku/priehľadnosť/písmo PC HUD, logo Mapy.com a Buffer) a mobil bezpečne zastropuje náklon na 68°. <strong>Mapy.com API Kľúč</strong> sa do <code>.clink</code> nikdy neukladá a import neprepíše štýl horného panela ani vlastné uložené predvolené pásma (<em>ULOŽIŤ</em> v <em>⚙️ Config</em>).
                 </div>
             </div>
@@ -20323,8 +20382,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.571M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.571M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.574M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.574M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -20604,7 +20663,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.571</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.574</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -20911,12 +20970,15 @@
     const btnClinkModeStyleEl = document.getElementById('btn-clink-mode-style');
     const clinkExportInfoEl = document.getElementById('clink-export-info');
     const clinkExportFilenameEl = document.getElementById('clink-export-filename');
+    const btnClinkClearFilenameEl = document.getElementById('btn-clink-clear-filename');
     const clinkExportActionsRowEl = document.getElementById('clink-export-actions-row');
     const btnClinkDoExportEl = document.getElementById('btn-clink-do-export');
     const btnClinkDoShareEl = document.getElementById('btn-clink-do-share');
     const clinkStatusToastEl = document.getElementById('clink-status-toast');
     let clinkSelectedExportMode = 'style';
     let clinkFilenameUserEdited = false;
+    let clinkCustomBaseNameProject = '';
+    let clinkCustomBaseNameStyle = '';
     let clinkToastTimeout = null;
     let clinkProjectDirty = false;
     let clinkDirtySuspendDepth = 0;
@@ -22961,7 +23023,7 @@
     let currentTileLayer = null;
     let lastLoadedTrackRawText = '';
     let lastLoadedTrackFileName = '';
-    // Bikepacking (v2.571 – Fáza 1, výhradne PC): správa viacerých etáp & sólo/celok prepínanie
+    // Bikepacking (v2.574 – Fáza 1, výhradne PC): správa viacerých etáp & sólo/celok prepínanie
     const bikepackingState = {
         stages: [],
         nextStageId: 1,
@@ -25293,7 +25355,7 @@
         revolutions: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
         walking: '<svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM17.5 10.78c-1.23-.37-2.22-1.17-2.8-2.18l-1-1.6c-.41-.65-1.11-1-1.84-1-.78 0-1.59.5-1.78 1.44S7 23 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1 1.15 2.41 2.01 4 2.34V23H19V9h-1.5v1.78zM7.43 13.13l-2.12-.41c-.54-.11-.9-.63-.79-1.17l.76-3.93c.21-1.08 1.26-1.79 2.34-1.58l1.16.23-1.35 6.86z"/></svg>',
         running: '<svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>',
-        // Nové outdoor / MTB / turistické piktogramy (v2.571)
+        // Nové outdoor / MTB / turistické piktogramy (v2.574)
         pass: '<svg viewBox="0 0 24 24"><path d="M1 19l5.5-12L12 13.8 17.5 7 23 19H1zm11-16l2.4 2.8h-1.5v3.4h-1.8V5.8H9.6L12 3z"/></svg>',
         lookout: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8L5.2 6.8h13.6L12 1.8zM6.8 7.5h10.4v4.2H6.8V7.5zm1.8 1.2v1.8h2.2V8.7H8.6zm4.6 0v1.8h2.2V8.7h-2.2zM5.6 12.2h12.8v1.5H5.6v-1.5zm2 1.5h2.1l-.5 2.5h5.6l-.5-2.5h2.1l1.9 8.5h-2.2l-.8-4H8.7l-.8 4H5.7l1.9-8.5z"/></svg>',
         viewpoint: '<svg viewBox="0 0 24 24"><path d="M4.5 3.2H9.3V5.0H4.5V3.2ZM14.7 3.2H19.5V5.0H14.7V3.2ZM10.8 6.4H13.2V13.4H10.8V6.4ZM8.5 8.8H15.5V11.0H8.5V8.8Z"/><path fill-rule="evenodd" d="M5.0 5.8H8.8L10.53 15.01A4.3 4.3 0 1 1 2.21 14.48ZM6.3 13.6A2.2 2.2 0 1 0 6.3 18.0A2.2 2.2 0 1 0 6.3 13.6ZM15.2 5.8H19.0L21.79 14.48A4.3 4.3 0 1 1 13.47 15.01ZM17.7 13.6A2.2 2.2 0 1 0 17.7 18.0A2.2 2.2 0 1 0 17.7 13.6Z"/></svg>',
@@ -26391,7 +26453,7 @@
     const poiPhotoHudEl = document.getElementById('poi-photo-hud');
 
     // =========================================================================
-    // OFFLINE EXIF GPS & ČAS PARSER PRE FOTOGRAFIE POI (v2.571 – BEZ KNIŽNÍC)
+    // OFFLINE EXIF GPS & ČAS PARSER PRE FOTOGRAFIE POI (v2.574 – BEZ KNIŽNÍC)
     // Číta surový JPEG ArrayBuffer ešte pred Canvas kompresiou
     // =========================================================================
     const POI_PHOTO_GPS_PERIMETER_M = 30;
@@ -36059,7 +36121,7 @@
     }
 
     // =========================================================================
-    // AUTOMATICKÝ VÝPOČET PÁSIEM MIN / MID / MAX Z AKTUÁLNEJ TRASY (v2.571)
+    // AUTOMATICKÝ VÝPOČET PÁSIEM MIN / MID / MAX Z AKTUÁLNEJ TRASY (v2.574)
     // - 50 m kĺzavý priemer (pre Tep/Výkon aj >= 10 s okno) + P2/P98 poistka proti úletom
     // - Sklon: fixné MID (-3/+3 pešie, -1/+1 bike/moto), MIN/MAX = 50 % z 50 m extrémov
     // - Ostatné metriky: stred = medián P50, MID = P42–P58, MIN/MAX = 50 % cesty k P2/P98
@@ -39108,7 +39170,45 @@
     // (DOM referencie a stavové premenné .clink sú deklarované v sekcii 0b proti TDZ pri štarte)
 
     function stripTrackExtension(nameStr) {
-        return String(nameStr || '').replace(/\.(fit|gpx|tcx|clink)$/i, '').trim();
+        return String(nameStr || '')
+            .trim()
+            .replace(/\.clink\.txt$/i, '')
+            .replace(/\.(fit|gpx|tcx|clink|txt)$/i, '')
+            .replace(/\.clink$/i, '')
+            .trim();
+    }
+
+    function syncClinkClearFilenameBtnState() {
+        if (!btnClinkClearFilenameEl || !clinkExportFilenameEl) return;
+        btnClinkClearFilenameEl.disabled = (clinkExportFilenameEl.value.length === 0);
+    }
+
+    function getRememberedClinkBaseName(mode) {
+        if (mode === 'project') {
+            return clinkCustomBaseNameProject || getDefaultClinkBaseName('project');
+        }
+        if (clinkCustomBaseNameStyle) return clinkCustomBaseNameStyle;
+        if (clinkCustomBaseNameProject) return clinkCustomBaseNameProject + '_styl';
+        return getDefaultClinkBaseName('style');
+    }
+
+    function applySavedProjectDisplayName(safeBaseName) {
+        if (!safeBaseName) return;
+        clinkCustomBaseNameProject = safeBaseName;
+        const isBpMulti = (!IS_MOBILE_BROWSER && typeof bikepackingState !== 'undefined' && bikepackingState.stages && bikepackingState.stages.length >= 2);
+        if (!isBpMulti) {
+            const dispName = safeBaseName + '.clink';
+            lastLoadedTrackFileName = dispName;
+            if (typeof syncMobStudioFileLabel === 'function') {
+                syncMobStudioFileLabel(dispName);
+            }
+            const cpPill = document.getElementById('cp-file-pill');
+            if (cpPill) {
+                cpPill.textContent = dispName;
+                cpPill.title = dispName;
+                cpPill.classList.add('has-file');
+            }
+        }
     }
 
     function sanitizeExportFileName(rawName, fallbackName) {
@@ -39156,15 +39256,35 @@
         if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function' || typeof File !== 'function') {
             return 'none';
         }
-        try {
-            const probeClink = new File(['{}'], 'probe.clink', { type: 'application/octet-stream' });
-            if (navigator.canShare({ files: [probeClink] })) return 'clink';
-        } catch (e) {}
+        // Bezpečnostný zoznam povolených prípon v Chromium (Chrome/Edge/Samsung Internet – PC aj Mobil)
+        // blokuje .clink až v navigator.share() (hoci canShare() vráti true!). Prípona .txt (text/plain)
+        // je oficiálne povolená vo všetkých prehliadačoch aj systémoch a CartoLinka ju otvorí priamo.
         try {
             const probeTxt = new File(['{}'], 'probe.clink.txt', { type: 'text/plain' });
             if (navigator.canShare({ files: [probeTxt] })) return 'clink_txt';
         } catch (e) {}
         return 'none';
+    }
+
+    function getEffectiveClinkExportMode() {
+        const hasTrack = Boolean(originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
+        return (clinkSelectedExportMode === 'project' && hasTrack) ? 'project' : 'style';
+    }
+
+    function syncClinkActionButtonsText() {
+        const isProjectMode = (getEffectiveClinkExportMode() === 'project');
+        if (btnClinkDoExportEl) {
+            btnClinkDoExportEl.textContent = isProjectMode ? '💾 Stiahnuť projekt' : '💾 Stiahnuť štýl';
+            btnClinkDoExportEl.title = isProjectMode
+                ? 'Bezstratovo skomprimovať (GZIP) a stiahnuť kompletný projekt (.clink) vrátane trasy, POI a fotiek na disk'
+                : 'Bezstratovo skomprimovať (GZIP) a stiahnuť prenosný štýl (.clink) bez trasy a POI na disk';
+        }
+        if (btnClinkDoShareEl) {
+            btnClinkDoShareEl.textContent = isProjectMode ? '📤 Zdieľať projekt' : '📤 Zdieľať štýl';
+            btnClinkDoShareEl.title = isProjectMode
+                ? 'Zdieľať kompletný projekt do aplikácií v zariadení (odošle sa ako .clink.txt kvôli bezpečnostným pravidlám prehliadačov; CartoLinka ho na PC aj mobile otvorí priamo cez 📂 Otvoriť)'
+                : 'Zdieľať prenosný štýl do aplikácií v zariadení (odošle sa ako .clink.txt kvôli bezpečnostným pravidlám prehliadačov; CartoLinka ho na PC aj mobile otvorí priamo cez 📂 Otvoriť)';
+        }
     }
 
     function syncClinkShareButtonVisibility() {
@@ -39173,11 +39293,7 @@
         if (clinkExportActionsRowEl) {
             clinkExportActionsRowEl.classList.toggle('share-supported', supported);
         }
-        if (btnClinkDoShareEl) {
-            btnClinkDoShareEl.title = (cap === 'clink')
-                ? 'Zdieľať súbor .clink priamo do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk...)'
-                : 'Zdieľať projekt/štýl priamo do aplikácií v zariadení (odošle sa ako .clink.txt pre kompatibilitu s prehliadačom; CartoLinka ho otvorí priamo)';
-        }
+        syncClinkActionButtonsText();
         return cap;
     }
 
@@ -39203,8 +39319,12 @@
         if (btnClinkModeStyleEl) {
             btnClinkModeStyleEl.classList.toggle('selected', clinkSelectedExportMode === 'style');
         }
-        if (clinkExportFilenameEl && !clinkFilenameUserEdited) {
-            clinkExportFilenameEl.value = getDefaultClinkBaseName(clinkSelectedExportMode);
+        if (clinkExportFilenameEl) {
+            clinkExportFilenameEl.placeholder = getDefaultClinkBaseName(clinkSelectedExportMode);
+            if (!clinkFilenameUserEdited) {
+                clinkExportFilenameEl.value = getRememberedClinkBaseName(clinkSelectedExportMode);
+            }
+            syncClinkClearFilenameBtnState();
         }
         if (clinkExportInfoEl) {
             if (clinkSelectedExportMode === 'project' && hasTrack) {
@@ -39254,7 +39374,7 @@
     });
 
     // =========================================================================
-    // UNDO / REDO HISTÓRIA ÚPRAV PROJEKTU (v2.571 – PC Ctrl+Z / Ctrl+Y aj Mobil)
+    // UNDO / REDO HISTÓRIA ÚPRAV PROJEKTU (v2.574 – PC Ctrl+Z / Ctrl+Y aj Mobil)
     // (Stavové premenné UNDO_MAX_STEPS, undoStack, redoStack, isApplyingUndoRedo,
     //  undoCaptureTimer sú deklarované hore v sekcii 0b proti TDZ chybe pri štarte)
     // =========================================================================
@@ -39878,7 +39998,7 @@
         return safe;
     }
 
-    function buildClinkExportObject(mode) {
+    function buildClinkExportObject(mode, customBaseName = '') {
         const isProject = (mode === 'project' && originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
         const isBpMultiProject = Boolean(
             isProject &&
@@ -39891,14 +40011,19 @@
         if (isBpMultiProject && typeof saveCurrentBikepackingActiveSnapshot === 'function') {
             saveCurrentBikepackingActiveSnapshot();
         }
+        const stylePayload = buildClinkStylePayload();
+        // Čistý štýl neobsahuje naklikané body Vlastnej dráhy – prepneme kameru na bezpečný režim Sledovať
+        if (!isProject && stylePayload && stylePayload.cameraMode === 'custom') {
+            stylePayload.cameraMode = 'follow';
+        }
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.571M' : 'v2.571',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.574M' : 'v2.574',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
-            style: buildClinkStylePayload()
+            style: stylePayload
         };
         if (isBpMultiProject) {
             const bpPayload = serializeBikepackingProjectForClink();
@@ -39925,7 +40050,7 @@
             };
         } else if (isProject) {
             payload.track = {
-                fileName: lastLoadedTrackFileName || 'trasa.gpx',
+                fileName: customBaseName ? (customBaseName + '.clink') : (lastLoadedTrackFileName || 'trasa.gpx'),
                 rawXml: lastLoadedTrackRawText,
                 trimStart: parseFloat(trimStartInput.value) || 0,
                 trimEnd: parseFloat(trimEndInput.value) || 100,
@@ -40056,14 +40181,21 @@
         const mode = (clinkSelectedExportMode === 'project' && originalRawPoints.length > 1 && lastLoadedTrackRawText) ? 'project' : 'style';
         const fallbackBase = getDefaultClinkBaseName(mode);
         const rawInputName = clinkExportFilenameEl ? clinkExportFilenameEl.value : fallbackBase;
-        const finalFileName = sanitizeExportFileName(rawInputName, fallbackBase) + '.clink';
+        const safeBaseName = sanitizeExportFileName(rawInputName, fallbackBase);
+        const finalFileName = safeBaseName + '.clink';
+
+        if (mode === 'project') {
+            applySavedProjectDisplayName(safeBaseName);
+        } else {
+            clinkCustomBaseNameStyle = safeBaseName;
+        }
 
         if (btnClinkDoExportEl) {
             btnClinkDoExportEl.disabled = true;
             btnClinkDoExportEl.textContent = '⏳ Komprimujem...';
         }
         try {
-            const exportObj = buildClinkExportObject(mode);
+            const exportObj = buildClinkExportObject(mode, safeBaseName);
             const jsonStr = JSON.stringify(exportObj);
             const blob = await compressJsonStringToClinkBlob(jsonStr);
             const dlUrl = URL.createObjectURL(blob);
@@ -40087,78 +40219,58 @@
             console.error('Chyba pri exporte .clink:', err);
             alert('Export súboru .clink sa nepodaril: ' + (err && err.message ? err.message : err));
         } finally {
-            if (btnClinkDoExportEl) {
-                btnClinkDoExportEl.disabled = false;
-                btnClinkDoExportEl.textContent = '💾 Stiahnuť .clink';
-            }
-            if (btnClinkDoShareEl) {
-                btnClinkDoShareEl.disabled = false;
-            }
+            if (btnClinkDoExportEl) btnClinkDoExportEl.disabled = false;
+            if (btnClinkDoShareEl) btnClinkDoShareEl.disabled = false;
+            syncClinkActionButtonsText();
         }
     }
 
     async function triggerClinkExportShare() {
         const cap = syncClinkShareButtonVisibility();
+        const mode = getEffectiveClinkExportMode();
+        const dlBtnLbl = (mode === 'project') ? '💾 Stiahnuť projekt' : '💾 Stiahnuť štýl';
         if (cap === 'none') {
-            showClinkToast('⚠️ Tento prehliadač nepodporuje zdieľanie súborov. Použite 💾 Stiahnuť .clink.', 4200);
+            showClinkToast(`⚠️ Zdieľanie vyžaduje HTTPS (web alebo nainštalovanú PWA) a podporovaný prehliadač. Použite ${dlBtnLbl}.`, 4600);
             return;
         }
-        const mode = (clinkSelectedExportMode === 'project' && originalRawPoints.length > 1 && lastLoadedTrackRawText) ? 'project' : 'style';
         const fallbackBase = getDefaultClinkBaseName(mode);
         const rawInputName = clinkExportFilenameEl ? clinkExportFilenameEl.value : fallbackBase;
         const safeBaseName = sanitizeExportFileName(rawInputName, fallbackBase);
-        const clinkFileName = safeBaseName + '.clink';
+        const sharedFileName = safeBaseName + '.clink.txt';
 
         if (btnClinkDoExportEl) btnClinkDoExportEl.disabled = true;
         if (btnClinkDoShareEl) {
             btnClinkDoShareEl.disabled = true;
-            btnClinkDoShareEl.textContent = '⏳ Pripravujem...';
+            btnClinkDoShareEl.textContent = '⏳ Zdieľam...';
         }
         try {
-            const exportObj = buildClinkExportObject(mode);
+            // Synchrónna príprava .clink.txt (text/plain) bez await pred navigator.share() –
+            // zachová 100 % platnú aktiváciu kliku (user gesture) a prejde bezpečnostným filtrom Chrome/Edge/Android/Windows
+            if (mode === 'project') {
+                applySavedProjectDisplayName(safeBaseName);
+            } else {
+                clinkCustomBaseNameStyle = safeBaseName;
+            }
+            const exportObj = buildClinkExportObject(mode, safeBaseName);
             const jsonStr = JSON.stringify(exportObj);
+            const shareFile = new File([jsonStr], sharedFileName, { type: 'text/plain' });
 
-            let shareFile = null;
-            let sharedFileName = clinkFileName;
-
-            if (cap === 'clink') {
-                const blob = await compressJsonStringToClinkBlob(jsonStr);
-                const candidate = new File([blob], clinkFileName, { type: 'application/octet-stream' });
-                try {
-                    if (navigator.canShare({ files: [candidate] })) {
-                        shareFile = candidate;
-                    }
-                } catch (e) {}
+            if (shareFile.size > 50 * 1024 * 1024) {
+                showClinkToast(`⚠️ Súbor presahuje limit zdieľania prehliadača (50 MB). Použite ${dlBtnLbl}.`, 4800);
+                return;
             }
-
-            if (!shareFile) {
-                sharedFileName = clinkFileName + '.txt';
-                const candidateTxt = new File([jsonStr], sharedFileName, { type: 'text/plain' });
-                if (candidateTxt.size > 50 * 1024 * 1024) {
-                    showClinkToast('⚠️ Súbor presahuje limit zdieľania prehliadača (50 MB). Použite 💾 Stiahnuť .clink.', 4800);
-                    return;
-                }
-                if (navigator.canShare({ files: [candidateTxt] })) {
-                    shareFile = candidateTxt;
-                }
-            }
-
-            if (!shareFile) {
-                showClinkToast('⚠️ Zariadenie nepovolilo zdieľanie tohto typu súboru. Použite 💾 Stiahnuť .clink.', 4500);
+            if (!navigator.canShare({ files: [shareFile] })) {
+                showClinkToast(`⚠️ Zariadenie nepovolilo zdieľanie tohto typu súboru. Použite ${dlBtnLbl}.`, 4500);
                 return;
             }
 
             const shareTitle = (mode === 'project')
                 ? `V3SOFT CartoLinka – projekt ${safeBaseName}`
                 : `V3SOFT CartoLinka – štýl ${safeBaseName}`;
-            const shareText = (mode === 'project')
-                ? 'Projekt trasy pre V3SOFT CartoLinka (otvorte cez 📂 Otvoriť).'
-                : 'Štýl mapy a animácie pre V3SOFT CartoLinka (otvorte cez 📂 Otvoriť).';
 
             await navigator.share({
                 files: [shareFile],
-                title: shareTitle,
-                text: shareText
+                title: shareTitle
             });
 
             if (clinkExportPopoverEl && btnClinkExportEl) {
@@ -40174,17 +40286,19 @@
                 // Používateľ zrušil systémové okno zdieľania – nie je to chyba
                 return;
             }
-            console.error('Chyba pri zdieľaní .clink:', err);
-            showClinkToast('⚠️ Zdieľanie sa nepodarilo – skúste 💾 Stiahnuť .clink.', 4500);
+            console.error('Chyba pri zdieľaní .clink.txt:', err);
+            const errName = (err && err.name) ? String(err.name) : '';
+            if (errName === 'InvalidStateError') {
+                showClinkToast('⚠️ Predchádzajúce okno zdieľania je ešte otvorené – zavrite ho a skúste znova.', 4500);
+            } else if (errName === 'NotAllowedError') {
+                showClinkToast(`⚠️ Systém zablokoval zdieľanie súboru (NotAllowedError) – použite ${dlBtnLbl}.`, 4800);
+            } else {
+                showClinkToast(`⚠️ Zdieľanie sa nepodarilo${errName ? ' (' + errName + ')' : ''} – použite ${dlBtnLbl}.`, 4500);
+            }
         } finally {
-            if (btnClinkDoExportEl) {
-                btnClinkDoExportEl.disabled = false;
-                btnClinkDoExportEl.textContent = '💾 Stiahnuť .clink';
-            }
-            if (btnClinkDoShareEl) {
-                btnClinkDoShareEl.disabled = false;
-                btnClinkDoShareEl.textContent = '📤 Zdieľať';
-            }
+            if (btnClinkDoExportEl) btnClinkDoExportEl.disabled = false;
+            if (btnClinkDoShareEl) btnClinkDoShareEl.disabled = false;
+            syncClinkActionButtonsText();
         }
     }
 
@@ -40217,7 +40331,9 @@
                     bikepackingState.activeArcs = [];
                     bikepackingState.liveArcFlight = null;
                 }
-                const loadedOk = loadTrackFromXmlText(data.track.rawXml, data.track.fileName || file.name, data);
+                const importedClinkBase = sanitizeExportFileName(file.name, '');
+                const importedTrackDisplayName = importedClinkBase ? (importedClinkBase + '.clink') : (data.track.fileName || file.name);
+                const loadedOk = loadTrackFromXmlText(data.track.rawXml, importedTrackDisplayName, data);
                 if (!loadedOk) {
                     throw new Error('GPX / TCX trasu vnútri súboru .clink sa nepodarilo spracovať.');
                 }
@@ -40264,6 +40380,7 @@
                     if (typeof rebuildTimelineMarkers === 'function') rebuildTimelineMarkers();
                     if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(true);
                 }
+                clinkCustomBaseNameProject = importedClinkBase || sanitizeExportFileName(data.track.fileName, '');
                 clinkFilenameUserEdited = false;
                 saveUserSettingsToStorage(false);
                 setClinkProjectDirty(false);
@@ -40281,6 +40398,10 @@
                 }
                 const safeStyle = sanitizeClinkStyleForApply(data.style);
                 const hasLoadedTrack = Boolean(originalRawPoints && originalRawPoints.length > 1);
+                const hasValidCustomPathNow = Boolean(hasLoadedTrack && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
+                if (safeStyle.cameraMode === 'custom' && !hasValidCustomPathNow) {
+                    safeStyle.cameraMode = 'follow';
+                }
                 const isFootActivity = (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
                 if (hasLoadedTrack) {
                     if (isFootActivity && (safeStyle.lineColorMode === 'speed' || safeStyle.lineColorMode === 'power')) {
@@ -40354,27 +40475,53 @@
             btnClinkModeProjectEl.addEventListener('click', () => {
                 if (btnClinkModeProjectEl.disabled) return;
                 clinkSelectedExportMode = 'project';
+                clinkFilenameUserEdited = false;
                 updateClinkExportPopoverInfo();
             });
         }
         if (btnClinkModeStyleEl) {
             btnClinkModeStyleEl.addEventListener('click', () => {
                 clinkSelectedExportMode = 'style';
+                clinkFilenameUserEdited = false;
                 updateClinkExportPopoverInfo();
             });
         }
         if (clinkExportFilenameEl) {
             clinkExportFilenameEl.addEventListener('input', () => {
-                clinkFilenameUserEdited = clinkExportFilenameEl.value.trim().length > 0;
+                const rawVal = clinkExportFilenameEl.value.trim();
+                clinkFilenameUserEdited = true;
+                if (clinkSelectedExportMode === 'project') {
+                    clinkCustomBaseNameProject = rawVal ? sanitizeExportFileName(rawVal, '') : '';
+                } else {
+                    clinkCustomBaseNameStyle = rawVal ? sanitizeExportFileName(rawVal, '') : '';
+                }
+                syncClinkClearFilenameBtnState();
             });
             clinkExportFilenameEl.addEventListener('keydown', e => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
-                    triggerClinkExportDownload();
+                    if (IS_MOBILE_BROWSER) {
+                        clinkExportFilenameEl.blur();
+                    } else {
+                        triggerClinkExportDownload();
+                    }
                 } else if (e.key === 'Escape') {
                     e.preventDefault();
                     setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
                 }
+            });
+        }
+        if (btnClinkClearFilenameEl && clinkExportFilenameEl) {
+            btnClinkClearFilenameEl.addEventListener('click', () => {
+                clinkExportFilenameEl.value = '';
+                clinkFilenameUserEdited = true;
+                if (clinkSelectedExportMode === 'project') {
+                    clinkCustomBaseNameProject = '';
+                } else {
+                    clinkCustomBaseNameStyle = '';
+                }
+                syncClinkClearFilenameBtnState();
+                clinkExportFilenameEl.focus();
             });
         }
         if (btnClinkDoExportEl) {
@@ -40693,6 +40840,10 @@
                 lastLoadedXmlDoc = xml;
                 lastLoadedTrackRawText = xmlText;
                 lastLoadedTrackFileName = sourceFileName || 'trasa.gpx';
+                if (!clinkProjectOverride && (IS_MOBILE_BROWSER || typeof bikepackingState === 'undefined' || !bikepackingState.stages || bikepackingState.stages.length < 2)) {
+                    clinkCustomBaseNameProject = '';
+                    clinkFilenameUserEdited = false;
+                }
                 if (typeof syncMobStudioFileLabel === 'function') {
                     syncMobStudioFileLabel(lastLoadedTrackFileName);
                 }
@@ -41119,7 +41270,7 @@
     }
 
     // =========================================================================
-    // NATÍVNY OFFLINE DEKÓDER GARMIN .FIT SÚBOROV (v2.571 – PC aj Mobil)
+    // NATÍVNY OFFLINE DEKÓDER GARMIN .FIT SÚBOROV (v2.574 – PC aj Mobil)
     // Extrahuje GPS súradnice, výšku (vrátane enhanced_altitude), čas, tep (HR),
     // výkon (W), teplotu (°C), kadenciu aj typ aktivity / multišportové sedenia
     // a prevedie ich do kompaktného GPX 1.1 XML pre 100% kompatibilitu s .clink.
@@ -42564,6 +42715,7 @@
             if (typeof switchPcStudioTab === 'function') {
                 switchPcStudioTab('bikepacking', true);
             }
+            clinkCustomBaseNameProject = sanitizeExportFileName(sourceClinkFileName, '');
             clinkFilenameUserEdited = false;
             saveUserSettingsToStorage(false);
             setClinkProjectDirty(false);
@@ -44410,6 +44562,7 @@
             sortBikepackingStagesChronologically(true);
             bikepackingState.viewMode = 'all';
             invalidateBikepackingMasterDerivedData();
+            clinkCustomBaseNameProject = '';
             clinkFilenameUserEdited = false;
             loadActiveBikepackingView(true);
             markClinkProjectDirty();
@@ -44419,6 +44572,7 @@
                 showClinkToast(`🎒 Pridané do projektu – spolu ${formatBpStageCountLabel(bikepackingState.stages.length)}${dupNote}`, 2800);
             }
         } else {
+            clinkCustomBaseNameProject = '';
             clinkFilenameUserEdited = false;
             bikepackingState.stages = parsedStages;
             bikepackingState.masterSnapshot = null;
@@ -44567,7 +44721,19 @@
         }
 
         const lowerName = String(file.name || '').toLowerCase();
-        if (isClinkFileName(lowerName)) {
+        let treatMobileAsClink = isClinkFileName(lowerName);
+        if (!treatMobileAsClink && lowerName.endsWith('.txt')) {
+            try {
+                const headBuf = await file.slice(0, 512).arrayBuffer();
+                const headBytes = new Uint8Array(headBuf);
+                const isGzipMagic = (headBytes.length >= 2 && headBytes[0] === 0x1f && headBytes[1] === 0x8b);
+                const headText = isGzipMagic ? '' : new TextDecoder('utf-8', { fatal: false }).decode(headBytes).trim();
+                if (isGzipMagic || (headText.startsWith('{') && headText.includes('V3SOFT CartoLinka'))) {
+                    treatMobileAsClink = true;
+                }
+            } catch (sniffMobTxtErr) {}
+        }
+        if (treatMobileAsClink) {
             try {
                 await importClinkFile(file);
             } finally {
@@ -50609,7 +50775,7 @@
     }
 
     // =========================================================================
-    // GEJZÍR S KONFETAMI PRI ZJAVENÍ 3D PIN ZNAČKY (v2.571 – PC aj Mobil)
+    // GEJZÍR S KONFETAMI PRI ZJAVENÍ 3D PIN ZNAČKY (v2.574 – PC aj Mobil)
     // Ľahký 2D canvas ukotvený na 3D súradnice špendlíka, 0 % záťaž mimo výbuchu
     // =========================================================================
     const poi3DConfettiCanvasEl = document.getElementById('poi-3d-confetti-canvas');
@@ -58965,8 +59131,9 @@
                 document.getElementById('lbl-zoom').innerText = cz;
             }
             if (s.cameraMode !== undefined) {
-                const hasMobCustomPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-                const safeCamMode = (IS_MOBILE_BROWSER && s.cameraMode === 'custom' && !hasMobCustomPath) ? 'follow' : s.cameraMode;
+                const hasValidCustomPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
+                const allowDeferredProjectCustom = Boolean(opts && opts.deferTrailOverlapCheck && !IS_MOBILE_BROWSER);
+                const safeCamMode = (s.cameraMode === 'custom' && !hasValidCustomPath && !allowDeferredProjectCustom) ? 'follow' : s.cameraMode;
                 if (IS_MOBILE_BROWSER && safeCamMode === 'custom' && typeof syncMobileCustomCamOption === 'function') {
                     syncMobileCustomCamOption();
                 }
@@ -74028,7 +74195,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     // =========================================================================
-    // KROK 3 (v2.571): RUČNÉ VYZNAČOVANIE A OPRAVA KOMBO ÚSEKOV (OD -> DO, LEN PC)
+    // KROK 3 (v2.574): RUČNÉ VYZNAČOVANIE A OPRAVA KOMBO ÚSEKOV (OD -> DO, LEN PC)
     // - Ukladanie do LocalStorage a .clink (prehráva sa aj na mobile!)
     // - 2 kliknutia na trasu (OD -> DO), ťahanie hraníc, klik na pilulku mení aktivitu
     // =========================================================================
@@ -75422,7 +75589,7 @@ Potiahnite po trase pre posunutie`;
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.571M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.574M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
