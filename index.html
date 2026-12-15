@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.594</title>
+    <title>V3SOFT CartoLinka v2.595</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
     <style>
         :root {
@@ -13504,7 +13504,7 @@
         }
 
         /* =========================================================================
-           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.594)
+           SKUTOČNÝ RETRO CRT / FOSFOROVÝ TERMINÁL PRE PC STUDIO (v2.595)
            Prísna 2-farebná paleta: ČISTÁ ČIERNA + FARBA VÝBERU
            - Neaktívne / pasívne tlačidlá: čierne s farebným lemovaním
            - Aktívne tlačidlá: celofarebné so svetelným efektom (fosforová žiara)
@@ -14323,7 +14323,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.594M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
+           V3SOFT CARTOLINKA v2.595M – MODERNÉ DOTYKOVÉ MOBILNÉ STUDIO ROZHRANIE
            (Štíhla horná lišta + Živá mapa + Bottom Sheet + Spodný palcový dock + ICE)
            PC rozhranie (.pc-studio-cp) ostáva 100 % nedotknuté.
            ========================================================================= */
@@ -15591,7 +15591,7 @@
 
 
         /* =========================================================================
-           V3SOFT CARTOLINKA v2.594 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
+           V3SOFT CARTOLINKA v2.595 – VIZUÁLNY VÝBERNÍK SVG IKON (KATEGÓRIE + POSLEDNÉ)
            ========================================================================= */
         .poi-icon-select-hidden {
             display: none !important;
@@ -16176,6 +16176,346 @@
             box-shadow: 0 0 12px var(--retro-glow-85), 0 0 20px var(--retro-glow-35) !important;
         }
 
+
+        /* =========================================================================
+           PC CINEMA DIALÓG (PREVIEW / RECORD – v2.595, LEN PC; MOBIL NEDOTKNUTÝ)
+           ========================================================================= */
+        body.is-mobile-browser #cinema-mode-modal-overlay {
+            display: none !important;
+        }
+        body.cinema-rec-hide-cursor #map-container,
+        body.cinema-rec-hide-cursor #map-container * {
+            cursor: none !important;
+        }
+        #cinema-mode-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 20600;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #cinema-mode-modal-overlay.open {
+            display: flex;
+        }
+        .cinema-modal-box {
+            width: 510px;
+            max-width: 94vw;
+            background: #1b1f27;
+            border: 1px solid #3c4657;
+            border-radius: 13px;
+            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.92);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            color: #e6ecf5;
+        }
+        .cinema-modal-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .cinema-modal-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.65px;
+            color: #00e5ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #btn-close-cinema-modal {
+            width: 28px;
+            min-width: 28px;
+            height: 26px;
+            padding: 0;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
+            border: 1px solid #ff5252;
+            border-bottom-color: #8e0000;
+            color: #ffffff;
+        }
+        #btn-close-cinema-modal:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%);
+        }
+        .cinema-modal-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 12.5px;
+            line-height: 1.48;
+        }
+        .cinema-mode-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn-cinema-choice {
+            height: auto;
+            min-height: 82px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-align: center;
+            white-space: normal;
+            box-sizing: border-box;
+            transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease, border-color 0.18s ease;
+        }
+        .btn-cinema-choice:active:not(:disabled) {
+            transform: translateY(1px) scale(0.985);
+        }
+        .btn-cinema-choice-icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+        .btn-cinema-choice-title {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .btn-cinema-choice-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            opacity: 0.88;
+            line-height: 1.25;
+        }
+        #btn-cinema-preview {
+            background: linear-gradient(180deg, #0288d1 0%, #01579b 100%);
+            border: 1px solid #4fc3f7;
+            border-bottom-color: #003c6c;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(2, 136, 209, 0.36);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        #btn-cinema-preview:hover:not(:disabled) {
+            background: linear-gradient(180deg, #039be5 0%, #0277bd 100%);
+            border-color: #81d4fa;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 5px 18px rgba(3, 169, 244, 0.55);
+        }
+        #btn-cinema-record {
+            background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%);
+            border: 1px solid #ff8a80;
+            border-bottom-color: #7f0000;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(229, 57, 53, 0.40);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        #btn-cinema-record:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ff5252 0%, #c62828 100%);
+            border-color: #ffcdd2;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 5px 18px rgba(255, 23, 68, 0.62);
+        }
+        #btn-cinema-record.is-ready-arm {
+            background: linear-gradient(180deg, #43a047 0%, #1b5e20 100%);
+            border-color: #a5d6a7;
+            border-bottom-color: #0d3d12;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 5px 18px rgba(76, 175, 80, 0.58);
+        }
+        #btn-cinema-record.is-ready-arm:hover:not(:disabled) {
+            background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+        }
+        #btn-cinema-record:disabled {
+            background: linear-gradient(180deg, #4a4d54 0%, #31343a 100%);
+            border-color: #5a5e67;
+            border-bottom-color: #222428;
+            color: #9aa1ad;
+            box-shadow: none;
+            text-shadow: none;
+            opacity: 0.68;
+        }
+        .cinema-rec-settings-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 9px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .cinema-rec-settings-title {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.55px;
+            color: #9ef3ff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cinema-rec-res-pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.14);
+            border: 1px solid rgba(0, 229, 255, 0.36);
+            color: #80f0ff;
+            font-variant-numeric: tabular-nums;
+            text-transform: none;
+            letter-spacing: 0.2px;
+        }
+        .cinema-rec-opts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .cinema-rec-opt-col {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .cinema-rec-opt-col label {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #9ba5b4;
+            letter-spacing: 0.35px;
+        }
+        .cinema-rec-opt-col select {
+            width: 100%;
+            height: 29px;
+            padding: 3px 6px;
+            font-size: 11.5px;
+            box-sizing: border-box;
+        }
+        .cinema-rec-status-box {
+            font-size: 11.5px;
+            line-height: 1.42;
+            padding: 8px 10px;
+            border-radius: 7px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            color: #d7eef8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cinema-rec-status-box.is-warn {
+            background: rgba(255, 179, 0, 0.12);
+            border-color: rgba(255, 179, 0, 0.42);
+            color: #ffe082;
+        }
+        .cinema-rec-status-box.is-ready {
+            background: rgba(67, 160, 71, 0.18);
+            border-color: rgba(129, 199, 132, 0.58);
+            color: #c8f7ce;
+        }
+        #btn-cinema-clear-pending {
+            display: none;
+            height: 24px;
+            padding: 0 7px;
+            font-size: 10.5px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        #btn-cinema-clear-pending.visible {
+            display: inline-flex;
+        }
+        .cinema-rec-hint {
+            font-size: 11px;
+            color: #9ba5b4;
+            line-height: 1.42;
+        }
+        /* ICE téma pre Cinema dialóg */
+        body.pc-studio-cp.cp-theme-ice .cinema-modal-box {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-modal-hdr {
+            background: #f1f5f9;
+            border-bottom-color: #dbe3ec;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-modal-title {
+            color: #0284c7;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-settings-card {
+            background: #f8fafc;
+            border-color: #d6e0ea;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-settings-title {
+            color: #0369a1;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-res-pill {
+            background: rgba(2, 132, 199, 0.12);
+            border-color: rgba(2, 132, 199, 0.34);
+            color: #0369a1;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-opt-col label,
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-hint {
+            color: #475569;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-status-box {
+            background: #e0f2fe;
+            border-color: #7dd3fc;
+            color: #0c4a6e;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-status-box.is-warn {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #78350f;
+        }
+        body.pc-studio-cp.cp-theme-ice .cinema-rec-status-box.is-ready {
+            background: #dcfce7;
+            border-color: #4ade80;
+            color: #14532d;
+        }
+        body.pc-studio-cp.cp-theme-ice #btn-cinema-clear-pending {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+        /* RETRO téma pre Cinema dialóg */
+        body.pc-studio-cp.cp-theme-retro .cinema-modal-box {
+            background: var(--retro-bg-panel);
+            border-color: var(--retro-border);
+            color: var(--retro-main);
+            box-shadow: 0 0 28px var(--retro-glow-35);
+        }
+        body.pc-studio-cp.cp-theme-retro .cinema-modal-hdr {
+            background: #000000;
+            border-bottom-color: var(--retro-border-mid);
+        }
+        body.pc-studio-cp.cp-theme-retro .cinema-modal-title,
+        body.pc-studio-cp.cp-theme-retro .cinema-rec-settings-title {
+            color: var(--retro-bright);
+        }
+        body.pc-studio-cp.cp-theme-retro .cinema-rec-settings-card,
+        body.pc-studio-cp.cp-theme-retro .cinema-rec-status-box {
+            background: #000000;
+            border-color: var(--retro-border-mid);
+            color: var(--retro-main);
+        }
+        body.pc-studio-cp.cp-theme-retro .cinema-rec-res-pill {
+            background: var(--retro-glow-12);
+            border-color: var(--retro-border);
+            color: var(--retro-bright);
+        }
+        body.pc-studio-cp.cp-theme-retro .cinema-rec-opt-col label,
+        body.pc-studio-cp.cp-theme-retro .cinema-rec-hint {
+            color: var(--retro-muted);
+        }
+
     </style>
 </head>
 <body>
@@ -16185,7 +16525,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.594</span>
+                <span class="app-version-num">v2.595</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -17809,7 +18149,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.594</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.595</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -17829,7 +18169,7 @@
             <div class="help-section">
                 <h3>1. Rozloženie PC štúdia (4 zóny), načítanie súboru a orezanie trasy</h3>
                 <div class="help-item">
-                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.594):</span>
+                    <span class="help-item-title">4-zónové rozloženie PC ovládacieho panela (v2.595):</span>
                     Rozhranie na počítači je rozdelené do štyroch neprekrývajúcich sa zón, takže mapa ostáva pri nastavovaní vždy voľná:
                     <br>• <strong>Horná lišta:</strong> Vľavo logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (s odznakom názvu súboru), <strong>💾 Export .clink</strong> a tlačidlá histórie <strong>↩ / ↪ Späť / Znova</strong> (klávesy <code>Ctrl+Z</code> / <code>Ctrl+Y</code>, až 30 krokov pre POI, orezanie, súhrn, Climber, Tempo, Kombo aj Vlastnú dráhu); v strede pilulkový prepínač <strong>2D | 3D</strong>; vpravo <strong>⚙️ Nastavenia</strong> (<em>Štýl ICE / NORMAL / RETRO, Farba, Buffer, RESET</em>), <strong>ℹ️</strong>, <strong>❓</strong>, <strong>PLAY / STOP</strong> a <strong>🎥 CINEMA</strong>.
                     <br>• <strong>Ľavý ikonový pruh (klávesy <code>1 – 6</code>):</strong> Prepína šesť logických sekcií podľa poradia práce — <strong>🗺️ Mapa</strong> (<code>1</code>), <strong>✨ Čiara</strong> (<code>2</code>), <strong>🎥 Kamera</strong> (<code>3</code>), <strong>📊 HUD</strong> (<code>4</code>), <strong>📍 Obsah</strong> (<code>5</code>) a <strong>🎒 Etapy</strong> (<code>6</code>, viacdňové výlety / Bikepacking). Spodné tlačidlo <strong>◀ / ▶</strong> (alebo kláves <strong><code>Tab</code></strong> či opätovný klik na aktívnu ikonu) zbalí alebo rozbalí bočný Inšpektor pre maximálnu plochu mapy.
@@ -18246,8 +18586,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.594M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.594M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.595M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.595M</em>):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlá <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -18527,7 +18867,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.594</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.595</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -18593,6 +18933,66 @@
                 <button type="button" id="btn-bp-modal-append">➕ Pridať k aktuálnemu projektu (Viac etáp)</button>
                 <button type="button" id="btn-bp-modal-new">🆕 Vytvoriť nový projekt (premaže aktuálnu trasu)</button>
                 <button type="button" id="btn-bp-modal-cancel">Zrušiť</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="cinema-mode-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cinema-modal-title">
+    <div class="cinema-modal-box">
+        <div class="cinema-modal-hdr">
+            <span class="cinema-modal-title" id="cinema-modal-title">🎬 CINEMA REŽIM</span>
+            <button type="button" id="btn-close-cinema-modal" title="Zavrieť (Esc)">✕</button>
+        </div>
+        <div class="cinema-modal-body">
+            <div class="cinema-mode-actions-grid">
+                <button type="button" id="btn-cinema-preview" class="btn-cinema-choice" title="Spustí čistú animáciu na celú obrazovku bez nahrávania">
+                    <span class="btn-cinema-choice-icon" aria-hidden="true">🖥️</span>
+                    <span class="btn-cinema-choice-title">Preview</span>
+                    <span class="btn-cinema-choice-sub">Celá obrazovka · čisté prehranie</span>
+                </button>
+                <button type="button" id="btn-cinema-record" class="btn-cinema-choice" title="Nahrá 16:9 video v natívnom rozlíšení monitora priamo do vybraného priečinka">
+                    <span class="btn-cinema-choice-icon" id="cinema-record-btn-icon" aria-hidden="true">⏺️</span>
+                    <span class="btn-cinema-choice-title" id="cinema-record-btn-title">Record</span>
+                    <span class="btn-cinema-choice-sub" id="cinema-record-btn-sub">16:9 natívne · vybrať priečinok</span>
+                </button>
+            </div>
+            <div class="cinema-rec-settings-card">
+                <div class="cinema-rec-settings-title">
+                    <span>⚙️ Nastavenia záznamu (PC)</span>
+                    <span class="cinema-rec-res-pill" id="cinema-rec-res-pill">16:9 · natívne</span>
+                </div>
+                <div class="cinema-rec-opts-grid">
+                    <div class="cinema-rec-opt-col">
+                        <label for="cinema-rec-fps">Snímkovanie</label>
+                        <select id="cinema-rec-fps" title="Cieľová snímková frekvencia video záznamu">
+                            <option value="50">50 fps (PAL)</option>
+                            <option value="60" selected>60 fps</option>
+                        </select>
+                    </div>
+                    <div class="cinema-rec-opt-col">
+                        <label for="cinema-rec-bitrate">Kvalita (Bitrate)</label>
+                        <select id="cinema-rec-bitrate" title="Dátový tok obrazu (vyšší = vizuálne bezstratový master)">
+                            <option value="30">Vysoká (30 Mbps)</option>
+                            <option value="60" selected>Master (60 Mbps)</option>
+                            <option value="100">Ultra (100 Mbps)</option>
+                        </select>
+                    </div>
+                    <div class="cinema-rec-opt-col">
+                        <label for="cinema-rec-format">Formát</label>
+                        <select id="cinema-rec-format" title="Kontajner a kodek video súboru">
+                            <option value="mp4">MP4 (H.264)</option>
+                            <option value="webm">WebM (VP9)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="cinema-rec-status-box" id="cinema-rec-status-box">
+                <span id="cinema-rec-status-text">Pripravené na záznam vo vysokej kvalite.</span>
+                <button type="button" id="btn-cinema-clear-pending" title="Zmeniť cieľový súbor">Zmeniť</button>
+            </div>
+            <div class="cinema-rec-hint">
+                💡 Záznam sa spustí automaticky po načítaní 3D/2D mapy (5 s pauza, bez kurzora a lišty prehliadača) a sám sa ukončí po záverečnom súhrne. Stlačením <strong>Esc</strong> kedykoľvek záznam ukončíte a uložíte.
             </div>
         </div>
     </div>
@@ -18855,6 +19255,34 @@
     let isRestoringUserSettings = false;
     let isAutoPlayPreparing = false;
     const autoPlayTileProbeCache = Object.create(null);
+
+    // Stav priameho PC video záznamu (CINEMA -> Record, v2.595)
+    const CINEMA_REC_PREFS_KEY = 'cartolinka_cinema_rec_prefs_v1';
+    const cinemaRecState = {
+        active: false,
+        recording: false,
+        finalizing: false,
+        fallbackCleanMode: false,
+        stream: null,
+        recorder: null,
+        fileHandle: null,
+        writable: null,
+        writeChain: Promise.resolve(),
+        blobChunks: [],
+        fileName: '',
+        mimeType: '',
+        ext: 'mp4',
+        fps: 60,
+        bitrateMbps: 60,
+        bytesWritten: 0,
+        startedAtMs: 0,
+        startDelayTimer: null,
+        autoStopTimer: null,
+        autoStopScheduled: false,
+        pendingFileHandle: null,
+        pendingFileName: '',
+        pendingProfile: null
+    };
 
     // Dátový model pre Vlastnú dráhu kamery (v2.293, len PC – mobilná verzia nedotknutá)
     const CCAM_DRONE_ALT_MIN = 50;
@@ -20884,7 +21312,7 @@
     let currentTileLayer = null;
     let lastLoadedTrackRawText = '';
     let lastLoadedTrackFileName = '';
-    // Bikepacking (v2.594 – Fáza 1, výhradne PC): správa viacerých etáp & sólo/celok prepínanie
+    // Bikepacking (v2.595 – Fáza 1, výhradne PC): správa viacerých etáp & sólo/celok prepínanie
     const bikepackingState = {
         stages: [],
         nextStageId: 1,
@@ -23209,7 +23637,7 @@
         revolutions: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
         walking: '<svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM17.5 10.78c-1.23-.37-2.22-1.17-2.8-2.18l-1-1.6c-.41-.65-1.11-1-1.84-1-.78 0-1.59.5-1.78 1.44S7 23 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1 1.15 2.41 2.01 4 2.34V23H19V9h-1.5v1.78zM7.43 13.13l-2.12-.41c-.54-.11-.9-.63-.79-1.17l.76-3.93c.21-1.08 1.26-1.79 2.34-1.58l1.16.23-1.35 6.86z"/></svg>',
         running: '<svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>',
-        // Nové outdoor / MTB / turistické piktogramy (v2.594)
+        // Nové outdoor / MTB / turistické piktogramy (v2.595)
         pass: '<svg viewBox="0 0 24 24"><path d="M1 19l5.5-12L12 13.8 17.5 7 23 19H1zm11-16l2.4 2.8h-1.5v3.4h-1.8V5.8H9.6L12 3z"/></svg>',
         lookout: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8L5.2 6.8h13.6L12 1.8zM6.8 7.5h10.4v4.2H6.8V7.5zm1.8 1.2v1.8h2.2V8.7H8.6zm4.6 0v1.8h2.2V8.7h-2.2zM5.6 12.2h12.8v1.5H5.6v-1.5zm2 1.5h2.1l-.5 2.5h5.6l-.5-2.5h2.1l1.9 8.5h-2.2l-.8-4H8.7l-.8 4H5.7l1.9-8.5z"/></svg>',
         viewpoint: '<svg viewBox="0 0 24 24"><path d="M4.5 3.2H9.3V5.0H4.5V3.2ZM14.7 3.2H19.5V5.0H14.7V3.2ZM10.8 6.4H13.2V13.4H10.8V6.4ZM8.5 8.8H15.5V11.0H8.5V8.8Z"/><path fill-rule="evenodd" d="M5.0 5.8H8.8L10.53 15.01A4.3 4.3 0 1 1 2.21 14.48ZM6.3 13.6A2.2 2.2 0 1 0 6.3 18.0A2.2 2.2 0 1 0 6.3 13.6ZM15.2 5.8H19.0L21.79 14.48A4.3 4.3 0 1 1 13.47 15.01ZM17.7 13.6A2.2 2.2 0 1 0 17.7 18.0A2.2 2.2 0 1 0 17.7 13.6Z"/></svg>',
@@ -24307,7 +24735,7 @@
     const poiPhotoHudEl = document.getElementById('poi-photo-hud');
 
     // =========================================================================
-    // OFFLINE EXIF GPS & ČAS PARSER PRE FOTOGRAFIE POI (v2.594 – BEZ KNIŽNÍC)
+    // OFFLINE EXIF GPS & ČAS PARSER PRE FOTOGRAFIE POI (v2.595 – BEZ KNIŽNÍC)
     // Číta surový JPEG ArrayBuffer ešte pred Canvas kompresiou
     // =========================================================================
     const POI_PHOTO_GPS_PERIMETER_M = 30;
@@ -33942,7 +34370,7 @@
     }
 
     // =========================================================================
-    // AUTOMATICKÝ VÝPOČET PÁSIEM MIN / MID / MAX Z AKTUÁLNEJ TRASY (v2.594)
+    // AUTOMATICKÝ VÝPOČET PÁSIEM MIN / MID / MAX Z AKTUÁLNEJ TRASY (v2.595)
     // - 50 m kĺzavý priemer (pre Tep/Výkon aj >= 10 s okno) + P2/P98 poistka proti úletom
     // - Sklon: fixné MID (-3/+3 pešie, -1/+1 bike/moto), MIN/MAX = 50 % z 50 m extrémov
     // - Ostatné metriky: stred = medián P50, MID = P42–P58, MIN/MAX = 50 % cesty k P2/P98
@@ -37212,7 +37640,7 @@
     });
 
     // =========================================================================
-    // UNDO / REDO HISTÓRIA ÚPRAV PROJEKTU (v2.594 – PC Ctrl+Z / Ctrl+Y aj Mobil)
+    // UNDO / REDO HISTÓRIA ÚPRAV PROJEKTU (v2.595 – PC Ctrl+Z / Ctrl+Y aj Mobil)
     // (Stavové premenné UNDO_MAX_STEPS, undoStack, redoStack, isApplyingUndoRedo,
     //  undoCaptureTimer sú deklarované hore v sekcii 0b proti TDZ chybe pri štarte)
     // =========================================================================
@@ -37893,7 +38321,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.594M' : 'v2.594',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.595M' : 'v2.595',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -39149,7 +39577,7 @@
     }
 
     // =========================================================================
-    // NATÍVNY OFFLINE DEKÓDER GARMIN .FIT SÚBOROV (v2.594 – PC aj Mobil)
+    // NATÍVNY OFFLINE DEKÓDER GARMIN .FIT SÚBOROV (v2.595 – PC aj Mobil)
     // Extrahuje GPS súradnice, výšku (vrátane enhanced_altitude), čas, tep (HR),
     // výkon (W), teplotu (°C), kadenciu aj typ aktivity / multišportové sedenia
     // a prevedie ich do kompaktného GPX 1.1 XML pre 100% kompatibilitu s .clink.
@@ -48673,7 +49101,7 @@
     }
 
     // =========================================================================
-    // GEJZÍR S KONFETAMI PRI ZJAVENÍ 3D PIN ZNAČKY (v2.594 – PC aj Mobil)
+    // GEJZÍR S KONFETAMI PRI ZJAVENÍ 3D PIN ZNAČKY (v2.595 – PC aj Mobil)
     // Ľahký 2D canvas ukotvený na 3D súradnice špendlíka, 0 % záťaž mimo výbuchu
     // =========================================================================
     const poi3DConfettiCanvasEl = document.getElementById('poi-3d-confetti-canvas');
@@ -51697,7 +52125,7 @@
         ];
     }
 
-    // Krok 2 (v2.594): Širokorádiusový intrinzický nálet Jastraba (plynulý obrat aj pri cieli za chrbtom bez ostrej vlásenky,
+    // Krok 2 (v2.595): Širokorádiusový intrinzický nálet Jastraba (plynulý obrat aj pri cieli za chrbtom bez ostrej vlásenky,
     // rovnomerné tempo otáčania podľa dĺžky oblúka a uhlového pokroku + preskok hrebeňov)
     function buildHawkFlightTrajectory(startLon, startLat, startZoom, startBearing, startEle, targetLon, targetLat, targetZoom, targetPitch, targetEle, has3DTerrain) {
         const startMx = lonToMerc0X(startLon);
@@ -52766,6 +53194,9 @@
             }
 
             if (isOrbitMode) {
+                if (cinemaRecState.active && cinemaRecState.recording && !cinemaRecState.autoStopScheduled && typeof scheduleCinemaRecordAutoStop === 'function') {
+                    scheduleCinemaRecordAutoStop(8000);
+                }
                 if (isHawkFlight) {
                     // Eliptická špirála Jastraba: širší 1. oblet -> špirála dovnútra na blízky rádius (2.–3. oblet) -> rozširujúce stúpanie (3.+ oblet)
                     // + mierne bočné obzeranie sa za označeným bodom
@@ -52822,6 +53253,9 @@
                 is3DOutroRunning = false;
                 set3DCenterClamped(true);
                 updatePlayStopButtonState();
+                if (cinemaRecState.active && cinemaRecState.recording && typeof scheduleCinemaRecordAutoStop === 'function') {
+                    scheduleCinemaRecordAutoStop(3500);
+                }
             }
         };
 
@@ -55553,6 +55987,9 @@
                         if (!startedOk) {
                             updatePlayStopButtonState();
                             showFinalSummaryWindow(activeSummaryFinal, false, { sideDocked3D: true });
+                            if (cinemaRecState.active && cinemaRecState.recording && typeof scheduleCinemaRecordAutoStop === 'function') {
+                                scheduleCinemaRecordAutoStop(4500);
+                            }
                         }
                     } else {
                         is3DOutroRunning = true;
@@ -55566,6 +56003,9 @@
                                 is3DOutroRunning = false;
                                 updatePlayStopButtonState();
                                 showFinalSummaryWindow(activeSummaryFinal, false, { sideDocked3D: true });
+                                if (cinemaRecState.active && cinemaRecState.recording && typeof scheduleCinemaRecordAutoStop === 'function') {
+                                    scheduleCinemaRecordAutoStop(4500);
+                                }
                             }
                         }, 550);
                     }
@@ -55609,6 +56049,9 @@
                     finalSummaryShowTimeout = setTimeout(() => {
                         const activeSummary = summaryItems.filter(s => s.enabled);
                         showFinalSummaryWindow(activeSummary, false);
+                        if (cinemaRecState.active && cinemaRecState.recording && typeof scheduleCinemaRecordAutoStop === 'function') {
+                            scheduleCinemaRecordAutoStop(4500);
+                        }
                     }, 2000);
                 }
 
@@ -55930,7 +56373,7 @@
     });
 
     function isRecFullscreenOrCleanActive() {
-        return Boolean(document.fullscreenElement || document.webkitFullscreenElement || mobileCleanRecActive);
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement || mobileCleanRecActive || cinemaRecState.fallbackCleanMode);
     }
 
     function exitMobileCleanRecMode() {
@@ -55975,8 +56418,25 @@
         }
     }, true);
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && mobileCleanRecActive) {
-            exitMobileCleanRecMode();
+        if (e.key === 'Escape') {
+            if (cinemaRecState.active && cinemaRecState.fallbackCleanMode && !cinemaRecState.finalizing) {
+                e.preventDefault();
+                if (typeof finishCinemaRecording === 'function') {
+                    finishCinemaRecording('user_exit');
+                }
+                return;
+            }
+            if (!IS_MOBILE_BROWSER) {
+                const cinOv = document.getElementById('cinema-mode-modal-overlay');
+                if (cinOv && cinOv.classList.contains('open')) {
+                    e.preventDefault();
+                    if (typeof closeCinemaModeModal === 'function') closeCinemaModeModal();
+                    return;
+                }
+            }
+            if (mobileCleanRecActive) {
+                exitMobileCleanRecMode();
+            }
         }
     });
 
@@ -56052,7 +56512,7 @@
                         if (!preWarmDone) {
                             runPreStartWarmRefresh();
                         }
-                        startAnimationNow(true);
+                        beginCinemaPlaybackOrRecord();
                     }
                 };
 
@@ -56081,7 +56541,7 @@
                 silentStartTimeout = setTimeout(() => {
                     silentStartTimeout = null;
                     if (isRecFullscreenOrCleanActive()) {
-                        startAnimationNow(true);
+                        beginCinemaPlaybackOrRecord();
                     }
                 }, 5000);
             }
@@ -56113,7 +56573,457 @@
         return enteredNativeFs;
     }
 
-    document.getElementById('btn-fullscreen').addEventListener('click', async () => {
+    function beginCinemaPlaybackOrRecord() {
+        if (!isRecFullscreenOrCleanActive()) return;
+        if (cinemaRecState.active && cinemaRecState.recorder && cinemaRecState.recorder.state === 'inactive') {
+            try {
+                cinemaRecState.recording = true;
+                cinemaRecState.startedAtMs = performance.now();
+                cinemaRecState.recorder.start(250);
+            } catch (recStartErr) {
+                console.error('Chyba pri štarte MediaRecordera:', recStartErr);
+                finishCinemaRecording('error');
+                return;
+            }
+            if (cinemaRecState.startDelayTimer) {
+                clearTimeout(cinemaRecState.startDelayTimer);
+                cinemaRecState.startDelayTimer = null;
+            }
+            // Krátka 350 ms statická úvodná pauza po štarte záznamu pre čistý prvý záber videa
+            cinemaRecState.startDelayTimer = setTimeout(() => {
+                cinemaRecState.startDelayTimer = null;
+                if (isRecFullscreenOrCleanActive() && cinemaRecState.active && cinemaRecState.recording) {
+                    startAnimationNow(true);
+                }
+            }, 350);
+            return;
+        }
+        startAnimationNow(true);
+    }
+
+    function scheduleCinemaRecordAutoStop(delayMs = 4000) {
+        if (!cinemaRecState.active || !cinemaRecState.recording || cinemaRecState.finalizing || cinemaRecState.autoStopScheduled) return;
+        cinemaRecState.autoStopScheduled = true;
+        if (cinemaRecState.autoStopTimer) {
+            clearTimeout(cinemaRecState.autoStopTimer);
+        }
+        cinemaRecState.autoStopTimer = setTimeout(() => {
+            cinemaRecState.autoStopTimer = null;
+            finishCinemaRecording('auto_complete');
+        }, Math.max(800, delayMs));
+    }
+
+    function detectCinemaRecordSupport() {
+        const hasSecureCtx = Boolean(window.isSecureContext);
+        const hasDisplayMedia = Boolean(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function');
+        const hasRecorder = (typeof MediaRecorder !== 'undefined');
+        const hasFilePicker = (typeof window.showSaveFilePicker === 'function');
+        const mp4Candidates = [
+            'video/mp4;codecs=avc1.640033',
+            'video/mp4;codecs=avc1.640032',
+            'video/mp4;codecs=avc1.64002a',
+            'video/mp4;codecs=avc1.4d402a',
+            'video/mp4;codecs=avc1.42E01E',
+            'video/mp4'
+        ];
+        const webmCandidates = [
+            'video/webm;codecs=vp9',
+            'video/webm;codecs=av01',
+            'video/webm;codecs=vp8',
+            'video/webm'
+        ];
+        let mp4Mime = '';
+        let webmMime = '';
+        if (hasRecorder && typeof MediaRecorder.isTypeSupported === 'function') {
+            for (let i = 0; i < mp4Candidates.length; i++) {
+                try {
+                    if (MediaRecorder.isTypeSupported(mp4Candidates[i])) {
+                        mp4Mime = mp4Candidates[i];
+                        break;
+                    }
+                } catch (_) {}
+            }
+            for (let i = 0; i < webmCandidates.length; i++) {
+                try {
+                    if (MediaRecorder.isTypeSupported(webmCandidates[i])) {
+                        webmMime = webmCandidates[i];
+                        break;
+                    }
+                } catch (_) {}
+            }
+        }
+        return {
+            canRecord: Boolean(hasSecureCtx && hasDisplayMedia && hasRecorder && (mp4Mime || webmMime)),
+            hasSecureCtx,
+            hasDisplayMedia,
+            hasRecorder,
+            hasFilePicker,
+            mp4Mime,
+            webmMime
+        };
+    }
+
+    function loadCinemaRecordPrefs() {
+        try {
+            const raw = localStorage.getItem(CINEMA_REC_PREFS_KEY);
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            const fpsEl = document.getElementById('cinema-rec-fps');
+            const brEl = document.getElementById('cinema-rec-bitrate');
+            const fmtEl = document.getElementById('cinema-rec-format');
+            if (fpsEl && (p.fps === '50' || p.fps === '60')) fpsEl.value = p.fps;
+            if (brEl && (p.bitrate === '30' || p.bitrate === '60' || p.bitrate === '100')) brEl.value = p.bitrate;
+            if (fmtEl && (p.format === 'mp4' || p.format === 'webm')) fmtEl.value = p.format;
+        } catch (_) {}
+    }
+
+    function saveCinemaRecordPrefs() {
+        try {
+            const fpsEl = document.getElementById('cinema-rec-fps');
+            const brEl = document.getElementById('cinema-rec-bitrate');
+            const fmtEl = document.getElementById('cinema-rec-format');
+            localStorage.setItem(CINEMA_REC_PREFS_KEY, JSON.stringify({
+                fps: fpsEl ? fpsEl.value : '60',
+                bitrate: brEl ? brEl.value : '60',
+                format: fmtEl ? fmtEl.value : 'mp4'
+            }));
+        } catch (_) {}
+    }
+
+    function getSuggestedCinemaVideoFilename(ext) {
+        const cleanExt = (ext === 'webm') ? 'webm' : 'mp4';
+        const dimTag = (typeof is3DModeActive === 'function' && is3DModeActive()) ? '3D' : '2D';
+        let base = 'CartoLinka';
+        if (typeof sanitizeExportFileName === 'function') {
+            base = sanitizeExportFileName(lastLoadedTrackFileName || '', 'CartoLinka');
+        } else if (lastLoadedTrackFileName) {
+            base = String(lastLoadedTrackFileName).replace(/\.[^.]+$/, '').replace(/[<>:\"/\\|?*\x00-\x1f]/g, '_').trim() || 'CartoLinka';
+        }
+        return `${base}_${dimTag}.${cleanExt}`;
+    }
+
+    function getSelectedCinemaRecordProfile() {
+        const sup = detectCinemaRecordSupport();
+        const fpsEl = document.getElementById('cinema-rec-fps');
+        const brEl = document.getElementById('cinema-rec-bitrate');
+        const fmtEl = document.getElementById('cinema-rec-format');
+        const fps = parseInt(fpsEl ? fpsEl.value : '60', 10) === 50 ? 50 : 60;
+        const bitrateMbps = [30, 60, 100].includes(parseInt(brEl ? brEl.value : '60', 10))
+            ? parseInt(brEl.value, 10)
+            : 60;
+        let fmt = fmtEl ? fmtEl.value : 'mp4';
+        if (fmt === 'mp4' && !sup.mp4Mime && sup.webmMime) fmt = 'webm';
+        if (fmt === 'webm' && !sup.webmMime && sup.mp4Mime) fmt = 'mp4';
+        const mimeType = (fmt === 'mp4') ? (sup.mp4Mime || sup.webmMime) : (sup.webmMime || sup.mp4Mime);
+        const ext = (mimeType && mimeType.includes('mp4')) ? 'mp4' : 'webm';
+        const codecLabel = ext === 'mp4'
+            ? (mimeType.includes('6400') ? 'MP4 · H.264 High' : 'MP4 · H.264')
+            : (mimeType.includes('vp9') ? 'WebM · VP9' : (mimeType.includes('av01') ? 'WebM · AV1' : 'WebM'));
+        return { sup, fps, bitrateMbps, ext, mimeType, codecLabel };
+    }
+
+    function clearPendingCinemaRecordTarget() {
+        cinemaRecState.pendingFileHandle = null;
+        cinemaRecState.pendingFileName = '';
+        cinemaRecState.pendingProfile = null;
+    }
+
+    function syncCinemaModeModalUI() {
+        if (IS_MOBILE_BROWSER) return;
+        const fmtEl = document.getElementById('cinema-rec-format');
+        const resPill = document.getElementById('cinema-rec-res-pill');
+        const statusBox = document.getElementById('cinema-rec-status-box');
+        const statusText = document.getElementById('cinema-rec-status-text');
+        const btnClearPending = document.getElementById('btn-cinema-clear-pending');
+        const btnRec = document.getElementById('btn-cinema-record');
+        const recIcon = document.getElementById('cinema-record-btn-icon');
+        const recTitle = document.getElementById('cinema-record-btn-title');
+        const recSub = document.getElementById('cinema-record-btn-sub');
+
+        const sup = detectCinemaRecordSupport();
+        if (fmtEl) {
+            const optMp4 = fmtEl.querySelector('option[value="mp4"]');
+            const optWebm = fmtEl.querySelector('option[value="webm"]');
+            if (optMp4) {
+                optMp4.disabled = !sup.mp4Mime;
+                optMp4.textContent = sup.mp4Mime ? 'MP4 (H.264)' : 'MP4 (nepodporované)';
+            }
+            if (optWebm) {
+                optWebm.disabled = !sup.webmMime;
+                optWebm.textContent = sup.webmMime ? 'WebM (VP9)' : 'WebM (nepodporované)';
+            }
+            if (fmtEl.value === 'mp4' && !sup.mp4Mime && sup.webmMime) fmtEl.value = 'webm';
+            if (fmtEl.value === 'webm' && !sup.webmMime && sup.mp4Mime) fmtEl.value = 'mp4';
+        }
+
+        const profile = getSelectedCinemaRecordProfile();
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        const natW = Math.round((window.screen && window.screen.width ? window.screen.width : window.innerWidth) * dpr);
+        const natH = Math.round((window.screen && window.screen.height ? window.screen.height : window.innerHeight) * dpr);
+        if (resPill) {
+            resPill.textContent = `${natW}×${natH} · 16:9`;
+        }
+
+        const hasPending = Boolean(cinemaRecState.pendingFileHandle && cinemaRecState.pendingFileName);
+        if (btnClearPending) btnClearPending.classList.toggle('visible', hasPending);
+
+        if (!sup.canRecord) {
+            if (btnRec) {
+                btnRec.disabled = true;
+                btnRec.classList.remove('is-ready-arm');
+            }
+            if (recIcon) recIcon.textContent = '⏺️';
+            if (recTitle) recTitle.textContent = 'Record';
+            if (recSub) recSub.textContent = 'Nedostupné v tomto kontexte';
+            if (statusBox) {
+                statusBox.classList.add('is-warn');
+                statusBox.classList.remove('is-ready');
+            }
+            if (statusText) {
+                statusText.textContent = !sup.hasSecureCtx
+                    ? '⚠️ Priamy záznam vyžaduje HTTPS (napr. GitHub Pages) alebo localhost — lokálne otvorenie file:/// prehliadač z bezpečnostných dôvodov blokuje.'
+                    : '⚠️ Váš prehliadač nepodporuje priame snímanie karty (odporúčaný je PC Chrome alebo Edge).';
+            }
+            return;
+        }
+
+        if (btnRec) {
+            btnRec.disabled = false;
+            btnRec.classList.toggle('is-ready-arm', hasPending);
+        }
+
+        if (hasPending) {
+            if (recIcon) recIcon.textContent = '🔴';
+            if (recTitle) recTitle.textContent = 'Spustiť záznam';
+            if (recSub) recSub.textContent = 'Potvrdiť kartu a nahrať';
+            if (statusBox) {
+                statusBox.classList.remove('is-warn');
+                statusBox.classList.add('is-ready');
+            }
+            if (statusText) {
+                statusText.textContent = `📁 Cieľový súbor pripravený: ${cinemaRecState.pendingFileName} (${profile.fps} fps · ${profile.bitrateMbps} Mbps)`;
+            }
+        } else {
+            if (recIcon) recIcon.textContent = '⏺️';
+            if (recTitle) recTitle.textContent = 'Record';
+            if (recSub) recSub.textContent = sup.hasFilePicker
+                ? '16:9 natívne · vybrať priečinok'
+                : '16:9 natívne · stiahnuť po skončení';
+            if (statusBox) {
+                statusBox.classList.remove('is-warn', 'is-ready');
+            }
+            if (statusText) {
+                const saveModeTxt = sup.hasFilePicker
+                    ? 'priamy stream do vybraného priečinka'
+                    : 'stiahnutie do Downloads (pre priamy výber priečinka použite Chrome/Edge)';
+                statusText.textContent = `🎬 ${profile.codecLabel} · ${profile.fps} fps · ${profile.bitrateMbps} Mbps · ${saveModeTxt}`;
+            }
+        }
+    }
+
+    function openCinemaModeModal() {
+        if (IS_MOBILE_BROWSER || rawPoints.length === 0) return;
+        const ov = document.getElementById('cinema-mode-modal-overlay');
+        if (!ov) {
+            launchCinemaPreviewMode();
+            return;
+        }
+        loadCinemaRecordPrefs();
+        syncCinemaModeModalUI();
+        ov.classList.add('open');
+    }
+
+    function closeCinemaModeModal(keepPending = false) {
+        const ov = document.getElementById('cinema-mode-modal-overlay');
+        if (ov) ov.classList.remove('open');
+        if (!keepPending && !cinemaRecState.active) {
+            clearPendingCinemaRecordTarget();
+        }
+    }
+
+    function restoreUiAfterCinemaRecordFallback() {
+        const controls = document.getElementById('controls');
+        if (controls) controls.style.display = 'flex';
+        document.body.classList.remove('cp-rec-hidden', 'cinema-rec-hide-cursor');
+        if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
+        if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(false);
+        const mapEl = document.getElementById('map');
+        if (mapEl) mapEl.classList.remove('map-end-filter');
+        if (routeCanvas) routeCanvas.classList.remove('route-end-fade');
+        const bpArc2dExit = document.getElementById('bp-arc-canvas-2d');
+        if (bpArc2dExit) bpArc2dExit.classList.remove('route-end-fade');
+        const map3dEl = document.getElementById('map-3d');
+        if (map3dEl) map3dEl.classList.remove('map-end-filter');
+        if (typeof setHudIntroHidden === 'function') setHudIntroHidden(false);
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
+            restore3DRouteOpacity();
+        }
+        setTimeout(() => {
+            if (!IS_MOBILE_BROWSER && typeof syncPanelThemeLayout === 'function') {
+                syncPanelThemeLayout();
+            }
+            map.invalidateSize();
+            resizeRouteCanvas();
+            if (typeof is3DModeActive === 'function' && is3DModeActive() && map3d) {
+                map3d.resize();
+                if (typeof map3d.triggerRepaint === 'function') map3d.triggerRepaint();
+            }
+            if (!IS_MOBILE_BROWSER && typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
+            if (typeof updateComboLegendLayout === 'function') updateComboLegendLayout();
+            if (!IS_MOBILE_BROWSER && typeof markClimbCardLayoutDirty === 'function') markClimbCardLayoutDirty(true);
+            if (!IS_MOBILE_BROWSER && typeof syncHawkTarget3DMarkerPos === 'function') syncHawkTarget3DMarkerPos();
+            if (!IS_MOBILE_BROWSER && typeof syncHawkRangeOverlay3D === 'function') syncHawkRangeOverlay3D();
+        }, 140);
+    }
+
+    async function finishCinemaRecording(reason = 'auto_complete') {
+        if (!cinemaRecState.active || cinemaRecState.finalizing) return;
+        cinemaRecState.finalizing = true;
+
+        if (cinemaRecState.startDelayTimer) {
+            clearTimeout(cinemaRecState.startDelayTimer);
+            cinemaRecState.startDelayTimer = null;
+        }
+        if (cinemaRecState.autoStopTimer) {
+            clearTimeout(cinemaRecState.autoStopTimer);
+            cinemaRecState.autoStopTimer = null;
+        }
+
+        const wasRecording = Boolean(cinemaRecState.recording);
+        const rec = cinemaRecState.recorder;
+        const stream = cinemaRecState.stream;
+        const writable = cinemaRecState.writable;
+        const fileName = cinemaRecState.fileName || getSuggestedCinemaVideoFilename(cinemaRecState.ext);
+        const mimeType = cinemaRecState.mimeType || 'video/mp4';
+        const fps = cinemaRecState.fps || 60;
+        const wasFallbackClean = Boolean(cinemaRecState.fallbackCleanMode);
+        const startedAtMs = cinemaRecState.startedAtMs;
+
+        // Zastaviť MediaRecorder a počkať na posledný dátový blok
+        if (rec && rec.state !== 'inactive') {
+            await new Promise(resolve => {
+                let done = false;
+                const finishWait = () => {
+                    if (done) return;
+                    done = true;
+                    resolve();
+                };
+                const prevOnStop = rec.onstop;
+                rec.onstop = ev => {
+                    try { if (typeof prevOnStop === 'function') prevOnStop(ev); } catch (_) {}
+                    finishWait();
+                };
+                setTimeout(finishWait, 3000);
+                try {
+                    rec.stop();
+                } catch (_) {
+                    finishWait();
+                }
+            });
+        }
+
+        // Ukončiť snímanie karty (zmizne indikátor zdieľania prehliadača)
+        if (stream) {
+            try {
+                stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+            } catch (_) {}
+        }
+
+        // Dopísať čakajúce bloky na disk a uzavrieť súbor
+        let savedOk = false;
+        let savedBytes = 0;
+        try {
+            await cinemaRecState.writeChain;
+        } catch (wErr) {
+            console.error('Chyba pri zápise dát záznamu:', wErr);
+        }
+
+        if (wasRecording && cinemaRecState.bytesWritten > 0) {
+            savedBytes = cinemaRecState.bytesWritten;
+            if (writable) {
+                try {
+                    await writable.close();
+                    savedOk = true;
+                } catch (cErr) {
+                    console.error('Chyba pri uzatváraní video súboru:', cErr);
+                }
+            } else if (cinemaRecState.blobChunks.length > 0) {
+                try {
+                    const blob = new Blob(cinemaRecState.blobChunks, { type: mimeType });
+                    savedBytes = blob.size;
+                    const dlUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = dlUrl;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => { try { URL.revokeObjectURL(dlUrl); } catch (_) {} }, 15000);
+                    savedOk = true;
+                } catch (bErr) {
+                    console.error('Chyba pri sťahovaní video súboru:', bErr);
+                }
+            }
+        } else if (writable) {
+            // Zrušené ešte počas 5 s prewarmu pred spustením záznamu -> korektne zahodiť prázdny dočasný súbor
+            try {
+                await writable.abort();
+            } catch (_) {
+                try { await writable.close(); } catch (__) {}
+            }
+        }
+
+        const elapsedSec = (wasRecording && startedAtMs > 0)
+            ? Math.max(1, Math.round((performance.now() - startedAtMs) / 1000))
+            : 0;
+
+        // Vynulovať stav záznamu pred výstupom z fullscreenu, aby handleFullscreenChange nespustil duplicitnú finalizáciu
+        cinemaRecState.active = false;
+        cinemaRecState.recording = false;
+        cinemaRecState.finalizing = false;
+        cinemaRecState.fallbackCleanMode = false;
+        cinemaRecState.stream = null;
+        cinemaRecState.recorder = null;
+        cinemaRecState.fileHandle = null;
+        cinemaRecState.writable = null;
+        cinemaRecState.writeChain = Promise.resolve();
+        cinemaRecState.blobChunks = [];
+        cinemaRecState.bytesWritten = 0;
+        cinemaRecState.startedAtMs = 0;
+        cinemaRecState.autoStopScheduled = false;
+        clearPendingCinemaRecordTarget();
+        document.body.classList.remove('cinema-rec-hide-cursor');
+
+        if (typeof cancel3DRecPrewarm === 'function') cancel3DRecPrewarm();
+        stopCurrentAnimation();
+        if (typeof syncAutoPlayButtonState === 'function') syncAutoPlayButtonState();
+
+        // Výstup z fullscreenu / fallback čistého režimu
+        const inNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (inNativeFs) {
+            try {
+                if (document.exitFullscreen) await document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } catch (_) {}
+        }
+        if (wasFallbackClean || !inNativeFs) {
+            restoreUiAfterCinemaRecordFallback();
+        }
+
+        if (typeof showClinkToast === 'function') {
+            if (savedOk) {
+                const mbTxt = (savedBytes / (1024 * 1024)).toFixed(1);
+                const reasonTag = (reason === 'user_exit' || reason === 'track_ended') ? ' (ukončené používateľom)' : '';
+                showClinkToast(`✅ Video uložené: ${fileName} (${mbTxt} MB · ${elapsedSec} s · ${fps} fps)${reasonTag}`, 5600);
+            } else if (!wasRecording) {
+                showClinkToast('⏹️ Nahrávanie bolo zrušené pred štartom animácie.', 3200);
+            } else {
+                showClinkToast('⚠️ Video sa nepodarilo uložiť – skúste nižší bitrate alebo formát WebM.', 4500);
+            }
+        }
+    }
+
+    async function launchCinemaPreviewMode() {
         if (rawPoints.length === 0) return;
         const elem = document.getElementById('map-container');
         const controls = document.getElementById('controls');
@@ -56154,10 +57064,270 @@
             }
             alert('Nepodarilo sa spustiť režim celej obrazovky: ' + (err.message || err));
         }
+    }
+
+    async function startCinemaRecordWorkflow() {
+        if (IS_MOBILE_BROWSER || rawPoints.length === 0 || cinemaRecState.active) return;
+        const profile = getSelectedCinemaRecordProfile();
+        if (!profile.sup.canRecord) {
+            syncCinemaModeModalUI();
+            return;
+        }
+        saveCinemaRecordPrefs();
+
+        let fileHandle = cinemaRecState.pendingFileHandle;
+        let fileName = cinemaRecState.pendingFileName;
+        let pickedFreshFile = false;
+
+        // KROK 1: Výber priečinka a názvu súboru cez natívny prieskumník (Chrome / Edge)
+        if (!fileHandle && profile.sup.hasFilePicker) {
+            const suggestedName = getSuggestedCinemaVideoFilename(profile.ext);
+            const pickerTypes = (profile.ext === 'mp4')
+                ? [{ description: 'MP4 Video (H.264)', accept: { 'video/mp4': ['.mp4'] } }]
+                : [{ description: 'WebM Video (VP9)', accept: { 'video/webm': ['.webm'] } }];
+            try {
+                fileHandle = await window.showSaveFilePicker({
+                    suggestedName,
+                    types: pickerTypes
+                });
+                fileName = (fileHandle && fileHandle.name) ? fileHandle.name : suggestedName;
+                pickedFreshFile = true;
+            } catch (pickErr) {
+                if (pickErr && (pickErr.name === 'AbortError' || pickErr.name === 'NotAllowedError')) {
+                    return; // Používateľ klikol Zrušiť v dialógu uloženia
+                }
+                console.warn('showSaveFilePicker zlyhal, prepínam na priame stiahnutie:', pickErr);
+                fileHandle = null;
+                fileName = suggestedName;
+            }
+        } else if (!fileName) {
+            fileName = getSuggestedCinemaVideoFilename(profile.ext);
+        }
+
+        // Ak používateľ v prieskumníku strávil > 5 s a prehliadač stratil user activation,
+        // súbor si zapamätáme a vyžiadame 1 čistý klik pre bezpečné otvorenie snímania + fullscreenu.
+        if (pickedFreshFile && fileHandle && navigator.userActivation && !navigator.userActivation.isActive) {
+            cinemaRecState.pendingFileHandle = fileHandle;
+            cinemaRecState.pendingFileName = fileName;
+            cinemaRecState.pendingProfile = profile;
+            syncCinemaModeModalUI();
+            return;
+        }
+
+        // KROK 2: Povolenie snímania aktuálnej karty v natívnom rozlíšení monitora (16:9, bez kurzora)
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        const idealW = Math.round((window.screen && window.screen.width ? window.screen.width : window.innerWidth) * dpr);
+        const idealH = Math.round((window.screen && window.screen.height ? window.screen.height : window.innerHeight) * dpr);
+        const displayMediaOpts = {
+            video: {
+                frameRate: { ideal: profile.fps, max: profile.fps },
+                width: { ideal: idealW },
+                height: { ideal: idealH },
+                cursor: 'never',
+                displaySurface: 'browser'
+            },
+            audio: false,
+            preferCurrentTab: true,
+            selfBrowserSurface: 'include',
+            surfaceSwitching: 'exclude',
+            monitorTypeSurfaces: 'exclude'
+        };
+
+        let stream = null;
+        try {
+            stream = await navigator.mediaDevices.getDisplayMedia(displayMediaOpts);
+        } catch (capErr) {
+            const msg = String((capErr && capErr.message) || '');
+            if (pickedFreshFile && fileHandle && capErr && capErr.name === 'NotAllowedError' && /gesture|activation/i.test(msg)) {
+                cinemaRecState.pendingFileHandle = fileHandle;
+                cinemaRecState.pendingFileName = fileName;
+                cinemaRecState.pendingProfile = profile;
+                syncCinemaModeModalUI();
+                return;
+            }
+            clearPendingCinemaRecordTarget();
+            syncCinemaModeModalUI();
+            if (typeof showClinkToast === 'function') {
+                showClinkToast('⏹️ Zdieľanie karty pre záznam bolo zrušené.', 2800);
+            }
+            return;
+        }
+
+        const videoTrack = stream.getVideoTracks()[0];
+        if (!videoTrack) {
+            try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            clearPendingCinemaRecordTarget();
+            syncCinemaModeModalUI();
+            return;
+        }
+
+        // Presný orez snímania výhradne na element mapy (#map-container) bez lišty prehliadača
+        const elem = document.getElementById('map-container');
+        if (elem && typeof CropTarget !== 'undefined' && typeof CropTarget.fromElement === 'function' && typeof videoTrack.cropTo === 'function') {
+            try {
+                const cropTarget = await CropTarget.fromElement(elem);
+                await videoTrack.cropTo(cropTarget);
+            } catch (cropErr) {
+                console.warn('CropTarget fallback:', cropErr);
+            }
+        }
+
+        // Otvoriť priamy zapisovací prúd na disk (0 MB zaplnenie RAM)
+        let writable = null;
+        if (fileHandle && typeof fileHandle.createWritable === 'function') {
+            try {
+                writable = await fileHandle.createWritable();
+            } catch (wOpenErr) {
+                console.error('Nepodarilo sa otvoriť súbor pre zápis:', wOpenErr);
+                try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+                clearPendingCinemaRecordTarget();
+                syncCinemaModeModalUI();
+                if (typeof showClinkToast === 'function') {
+                    showClinkToast('⚠️ Nepodarilo sa otvoriť vybraný súbor pre zápis.', 3800);
+                }
+                return;
+            }
+        }
+
+        // Inicializovať MediaRecorder s vysokým master bitratom
+        let recorder = null;
+        const recOpts = { videoBitsPerSecond: profile.bitrateMbps * 1000000 };
+        if (profile.mimeType) recOpts.mimeType = profile.mimeType;
+        try {
+            recorder = new MediaRecorder(stream, recOpts);
+        } catch (mrErr) {
+            try {
+                recorder = profile.mimeType ? new MediaRecorder(stream, { mimeType: profile.mimeType }) : new MediaRecorder(stream);
+            } catch (mrErr2) {
+                console.error('MediaRecorder sa nepodarilo spustiť:', mrErr2);
+                if (writable) { try { await writable.abort(); } catch (_) {} }
+                try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+                clearPendingCinemaRecordTarget();
+                syncCinemaModeModalUI();
+                if (typeof showClinkToast === 'function') {
+                    showClinkToast('⚠️ Prehliadač nepodporuje zvolený video kodek – skúste prepnúť formát.', 4200);
+                }
+                return;
+            }
+        }
+
+        // Zavrieť dialóg ešte pred vstupom do fullscreenu, aby nebol viditeľný ani 1 snímku
+        closeCinemaModeModal(false);
+
+        cinemaRecState.active = true;
+        cinemaRecState.recording = false;
+        cinemaRecState.finalizing = false;
+        cinemaRecState.fallbackCleanMode = false;
+        cinemaRecState.stream = stream;
+        cinemaRecState.recorder = recorder;
+        cinemaRecState.fileHandle = fileHandle;
+        cinemaRecState.writable = writable;
+        cinemaRecState.writeChain = Promise.resolve();
+        cinemaRecState.blobChunks = [];
+        cinemaRecState.fileName = fileName;
+        cinemaRecState.mimeType = recorder.mimeType || profile.mimeType || 'video/mp4';
+        cinemaRecState.ext = profile.ext;
+        cinemaRecState.fps = profile.fps;
+        cinemaRecState.bitrateMbps = profile.bitrateMbps;
+        cinemaRecState.bytesWritten = 0;
+        cinemaRecState.startedAtMs = 0;
+        cinemaRecState.autoStopScheduled = false;
+        if (typeof syncAutoPlayButtonState === 'function') syncAutoPlayButtonState();
+
+        recorder.ondataavailable = ev => {
+            if (!ev || !ev.data || ev.data.size === 0) return;
+            cinemaRecState.bytesWritten += ev.data.size;
+            if (cinemaRecState.writable) {
+                const chunk = ev.data;
+                cinemaRecState.writeChain = cinemaRecState.writeChain.then(() => {
+                    if (!cinemaRecState.writable) return;
+                    return cinemaRecState.writable.write(chunk);
+                }).catch(err => {
+                    console.error('Chyba pri priebežnom zápise videa:', err);
+                });
+            } else {
+                cinemaRecState.blobChunks.push(ev.data);
+            }
+        };
+
+        recorder.onerror = ev => {
+            console.error('MediaRecorder error:', ev);
+            if (cinemaRecState.active && !cinemaRecState.finalizing) {
+                finishCinemaRecording('error');
+            }
+        };
+
+        videoTrack.addEventListener('ended', () => {
+            if (cinemaRecState.active && !cinemaRecState.finalizing) {
+                finishCinemaRecording('track_ended');
+            }
+        });
+
+        // KROK 3: Prepnutie na natívny fullscreen (s čistým viewport fallbackom ak by browser zablokoval FS)
+        let enteredNativeFs = false;
+        try {
+            let requestResult = null;
+            if (elem && elem.requestFullscreen) {
+                requestResult = elem.requestFullscreen();
+            } else if (elem && elem.webkitRequestFullscreen) {
+                requestResult = elem.webkitRequestFullscreen();
+            }
+            enteredNativeFs = await completeFullscreenEnter(requestResult);
+        } catch (_) {
+            enteredNativeFs = false;
+        }
+
+        if (!enteredNativeFs) {
+            cinemaRecState.fallbackCleanMode = true;
+        }
+
+        document.body.classList.add('cinema-rec-hide-cursor');
+        hideUiForCinemaMode();
+        stopCurrentAnimation();
+        scheduleCinemaPlaybackStart(250);
+    }
+
+    // Pripojenie obsluhy modálneho okna CINEMA (PC)
+    if (!IS_MOBILE_BROWSER) {
+        document.getElementById('btn-close-cinema-modal')?.addEventListener('click', () => closeCinemaModeModal(false));
+        document.getElementById('cinema-mode-modal-overlay')?.addEventListener('click', e => {
+            if (e.target && e.target.id === 'cinema-mode-modal-overlay') {
+                closeCinemaModeModal(false);
+            }
+        });
+        document.getElementById('btn-cinema-preview')?.addEventListener('click', () => {
+            closeCinemaModeModal(false);
+            launchCinemaPreviewMode();
+        });
+        document.getElementById('btn-cinema-record')?.addEventListener('click', () => {
+            startCinemaRecordWorkflow();
+        });
+        document.getElementById('btn-cinema-clear-pending')?.addEventListener('click', () => {
+            clearPendingCinemaRecordTarget();
+            syncCinemaModeModalUI();
+        });
+        ['cinema-rec-fps', 'cinema-rec-bitrate', 'cinema-rec-format'].forEach(selId => {
+            document.getElementById(selId)?.addEventListener('change', () => {
+                saveCinemaRecordPrefs();
+                if (selId === 'cinema-rec-format') {
+                    clearPendingCinemaRecordTarget();
+                }
+                syncCinemaModeModalUI();
+            });
+        });
+    }
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (rawPoints.length === 0) return;
+        if (IS_MOBILE_BROWSER) {
+            launchCinemaPreviewMode();
+        } else {
+            openCinemaModeModal();
+        }
     });
 
     // =========================================================================
-    // AUTOPLAY AI REŽISÉR (v2.594 – 3D + CINEMA + TEMPO + POI + PC MINI HUD/CLIMBER)
+    // AUTOPLAY AI REŽISÉR (v2.595 – 3D + CINEMA + TEMPO + POI + PC MINI HUD/CLIMBER)
     // (isAutoPlayPreparing a autoPlayTileProbeCache sú deklarované hore v sekcii 0b proti TDZ chybe pri štarte)
     // =========================================================================
 
@@ -56165,7 +57335,7 @@
         const btnAi = document.getElementById('btn-autoplay-ai');
         if (!btnAi) return;
         const hasTrack = Boolean(rawPoints && rawPoints.length >= 2);
-        const busy = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning || isAutoPlayPreparing);
+        const busy = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning || isAutoPlayPreparing || cinemaRecState.active);
         btnAi.disabled = (!hasTrack || busy);
         btnAi.classList.toggle('is-busy', isAutoPlayPreparing);
         const wantHtml = isAutoPlayPreparing
@@ -56829,9 +57999,12 @@
     });
 
     const handleFullscreenChange = () => {
-        if (!document.fullscreenElement && !document.webkitFullscreenElement && !mobileCleanRecActive) {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement && !mobileCleanRecActive && !cinemaRecState.fallbackCleanMode) {
+            if (cinemaRecState.active && !cinemaRecState.finalizing && typeof finishCinemaRecording === 'function') {
+                finishCinemaRecording('user_exit');
+            }
             document.getElementById('controls').style.display = 'flex';
-            document.body.classList.remove('cp-rec-hidden');
+            document.body.classList.remove('cp-rec-hidden', 'cinema-rec-hide-cursor');
             if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
             if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(false);
             if (silentStartTimeout) {
@@ -72849,7 +74022,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     // =========================================================================
-    // KROK 3 (v2.594): RUČNÉ VYZNAČOVANIE A OPRAVA KOMBO ÚSEKOV (OD -> DO, LEN PC)
+    // KROK 3 (v2.595): RUČNÉ VYZNAČOVANIE A OPRAVA KOMBO ÚSEKOV (OD -> DO, LEN PC)
     // - Ukladanie do LocalStorage a .clink (prehráva sa aj na mobile!)
     // - 2 kliknutia na trasu (OD -> DO), ťahanie hraníc, klik na pilulku mení aktivitu
     // =========================================================================
@@ -74222,7 +75395,7 @@ Potiahnite po trase pre posunutie`;
     }
 
     // =========================================================================
-    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.594M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
+    // INICIALIZÁCIA MOBILNÉHO ROZHRANIA v2.595M (DOTYKOVÉ STUDIO + BOTTOM SHEET + ICE)
     // =========================================================================
     let mobStudioActiveTab = null;
 
