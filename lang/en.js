@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.616 (Phase 1 + 2 + 3 + 4 Complete – Core, Video Output, Full UI, Bikepacking, All Tooltips, Toasts & Dialogs)
+// Build: v2.617 (Phase 1 + 2 + 3 + 4 Complete – Core, Video Output, Full UI, Bikepacking, All Tooltips, Toasts & Dialogs)
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1482,9 +1482,25 @@
             "🎉 Konfety označené pre tento POI, ale globálny prepínač konfiet je VYP (kliknutím zmeníte)": "🎉 Confetti marked for this POI, but the global confetti switch is OFF (click to change)",
             "Nastavenia rozhrania a pamäte": "Interface & storage settings",
             "Sekcie ovládacieho panela": "Control panel sections",
-            "Inšpektor nastavení": "Settings inspector"
+            "Inšpektor nastavení": "Settings inspector",
+            "📋 Zoznam (": "📋 List (",
+            "📋 Položky (": "📋 Items (",
+            "IKONA": "ICON",
+            "SEK": "SEC",
+            "FARBA": "COLOR",
+            "FOTO": "PHOTO",
+            "2. RIADOK": "2ND LINE",
+            "KONFETY": "CONFETTI",
+            "TEXT (MAX 20)": "TEXT (MAX 20)",
+            "3D ZAP": "3D ON",
+            "3D VYP": "3D OFF",
+            "ČAS (SEK)": "TIME (SEC)",
+            "PORADIE": "ORDER"
         },
         patterns: [
+            [/^⏩ Auto Tempo:\s*ZAP \((\d+) úsekov\)$/, '⏩ Auto Tempo: ON ($1 segments)'],
+            [/^🎯 Zarovnať podľa GPS fotky \((.+)\)$/, '🎯 Snap to photo GPS ($1)'],
+
 
 
 

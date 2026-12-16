@@ -1463,9 +1463,25 @@
             "🎉 Konfety označené pre tento POI, ale globálny prepínač konfiet je VYP (kliknutím zmeníte)": "🎉 Konfetti für diesen POI markiert, aber der globale Konfetti-Schalter ist AUS (Klick zum Ändern)",
             "Nastavenia rozhrania a pamäte": "Oberflächen- & Speichereinstellungen",
             "Sekcie ovládacieho panela": "Bereiche des Bedienpanels",
-            "Inšpektor nastavení": "Einstellungsinspektor"
+            "Inšpektor nastavení": "Einstellungsinspektor",
+            "📋 Zoznam (": "📋 Liste (",
+            "📋 Položky (": "📋 Einträge (",
+            "IKONA": "SYMBOL",
+            "SEK": "SEK",
+            "FARBA": "FARBE",
+            "FOTO": "FOTO",
+            "2. RIADOK": "2. ZEILE",
+            "KONFETY": "KONFETTI",
+            "TEXT (MAX 20)": "TEXT (MAX. 20)",
+            "3D ZAP": "3D EIN",
+            "3D VYP": "3D AUS",
+            "ČAS (SEK)": "ZEIT (SEK)",
+            "PORADIE": "FOLGE"
         },
         patterns: [
+            [/^⏩ Auto Tempo:\s*ZAP \((\d+) úsekov\)$/, '⏩ Auto-Tempo: EIN ($1 Abschnitte)'],
+            [/^🎯 Zarovnať podľa GPS fotky \((.+)\)$/, '🎯 An Foto-GPS ausrichten ($1)'],
+
             [/^POI Editor \((\d+)\)$/, 'POI-Editor ($1)'],
             [/^📍 POI Editor \((\d+)\)$/, '📍 POI-Editor ($1)'],
             [/^📋 SÚHRN \((\d+)\)$/, '📋 ÜBERSICHT ($1)'],

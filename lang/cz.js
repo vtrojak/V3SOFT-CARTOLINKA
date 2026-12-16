@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Czech Language Pack (CZ)
-// Build: v2.616 (Complete – Core, Video Output, Full UI, Bikepacking, Tooltips, Toasts & Dialogs)
+// Build: v2.617 (Complete – Core, Video Output, Full UI, Bikepacking, Tooltips, Toasts & Dialogs)
 // Place this file in: lang/cz.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1463,9 +1463,25 @@
             "🎉 Konfety označené pre tento POI, ale globálny prepínač konfiet je VYP (kliknutím zmeníte)": "🎉 Konfety označeno pro tento POI, ale globálny přepínač konfet je VYP (kliknutím změníte)",
             "Nastavenia rozhrania a pamäte": "Nastavení rozhraní a paměti",
             "Sekcie ovládacieho panela": "Sekce ovládacího panelu",
-            "Inšpektor nastavení": "Inspektor nastavení"
+            "Inšpektor nastavení": "Inspektor nastavení",
+            "📋 Zoznam (": "📋 Seznam (",
+            "📋 Položky (": "📋 Položky (",
+            "IKONA": "IKONA",
+            "SEK": "SEK",
+            "FARBA": "BARVA",
+            "FOTO": "FOTO",
+            "2. RIADOK": "2. ŘÁDEK",
+            "KONFETY": "KONFETY",
+            "TEXT (MAX 20)": "TEXT (MAX 20)",
+            "3D ZAP": "3D ZAP",
+            "3D VYP": "3D VYP",
+            "ČAS (SEK)": "ČAS (SEK)",
+            "PORADIE": "POŘADÍ"
         },
         patterns: [
+            [/^⏩ Auto Tempo:\s*ZAP \((\d+) úsekov\)$/, '⏩ Auto Tempo: ZAP ($1 úseků)'],
+            [/^🎯 Zarovnať podľa GPS fotky \((.+)\)$/, '🎯 Zarovnat podle GPS fotky ($1)'],
+
             [/^POI Editor \((\d+)\)$/, 'POI Editor ($1)'],
             [/^📍 POI Editor \((\d+)\)$/, '📍 POI Editor ($1)'],
             [/^📋 SÚHRN \((\d+)\)$/, '📋 SOUHRN ($1)'],

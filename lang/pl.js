@@ -1471,9 +1471,25 @@
             "🎉 Konfety označené pre tento POI, ale globálny prepínač konfiet je VYP (kliknutím zmeníte)": "🎉 Konfetti włączone dla tego POI, ale globalny przełącznik konfetti jest WYŁ (kliknij, aby zmienić)",
             "Nastavenia rozhrania a pamäte": "Ustawienia interfejsu i pamięci",
             "Sekcie ovládacieho panela": "Sekcje panelu sterowania",
-            "Inšpektor nastavení": "Inspektor ustawień"
+            "Inšpektor nastavení": "Inspektor ustawień",
+            "📋 Zoznam (": "📋 Lista (",
+            "📋 Položky (": "📋 Pozycje (",
+            "IKONA": "IKONA",
+            "SEK": "SEK",
+            "FARBA": "KOLOR",
+            "FOTO": "ZDJĘCIE",
+            "2. RIADOK": "2. WIERSZ",
+            "KONFETY": "KONFETTI",
+            "TEXT (MAX 20)": "TEKST (MAKS 20)",
+            "3D ZAP": "3D WŁ",
+            "3D VYP": "3D WYŁ",
+            "ČAS (SEK)": "CZAS (SEK)",
+            "PORADIE": "KOLEJNOŚĆ"
         },
         patterns: [
+            [/^⏩ Auto Tempo:\s*ZAP \((\d+) úsekov\)$/, (_, n) => `⏩ Auto Tempo: WŁ (${n} ${plPlural(n, 'odcinek', 'odcinki', 'odcinków')})`],
+            [/^🎯 Zarovnať podľa GPS fotky \((.+)\)$/, '🎯 Wyrównaj wg GPS zdjęcia ($1)'],
+
             [/^POI Editor \((\d+)\)$/, 'Edytor POI ($1)'],
             [/^📍 POI Editor \((\d+)\)$/, '📍 Edytor POI ($1)'],
             [/^📋 SÚHRN \((\d+)\)$/, '📋 PODSUMOWANIE ($1)'],
