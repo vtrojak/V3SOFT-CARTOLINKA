@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.615 (Phase 1 + 2 + 3 + 4 Complete – Core, Video Output, Full UI, Bikepacking, All Tooltips, Toasts & Dialogs)
+// Build: v2.616 (Phase 1 + 2 + 3 + 4 Complete – Core, Video Output, Full UI, Bikepacking, All Tooltips, Toasts & Dialogs)
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1671,7 +1671,27 @@
                 const actEn = action.includes('odomknite') ? 'Click = edit (unlock with lock icon to drag)' : 'Click = edit • Left-drag to move on or off route';
                 return `${name} (${km})\n${stEn} • ${modeEn}\n${actEn}`;
             }],
-            [/^(.+?) • 🎥 Bod dráhy #(\d+) \(([\d.]+ km)\)(.*)$/, '$1 • 🎥 Path Waypoint #$2 ($3)$4']
+            [/^(.+?) • 🎥 Bod dráhy #(\d+) \(([\d.]+ km)\)(.*)$/, '$1 • 🎥 Path Waypoint #$2 ($3)$4'],
+            // Export (.clink) modal dynamic info box
+            [/^🎨 Mapa \+ čiara \+ farebné pásma \+ (2D|3D) kamera\/efekty \+ HUD • prenosný štýl bez GPX, POI, súhrnu a bez API kľúča\.$/, '🎨 Map + route + color zones + $1 camera/effects + HUD • portable style without GPX, POIs, summary, or API key.'],
+            [/^📦 Trasa \+ orezanie \+ (2D|3D) nastavenia(.*?) \+ (\d+) POI(.*?) \+ (\d+) súhrn • bezstratová GZIP kompresia \(API kľúč sa neukladá\)\.$/, (_, dim, extras, poiN, photoTxt, sumN) => {
+                const exEn = (extras || '')
+                    .replace(/dráha \((\d+) b\.\)/g, 'path ($1 pts)')
+                    .replace(/(\d+) stúp\./g, '$1 climbs');
+                const phEn = (photoTxt || '').replace(/\((\d+) foto v súbore\)/g, '($1 photos embedded)');
+                return `📦 Route + trim + ${dim} settings${exEn} + ${poiN} POI${phEn} + ${sumN} summary • lossless GZIP compression (API key is not saved).`;
+            }],
+            [/^🎒 Bikepacking projekt \((.+?)\) \+ (2D|3D) nastavenia \+ sólo aj spoločné úpravy • GZIP \(API kľúč sa neukladá\)\.$/, (_, details, dim) => {
+                const detEn = (details || '')
+                    .replace(/(\d+) etapa/g, '$1 stage')
+                    .replace(/(\d+) etapy/g, '$1 stages')
+                    .replace(/(\d+) etáp/g, '$1 stages')
+                    .replace(/(\d+) obl\./g, '$1 arcs')
+                    .replace(/(\d+) dráh/g, '$1 paths')
+                    .replace(/(\d+) foto/g, '$1 photos')
+                    .replace(/HUD denne od 0/g, 'HUD daily from 0');
+                return `🎒 Bikepacking project (${detEn}) + ${dim} settings + solo & shared edits • GZIP (API key is not saved).`;
+            }]
         ]
     };
 })();

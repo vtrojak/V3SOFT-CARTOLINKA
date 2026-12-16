@@ -1614,6 +1614,21 @@
                 const modeCz = mode === '2D horný banner' ? '2D horní banner' : (mode.includes('biela') ? '3D PIN (bílá tabule)' : '3D PIN pro 3D (ve 2D přehrávání banner)');
                 const actCz = action.includes('odomknite') ? 'Klik = upravit (odemkněte zámkem pro posun)' : 'Klik = upravit • Levým tažením přesunout po trase nebo mimo ni';
                 return `${name} (${km})\n${stCz} • ${modeCz}\n${actCz}`;
+            }],
+            // Export (.clink) modal dynamic info box
+            [/^🎨 Mapa \+ čiara \+ farebné pásma \+ (2D|3D) kamera\/efekty \+ HUD • prenosný štýl bez GPX, POI, súhrnu a bez API kľúča\.$/, '🎨 Mapa + čára + barevná pásma + $1 kamera/efekty + HUD • přenosný styl bez GPX, POI, souhrnu a bez API klíče.'],
+            [/^📦 Trasa \+ orezanie \+ (2D|3D) nastavenia(.*?) \+ (\d+) POI(.*?) \+ (\d+) súhrn • bezstratová GZIP kompresia \(API kľúč sa neukladá\)\.$/, (_, dim, extras, poiN, photoTxt, sumN) => {
+                const exCz = (extras || '')
+                    .replace(/(\d+) stúp\./g, '$1 stoup.');
+                const phCz = (photoTxt || '').replace(/\((\d+) foto v súbore\)/g, '($1 foto v souboru)');
+                return `📦 Trasa + oříznutí + ${dim} nastavení${exCz} + ${poiN} POI${phCz} + ${sumN} souhrn • bezztrátová GZIP komprese (API klíč se neukládá).`;
+            }],
+            [/^🎒 Bikepacking projekt \((.+?)\) \+ (2D|3D) nastavenia \+ sólo aj spoločné úpravy • GZIP \(API kľúč sa neukladá\)\.$/, (_, details, dim) => {
+                const detCz = (details || '')
+                    .replace(/(\d+) etáp/g, '$1 etap')
+                    .replace(/(\d+) dráh/g, '$1 drah')
+                    .replace(/HUD denne od 0/g, 'HUD denně od 0');
+                return `🎒 Bikepacking projekt (${detCz}) + ${dim} nastavení + sólo i společné úpravy • GZIP (API klíč se neukládá).`;
             }]
         ]
     };
