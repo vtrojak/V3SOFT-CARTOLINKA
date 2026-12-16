@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – French Language Pack (FR)
-// Build: v2.618 (Complete – Core, Video Output, Full UI, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
+// Build: v2.621 (Complete – Core, Video Output, Full UI, IndexedDB, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
 // Place this file in: lang/fr.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1582,9 +1582,24 @@
             "Odomknúť stúpanie": "Déverrouiller la montée",
             "Zamknúť stúpanie proti náhodnému posunu": "Verrouiller la montée contre le glissement accidentel",
             "Automatický výber spomalenia do kopca a zrýchlenia v zjazde podľa sklonu a dĺžky": "Sélectionne automatiquement ralenti en montée et accéléré en descente selon pente et longueur",
-            "Resetovať túto zónu na automatický násobok podľa sklonu a dĺžky": "Réinitialiser cette zone au facteur automatique selon pente et longueur"
+            "Resetovať túto zónu na automatický násobok podľa sklonu a dĺžky": "Réinitialiser cette zone au facteur automatique selon pente et longueur",
+            "Zobraziť obsadenosť pamäte prehliadača (IndexedDB) a bezpečne vymazať uložené trasy a fotografie": "Afficher l'occupation de la base du navigateur (IndexedDB) et effacer en sécurité les parcours et photos enregistrés",
+            "Počet priradených fotografií v projekte (max. 10)": "Photos associées dans ce projet (max. 10)",
+            "Vo vstavanej databáze prehliadača (IndexedDB) sa ukladajú body záujmu (POI), priradené fotografie (max. 10 na projekt), súhrny, vlastné dráhy kamery, Climber, Zóny tempa a Kombo úseky pre jednotlivé FIT / GPX / TCX trasy. Potvrdením tejto akcie sa": "La base intégrée du navigateur (IndexedDB) conserve vos POI, photos jointes (max. 10 par projet), résumés, trajectoires caméra perso, Climber, Zones de tempo et tronçons Combo pour vos parcours FIT / GPX / TCX. En confirmant, cette action va",
+            "a uvoľní sa celá pamäť databázy.": "et libérer tout l'espace de la base de données.",
+            "Vaše uložené API kľúče (Mapy.com, ArcGIS), jazyk a nastavenia panela zostanú zachované a nebudú vymazané.": "Vos clés API enregistrées (Mapy.com, ArcGIS), votre langue et vos réglages de panneau seront conservés et ne seront pas supprimés.",
+            "Limit fotografií dosiahnutý (10/10) – najprv odstráňte niektorú fotografiu": "Limite de photos atteinte (10/10) – supprimez d'abord une photo existante",
+            "⚠️ Limit fotografií dosiahnutý (10/10) – najprv odstráňte niektorú fotografiu": "⚠️ Limite de photos atteinte (10/10) – supprimez d'abord une photo existante"
         },
         patterns: [
+            // v2.621: IndexedDB RESET metrics & 10-photo limit
+            [/^Limit fotografií dosiahnutý \((\d+\/\d+)\) – najprv odstráňte niektorú fotografiu$/, "Limite de photos atteinte ($1) – supprimez d'abord une photo existante"],
+            [/^⚠️ Limit fotografií dosiahnutý \((\d+\/\d+)\) – najprv odstráňte niektorú fotografiu$/, "⚠️ Limite de photos atteinte ($1) – supprimez d'abord une photo existante"],
+            [/^Počet priradených fotografií v projekte \((\d+\/\d+)\)$/, 'Photos associées dans ce projet ($1)'],
+            [/^🧹 RESET \(([\d.]+\s*(?:MB|GB))\)$/, '🧹 RESET ($1)'],
+            [/^RESET \(([\d.]+\s*(?:MB|GB))\)$/, 'RESET ($1)'],
+            [/^Využité \(IndexedDB\):\s*([\d.]+)\s*MB \(dostupné ([^)]+)\)\s*•\s*Uložených trás v pamäti:\s*(\d+)$/, 'Utilisé (IndexedDB) : $1 MB (disponible $2) • Parcours en mémoire : $3'],
+            [/^Využité \(IndexedDB\):\s*([\d.]+)\s*MB\s*•\s*Uložených trás v pamäti:\s*(\d+)$/, 'Utilisé (IndexedDB) : $1 MB • Parcours en mémoire : $2'],
             // Sweep v2.618: Complete dynamic badges, tooltips, errors & AI/Cinema toasts
             [/^🎨 Výber ikony \((\d+) ikon \+ Nič\)$/, '🎨 Choix d\'icône ($1 icônes + Aucune)'],
             [/^🎨 Výber ikony \((\d+) ikon\)$/, '🎨 Choix d\'icône ($1 icônes)'],
