@@ -21154,7 +21154,10 @@
                     const activeInfo = (typeof currentGpxStorageKey === 'string') ? parseTrackStorageKey(currentGpxStorageKey) : null;
                     const isMatchingCurrent = Boolean(activeInfo && activeInfo.groupId === parsedKey.groupId);
                     const fallbackName = isMatchingCurrent && typeof lastLoadedTrackFileName === 'string' ? lastLoadedTrackFileName : '';
-                    touchTrackMeta(parsedKey.groupId, { name: fallbackName });
+                    const fallbackDistKm = (isMatchingCurrent && typeof originalRawPoints !== 'undefined' && Array.isArray(originalRawPoints) && originalRawPoints.length > 0)
+                        ? originalRawPoints[originalRawPoints.length - 1].origCumDist
+                        : null;
+                    touchTrackMeta(parsedKey.groupId, { name: fallbackName, distKm: fallbackDistKm });
                 }
             }
         }
@@ -41581,7 +41584,7 @@
                     }
                     {
                         const isBpCombined = Boolean(!IS_MOBILE_BROWSER && typeof bikepackingState !== 'undefined' && bikepackingState.stages && bikepackingState.stages.length >= 2 && bikepackingState.mode === 'project');
-                        const totalDistMeta = originalRawPoints.length > 0 ? originalRawPoints[originalRawPoints.length - 1].cumDist : null;
+                        const totalDistMeta = originalRawPoints.length > 0 ? originalRawPoints[originalRawPoints.length - 1].origCumDist : null;
                         touchTrackMeta(trackStorageId, {
                             name: sourceFileName || lastLoadedTrackFileName || '',
                             distKm: totalDistMeta,
@@ -41754,7 +41757,7 @@
                 }
                 {
                     const isBpCombined = Boolean(!IS_MOBILE_BROWSER && typeof bikepackingState !== 'undefined' && bikepackingState.stages && bikepackingState.stages.length >= 2 && bikepackingState.mode === 'project');
-                    const totalDistMeta = originalRawPoints.length > 0 ? originalRawPoints[originalRawPoints.length - 1].cumDist : null;
+                    const totalDistMeta = originalRawPoints.length > 0 ? originalRawPoints[originalRawPoints.length - 1].origCumDist : null;
                     touchTrackMeta(trackStorageId, {
                         name: sourceFileName || lastLoadedTrackFileName || '',
                         distKm: totalDistMeta,
@@ -41772,14 +41775,17 @@
                 }
 
                 // Načítanie uložených POI pre tento konkrétny GPX / TCX súbor + automatická analýza najvyššieho bodu a max. rýchlosti
-                const legacyFileKey = 'gpx_pois_' + (sourceFileName || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
+                const legacyRawSlug = (sourceFileName || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
+                const legacyFileKey = 'gpx_pois_' + legacyRawSlug;
                 const fileKey = 'gpx_v2_pois_' + trackStorageId;
                 let hadSavedPois = loadPoisFromStorage(fileKey);
                 if (!hadSavedPois) {
                     hadSavedPois = loadPoisFromStorage(legacyFileKey);
+                    currentGpxStorageKey = fileKey;
                     if (hadSavedPois) {
-                        currentGpxStorageKey = fileKey;
-                        savePoisToStorage(); // jednorazová migrácia starých údajov
+                        if (savePoisToStorage()) {
+                            trackStoreRemoveItem(legacyFileKey); // odstránenie migrovaného starého kľúča bez duplikácie
+                        }
                     }
                 }
                 const autoPois = analyzeTrackAutoPois(originalRawPoints);
@@ -41884,14 +41890,33 @@
                 }
 
                 // Automatické vytvorenie štatistík jazdy v editore SÚHRN pre načítaný GPX / TCX súbor
-                const legacySummaryFileKey = 'gpx_summary_' + (sourceFileName || 'track').replace(/[^a-zA-Z0-9_-]/g, '_');
+                const legacySummaryFileKey = 'gpx_summary_' + legacyRawSlug;
                 const summaryFileKey = 'gpx_v2_summary_' + trackStorageId;
                 let hadSavedSummary = loadSummaryFromStorage(summaryFileKey);
                 if (!hadSavedSummary) {
                     hadSavedSummary = loadSummaryFromStorage(legacySummaryFileKey);
+                    currentSummaryStorageKey = summaryFileKey;
                     if (hadSavedSummary) {
-                        currentSummaryStorageKey = summaryFileKey;
-                        saveSummaryToStorage(); // jednorazová migrácia starých údajov
+                        if (saveSummaryToStorage()) {
+                            trackStoreRemoveItem(legacySummaryFileKey); // odstránenie migrovaného starého kľúča bez duplikácie
+                        }
+                    }
+                }
+                if (legacyRawSlug && legacyRawSlug !== 'default') {
+                    const legacyGroupId = 'legacy:' + legacyRawSlug;
+                    const hasAnyLegacyLeft = Boolean(
+                        trackStoreGetItem('gpx_pois_' + legacyRawSlug)
+                        || trackStoreGetItem('gpx_summary_' + legacyRawSlug)
+                        || trackStoreGetItem('gpx_activity_' + legacyRawSlug)
+                    );
+                    if (!hasAnyLegacyLeft) {
+                        const metaIdxCleanup = getTrackMetaIndex();
+                        if (metaIdxCleanup && Object.prototype.hasOwnProperty.call(metaIdxCleanup, legacyGroupId)) {
+                            delete metaIdxCleanup[legacyGroupId];
+                            trackMetaLastTouchMs.delete(legacyGroupId);
+                            saveTrackMetaIndex();
+                            if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
+                        }
                     }
                 }
                 const autoSummary = analyzeTrackSummaryStats(originalRawPoints);
@@ -62416,14 +62441,35 @@
         try {
             const arr = JSON.parse(rawStr);
             if (!Array.isArray(arr)) return null;
+            const extractKmFromStr = (s) => {
+                if (typeof s !== 'string' || !s) return null;
+                const m = s.match(/(?:^|[^\/])(\d+(?:[.,]\d+)?)\s*km(?!\s*\/)/i);
+                if (!m) return null;
+                const v = parseFloat(m[1].replace(',', '.'));
+                return (Number.isFinite(v) && v > 0) ? v : null;
+            };
+            // 1. Prioritne položka celkovej vzdialenosti (sum_distance)
             for (let i = 0; i < arr.length; i++) {
                 const it = arr[i];
-                const txt = (it && typeof it.text === 'string') ? it.text : '';
-                if (!txt) continue;
-                const m = txt.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
-                if (m) {
-                    const v = parseFloat(m[1].replace(',', '.'));
-                    if (Number.isFinite(v) && v > 0) return v;
+                if (!it || typeof it !== 'object') continue;
+                if (it.autoType === 'sum_distance') {
+                    const fromName = extractKmFromStr(it.name || it.text || '');
+                    if (fromName !== null) return fromName;
+                    if (Number.isFinite(it.km) && it.km > 0) return it.km;
+                }
+            }
+            // 2. Akákoľvek položka s údajom v km (mimo km/h a min/km)
+            for (let i = 0; i < arr.length; i++) {
+                const it = arr[i];
+                if (!it || typeof it !== 'object') continue;
+                const fromName = extractKmFromStr(it.name || it.text || '');
+                if (fromName !== null) return fromName;
+            }
+            // 3. Záloha: číselný trigger kilometer automatického súhrnu (= celková dĺžka trasy)
+            for (let i = 0; i < arr.length; i++) {
+                const it = arr[i];
+                if (it && typeof it === 'object' && Number.isFinite(it.km) && it.km > 0) {
+                    return it.km;
                 }
             }
         } catch (err) {}
@@ -62558,6 +62604,10 @@
             }
             if (grp.distKm === null && grp.summaryDistKm !== null) {
                 grp.distKm = grp.summaryDistKm;
+            }
+            if (grp.distKm === null && grp.isCurrent && typeof originalRawPoints !== 'undefined' && Array.isArray(originalRawPoints) && originalRawPoints.length > 0) {
+                const curDist = originalRawPoints[originalRawPoints.length - 1].origCumDist;
+                if (Number.isFinite(curDist) && curDist > 0) grp.distKm = curDist;
             }
             totalPhotosCount += grp.photoCount;
             totalPhotoBytes += grp.photoBytes;
