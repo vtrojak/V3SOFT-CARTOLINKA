@@ -514,6 +514,9 @@
             "Zatiaľ nie sú pridané žiadne body záujmu (POI).": "Zatím nejsou přidány žádné body zájmu (POI).",
             "🖼️ Nastavenie fotografie": "🖼️ Nastavení fotografie",
             "Umiestnenie na obrazovke (PC)": "Umístění na obrazovce (PC)",
+            "Umiestnenie na obrazovke": "Umístění na obrazovce",
+            "↖️ Vľavo": "↖️ Vlevo",
+            "ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky a profilu.": "ℹ️ Pozice Vpravo je blokována výškou panelu statistiky a profilu.",
             "⬆️ Hore - Stred": "⬆️ Nahoře - Střed",
             "↗️ Vpravo": "↗️ Vpravo",
             "⌖ Stred": "⌖ Střed",
@@ -960,6 +963,9 @@
             "Automaticky dopočítať pásma Výkonu z aktuálnej trasy (50 m / 10 s priemer + filter úletov)": "Automaticky dopočítat pásma Výkonu z aktuální trasy (50 m / 10 s průměr + filtr úletů)",
             "Automaticky prepočítať všetky pásma z aktuálne načítaného súboru (50 m kĺzavý priemer + ochrana proti výkyvom)": "Automaticky přepočítat všechna pásma z aktuálně načteného souboru (50m klouzavý průměr + ochrana proti výkyvům)",
             "Automatické umiestnenie podľa režimu HUD (KLASIK HUD = Hore - Stred, MINI HUD = Vpravo)": "Automatické umístění podle režimu HUD (KLASIK HUD = Nahoře - Střed, MINI HUD = Vpravo)",
+            "Automatické umiestnenie podľa režimu HUD a orientácie obrazovky": "Automatické umístění podle režimu HUD a orientace obrazovky",
+            "Pevne vľavo hore (nad atribútmi mapy, mimo stredovej trasy a 3D tabúľ)": "Pevně vlevo nahoře (nad atributy mapy, mimo středovou trasu a 3D tabule)",
+            "Pevne vpravo pod výškovým profilom alebo logom (pravý horný roh ostáva ukotvený)": "Pevně vpravo pod výškovým profilem nebo logem (pravý horní roh zůstává ukotvený)",
             "Azimut slnka pre 3D tieňovanie svahov v reálnom čase (0° = S, 90° = V, 155° = prirodzené južné slnko pre letecké mapy, 180° = J, 270° = Z, 315° = SZ)": "Azimut slunce pro 3D stínování svahů v reálném čase (0° = S, 90° = V, 155° = přirozené jižní slunce pro letecké mapy, 180° = J, 270° = Z, 315° = SZ)",
             "Bezstratovo skomprimovať (GZIP) a stiahnuť prenosný štýl (.clink) na disk": "Bezztrátově zkomprimovat (GZIP) a stáhnout přenosný styl (.clink) na disk",
             "Bočný uhlový posun kamery oproti smeru jazdy (-45° zľava až +45° sprava, napr. ±35° pre plastický pohľad v rovných dolinách; aktívne pri sledovaní za smerom jazdy)": "Boční úhlový posun kamery oproti směru jízdy (-45° zleva až +45° zprava, např. ±35° pro plastický pohled v rovných údolích; aktivní při sledování za směrem jízdy)",
@@ -1649,9 +1655,13 @@
             [/^🎯 Presunúť POI na GPS fotky \((.+)\)$/, '🎯 Přesunout POI na GPS fotky ($1)'],
             [/^✓ GPS fotky zhodné s polohou POI \((.+)\)$/, '✓ GPS fotky shodné s polohou POI ($1)'],
             [/^⚠️ Panel štatistiky \(KLASIK HUD\) je aj vo fullscreen \((.+?)\) príliš vysoký – fotka sa zobrazí v polohe Hore - Stred bez prekrytia\.$/, '⚠️ Panel statistiky (KLASIK HUD) je i ve fullscreenu ($1) příliš vysoký – fotka se zobrazí v poloze Nahoře - Střed bez překrytí.'],
+            [/^⚠️ Panel štatistiky \(KLASIK HUD\) zaberá pravú stranu – fotka sa zobrazí v polohe (.+?) bez prekrytia\.$/, (_, pos) => {
+                const mapPos = { 'Auto': 'Auto', 'Vľavo': 'Vlevo', 'Hore - Stred': 'Nahoře - Střed', 'Vpravo': 'Vpravo', 'Stred': 'Střed' };
+                return `⚠️ Panel statistiky (KLASIK HUD) zabírá pravou stranu – fotka se zobrazí v poloze ${mapPos[pos] || pos} bez překrytí.`;
+            }],
             [/^ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky vo fullscreen \((.+?)\)\.$/, 'ℹ️ Pozice Vpravo je blokována výškou panelu statistiky ve fullscreenu ($1).'],
             [/^ℹ️ Maximálna veľkosť v polohe Vpravo pre fullscreen \((.+?)\) je (\d+ %), aby neprekryla štatistiku\.$/, 'ℹ️ Maximální velikost v poloze Vpravo pro fullscreen ($1) je $2, aby nepřekryla statistiku.'],
-            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať$/, (_, meta) => `Fotografie (${meta.replace('Hore - Stred', 'Nahoře - Střed').replace('Stred', 'Střed')}) • Klik = velikost, pozice nebo výměna • ✕ = smazat`],
+            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať$/, (_, meta) => `Fotografie (${meta.replace('Hore - Stred', 'Nahoře - Střed').replace('Vľavo', 'Vlevo').replace('Stred', 'Střed')}) • Klik = velikost, pozice nebo výměna • ✕ = smazat`],
             [/^Nájdi ďalšie najprudšie stúpanie na trase \(aktuálne #(\d+)\) • (.+)$/, 'Najít další nejprudší stoupání na trase (aktuálně #$1) • Přeskočí falešné nebo nechtěné místo'],
             [/^Nájdi ďalšiu maximálnu rýchlosť na trase \(aktuálne #(\d+)\) • (.+)$/, 'Najít další maximální rychlost na trase (aktuálně #$1) • Přeskočí falešný skok nebo nechtěné místo'],
             [/^(⛰️ Stúpanie|⚡ Rýchlosť) (\d+\/\d+)( \(najprudšie\)| \(najvyššia\))?: (.+?) na ([\d.]+ km)$/, (_, pre, rank, top, val, km) => `${pre === '⛰️ Stúpanie' ? '⛰️ Stoupání' : '⚡ Rychlost'} ${rank}${top ? (top.includes('prud') ? ' (nejprudší)' : ' (nejvyšší)') : ''}: ${val} na ${km}`],
@@ -1714,8 +1724,12 @@
             [/^([\d.]+)\s*s\s*•\s*(\d+)\s+zón(?:a|y)?$/, (_, s, n) => { const k = Number(n); return `${s} s • ${n} ${k === 1 ? 'zóna' : (k >= 2 && k <= 4 ? 'zóny' : 'zón')}`; }],
             [/^Úseky iných aktivít:\s*(\d+)\s*\((AUTO|RUČNE)\)$/, (_, n, m) => `Úseky jiných aktivit: ${n} (${m === 'RUČNE' ? 'RUČNĚ' : 'AUTO'})`],
             [/^Pozícia:\s*(.+?)\s*•\s*(\d+\s*%)$/, (_, pos, pct) => {
-                const mapPos = { 'Auto': 'Auto', 'Hore - Stred': 'Nahoře - Střed', 'Vpravo': 'Vpravo', 'Stred': 'Střed' };
+                const mapPos = { 'Auto': 'Auto', 'Vľavo': 'Vlevo', 'Hore - Stred': 'Nahoře - Střed', 'Vpravo': 'Vpravo', 'Stred': 'Střed' };
                 return `Pozice: ${mapPos[pos] || pos} • ${pct}`;
+            }],
+            [/^(Auto|Vľavo|Hore - Stred|Vpravo|Stred)(?: → (Vľavo|Hore - Stred|Vpravo|Stred))? • (\d+ %)( \(FS [^)]+\))?$/, (_, pos, res, pct, fs) => {
+                const mapPos = { 'Auto': 'Auto', 'Vľavo': 'Vlevo', 'Hore - Stred': 'Nahoře - Střed', 'Vpravo': 'Vpravo', 'Stred': 'Střed' };
+                return `${mapPos[pos] || pos}${res ? ` → ${mapPos[res] || res}` : ''} • ${pct}${fs || ''}`;
             }],
             [/^Min:\s*(.+?)\s*\|\s*Priemer:\s*(.+?)\s*\|\s*Max:\s*(.+)$/, 'Min: $1 | Průměr: $2 | Max: $3'],
             [/^Rozpad:\s*(.+)$/, (_, rest) => 'Rozpad: ' + rest.replace(/Chôdza/g, 'Chůze').replace(/Beh/g, 'Běh').replace(/Bicykel/g, 'Kolo')],
@@ -1824,8 +1838,8 @@
             [/^🚫 Bez čiary \((.+)\)$/, '🚫 Bez čáry ($1)'],
             [/^🔗 Priame spojenie \((.+)\)$/, '🔗 Přímé spojení ($1)'],
             [/^Súbor „(.+?)“ presahuje limit 50 MB\.$/, 'Soubor „$1“ přesahuje limit 50 MB.'],
-            [/^Fotografia pripravená \((.+?)\) • Klik = nastaviť veľkosť\/pozíciu alebo zmeniť • ✕ = vymazať$/, (_, meta) => `Fotografie připravena (${meta.replace('Hore - Stred', 'Nahoře - Střed').replace('Stred', 'Střed')}) • Klik = nastavit velikost/pozici nebo změnit • ✕ = smazat`],
-            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = zmazať$/, (_, meta) => `Fotografie (${meta.replace('Hore - Stred', 'Nahoře - Střed').replace('Stred', 'Střed')}) • Klik = velikost, pozice nebo výměna • ✕ = smazat`],
+            [/^Fotografia pripravená \((.+?)\) • Klik = nastaviť veľkosť\/pozíciu alebo zmeniť • ✕ = vymazať$/, (_, meta) => `Fotografie připravena (${meta.replace('Hore - Stred', 'Nahoře - Střed').replace('Vľavo', 'Vlevo').replace('Stred', 'Střed')}) • Klik = nastavit velikost/pozici nebo změnit • ✕ = smazat`],
+            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = zmazať$/, (_, meta) => `Fotografie (${meta.replace('Hore - Stred', 'Nahoře - Střed').replace('Vľavo', 'Vlevo').replace('Stred', 'Střed')}) • Klik = velikost, pozice nebo výměna • ✕ = smazat`],
             [/^Zadajte výšku dronu \((.+?) pre limit Pitch (.+?)\), Enter = uložiť, prázdne = automaticky$/, 'Zadejte výšku dronu ($1 pro limit Pitch $2), Enter = uložit, prázdné = automaticky'],
             [/^Zobraziť \/ skryť Ghost dráhu automatickej 3D kamery vo vzduchu \(~(\d+ m) nad terénom\)$/, 'Zobrazit / skrýt Ghost dráhu automatické 3D kamery ve vzduchu (~$1 nad terénem)'],
             [/^Prevziať automatickú Ghost dráhu 3D kamery do 6–14 upraviteľných bodov a nastaviť výšku na (\d+ m)$/, 'Převzít automatickou Ghost dráhu 3D kamery do 6–14 upravitelných bodů a nastavit výšku na $1'],

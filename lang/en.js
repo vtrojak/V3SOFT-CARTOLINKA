@@ -533,6 +533,9 @@
             "Zatiaľ nie sú pridané žiadne body záujmu (POI).": "No points of interest (POIs) added yet.",
             "🖼️ Nastavenie fotografie": "🖼️ Photo Settings",
             "Umiestnenie na obrazovke (PC)": "Screen Position (PC)",
+            "Umiestnenie na obrazovke": "Screen Position",
+            "↖️ Vľavo": "↖️ Left",
+            "ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky a profilu.": "ℹ️ Right position is blocked by the height of the stats and profile panels.",
             "⬆️ Hore - Stred": "⬆️ Top - Center",
             "↗️ Vpravo": "↗️ Right",
             "⌖ Stred": "⌖ Center",
@@ -979,6 +982,9 @@
             "Automaticky dopočítať pásma Výkonu z aktuálnej trasy (50 m / 10 s priemer + filter úletov)": "Auto-calculate Power zones from current track (50 m / 10 s average + outlier filter)",
             "Automaticky prepočítať všetky pásma z aktuálne načítaného súboru (50 m kĺzavý priemer + ochrana proti výkyvom)": "Auto-recalculate all zones from the currently loaded file (50 m moving average + spike protection)",
             "Automatické umiestnenie podľa režimu HUD (KLASIK HUD = Hore - Stred, MINI HUD = Vpravo)": "Automatic placement by HUD mode (CLASSIC HUD = Top - Center, MINI HUD = Right)",
+            "Automatické umiestnenie podľa režimu HUD a orientácie obrazovky": "Automatic placement by HUD mode and screen orientation",
+            "Pevne vľavo hore (nad atribútmi mapy, mimo stredovej trasy a 3D tabúľ)": "Anchored top-left (above map attributions, clear of center route and 3D signs)",
+            "Pevne vpravo pod výškovým profilom alebo logom (pravý horný roh ostáva ukotvený)": "Anchored right below the elevation profile or logo (top-right corner stays fixed)",
             "Azimut slnka pre 3D tieňovanie svahov v reálnom čase (0° = S, 90° = V, 155° = prirodzené južné slnko pre letecké mapy, 180° = J, 270° = Z, 315° = SZ)": "Sun azimuth for real-time 3D hillshade (0° = N, 90° = E, 155° = natural south sun for aerial maps, 180° = S, 270° = W, 315° = NW)",
             "Bezstratovo skomprimovať (GZIP) a stiahnuť prenosný štýl (.clink) na disk": "Losslessly compress (GZIP) and download portable style (.clink) to disk",
             "Bočný uhlový posun kamery oproti smeru jazdy (-45° zľava až +45° sprava, napr. ±35° pre plastický pohľad v rovných dolinách; aktívne pri sledovaní za smerom jazdy)": "Side camera yaw offset relative to travel heading (-45° left to +45° right, e.g. ±35° for dramatic valley perspective; active in Follow Heading mode)",
@@ -1668,9 +1674,13 @@
             [/^🎯 Presunúť POI na GPS fotky \((.+)\)$/, '🎯 Move POI to photo GPS ($1)'],
             [/^✓ GPS fotky zhodné s polohou POI \((.+)\)$/, '✓ Photo GPS matches POI location ($1)'],
             [/^⚠️ Panel štatistiky \(KLASIK HUD\) je aj vo fullscreen \((.+?)\) príliš vysoký – fotka sa zobrazí v polohe Hore - Stred bez prekrytia\.$/, '⚠️ Stats panel (CLASSIC HUD) is too tall even in fullscreen ($1) – photo will display at Top - Center without overlap.'],
+            [/^⚠️ Panel štatistiky \(KLASIK HUD\) zaberá pravú stranu – fotka sa zobrazí v polohe (.+?) bez prekrytia\.$/, (_, pos) => {
+                const mapPos = { 'Auto': 'Auto', 'Vľavo': 'Left', 'Hore - Stred': 'Top - Center', 'Vpravo': 'Right', 'Stred': 'Center' };
+                return `⚠️ Stats panel (CLASSIC HUD) occupies the right side – photo will display at ${mapPos[pos] || pos} without overlap.`;
+            }],
             [/^ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky vo fullscreen \((.+?)\)\.$/, 'ℹ️ Right position is blocked by stats panel height in fullscreen ($1).'],
             [/^ℹ️ Maximálna veľkosť v polohe Vpravo pre fullscreen \((.+?)\) je (\d+ %), aby neprekryla štatistiku\.$/, 'ℹ️ Max size in Right position for fullscreen ($1) is $2 to avoid overlapping stats.'],
-            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať$/, (_, meta) => `Photo (${meta.replace('Hore - Stred', 'Top - Center').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = size, position or replace • ✕ = delete`],
+            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať$/, (_, meta) => `Photo (${meta.replace('Hore - Stred', 'Top - Center').replace('Vľavo', 'Left').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = size, position or replace • ✕ = delete`],
             [/^Nájdi ďalšie najprudšie stúpanie na trase \(aktuálne #(\d+)\) • (.+)$/, 'Find next steepest climb on route (currently #$1) • Skips false or unwanted spots'],
             [/^Nájdi ďalšiu maximálnu rýchlosť na trase \(aktuálne #(\d+)\) • (.+)$/, 'Find next max speed peak on route (currently #$1) • Skips GPS spikes or unwanted spots'],
             [/^(⛰️ Stúpanie|⚡ Rýchlosť) (\d+\/\d+)( \(najprudšie\)| \(najvyššia\))?: (.+?) na ([\d.]+ km)$/, (_, pre, rank, top, val, km) => `${pre === '⛰️ Stúpanie' ? '⛰️ Climb' : '⚡ Speed'} ${rank}${top ? (top.includes('prud') ? ' (steepest)' : ' (highest)') : ''}: ${val} at ${km}`],
@@ -1745,8 +1755,12 @@
             [/^([\d.]+)\s*s\s*•\s*(\d+)\s+zón(?:a|y)?$/, (_, s, n) => `${s} s • ${n} ${n === '1' ? 'zone' : 'zones'}`],
             [/^Úseky iných aktivít:\s*(\d+)\s*\((AUTO|RUČNE)\)$/, (_, n, m) => `Other activity segments: ${n} (${m === 'RUČNE' ? 'MANUAL' : 'AUTO'})`],
             [/^Pozícia:\s*(.+?)\s*•\s*(\d+\s*%)$/, (_, pos, pct) => {
-                const mapPos = { 'Auto': 'Auto', 'Hore - Stred': 'Top - Center', 'Vpravo': 'Right', 'Stred': 'Center' };
+                const mapPos = { 'Auto': 'Auto', 'Vľavo': 'Left', 'Hore - Stred': 'Top - Center', 'Vpravo': 'Right', 'Stred': 'Center' };
                 return `Position: ${mapPos[pos] || pos} • ${pct}`;
+            }],
+            [/^(Auto|Vľavo|Hore - Stred|Vpravo|Stred)(?: → (Vľavo|Hore - Stred|Vpravo|Stred))? • (\d+ %)( \(FS [^)]+\))?$/, (_, pos, res, pct, fs) => {
+                const mapPos = { 'Auto': 'Auto', 'Vľavo': 'Left', 'Hore - Stred': 'Top - Center', 'Vpravo': 'Right', 'Stred': 'Center' };
+                return `${mapPos[pos] || pos}${res ? ` → ${mapPos[res] || res}` : ''} • ${pct}${fs || ''}`;
             }],
             [/^Min:\s*(.+?)\s*\|\s*Priemer:\s*(.+?)\s*\|\s*Max:\s*(.+)$/, 'Min: $1 | Avg: $2 | Max: $3'],
             [/^Rozpad:\s*(.+)$/, (_, rest) => 'Breakdown: ' + rest.replace(/Chôdza/g, 'Walk').replace(/Beh/g, 'Run').replace(/Bicykel/g, 'Bike')],
@@ -1888,8 +1902,8 @@
             [/^✏️ Trasa \((\d+) uzl\.\)$/, '✏️ Path ($1 pts)'],
             [/^Súbor „(.+?)“ presahuje limit 50 MB\.$/, 'File "$1" exceeds the 50 MB limit.'],
             // Phase 4 complete tooltip sweep: dynamic JS tooltips & timeline hover
-            [/^Fotografia pripravená \((.+?)\) • Klik = nastaviť veľkosť\/pozíciu alebo zmeniť • ✕ = vymazať$/, (_, meta) => `Photo ready (${meta.replace('Hore - Stred', 'Top - Center').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = adjust size/position or replace • ✕ = delete`],
-            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = zmazať$/, (_, meta) => `Photo (${meta.replace('Hore - Stred', 'Top - Center').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = size, position or replace • ✕ = delete`],
+            [/^Fotografia pripravená \((.+?)\) • Klik = nastaviť veľkosť\/pozíciu alebo zmeniť • ✕ = vymazať$/, (_, meta) => `Photo ready (${meta.replace('Hore - Stred', 'Top - Center').replace('Vľavo', 'Left').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = adjust size/position or replace • ✕ = delete`],
+            [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = zmazať$/, (_, meta) => `Photo (${meta.replace('Hore - Stred', 'Top - Center').replace('Vľavo', 'Left').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = size, position or replace • ✕ = delete`],
             [/^Zadajte výšku dronu \((.+?) pre limit Pitch (.+?)\), Enter = uložiť, prázdne = automaticky$/, 'Enter drone altitude ($1 for Pitch limit $2), Enter = save, empty = Auto'],
             [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m \(Shift ±5 m\)$/, 'Waypoint $1: auto altitude ~$2 ($3)$4 • Click = type value • Scroll = ±25 m (Shift ±5 m)'],
             [/^Zobraziť \/ skryť Ghost dráhu automatickej 3D kamery vo vzduchu \(~(\d+ m) nad terénom\)$/, 'Show / hide automatic 3D camera Ghost path in the air (~$1 above terrain)'],
