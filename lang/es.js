@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Spanish Language Pack (ES)
-// Build: v2.621 (Complete – Core, Video Output, Full UI, IndexedDB, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
+// Build: v2.624 (Complete – Core, Video Output, Full UI, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
 // Place this file in: lang/es.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1589,9 +1589,45 @@
             "a uvoľní sa celá pamäť databázy.": "y se liberará toda la memoria de la base de datos.",
             "Vaše uložené API kľúče (Mapy.com, ArcGIS), jazyk a nastavenia panela zostanú zachované a nebudú vymazané.": "Tus claves API guardadas (Mapy.com, ArcGIS), idioma y ajustes del panel se conservarán y no serán eliminados.",
             "Limit fotografií dosiahnutý (10/10) – najprv odstráňte niektorú fotografiu": "Límite de fotos alcanzado (10/10) – elimina primero alguna foto",
-            "⚠️ Limit fotografií dosiahnutý (10/10) – najprv odstráňte niektorú fotografiu": "⚠️ Límite de fotos alcanzado (10/10) – elimina primero alguna foto"
+            "⚠️ Limit fotografií dosiahnutý (10/10) – najprv odstráňte niektorú fotografiu": "⚠️ Límite de fotos alcanzado (10/10) – elimina primero alguna foto",
+            "Zoradenie uložených trás": "Ordenar rutas guardadas",
+            "Zoradiť uložené trasy od najväčších": "Ordenar rutas guardadas de mayor a menor tamaño",
+            "Najväčšie": "Más grandes",
+            "Zoradiť uložené trasy od najstaršie otvorených": "Ordenar rutas guardadas de más antiguas a más recientes",
+            "Najstaršie": "Más antiguas",
+            "V pamäti zatiaľ nie sú uložené žiadne trasy.": "Todavía no hay rutas guardadas en la memoria.",
+            "Vo vstavanej databáze prehliadača (IndexedDB, strop": "En la base de datos integrada del navegador (IndexedDB, límite",
+            ") sa ukladajú body záujmu (POI), priradené fotografie (max. 10 na projekt), súhrny, vlastné dráhy kamery, Climber, Zóny tempa a Kombo úseky. Trasy neotvorené viac ako": ") se guardan los POIs, fotos adjuntas (máx. 10 por proyecto), resúmenes, trayectorias de cámara, Climber, Zonas de tempo y tramos Combo. Las rutas sin abrir más de",
+            "90 dní": "90 días",
+            "(alebo najstaršie pri prekročení 1 GB) sa mažú automaticky. Tlačidlom": "(o las más antiguas al superar 1 GB) se borran automáticamente. Con",
+            "zmažete len fotografie vybranej trasy,": "borras solo las fotos de una ruta, con",
+            "celú trasu a tlačidlom": "toda la ruta y con",
+            "uvoľníte celú databázu naraz.": "liberas toda la base de datos a la vez.",
+            "Aktuálna": "Actual",
+            "Starší záznam": "Registro antiguo",
+            "Dnes": "Hoy",
+            "Včera": "Ayer",
+            "Pred 1 mesiacom": "Hace 1 mes",
+            "Pred 1 rokom": "Hace 1 año",
+            "Táto trasa nemá uložené žiadne fotografie": "Esta ruta no tiene fotos guardadas"
         },
         patterns: [
+            // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
+            [/^Využité \(IndexedDB\):\s*([\d.]+)\s*MB z ([^•]+?)\s*•\s*Uložených trás:\s*(\d+)\s*•\s*Fotografií:\s*(\d+)$/, 'Usado (IndexedDB): $1 MB de $2 • Rutas guardadas: $3 • Fotos: $4'],
+            [/^Využité:\s*([\d.]+)\s*MB z 5\.00 MB\s*•\s*Uložených trás:\s*(\d+)\s*•\s*Fotografií:\s*(\d+)$/, 'Usado: $1 MB de 5.00 MB • Rutas guardadas: $2 • Fotos: $3'],
+            [/^📂 Uložené trasy v pamäti \((\d+)\)$/, '📂 Rutas guardadas en memoria ($1)'],
+            [/^Pred (\d+) dňami$/, 'Hace $1 días'],
+            [/^Pred (\d+) mesiacmi$/, 'Hace $1 meses'],
+            [/^Pred (\d+) rokmi$/, 'Hace $1 años'],
+            [/^Trasa #([a-fA-F0-9]+)$/, 'Ruta #$1'],
+            [/^Fotografie zaberajú (.+)$/, 'Las fotos ocupan $1'],
+            [/^Odstrániť iba fotografie z tejto trasy \((\d+)\) – POI body, dráha a ostatné dáta zostanú zachované$/, 'Eliminar solo las fotos de esta ruta ($1) – los POIs, trayectoria y demás datos se conservan'],
+            [/^Vymazať celú uloženú trasu z pamäte \((.+)\)$/, 'Eliminar toda la ruta guardada de la memoria ($1)'],
+            [/^🖼️ Fotografie odstránené \((\d+)\) – dáta trasy zachované$/, '🖼️ Fotos eliminadas ($1) – datos de la ruta conservados'],
+            [/^🗑️ Trasa odstránená z pamäte:\s*(.+)$/, '🗑️ Ruta eliminada de la memoria: $1'],
+            [/^🧹 Automaticky zmazané staré trasy:\s*(\d+) \((.+)\)$/, '🧹 Rutas antiguas borradas automáticamente: $1 ($2)'],
+            [/^🧹 Automaticky zmazané neaktívne trasy \(> 90 dní\):\s*(\d+) \((.+)\)$/, '🧹 Rutas inactivas (> 90 días) borradas automáticamente: $1 ($2)'],
+            [/^🧹 Strop 1 GB – automaticky uvoľnené najstaršie trasy:\s*(\d+) \((.+)\)$/, '🧹 Límite de 1 GB – rutas más antiguas liberadas automáticamente: $1 ($2)'],
             // v2.621: IndexedDB RESET metrics & 10-photo limit
             [/^Limit fotografií dosiahnutý \((\d+\/\d+)\) – najprv odstráňte niektorú fotografiu$/, 'Límite de fotos alcanzado ($1) – elimina primero alguna foto'],
             [/^⚠️ Limit fotografií dosiahnutý \((\d+\/\d+)\) – najprv odstráňte niektorú fotografiu$/, '⚠️ Límite de fotos alcanzado ($1) – elimina primero alguna foto'],
