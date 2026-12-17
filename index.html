@@ -2441,8 +2441,8 @@
             border-radius: 8px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
         }
-        /* PC 3-zónové umiestnenie a škálovanie fotografií POI (v2.293 – mobil ostáva nezmenený) */
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc {
+        /* Jednotné 4-zónové umiestnenie a škálovanie fotografií POI (PC aj Mobil) */
+        #poi-photo-hud.photo-zones-pc {
             inset: 0;
             width: auto !important;
             max-width: none !important;
@@ -2464,6 +2464,12 @@
             box-sizing: border-box;
             max-width: calc(100% - 40px);
         }
+        .poi-photo-zone-left {
+            left: 40px;
+            right: auto;
+            top: 20px;
+            align-items: flex-start;
+        }
         .poi-photo-zone-banner {
             left: 50%;
             top: 20px;
@@ -2483,31 +2489,124 @@
             align-items: center;
             justify-content: center;
         }
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-window {
+        #poi-photo-hud.photo-zones-pc .poi-photo-window {
             width: auto;
             flex: 0 0 auto;
         }
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-profile .poi-photo-window {
+        #poi-photo-hud.photo-zones-pc .poi-photo-zone-left .poi-photo-window {
+            transform-origin: top left;
+        }
+        #poi-photo-hud.photo-zones-pc .poi-photo-zone-profile .poi-photo-window {
             transform-origin: top right;
         }
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-banner .poi-photo-window {
+        #poi-photo-hud.photo-zones-pc .poi-photo-zone-banner .poi-photo-window {
             transform-origin: top center;
         }
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-center .poi-photo-window {
+        #poi-photo-hud.photo-zones-pc .poi-photo-zone-center .poi-photo-window {
             transform-origin: center center;
             transform: scale(0.92);
         }
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-zone-center .poi-photo-window.poi-photo-visible {
+        #poi-photo-hud.photo-zones-pc .poi-photo-zone-center .poi-photo-window.poi-photo-visible {
             transform: scale(1);
         }
-        body:not(.is-mobile-browser) #poi-photo-hud.photo-zones-pc .poi-photo-img {
+        #poi-photo-hud.photo-zones-pc .poi-photo-img {
+            width: 100%;
+            height: auto;
             max-height: none;
             object-fit: contain;
         }
+        body.is-mobile-browser #poi-photo-hud.photo-zones-pc .poi-photo-zone {
+            gap: 8px;
+            max-width: calc(100% - 20px);
+        }
+        body.is-mobile-browser #poi-photo-hud.photo-zones-pc .poi-photo-zone-left {
+            left: 10px;
+            top: 10px;
+        }
+        body.is-mobile-browser #poi-photo-hud.photo-zones-pc .poi-photo-zone-banner {
+            top: 10px;
+        }
+        body.is-mobile-browser #poi-photo-hud.photo-zones-pc .poi-photo-zone-profile {
+            right: 10px;
+            top: 10px;
+        }
+        body.is-mobile-browser #poi-photo-hud.photo-zones-pc .poi-photo-window {
+            padding: 6px;
+            border-radius: 10px;
+        }
+        body.is-mobile-browser #poi-photo-hud.photo-zones-pc .poi-photo-img {
+            border-radius: 6px;
+        }
 
-        /* Plávajúce PC mini-okno nastavenia fotografie POI (pozícia + veľkosť v %) */
-        body.is-mobile-browser #poi-photo-config-popover {
+        /* Plávajúce mini-okno nastavenia fotografie POI (PC aj Mobil) */
+        body.is-mobile-browser #poi-editor-panel.mob-hidden-for-photo-cfg {
             display: none !important;
+        }
+        body.is-mobile-browser #poi-photo-config-popover {
+            position: fixed !important;
+            left: 50%;
+            right: auto;
+            top: auto !important;
+            bottom: 10px;
+            transform: translateX(-50%);
+            width: 94vw;
+            max-width: 390px;
+            max-height: 78dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            z-index: 15095 !important;
+            padding: 11px 12px;
+            gap: 8px;
+            background: #1b1b1b;
+            border: 1px solid rgba(0, 229, 255, 0.58);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.92);
+        }
+        body.is-mobile-browser #poi-photo-config-popover.mob-pphoto-side-right {
+            left: auto !important;
+            right: 10px !important;
+            transform: none !important;
+            width: min(330px, 48vw) !important;
+        }
+        body.is-mobile-browser #poi-photo-config-popover.mob-pphoto-side-left {
+            left: 10px !important;
+            right: auto !important;
+            transform: none !important;
+            width: min(330px, 48vw) !important;
+        }
+        @media (orientation: landscape) {
+            body.is-mobile-browser #poi-photo-config-popover {
+                max-height: 90dvh;
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-thumb-row {
+                padding: 5px;
+                gap: 8px;
+            }
+            body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-thumb {
+                width: 58px;
+                height: 40px;
+            }
+            body.is-mobile-browser #poi-photo-config-popover .pphoto-pos-btn,
+            body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-replace-btn,
+            body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-delete-btn {
+                height: 29px;
+                font-size: 11px;
+            }
+        }
+        body.is-mobile-browser #poi-photo-config-popover .pphoto-pos-btn {
+            height: 34px;
+            font-size: 12px;
+        }
+        body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-replace-btn,
+        body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-delete-btn {
+            height: 34px;
+            font-size: 12px;
+        }
+        body.is-mobile-browser #poi-photo-config-popover .pphoto-cfg-close {
+            width: 30px;
+            height: 28px;
+            font-size: 13px;
         }
         #poi-photo-config-popover {
             position: fixed;
@@ -2616,6 +2715,9 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
+        }
+        .pphoto-cfg-pos-grid .pphoto-pos-btn[data-ppos="auto"] {
+            grid-column: 1 / -1;
         }
         .pphoto-pos-btn {
             height: 30px;
@@ -5252,9 +5354,6 @@
         body.is-mobile-browser #cg-font-size,
         body.is-mobile-browser #cg-keep-buffer,
         body.is-mobile-browser #mapy-logo-size-group,
-        body.is-mobile-browser #hud-mode-group,
-        body.is-mobile-browser #mini-hud,
-        body.is-mobile-browser #brand-banner,
         body.is-mobile-browser #final-summary-brand-banner {
             display: none !important;
         }
@@ -5278,7 +5377,9 @@
             pointer-events: none;
         }
         @media (orientation: portrait) {
-            body.is-mobile-browser #profile-hud {
+            body.is-mobile-browser #profile-hud,
+            body.is-mobile-browser #mini-hud,
+            body.is-mobile-browser #brand-banner {
                 display: none !important;
             }
         }
@@ -10677,10 +10778,7 @@
         #mini-profile-dock {
             display: none;
         }
-        body.is-mobile-browser #mini-profile-dock {
-            display: none !important;
-        }
-        body:not(.is-mobile-browser) #mini-hud.mini-profile-docked {
+        #mini-hud.mini-profile-docked {
             flex-direction: column;
             align-items: stretch;
             justify-content: flex-end;
@@ -10692,7 +10790,7 @@
             border-radius: 0 0 14px 14px;
             overflow: visible;
         }
-        body:not(.is-mobile-browser) #mini-hud.mini-profile-docked #mini-profile-dock {
+        #mini-hud.mini-profile-docked #mini-profile-dock {
             display: block;
             position: relative;
             z-index: 1;
@@ -10706,7 +10804,7 @@
             overflow: visible;
             box-sizing: border-box;
         }
-        body:not(.is-mobile-browser) #mini-profile-dock canvas {
+        #mini-profile-dock canvas {
             position: absolute;
             top: 0;
             left: 0;
@@ -10714,14 +10812,14 @@
             height: 100%;
             display: block;
         }
-        body:not(.is-mobile-browser) #mini-profile-dock #mini-profile-static-canvas {
+        #mini-profile-dock #mini-profile-static-canvas {
             z-index: 0;
             height: auto;
         }
-        body:not(.is-mobile-browser) #mini-profile-dock #mini-profile-dot-canvas {
+        #mini-profile-dock #mini-profile-dot-canvas {
             z-index: 2;
         }
-        body:not(.is-mobile-browser) #mini-hud.mini-profile-docked .mini-hud-stats-row {
+        #mini-hud.mini-profile-docked .mini-hud-stats-row {
             position: relative;
             z-index: 2;
             padding: 14px 28px 16px 28px;
@@ -10729,6 +10827,44 @@
             border: none;
             border-radius: 0 0 14px 14px;
             box-shadow: none;
+        }
+        /* Mobil na šírku: pevný kompaktný MINI HUD + spojený Profil bez dynamického škálovania (vpravo dole mimo Mapy.com) */
+        body.is-mobile-browser #mini-hud {
+            left: auto !important;
+            right: 10px !important;
+            bottom: 10px !important;
+            padding: 12px 20px;
+            transform-origin: bottom right;
+            transform: translate3d(0, 0, 0) scale(var(--hud-scale));
+        }
+        body.is-mobile-browser #mini-hud.mini-profile-docked {
+            padding: 0;
+        }
+        body.is-mobile-browser #mini-hud.mini-profile-docked #mini-profile-dock {
+            height: calc(var(--hud-font-size) * 4.75);
+            min-height: 150px;
+            max-height: 190px;
+        }
+        body.is-mobile-browser #mini-hud .mini-hud-stats-row {
+            gap: calc(var(--hud-font-size) * 0.45);
+        }
+        body.is-mobile-browser #mini-hud.mini-profile-docked .mini-hud-stats-row {
+            padding: 10px 20px 12px 20px;
+        }
+        body.is-mobile-browser #mini-hud.hud-fade-out {
+            transform: translate3d(0, 14px, 0) scale(calc(var(--hud-scale) * 0.88)) !important;
+        }
+        body.is-mobile-browser #brand-banner {
+            height: 22px;
+            min-height: 22px;
+            max-height: 22px;
+            padding: 0 9px;
+            border-radius: 6px;
+        }
+        body.is-mobile-browser #brand-banner .brand-banner-text {
+            font-size: 14px;
+            letter-spacing: 0.45px;
+            transform: none;
         }
         body:not(.is-mobile-browser) #poi-photo-config-popover.open.photo-cfg-above-preview {
             z-index: 15090 !important;
@@ -14849,7 +14985,8 @@
             position: relative !important;
             overflow: hidden !important;
         }
-        body.is-mobile-browser.mob-studio-v25:not(.mobile-clean-rec):not(.cp-rec-hidden) #hud {
+        body.is-mobile-browser.mob-studio-v25:not(.mobile-clean-rec):not(.cp-rec-hidden) #hud,
+        body.is-mobile-browser.mob-studio-v25:not(.mobile-clean-rec):not(.cp-rec-hidden) #mini-hud {
             bottom: 16px !important;
             right: 10px !important;
         }
@@ -15387,6 +15524,7 @@
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-grad-config,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-toggle-hud,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-toggle-profile,
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-hud-mode,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-poi-editor,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-summary-editor,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-map-trim-mode,
@@ -15758,22 +15896,66 @@
             gap: 6px;
         }
 
-        /* Denný režim ICE pre mobilné modály (POI, Súhrn, Export, Config, Aktivita) */
+        /* Denný režim ICE pre mobilné modály (POI, Súhrn, Export, Config, Aktivita, Fotografia) */
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .poi-editor-popover,
-        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #clink-export-popover {
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #clink-export-popover,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover {
             background: #ffffff !important;
             border-color: #b4c4d8 !important;
             color: #0f172a !important;
             box-shadow: 0 16px 42px rgba(15, 23, 42, 0.24) !important;
         }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .poi-editor-title,
-        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .clink-popover-title {
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .clink-popover-title,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .pphoto-cfg-title {
             color: #0284c7 !important;
         }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .poi-editor-header,
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .clink-popover-header,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .pphoto-cfg-hdr,
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .mob-modal-list-footer {
             border-color: #d2dce8 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-thumb-row {
+            background: #f4f7fb !important;
+            border-color: #d2dce8 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-poi-name {
+            color: #0f172a !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-dim-badge,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-scale-val {
+            color: #0284c7 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-sec-lbl {
+            color: #475569 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-pos-btn:not(.selected):not(:disabled) {
+            background: #edf2f8 !important;
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-pos-btn:disabled {
+            background: #f1f5f9 !important;
+            border-color: #e2e8f0 !important;
+            color: #94a3b8 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-warn {
+            color: #92400e !important;
+            background: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(245, 158, 11, 0.42) !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-gps-pill.is-ok {
+            color: #166534 !important;
+            background: rgba(22, 163, 74, 0.12) !important;
+            border-color: rgba(22, 163, 74, 0.35) !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #poi-photo-config-popover .pphoto-cfg-gps-pill.is-far {
+            color: #92400e !important;
+            background: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(245, 158, 11, 0.40) !important;
         }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .mob-modal-tabs .mob-modal-tab-btn:not(.active),
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .clink-mode-btn:not(.selected),
@@ -19717,11 +19899,12 @@
             <span class="pphoto-cfg-dim-badge" id="pphoto-cfg-dim-badge">Pozícia: Auto • 40 %</span>
         </div>
     </div>
-    <div class="pphoto-cfg-sec-lbl"><span>Umiestnenie na obrazovke (PC)</span></div>
+    <div class="pphoto-cfg-sec-lbl"><span>Umiestnenie na obrazovke</span></div>
     <div class="pphoto-cfg-pos-grid" id="pphoto-cfg-pos-grid">
-        <button type="button" class="pphoto-pos-btn" data-ppos="auto" title="Automatické umiestnenie podľa režimu HUD (KLASIK HUD = Hore - Stred, MINI HUD = Vpravo)">✨ Auto</button>
+        <button type="button" class="pphoto-pos-btn" data-ppos="auto" title="Automatické umiestnenie podľa režimu HUD a orientácie obrazovky">✨ Auto</button>
+        <button type="button" class="pphoto-pos-btn" data-ppos="left" title="Pevne vľavo hore (nad atribútmi mapy, mimo stredovej trasy a 3D tabúľ)">↖️ Vľavo</button>
         <button type="button" class="pphoto-pos-btn" data-ppos="banner" title="Pevne hore v strede (na mieste pod 2D bannerom POI)">⬆️ Hore - Stred</button>
-        <button type="button" class="pphoto-pos-btn" data-ppos="profile" title="Pevne vpravo pod výškovým profilom (pravý horný roh ostáva ukotvený, rozširuje sa doľava a nadol)">↗️ Vpravo</button>
+        <button type="button" class="pphoto-pos-btn" data-ppos="profile" title="Pevne vpravo pod výškovým profilom alebo logom (pravý horný roh ostáva ukotvený)">↗️ Vpravo</button>
         <button type="button" class="pphoto-pos-btn" data-ppos="center" title="Vycentrované presne na stred obrazovky">⌖ Stred</button>
     </div>
     <div class="pphoto-cfg-scale-wrap">
@@ -23467,6 +23650,20 @@
     let miniProfileTotalCssH = 0;
     let isWideMiniHudActivePC = false;
     let isMiniProfileDockedActivePC = false;
+
+    function isMobilePortraitViewport() {
+        if (!IS_MOBILE_BROWSER) return false;
+        const w = window.innerWidth || document.documentElement.clientWidth || 0;
+        const h = window.innerHeight || document.documentElement.clientHeight || 0;
+        if (w > 0 && h > 0) return h > w;
+        if (window.matchMedia) return window.matchMedia('(orientation: portrait)').matches;
+        return false;
+    }
+
+    function getEffectiveHudMode() {
+        if (IS_MOBILE_BROWSER && isMobilePortraitViewport()) return 'klasik';
+        return hudMode;
+    }
     let lastProfileProgress = 0;
     let lastProfileEle = 0;
     let lastRenderedProfileX = -999;
@@ -25149,7 +25346,7 @@
     }
 
     function ensureMiniProfileCanvasSize() {
-        if (IS_MOBILE_BROWSER || !miniProfileDockEl || !miniProfileStaticCanvas || !miniProfileDotCanvas || !miniProfileStaticCtx || !miniProfileDotCtx) return false;
+        if (!miniProfileDockEl || !miniProfileStaticCanvas || !miniProfileDotCanvas || !miniProfileStaticCtx || !miniProfileDotCtx) return false;
         const w = miniProfileDockEl.clientWidth || 0;
         const h = miniProfileDockEl.clientHeight || 0;
         if (w < 40 || h < 20) return false;
@@ -25182,7 +25379,7 @@
 
     function getDockedMiniProfileMetrics(w, h) {
         const fontEl = document.getElementById('hud-font-size');
-        const fontPx = Math.max(18, Math.min(64, parseFloat(fontEl ? fontEl.value : 40) || 40));
+        const fontPx = IS_MOBILE_BROWSER ? 32 : Math.max(18, Math.min(64, parseFloat(fontEl ? fontEl.value : 40) || 40));
         const bubbleFontPx = Math.round(Math.max(20, Math.min(48, fontPx * 0.80)));
         const stemLen = Math.round(Math.max(24, Math.min(46, fontPx * 0.85)));
         const bubbleH = Math.round(bubbleFontPx * 1.42 + 8);
@@ -25211,7 +25408,7 @@
     }
 
     function renderStaticDockedMiniProfile() {
-        if (IS_MOBILE_BROWSER || !isMiniProfileDockedActivePC || !profileEnabled || rawPoints.length < 2) return;
+        if (!isMiniProfileDockedActivePC || !profileEnabled || rawPoints.length < 2) return;
         if (!ensureMiniProfileCanvasSize()) return;
 
         const w = miniProfileCssW;
@@ -25224,7 +25421,7 @@
         const { padX, curveBottomY, plotW, plotH } = m;
 
         const opRaw = parseInt(document.getElementById('hud-opacity')?.value, 10);
-        const bgOpacity = isNaN(opRaw) ? 0.80 : Math.max(0, Math.min(1, opRaw / 100));
+        const bgOpacity = IS_MOBILE_BROWSER ? 0.85 : (isNaN(opRaw) ? 0.80 : Math.max(0, Math.min(1, opRaw / 100)));
         const curveColor = getDockedMiniProfileCurveColor();
         const eleRange = Math.max(1, profileMaxEle - profileMinEle);
         const distDen = Math.max(1e-6, profileTotalDist);
@@ -25328,7 +25525,7 @@
     }
 
     function renderDockedMiniProfileDot(progressFrac, currentEle, forceRedraw = false) {
-        if (IS_MOBILE_BROWSER || !isMiniProfileDockedActivePC || !profileEnabled || rawPoints.length < 2) return;
+        if (!isMiniProfileDockedActivePC || !profileEnabled || rawPoints.length < 2) return;
         if (miniProfileCssW <= 0 || miniProfileCssH <= 0) {
             if (!ensureMiniProfileCanvasSize()) return;
             forceRedraw = true;
@@ -25497,7 +25694,7 @@
         profileMaxEle = maxE;
         profileTotalDist = rawPoints[rawPoints.length - 1].cumDist || 1;
 
-        if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC) {
+        if (isMiniProfileDockedActivePC) {
             renderStaticDockedMiniProfile();
             return;
         }
@@ -25618,7 +25815,7 @@
         lastProfileProgress = progressFrac;
         lastProfileEle = currentEle;
         if (!profileEnabled || rawPoints.length < 2) return;
-        if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC) {
+        if (isMiniProfileDockedActivePC) {
             renderDockedMiniProfileDot(progressFrac, currentEle, forceRedraw);
             return;
         }
@@ -27418,12 +27615,13 @@
         });
     }
 
-    const POI_PHOTO_POS_OPTIONS = ['auto', 'banner', 'profile', 'center'];
+    const POI_PHOTO_POS_OPTIONS = ['auto', 'left', 'banner', 'profile', 'center'];
     const POI_PHOTO_SCALE_MIN = 20;
     const POI_PHOTO_SCALE_MAX = 100;
     const POI_PHOTO_SCALE_DEFAULT = 40;
     const POI_PHOTO_BASE_W_AT_40 = 308; // Presná doterajšia šírka PC fotografie (440 * 0.70 = 308 px)
     const POI_PHOTO_PROFILE_MIN_HEIGHT_PX = 135;
+    const POI_PHOTO_MOBILE_MIN_SLOT_PX = 85;
     const poiPhotoAspectCache = new Map(); // photoData -> naturalWidth / naturalHeight
 
     function normalizePoiPhotoPos(val) {
@@ -27439,6 +27637,7 @@
 
     function getPoiPhotoPosLabel(pos) {
         switch (normalizePoiPhotoPos(pos)) {
+            case 'left': return 'Vľavo';
             case 'banner': return 'Hore - Stred';
             case 'profile': return 'Vpravo';
             case 'center': return 'Stred';
@@ -27576,9 +27775,7 @@
         } else {
             btnPoiFormPhoto.removeAttribute('aria-disabled');
             btnPoiFormPhoto.title = hasPhoto
-                ? (IS_MOBILE_BROWSER
-                    ? 'Fotografia pripravená (Klik = nahradiť, klik na ✕ alebo podržať = vymazať)'
-                    : `Fotografia pripravená (${getPoiPhotoPosLabel(pendingFormPhotoPos)} • ${normalizePoiPhotoScale(pendingFormPhotoScale)} %) • Klik = nastaviť veľkosť/pozíciu alebo zmeniť • ✕ = vymazať`)
+                ? `Fotografia pripravená (${getPoiPhotoPosLabel(pendingFormPhotoPos)} • ${normalizePoiPhotoScale(pendingFormPhotoScale)} %) • Klik = nastaviť veľkosť/pozíciu alebo zmeniť • ✕ = vymazať`
                 : 'Pridať fotografiu k novému bodu';
         }
         syncPoiPhotoLimitButtonsUI();
@@ -27631,7 +27828,7 @@
             return;
         }
         if (e.target === poiFormPhotoClear) return;
-        if (!IS_MOBILE_BROWSER && pendingFormPhotoData && typeof openPcPhotoConfigPopover === 'function') {
+        if (pendingFormPhotoData && typeof openPcPhotoConfigPopover === 'function') {
             e.stopPropagation();
             openPcPhotoConfigPopover({
                 isFormDraft: true,
@@ -29398,15 +29595,15 @@
     }
 
     // =========================================================================
-    // PC 3-ZÓNOVÉ UMIESTNENIE, ŠKÁLOVANIE (20–100 %, PREDVOLENE 40 %) A OCHRANA
-    // PROTI PREKRYTIU S KLASIK HUD (v2.293 – MOBIL OSTÁVA 100 % NEZMENENÝ)
+    // JEDNOTNÉ 4-ZÓNOVÉ UMIESTNENIE, ŠKÁLOVANIE (20–100 %, PREDVOLENE 40 %) A
+    // OCHRANA PROTI PREKRYTIU HUD/PROFILU/ATRIBÚTOV (PC AJ MOBIL)
     // =========================================================================
-    let pcPhotoZones = null; // { banner, profile, center }
-    let pcPhotoConfigState = null; // { poi, isFormDraft, anchorEl, fileInputEl, previewWinEl }
+    let pcPhotoZones = null; // { left, banner, profile, center }
+    let pcPhotoConfigState = null; // { poi, isFormDraft, anchorEl, fileInputEl, previewWinEl, hidPoiEditor }
 
     function ensurePcPhotoZones() {
-        if (IS_MOBILE_BROWSER || !poiPhotoHudEl) return null;
-        if (pcPhotoZones && pcPhotoZones.banner.parentNode === poiPhotoHudEl) {
+        if (!poiPhotoHudEl) return null;
+        if (pcPhotoZones && pcPhotoZones.banner.parentNode === poiPhotoHudEl && pcPhotoZones.left && pcPhotoZones.left.parentNode === poiPhotoHudEl) {
             return pcPhotoZones;
         }
         poiPhotoHudEl.classList.remove('photo-mode-klasik', 'photo-mode-mini');
@@ -29424,6 +29621,7 @@
             return z;
         };
         pcPhotoZones = {
+            left: makeZone('left'),
             banner: makeZone('banner'),
             profile: makeZone('profile'),
             center: makeZone('center')
@@ -29438,10 +29636,6 @@
 
     function clearAllPhotoWindowsInHud() {
         if (!poiPhotoHudEl) return;
-        if (IS_MOBILE_BROWSER) {
-            poiPhotoHudEl.innerHTML = '';
-            return;
-        }
         const wins = poiPhotoHudEl.querySelectorAll('.poi-photo-window');
         wins.forEach(w => {
             if (w.parentNode) w.parentNode.removeChild(w);
@@ -29511,8 +29705,172 @@
         return { w: fsW, h: fsH, isFullscreenNow: false };
     }
 
-    // Presný výpočet voľného priestoru pre všetky 3 zóny na PC podľa FULLSCREEN okna zobrazenia (bez panela nástrojov)
+    // Presný výpočet voľného priestoru pre 4 zóny na mobile (Landscape aj Portrait) bez kolízií s HUD/Profilom/atribútmi
+    function computeMobilePhotoZoneGeometry() {
+        const mapCont = document.getElementById('map-container');
+        const mapRect = mapCont ? mapCont.getBoundingClientRect() : null;
+        const contW = (mapRect && mapRect.width > 0) ? Math.round(mapRect.width) : (window.innerWidth || 360);
+        const contH = (mapRect && mapRect.height > 0) ? Math.round(mapRect.height) : (window.innerHeight || 640);
+        const isPortrait = isMobilePortraitViewport();
+        const effMode = getEffectiveHudMode();
+        const scaleVal = 0.40;
+
+        if (typeof syncMobilePortraitPoiHudTopOffset === 'function') {
+            syncMobilePortraitPoiHudTopOffset();
+        }
+
+        const relRect = (el) => {
+            if (!el) return null;
+            const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+            if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return null;
+            const r = el.getBoundingClientRect();
+            if (!r || r.width < 2 || r.height < 2) return null;
+            const baseL = mapRect ? mapRect.left : 0;
+            const baseT = mapRect ? mapRect.top : 0;
+            return {
+                left: r.left - baseL,
+                right: r.right - baseL,
+                top: r.top - baseT,
+                bottom: r.bottom - baseT,
+                width: r.width,
+                height: r.height
+            };
+        };
+
+        const profileHudEl = document.getElementById('profile-hud');
+        const hudEl = document.getElementById('hud');
+        const miniHudEl = document.getElementById('mini-hud');
+        const brandBannerEl = document.getElementById('brand-banner');
+        const mapyEl = document.getElementById('mapy-attribution');
+        const botAttrEl = document.getElementById('map-bottom-attribution');
+        const comboEl = document.getElementById('combo-legend-hud');
+
+        const rProf = (!isPortrait && profileEnabled) ? relRect(profileHudEl) : null;
+        const rHud = (hudEnabled && effMode === 'klasik') ? relRect(hudEl) : null;
+        const rMini = (!isPortrait && hudEnabled && effMode === 'mini') ? relRect(miniHudEl) : null;
+        const rBrand = (!isPortrait && !document.body.classList.contains('cartolinka-logo-hidden')) ? relRect(brandBannerEl) : null;
+        const rMapy = !document.body.classList.contains('mapy-logo-hidden') ? relRect(mapyEl) : null;
+        const rBotAttr = !document.body.classList.contains('mapy-logo-hidden') ? relRect(botAttrEl) : null;
+        const rCombo = relRect(comboEl);
+
+        const padEdge = 10;
+        const padGap = 8;
+
+        // 1. Zóna VĽAVO HORE (left): nad Mapy.com / Mapterhorn, pod prípadnou Kombo legendou
+        let leftTop = padEdge;
+        if (rCombo && rCombo.left < contW * 0.55) {
+            leftTop = Math.max(leftTop, Math.round(rCombo.bottom + padGap));
+        }
+        let leftBottomLimit = contH - padEdge;
+        if (rMapy) leftBottomLimit = Math.min(leftBottomLimit, Math.round(rMapy.top - padGap));
+        if (rBotAttr) leftBottomLimit = Math.min(leftBottomLimit, Math.round(rBotAttr.top - padGap));
+        if (isPortrait && rHud && rHud.left < contW * 0.62) {
+            leftBottomLimit = Math.min(leftBottomLimit, Math.round(rHud.top - padGap));
+        }
+        let leftAvailW = isPortrait
+            ? Math.max(110, Math.round(contW * 0.62))
+            : Math.max(110, Math.round(contW * 0.44));
+        if (!isPortrait) {
+            if (rProf && rProf.top < leftBottomLimit) {
+                leftAvailW = Math.min(leftAvailW, Math.max(110, Math.round(rProf.left - padEdge - padGap)));
+            }
+            if (rHud && rHud.top < leftBottomLimit) {
+                leftAvailW = Math.min(leftAvailW, Math.max(110, Math.round(rHud.left - padEdge - padGap)));
+            }
+        }
+        const leftAvailH = Math.max(0, leftBottomLimit - leftTop);
+
+        // 2. Zóna VPRAVO (profile): pod samostatným Profilom alebo TV logom, nad Štatistikou / spojeným MINI HUD
+        let profileTop = padEdge;
+        if (rProf) {
+            profileTop = Math.max(profileTop, Math.round(rProf.bottom + padGap));
+        } else if (rBrand && rBrand.right > contW * 0.55 && rBrand.top < contH * 0.35) {
+            profileTop = Math.max(profileTop, Math.round(rBrand.bottom + padGap));
+        } else if (isPortrait && rCombo) {
+            profileTop = Math.max(profileTop, Math.round(rCombo.bottom + padGap));
+        }
+        let profileBottomLimit = contH - padEdge;
+        let profileBlockedByKlasik = false;
+        if (rHud) {
+            profileBottomLimit = Math.min(profileBottomLimit, Math.round(rHud.top - padGap));
+            profileBlockedByKlasik = true;
+        } else if (rMini) {
+            profileBottomLimit = Math.min(profileBottomLimit, Math.round(rMini.top - padGap));
+        }
+        const profileAvailH = Math.max(0, profileBottomLimit - profileTop);
+        const profileAvailW = isPortrait
+            ? Math.max(110, Math.round(contW * 0.62))
+            : Math.max(110, Math.round(contW * 0.44));
+
+        // 3. Zóna HORE - STRED (banner): pod 2D POI bannerom / Kombo legendou, nad spodnými oknami
+        const poiBaseTopPx = (poiHudEl && poiHudEl.style.top) ? parseFiniteFloat(poiHudEl.style.top, padEdge) : padEdge;
+        const has2DPoiBanner = Boolean(poiHudEl && poiHudEl.childElementCount > 0);
+        const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
+        let bannerTop = has2DPoiBanner ? Math.round(poiBaseTopPx + poiUnscaledH * scaleVal + padGap) : poiBaseTopPx;
+        if (isPortrait && rCombo && !has2DPoiBanner) {
+            bannerTop = Math.max(bannerTop, Math.round(rCombo.bottom + padGap));
+        }
+        let bannerBottomLimit = contH - padEdge;
+        if (isPortrait) {
+            if (rHud) bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(rHud.top - padGap));
+            if (rMapy) bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(rMapy.top - padGap));
+            if (rBotAttr) bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(rBotAttr.top - padGap));
+        } else {
+            if (rMini && rMini.left < contW * 0.68) {
+                bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(rMini.top - padGap));
+            }
+        }
+        const bannerAvailH = Math.max(0, bannerBottomLimit - bannerTop);
+        const bannerAvailW = isPortrait
+            ? Math.max(120, contW - 20)
+            : Math.max(120, Math.round(contW * 0.46));
+
+        // 4. Zóna STRED OBRAZOVKY (center)
+        const centerAvailW = Math.max(140, contW - 24);
+        const centerAvailH = Math.max(120, contH - 24);
+
+        return {
+            isMobile: true,
+            isPortrait,
+            contW,
+            contH,
+            useMiniDefault: Boolean(!isPortrait && hudEnabled && effMode === 'mini'),
+            klasikVis: Boolean(rHud),
+            profileBlockedByKlasik,
+            zones: {
+                left: {
+                    top: leftTop,
+                    availW: leftAvailW,
+                    availH: leftAvailH,
+                    allowed: leftAvailH >= POI_PHOTO_MOBILE_MIN_SLOT_PX && leftAvailW >= POI_PHOTO_MOBILE_MIN_SLOT_PX
+                },
+                profile: {
+                    top: profileTop,
+                    availW: profileAvailW,
+                    availH: profileAvailH,
+                    allowed: profileAvailH >= POI_PHOTO_MOBILE_MIN_SLOT_PX && profileAvailW >= POI_PHOTO_MOBILE_MIN_SLOT_PX
+                },
+                banner: {
+                    top: bannerTop,
+                    availW: bannerAvailW,
+                    availH: bannerAvailH,
+                    allowed: bannerAvailH >= POI_PHOTO_MOBILE_MIN_SLOT_PX && bannerAvailW >= POI_PHOTO_MOBILE_MIN_SLOT_PX
+                },
+                center: {
+                    top: Math.round(contH * 0.5),
+                    availW: centerAvailW,
+                    availH: centerAvailH,
+                    allowed: true
+                }
+            }
+        };
+    }
+
+    // Presný výpočet voľného priestoru pre všetky 4 zóny na PC podľa FULLSCREEN okna zobrazenia (bez panela nástrojov)
     function computePcPhotoZoneGeometry() {
+        if (IS_MOBILE_BROWSER) {
+            return computeMobilePhotoZoneGeometry();
+        }
         const fsDim = getPcFullscreenDisplayDimensions();
         const contW = fsDim.w;
         const contH = fsDim.h;
@@ -29521,13 +29879,46 @@
         const hudEl = document.getElementById('hud');
         const miniHudEl = document.getElementById('mini-hud');
         const brandBannerEl = document.getElementById('brand-banner');
+        const mapyEl = document.getElementById('mapy-attribution');
+        const botAttrEl = document.getElementById('map-bottom-attribution');
+        const comboEl = document.getElementById('combo-legend-hud');
 
         const profileVis = Boolean(profileEnabled && profileHudEl && profileHudEl.style.display !== 'none' && profileHudEl.offsetHeight > 0);
         const klasikVis = Boolean(hudEnabled && hudMode === 'klasik' && hudEl && hudEl.style.display !== 'none' && hudEl.offsetHeight > 0);
         const miniVis = Boolean(hudEnabled && hudMode === 'mini' && miniHudEl && miniHudEl.style.display !== 'none' && miniHudEl.offsetHeight > 0);
         const brandVis = Boolean(brandBannerEl && brandBannerEl.style.display !== 'none' && !document.body.classList.contains('cartolinka-logo-hidden'));
+        const mapyVis = Boolean(mapyEl && mapyEl.style.display !== 'none' && mapyEl.offsetHeight > 0 && !document.body.classList.contains('mapy-logo-hidden'));
+        const botAttrVis = Boolean(botAttrEl && botAttrEl.style.display !== 'none' && botAttrEl.offsetHeight > 0 && !document.body.classList.contains('mapy-logo-hidden'));
+        const comboVis = Boolean(comboEl && comboEl.style.display !== 'none' && comboEl.offsetHeight > 0);
 
-        // 1. Zóna POD PROFILOM (pravý horný roh fotky fixný na right: 40px)
+        // 1. Zóna VĽAVO HORE (left: 40px, pod logom Mapy.com / Kombo legendou, nad spodnými atribútmi)
+        let leftTop = 20;
+        if (mapyVis) {
+            leftTop = Math.max(leftTop, Math.round(20 + mapyEl.offsetHeight + 12));
+        }
+        if (comboVis) {
+            const cTop = parseFiniteFloat(comboEl.style.top, 20);
+            const cH = Math.round(comboEl.offsetHeight * scaleVal);
+            leftTop = Math.max(leftTop, Math.round(cTop + cH + 12));
+        }
+        let leftBottomLimit = contH - 22;
+        if (botAttrVis) {
+            leftBottomLimit = Math.min(leftBottomLimit, Math.round(contH - 12 - botAttrEl.offsetHeight - 12));
+        }
+        if (miniVis) {
+            const scaledMiniW = miniHudEl.offsetWidth * scaleVal;
+            const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
+            const miniLeftEdgeX = (contW - scaledMiniW) * 0.5 + (miniHudClimbShiftPx || 0);
+            if (miniLeftEdgeX < 40 + 160) {
+                const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 35 : 0;
+                const miniTopY = contH - 65 - scaledMiniH - miniBannerExtra;
+                leftBottomLimit = Math.min(leftBottomLimit, Math.round(miniTopY - 12));
+            }
+        }
+        const leftAvailH = Math.max(0, leftBottomLimit - leftTop);
+        const leftAvailW = Math.max(160, Math.min(contW - 80, Math.round(contW * 0.48)));
+
+        // 2. Zóna POD PROFILOM (pravý horný roh fotky fixný na right: 40px)
         let profileTop = 20;
         if (profileVis) {
             const scaledProfH = profileHudEl.offsetHeight * scaleVal;
@@ -29537,7 +29928,7 @@
                 profileTop += 35;
             }
         } else if (brandVis && ((!klasikVis && !miniVis) || isWideMiniHudActivePC)) {
-            // Režim D alebo B2 (MINI HUD 5+): banner CartoLinka ako TV logo vpravo hore
+            // Režim D alebo B2 (MINI HUD 3+): banner CartoLinka ako TV logo vpravo hore
             profileTop = 61;
         }
 
@@ -29553,7 +29944,6 @@
             const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
             const miniRightEdgeX = (contW + scaledMiniW) * 0.5 + (miniHudClimbShiftPx || 0);
             if (miniRightEdgeX > contW - 40 - 120) {
-                // Ak je MINI HUD veľmi široký, len orientačne si zapamätáme jeho hornú hranu
                 const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 35 : 0;
                 const miniTopY = contH - 65 - scaledMiniH - miniBannerExtra;
                 profileBottomLimit = Math.min(profileBottomLimit, Math.round(miniTopY - 12));
@@ -29562,7 +29952,7 @@
         const profileAvailH = Math.max(0, profileBottomLimit - profileTop);
         const profileAvailW = Math.max(160, contW - 80);
 
-        // 2. Zóna POD BANNEROM (hore v strede)
+        // 3. Zóna POD BANNEROM (hore v strede)
         const has2DPoiBanner = Boolean(poiHudEl && poiHudEl.childElementCount > 0);
         const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
         const bannerTop = has2DPoiBanner ? Math.round(20 + poiUnscaledH * scaleVal + 12) : 20;
@@ -29575,17 +29965,25 @@
         const bannerAvailH = Math.max(120, bannerBottomLimit - bannerTop);
         const bannerAvailW = Math.max(180, Math.min(contW - 80, Math.round(contW * 0.86)));
 
-        // 3. Zóna STRED OBRAZOVKY
+        // 4. Zóna STRED OBRAZOVKY
         const centerAvailW = Math.max(200, contW - 80);
         const centerAvailH = Math.max(160, contH - 64);
 
         return {
+            isMobile: false,
+            isPortrait: false,
             contW,
             contH,
             useMiniDefault: Boolean(hudEnabled && hudMode === 'mini'),
             klasikVis,
             profileBlockedByKlasik,
             zones: {
+                left: {
+                    top: leftTop,
+                    availW: leftAvailW,
+                    availH: leftAvailH,
+                    allowed: leftAvailH >= POI_PHOTO_PROFILE_MIN_HEIGHT_PX
+                },
                 profile: {
                     top: profileTop,
                     availW: profileAvailW,
@@ -29613,12 +30011,29 @@
         const geom = geomOverride || computePcPhotoZoneGeometry();
         const z = geom.zones[zoneName] || geom.zones.banner;
         const asp = (Number.isFinite(aspectRatio) && aspectRatio > 0.15 && aspectRatio < 6.0) ? aspectRatio : (4 / 3);
-        const pxPerPct = POI_PHOTO_BASE_W_AT_40 / 40.0; // 7.7 px na 1 % (40 % = 308 px)
-        const chromePx = 20; // 10 px padding na každej strane
+        const chromePx = geom.isMobile ? 12 : 20;
 
         const maxOuterWByW = z.availW;
         const maxOuterWByH = Math.max(0, (z.availH - chromePx) * asp + chromePx);
         const maxOuterW = Math.min(maxOuterWByW, maxOuterWByH);
+        const maxOuterH = Math.max(0, ((maxOuterW - chromePx) / asp) + chromePx);
+
+        if (geom.isMobile) {
+            const allowed = Boolean(z.allowed && maxOuterW >= 72 && maxOuterH >= 72);
+            return {
+                zoneName,
+                allowed,
+                maxAllowedPct: allowed ? POI_PHOTO_SCALE_MAX : 0,
+                maxOuterW: Math.max(0, Math.floor(maxOuterW)),
+                maxOuterH: Math.max(0, Math.floor(maxOuterH)),
+                availW: z.availW,
+                availH: z.availH,
+                top: z.top,
+                limitedByKlasik: Boolean(zoneName === 'profile' && geom.profileBlockedByKlasik && !allowed)
+            };
+        }
+
+        const pxPerPct = POI_PHOTO_BASE_W_AT_40 / 40.0; // 7.7 px na 1 % (40 % = 308 px)
         const rawMaxPct = maxOuterW / pxPerPct;
         const steppedMaxPct = Math.floor(Math.min(POI_PHOTO_SCALE_MAX, rawMaxPct) / 5) * 5;
         const allowed = Boolean(z.allowed && steppedMaxPct >= POI_PHOTO_SCALE_MIN);
@@ -29628,6 +30043,7 @@
             allowed,
             maxAllowedPct: allowed ? Math.max(POI_PHOTO_SCALE_MIN, Math.min(POI_PHOTO_SCALE_MAX, steppedMaxPct)) : 0,
             maxOuterW: Math.max(0, Math.floor(maxOuterW)),
+            maxOuterH: Math.max(0, Math.floor(maxOuterH)),
             availW: z.availW,
             availH: z.availH,
             top: z.top,
@@ -29638,17 +30054,50 @@
     function resolveEffectivePcPhotoZone(requestedPos, aspectRatio, geomOverride = null) {
         const geom = geomOverride || computePcPhotoZoneGeometry();
         const normPos = normalizePoiPhotoPos(requestedPos);
+        const asp = (Number.isFinite(aspectRatio) && aspectRatio > 0.15 && aspectRatio < 6.0) ? aspectRatio : (4 / 3);
+
+        if (geom.isMobile) {
+            let candidates;
+            if (normPos === 'auto') {
+                if (geom.isPortrait) {
+                    candidates = (asp < 0.92)
+                        ? ['left', 'profile', 'banner', 'center']
+                        : ['banner', 'left', 'profile', 'center'];
+                } else {
+                    candidates = geom.useMiniDefault
+                        ? ['profile', 'left', 'banner', 'center']
+                        : ['left', 'banner', 'profile', 'center'];
+                }
+            } else {
+                candidates = [normPos, 'left', 'banner', 'center'];
+            }
+            const firstZone = candidates[0];
+            for (let i = 0; i < candidates.length; i++) {
+                const zn = candidates[i];
+                const fit = computePcPhotoSlotFit(zn, asp, geom);
+                if (fit.allowed) {
+                    return {
+                        zone: zn,
+                        fit,
+                        fellBackFromProfile: Boolean(firstZone === 'profile' && zn !== 'profile')
+                    };
+                }
+            }
+            const centerFit = computePcPhotoSlotFit('center', asp, geom);
+            return { zone: 'center', fit: centerFit, fellBackFromProfile: Boolean(firstZone === 'profile') };
+        }
+
         const preferredZone = (normPos === 'auto') ? (geom.useMiniDefault ? 'profile' : 'banner') : normPos;
-        const fitPref = computePcPhotoSlotFit(preferredZone, aspectRatio, geom);
-        if (preferredZone === 'profile' && !fitPref.allowed) {
-            const fitFallback = computePcPhotoSlotFit('banner', aspectRatio, geom);
-            return { zone: 'banner', fit: fitFallback, fellBackFromProfile: true };
+        const fitPref = computePcPhotoSlotFit(preferredZone, asp, geom);
+        if ((preferredZone === 'profile' || preferredZone === 'left') && !fitPref.allowed) {
+            const fitFallback = computePcPhotoSlotFit('banner', asp, geom);
+            return { zone: 'banner', fit: fitFallback, fellBackFromProfile: (preferredZone === 'profile') };
         }
         return { zone: preferredZone, fit: fitPref, fellBackFromProfile: false };
     }
 
     function applyPcPhotoWindowLayout(photoWinEl, photoPos, photoScale, geomOverride = null) {
-        if (IS_MOBILE_BROWSER || !photoWinEl) return;
+        if (!photoWinEl) return;
         const zones = ensurePcPhotoZones();
         if (!zones) return;
         const geom = geomOverride || computePcPhotoZoneGeometry();
@@ -29661,19 +30110,32 @@
             targetZoneEl.appendChild(photoWinEl);
         }
         const reqPct = normalizePoiPhotoScale(photoScale);
-        const effPct = resolved.fit.allowed
-            ? Math.max(POI_PHOTO_SCALE_MIN, Math.min(reqPct, resolved.fit.maxAllowedPct))
-            : POI_PHOTO_SCALE_MIN;
-        const pxPerPct = POI_PHOTO_BASE_W_AT_40 / 40.0;
-        const targetOuterW = Math.min(
-            Math.max(120, Math.round(effPct * pxPerPct)),
-            Math.max(120, resolved.fit.maxOuterW || Math.round(effPct * pxPerPct))
-        );
+        const chromePx = geom.isMobile ? 12 : 20;
+        let targetOuterW;
+
+        if (geom.isMobile) {
+            const maxW = Math.max(72, resolved.fit.maxOuterW || 160);
+            const normFrac = Math.max(0, Math.min(1, (reqPct - POI_PHOTO_SCALE_MIN) / (POI_PHOTO_SCALE_MAX - POI_PHOTO_SCALE_MIN)));
+            const minRatio = (!geom.isPortrait && resolved.fit.availH < 245 && resolved.zone !== 'center') ? 0.48 : 0.40;
+            const scaleRatio = minRatio + normFrac * (1.0 - minRatio);
+            targetOuterW = Math.max(72, Math.min(maxW, Math.round(maxW * scaleRatio)));
+        } else {
+            const effPct = resolved.fit.allowed
+                ? Math.max(POI_PHOTO_SCALE_MIN, Math.min(reqPct, resolved.fit.maxAllowedPct))
+                : POI_PHOTO_SCALE_MIN;
+            const pxPerPct = POI_PHOTO_BASE_W_AT_40 / 40.0;
+            targetOuterW = Math.min(
+                Math.max(120, Math.round(effPct * pxPerPct)),
+                Math.max(120, resolved.fit.maxOuterW || Math.round(effPct * pxPerPct))
+            );
+        }
+
         photoWinEl.dataset.photoPos = normalizePoiPhotoPos(photoPos);
         photoWinEl.dataset.photoScale = String(reqPct);
+        photoWinEl.dataset.resolvedZone = resolved.zone;
         photoWinEl.style.width = `${targetOuterW}px`;
         if (imgEl) {
-            const maxImgH = Math.max(80, Math.floor(resolved.fit.availH - 20));
+            const maxImgH = Math.max(60, Math.floor(resolved.fit.availH - chromePx));
             imgEl.style.maxHeight = `${maxImgH}px`;
         }
     }
@@ -29691,19 +30153,13 @@
             if (pImg.naturalWidth > 0 && pImg.naturalHeight > 0 && poi && poi.photoData) {
                 poiPhotoAspectCache.set(poi.photoData, pImg.naturalWidth / pImg.naturalHeight);
             }
-            if (!IS_MOBILE_BROWSER) {
-                updatePoiPhotoPosition();
-                if (typeof refreshPcPhotoConfigPopoverUI === 'function') refreshPcPhotoConfigPopoverUI();
-            }
+            updatePoiPhotoPosition();
+            if (typeof refreshPcPhotoConfigPopoverUI === 'function') refreshPcPhotoConfigPopoverUI();
         };
         pImg.src = poi.photoData;
         pWin.appendChild(pImg);
 
-        if (IS_MOBILE_BROWSER) {
-            if (poiPhotoHudEl) poiPhotoHudEl.appendChild(pWin);
-        } else {
-            applyPcPhotoWindowLayout(pWin, poi.photoPos, poi.photoScale);
-        }
+        applyPcPhotoWindowLayout(pWin, poi.photoPos, poi.photoScale);
         if (typeof onReadyCallback === 'function') {
             requestAnimationFrame(() => onReadyCallback(pWin));
         }
@@ -29712,52 +30168,10 @@
 
     function updatePoiPhotoPosition() {
         if (!poiPhotoHudEl) return;
-
-        // Mobilná aplikácia: 100 % zachovaná pôvodná logika bez vplyvu PC pozície/veľkosti
-        if (IS_MOBILE_BROWSER) {
-            const scaleVal = parseFloat(document.getElementById('hud-scale')?.value || 40) / 100;
-            const profileHudEl = document.getElementById('profile-hud');
-            const useMiniLayout = hudEnabled && (hudMode === 'mini');
-
-            if (useMiniLayout) {
-                poiPhotoHudEl.classList.remove('photo-mode-klasik');
-                poiPhotoHudEl.classList.add('photo-mode-mini');
-
-                let targetUnscaledWidth = 406;
-                let topOffsetPx = 20;
-
-                if (profileEnabled && profileHudEl && profileHudEl.style.display !== 'none' && profileHudEl.offsetWidth > 0) {
-                    targetUnscaledWidth = profileHudEl.offsetWidth;
-                    const scaledProfileHeight = profileHudEl.offsetHeight * scaleVal;
-                    topOffsetPx = Math.round(20 + scaledProfileHeight + 12);
-                } else if (profileHudEl && profileHudEl.offsetWidth > 0) {
-                    targetUnscaledWidth = profileHudEl.offsetWidth;
-                }
-
-                poiPhotoHudEl.style.width = targetUnscaledWidth + 'px';
-                poiPhotoHudEl.style.top = topOffsetPx + 'px';
-            } else {
-                poiPhotoHudEl.classList.remove('photo-mode-mini');
-                poiPhotoHudEl.classList.add('photo-mode-klasik');
-                poiPhotoHudEl.style.width = '';
-
-                if (typeof syncMobilePortraitPoiHudTopOffset === 'function') {
-                    syncMobilePortraitPoiHudTopOffset();
-                }
-                const poiBaseTopPx = (poiHudEl && poiHudEl.style.top) ? parseFiniteFloat(poiHudEl.style.top, 20) : 20;
-                const has2DPoiBanner = poiHudEl && poiHudEl.childElementCount > 0;
-                const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
-                const scaledPoiHeight = poiUnscaledH * scaleVal;
-                const topOffsetPx = has2DPoiBanner ? Math.round(poiBaseTopPx + scaledPoiHeight + 10) : poiBaseTopPx;
-                poiPhotoHudEl.style.top = topOffsetPx + 'px';
-            }
-            return;
-        }
-
-        // PC režim: 3 nezávislé ukotvené zóny (Pod bannerom, Pod profilom s fixným pravým horným rohom, Stred)
         const zones = ensurePcPhotoZones();
         if (!zones) return;
         const geom = computePcPhotoZoneGeometry();
+        zones.left.style.top = `${geom.zones.left.top}px`;
         zones.banner.style.top = `${geom.zones.banner.top}px`;
         zones.profile.style.top = `${geom.zones.profile.top}px`;
 
@@ -29811,7 +30225,7 @@
     }
 
     function showLivePcPhotoConfigPreview() {
-        if (IS_MOBILE_BROWSER || !pcPhotoConfigState || !poiPhotoHudEl) return;
+        if (!pcPhotoConfigState || !poiPhotoHudEl) return;
         const target = getPcPhotoConfigTargetData();
         if (!target) return;
         ensurePcPhotoZones();
@@ -29851,7 +30265,7 @@
     }
 
     function refreshPcPhotoConfigPopoverUI() {
-        if (IS_MOBILE_BROWSER || !pcPhotoCfgPopoverEl || !pcPhotoConfigState || !pcPhotoCfgPopoverEl.classList.contains('open')) return;
+        if (!pcPhotoCfgPopoverEl || !pcPhotoConfigState || !pcPhotoCfgPopoverEl.classList.contains('open')) return;
         const target = getPcPhotoConfigTargetData();
         if (!target) {
             closePcPhotoConfigPopover();
@@ -29859,7 +30273,9 @@
         }
         const geom = computePcPhotoZoneGeometry();
         const asp = getPoiPhotoAspect(target.photoData, pcPhotoCfgThumbEl);
+        const leftFit = computePcPhotoSlotFit('left', asp, geom);
         const profileFit = computePcPhotoSlotFit('profile', asp, geom);
+        const bannerFit = computePcPhotoSlotFit('banner', asp, geom);
         const resolved = resolveEffectivePcPhotoZone(target.photoPos, asp, geom);
         const activeZoneFit = resolved.fit;
         const effScale = Math.max(POI_PHOTO_SCALE_MIN, Math.min(target.photoScale, activeZoneFit.maxAllowedPct || POI_PHOTO_SCALE_MAX));
@@ -29870,7 +30286,10 @@
         }
         if (pcPhotoCfgDimBadgeEl) {
             const zoneTxt = getPoiPhotoPosLabel(target.photoPos);
-            pcPhotoCfgDimBadgeEl.textContent = `${zoneTxt} • ${effScale} % (FS ${geom.contW}×${geom.contH})`;
+            const resolvedLabel = (target.photoPos === 'auto') ? ` → ${getPoiPhotoPosLabel(resolved.zone)}` : '';
+            pcPhotoCfgDimBadgeEl.textContent = geom.isMobile
+                ? `${zoneTxt}${resolvedLabel} • ${effScale} %`
+                : `${zoneTxt}${resolvedLabel} • ${effScale} % (FS ${geom.contW}×${geom.contH})`;
         }
 
         if (pcPhotoCfgPosGridEl) {
@@ -29884,6 +30303,10 @@
                     btn.title = profileFit.allowed
                         ? `Pevne vpravo pod profilom (fixný pravý horný roh, max. povolená veľkosť: ${profileFit.maxAllowedPct} %)`
                         : 'Nedostupné: panel štatistiky (KLASIK HUD) je príliš vysoký a pod profilom nezostalo miesto bez prekrytia';
+                } else if (posKey === 'left') {
+                    btn.disabled = !leftFit.allowed;
+                } else if (posKey === 'banner') {
+                    btn.disabled = !bannerFit.allowed;
                 } else {
                     btn.disabled = false;
                 }
@@ -29903,14 +30326,31 @@
                 : `${effScale} %`;
         }
 
+        if (geom.isMobile) {
+            const sideRight = Boolean(!geom.isPortrait && resolved.zone === 'left');
+            const sideLeft = Boolean(!geom.isPortrait && resolved.zone === 'profile');
+            pcPhotoCfgPopoverEl.classList.toggle('mob-pphoto-side-right', sideRight);
+            pcPhotoCfgPopoverEl.classList.toggle('mob-pphoto-side-left', sideLeft);
+        } else {
+            pcPhotoCfgPopoverEl.classList.remove('mob-pphoto-side-right', 'mob-pphoto-side-left');
+        }
+
         if (pcPhotoCfgWarnEl) {
             let warnMsg = '';
-            if (resolved.fellBackFromProfile) {
-                warnMsg = `⚠️ Panel štatistiky (KLASIK HUD) je aj vo fullscreen (${geom.contW}×${geom.contH}) príliš vysoký – fotka sa zobrazí v polohe Hore - Stred bez prekrytia.`;
-            } else if (!profileFit.allowed && target.photoPos !== 'profile') {
-                warnMsg = `ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky vo fullscreen (${geom.contW}×${geom.contH}).`;
-            } else if (activeZoneFit.limitedByKlasik && activeZoneFit.maxAllowedPct < POI_PHOTO_SCALE_MAX) {
-                warnMsg = `ℹ️ Maximálna veľkosť v polohe Vpravo pre fullscreen (${geom.contW}×${geom.contH}) je ${activeZoneFit.maxAllowedPct} %, aby neprekryla štatistiku.`;
+            if (geom.isMobile) {
+                if (resolved.fellBackFromProfile) {
+                    warnMsg = `⚠️ Panel štatistiky (KLASIK HUD) zaberá pravú stranu – fotka sa zobrazí v polohe ${getPoiPhotoPosLabel(resolved.zone)} bez prekrytia.`;
+                } else if (!profileFit.allowed && target.photoPos !== 'profile') {
+                    warnMsg = 'ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky a profilu.';
+                }
+            } else {
+                if (resolved.fellBackFromProfile) {
+                    warnMsg = `⚠️ Panel štatistiky (KLASIK HUD) je aj vo fullscreen (${geom.contW}×${geom.contH}) príliš vysoký – fotka sa zobrazí v polohe Hore - Stred bez prekrytia.`;
+                } else if (!profileFit.allowed && target.photoPos !== 'profile') {
+                    warnMsg = `ℹ️ Pozícia Vpravo je blokovaná výškou panela štatistiky vo fullscreen (${geom.contW}×${geom.contH}).`;
+                } else if (activeZoneFit.limitedByKlasik && activeZoneFit.maxAllowedPct < POI_PHOTO_SCALE_MAX) {
+                    warnMsg = `ℹ️ Maximálna veľkosť v polohe Vpravo pre fullscreen (${geom.contW}×${geom.contH}) je ${activeZoneFit.maxAllowedPct} %, aby neprekryla štatistiku.`;
+                }
             }
             pcPhotoCfgWarnEl.textContent = warnMsg;
             pcPhotoCfgWarnEl.classList.toggle('visible', Boolean(warnMsg));
@@ -29980,6 +30420,11 @@
 
     function positionPcPhotoConfigPopover(anchorEl) {
         if (!pcPhotoCfgPopoverEl) return;
+        if (IS_MOBILE_BROWSER) {
+            pcPhotoCfgPopoverEl.style.left = '';
+            pcPhotoCfgPopoverEl.style.top = '';
+            return;
+        }
         const pad = 12;
         const popW = pcPhotoCfgPopoverEl.offsetWidth || 304;
         const popH = pcPhotoCfgPopoverEl.offsetHeight || 295;
@@ -30000,15 +30445,19 @@
     }
 
     function closePcPhotoConfigPopover() {
+        const shouldRestorePoiEd = Boolean(IS_MOBILE_BROWSER && pcPhotoConfigState && pcPhotoConfigState.hidPoiEditor);
         removeLivePcPhotoConfigPreview();
         pcPhotoConfigState = null;
         if (pcPhotoCfgPopoverEl) {
-            pcPhotoCfgPopoverEl.classList.remove('open');
+            pcPhotoCfgPopoverEl.classList.remove('open', 'mob-pphoto-side-right', 'mob-pphoto-side-left');
+        }
+        if (shouldRestorePoiEd && poiEditorPanel) {
+            poiEditorPanel.classList.remove('mob-hidden-for-photo-cfg');
         }
     }
 
     function openPcPhotoConfigPopover(opts) {
-        if (IS_MOBILE_BROWSER || !pcPhotoCfgPopoverEl || !opts) return;
+        if (!pcPhotoCfgPopoverEl || !opts) return;
         const alreadySame = Boolean(
             pcPhotoConfigState &&
             pcPhotoCfgPopoverEl.classList.contains('open') &&
@@ -30020,16 +30469,22 @@
         }
         closePcPhotoConfigPopover();
 
+        let hidPoiEditor = false;
+        if (IS_MOBILE_BROWSER && poiEditorPanel && poiEditorPanel.classList.contains('open')) {
+            poiEditorPanel.classList.add('mob-hidden-for-photo-cfg');
+            hidPoiEditor = true;
+        }
 
         pcPhotoConfigState = {
             poi: opts.poi || null,
             isFormDraft: Boolean(opts.isFormDraft),
             anchorEl: opts.anchorEl || null,
             fileInputEl: opts.fileInputEl || null,
-            previewWinEl: null
+            previewWinEl: null,
+            hidPoiEditor
         };
         if (!getPcPhotoConfigTargetData()) {
-            pcPhotoConfigState = null;
+            closePcPhotoConfigPopover();
             return;
         }
         pcPhotoCfgPopoverEl.classList.add('open', 'photo-cfg-above-preview');
@@ -30327,9 +30782,7 @@
                     if (pImg && pImg.getAttribute('src') !== poi.photoData) {
                         pImg.src = poi.photoData;
                     }
-                    if (!IS_MOBILE_BROWSER) {
-                        applyPcPhotoWindowLayout(existing.photoEl, poi.photoPos, poi.photoScale);
-                    }
+                    applyPcPhotoWindowLayout(existing.photoEl, poi.photoPos, poi.photoScale);
                     existing.photoEl.classList.add('poi-photo-visible');
                 }
             } else if (existing.photoEl) {
@@ -30688,9 +31141,7 @@
             const hasSavedPhoto = Boolean(poi.photoData);
             const rowPhotoLocked = Boolean(!hasSavedPhoto && !canAddAnotherPoiPhoto(false, true));
             const rowDefaultPhotoTitle = hasSavedPhoto
-                ? (IS_MOBILE_BROWSER
-                    ? 'Fotografia priradená (Klik = nahradiť fotku, klik na ✕ alebo podržať = vymazať)'
-                    : `Fotografia (${getPoiPhotoPosLabel(poi.photoPos)} • ${normalizePoiPhotoScale(poi.photoScale)} %) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať`)
+                ? `Fotografia (${getPoiPhotoPosLabel(poi.photoPos)} • ${normalizePoiPhotoScale(poi.photoScale)} %) • Klik = veľkosť, pozícia alebo výmena • ✕ = vymazať`
                 : 'Priradiť fotografiu k tomuto bodu';
             btnPhoto.setAttribute('data-poi-photo-btn', '1');
             btnPhoto.setAttribute('data-has-photo', hasSavedPhoto ? '1' : '0');
@@ -30754,7 +31205,7 @@
                     return;
                 }
                 if (e.target === clearPhotoBadge) return;
-                if (!IS_MOBILE_BROWSER && poi.photoData && typeof openPcPhotoConfigPopover === 'function') {
+                if (poi.photoData && typeof openPcPhotoConfigPopover === 'function') {
                     e.stopPropagation();
                     openPcPhotoConfigPopover({
                         poi,
@@ -32246,14 +32697,6 @@
     const finalSummaryHudEl = document.getElementById('final-summary-hud');
     const finalSummaryBannerEl = document.getElementById('final-summary-brand-banner');
 
-    function isMobilePortraitViewport() {
-        if (!IS_MOBILE_BROWSER) return false;
-        if (window.matchMedia) {
-            return window.matchMedia('(orientation: portrait)').matches;
-        }
-        return (window.innerHeight || 0) > (window.innerWidth || 0);
-    }
-
     function getMobilePortraitAttributionClearancePx() {
         if (!isMobilePortraitViewport()) return 12;
         if (document.body.classList.contains('mapy-logo-hidden')) return 12;
@@ -32435,8 +32878,9 @@
             comboLegEl.classList.toggle('hud-fx-fade', legMode !== 1);
         }
         if (brandBannerEl) {
-            const klasikActive = Boolean(hudEnabled && (hudMode === 'klasik' || IS_MOBILE_BROWSER));
-            const miniActive = Boolean(hudEnabled && hudMode === 'mini' && !IS_MOBILE_BROWSER);
+            const effMode = getEffectiveHudMode();
+            const klasikActive = Boolean(hudEnabled && effMode === 'klasik');
+            const miniActive = Boolean(hudEnabled && effMode === 'mini');
             const profOnlyActive = Boolean(!hudEnabled && profileEnabled);
             const anchorMode = (klasikActive || miniActive)
                 ? hudDisplayMode
@@ -32507,17 +32951,18 @@
         const pushUnique = (el) => {
             if (el && el.style.display !== 'none' && targets.indexOf(el) === -1) targets.push(el);
         };
-        const isMiniSynced = Boolean(!IS_MOBILE_BROWSER && hudMode === 'mini' && hudEnabled && profileEnabled);
+        const effMode = getEffectiveHudMode();
+        const isMiniSynced = Boolean(effMode === 'mini' && hudEnabled && profileEnabled);
         if (isMiniSynced) {
             pushUnique(document.getElementById('mini-hud'));
             if (!isMiniProfileDockedActivePC) pushUnique(document.getElementById('profile-hud'));
             pushUnique(document.getElementById('brand-banner'));
         } else if (targetKind === 'hud' && hudEnabled) {
-            const hEl = (hudMode === 'mini' && !IS_MOBILE_BROWSER) ? document.getElementById('mini-hud') : document.getElementById('hud');
+            const hEl = (effMode === 'mini') ? document.getElementById('mini-hud') : document.getElementById('hud');
             pushUnique(hEl);
             pushUnique(document.getElementById('brand-banner'));
         } else if (targetKind === 'profile' && profileEnabled) {
-            if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC) {
+            if (isMiniProfileDockedActivePC) {
                 pushUnique(document.getElementById('mini-hud'));
             } else {
                 pushUnique(document.getElementById('profile-hud'));
@@ -35819,7 +36264,20 @@
         const banner = document.getElementById('brand-banner');
         if (!banner) return;
         if (IS_MOBILE_BROWSER) {
-            banner.style.display = 'none';
+            const miniHudMob = document.getElementById('mini-hud');
+            const mobMiniVisible = Boolean(rawPoints && rawPoints.length > 0 && !isMobilePortraitViewport() && miniHudMob && miniHudMob.style.display !== 'none');
+            if (!mobMiniVisible) {
+                banner.style.display = 'none';
+                return;
+            }
+            banner.style.display = 'flex';
+            banner.classList.remove('banner-standalone-locked', 'banner-dark-mode', 'mini-hud-shift-glide');
+            banner.style.setProperty('--brand-banner-shift-x', '0px');
+            banner.style.width = 'auto';
+            banner.style.top = '10px';
+            banner.style.bottom = 'auto';
+            banner.style.right = '10px';
+            banner.style.left = 'auto';
             return;
         }
 
@@ -35924,7 +36382,7 @@
                 bannerRafPending = true;
                 requestAnimationFrame(() => {
                     bannerRafPending = false;
-                    if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+                    if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
                         renderStaticProfile();
                         renderProfileDot(lastProfileProgress, lastProfileEle, true);
                     }
@@ -35988,7 +36446,7 @@
                 elePair = { klasik: document.getElementById('hud-ele'), mini: document.getElementById('mini-hud-ele') };
                 hudDomCache.ele = elePair;
             }
-            if (hudMode === 'klasik') {
+            if (getEffectiveHudMode() === 'klasik') {
                 targets.push(distPair.klasik, elePair.klasik);
             } else {
                 targets.push(distPair.mini, elePair.mini);
@@ -36083,21 +36541,20 @@
         if (miniTimeItem) miniTimeItem.style.display = (showTime && hasTimeData) ? 'flex' : 'none';
         if (miniTempItem) miniTempItem.style.display = (showTemp && hasTempData) ? 'flex' : 'none';
 
-        if (IS_MOBILE_BROWSER) {
-            hudMode = 'klasik';
-        }
+        const isMobilePortrait = isMobilePortraitViewport();
+        const effHudMode = isMobilePortrait ? 'klasik' : hudMode;
 
         const allRows = [distRow, eleRow, speedRow, paceRow, pwrRow, hrRow, slopeRow, timeRow, tempRow].filter(Boolean);
         const visibleRows = allRows.filter(r => r.style.display !== 'none');
         const visibleItemCount = visibleRows.length;
         const anyRowVisible = visibleItemCount > 0;
 
-        isWideMiniHudActivePC = Boolean(!IS_MOBILE_BROWSER && hudEnabled && hudMode === 'mini' && rawPoints.length > 0 && visibleItemCount >= 5);
+        isWideMiniHudActivePC = Boolean(hudEnabled && effHudMode === 'mini' && rawPoints.length > 0 && visibleItemCount >= 3);
         const prevMiniDocked = isMiniProfileDockedActivePC;
         isMiniProfileDockedActivePC = Boolean(isWideMiniHudActivePC && profileEnabled && rawPoints.length > 1);
 
         if (hudEnabled && rawPoints.length > 0 && anyRowVisible) {
-            if (hudMode === 'klasik' || IS_MOBILE_BROWSER) {
+            if (effHudMode === 'klasik') {
                 hud.style.display = 'block';
                 if (miniHud) {
                     miniHud.style.display = 'none';
@@ -36122,13 +36579,21 @@
         if (visibleRows.length > 0) {
             visibleRows[visibleRows.length - 1].style.marginBottom = '0px';
         }
-
-        const isMobilePortrait = IS_MOBILE_BROWSER && window.matchMedia && window.matchMedia('(orientation: portrait)').matches;
         if (profileEnabled && rawPoints.length > 1 && !isMobilePortrait) {
             if (isMiniProfileDockedActivePC) {
                 profileHud.style.display = 'none';
                 renderStaticProfile();
                 renderProfileDot(lastProfileProgress, lastProfileEle, true);
+                if (!prevMiniDocked || IS_MOBILE_BROWSER) {
+                    requestAnimationFrame(() => {
+                        if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+                            renderStaticProfile();
+                            renderProfileDot(lastProfileProgress, lastProfileEle, true);
+                            if (typeof updateBrandBannerLayout === 'function') updateBrandBannerLayout();
+                            if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
+                        }
+                    });
+                }
             } else {
                 const wasHidden = profileHud.style.display === 'none' || prevMiniDocked;
                 profileHud.style.display = 'block';
@@ -36270,14 +36735,14 @@
             syncComboSummaryAutoItems(true);
         }
         if (typeof syncSummary3DOutroUI === 'function') syncSummary3DOutroUI();
-        if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+        if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
             renderStaticProfile();
             renderProfileDot(lastProfileProgress, lastProfileEle, true);
         }
     });
     document.getElementById('line-color').addEventListener('input', () => {
         syncCanvasStyles();
-        if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+        if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
             renderStaticProfile();
             renderProfileDot(lastProfileProgress, lastProfileEle, true);
         }
@@ -36303,7 +36768,7 @@
             if (typeof climbPaletteMode !== 'undefined' && climbPaletteMode === 'gradient' && typeof refreshClimbCardVisualIfVisible === 'function') {
                 refreshClimbCardVisualIfVisible();
             }
-            if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+            if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
                 renderStaticProfile();
                 renderProfileDot(lastProfileProgress, lastProfileEle, true);
             }
@@ -37451,7 +37916,7 @@
         const val = parseInt(e.target.value);
         document.getElementById('lbl-hud-opacity').innerText = val;
         document.documentElement.style.setProperty('--hud-bg-opacity', (val / 100).toFixed(2));
-        if (!IS_MOBILE_BROWSER && isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+        if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
             renderStaticProfile();
             renderProfileDot(lastProfileProgress, lastProfileEle, true);
         }
@@ -37567,7 +38032,7 @@
     }
 
     function syncMiniHudPairedEffectModes(source = 'hud') {
-        if (IS_MOBILE_BROWSER || hudMode !== 'mini') return;
+        if (getEffectiveHudMode() !== 'mini') return;
         if (hudDisplayMode !== 0 && profileDisplayMode !== 0 && hudDisplayMode !== profileDisplayMode) {
             if (source === 'profile') {
                 hudDisplayMode = profileDisplayMode;
@@ -52151,9 +52616,7 @@
                 } else {
                     const pImg = existing.photoEl.querySelector('.poi-photo-img');
                     if (pImg && pImg.getAttribute('src') !== poi.photoData) pImg.src = poi.photoData;
-                    if (!IS_MOBILE_BROWSER) {
-                        applyPcPhotoWindowLayout(existing.photoEl, poi.photoPos, poi.photoScale);
-                    }
+                    applyPcPhotoWindowLayout(existing.photoEl, poi.photoPos, poi.photoScale);
                     existing.photoEl.classList.add('poi-photo-visible');
                 }
             } else if (existing.photoEl) {
@@ -59199,6 +59662,10 @@
         if (!mobileCleanRecActive) return;
         mobileCleanRecActive = false;
         document.body.classList.remove('mobile-clean-rec', 'cp-rec-hidden');
+        requestAnimationFrame(() => {
+            if (typeof updateHudVisibility === 'function') updateHudVisibility();
+            if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
+        });
         const controls = document.getElementById('controls');
         if (controls) controls.style.display = 'flex';
         if (silentStartTimeout) {
@@ -59277,6 +59744,12 @@
         }
         if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
         if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(false);
+        if (IS_MOBILE_BROWSER) {
+            requestAnimationFrame(() => {
+                if (typeof updateHudVisibility === 'function') updateHudVisibility();
+                if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
+            });
+        }
     }
 
     function scheduleCinemaPlaybackStart(delayMs = 250) {
@@ -61938,19 +62411,19 @@
                     + (showHr ? 1 : 0)
                     + (showSlope ? 1 : 0)
                     + (showTime ? 1 : 0);
-                // Teplotu zapneme ak chýba do 5 údajov (pre spojenie MINI HUD + Profil) alebo pri čistej zostave bez preplnenia
-                showTemp = Boolean(hasTempData && (preTempStatCount < 5 || (!showHr && !showPwr) || preTempStatCount <= 5));
+                // Teplotu zapneme ak chýba do 3 údajov (pre spojenie MINI HUD + Profil) alebo pri čistej zostave bez preplnenia
+                showTemp = Boolean(hasTempData && (preTempStatCount < 3 || (!showHr && !showPwr) || preTempStatCount <= 5));
                 const visibleStatCount = preTempStatCount + (showTemp ? 1 : 0);
 
                 hudDisplayMode = 1;
-                if (!IS_MOBILE_BROWSER) {
-                    const useDockedMiniHudPC = (visibleStatCount >= 5);
-                    hudMode = useDockedMiniHudPC ? 'mini' : 'klasik';
-                    if (btnHudMode) btnHudMode.innerText = useDockedMiniHudPC ? '🎛️ MINI HUD' : '🎛️ KLASIK HUD';
+                const useDockedMiniHud = (visibleStatCount >= 3);
+                if (!IS_MOBILE_BROWSER || !isMobilePortraitViewport()) {
+                    hudMode = useDockedMiniHud ? 'mini' : 'klasik';
+                    if (btnHudMode) btnHudMode.innerText = useDockedMiniHud ? '🎛️ MINI HUD' : '🎛️ KLASIK HUD';
                     profileDisplayMode = plan.hasEle ? 1 : 0;
                     if (typeof syncHudToggleButtonUI === 'function') syncHudToggleButtonUI();
                     if (typeof syncProfileToggleButtonUI === 'function') syncProfileToggleButtonUI();
-                    if (useDockedMiniHudPC && typeof syncMiniHudPairedEffectModes === 'function') {
+                    if (useDockedMiniHud && typeof syncMiniHudPairedEffectModes === 'function') {
                         syncMiniHudPairedEffectModes('hud');
                     }
                     if (typeof syncHudEntranceModeClasses === 'function') syncHudEntranceModeClasses();
@@ -63989,7 +64462,7 @@
                 syncHudToggleButtonUI();
             }
             if (s.hudMode === 'klasik' || s.hudMode === 'mini') {
-                hudMode = IS_MOBILE_BROWSER ? 'klasik' : s.hudMode;
+                hudMode = s.hudMode;
                 if (btnHudMode) btnHudMode.innerText = (hudMode === 'klasik') ? '🎛️ KLASIK HUD' : '🎛️ MINI HUD';
                 if (hudMode === 'mini' && typeof syncMiniHudPairedEffectModes === 'function') {
                     syncMiniHudPairedEffectModes('hud');
@@ -80242,7 +80715,7 @@ Potiahnite po trase pre posunutie`;
         if (cgTrimMob && btnMapTrimModeEl) {
             btnMapTrimModeEl.textContent = '✂️ Orezať v mape';
         }
-        ['timeline-scrubber-bar', 'btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-map-trim-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor', 'btn-climb-editor', 'climb-editor-popover', 'climb-card-hud', 'poi-pc-tabs', 'poi-pc-climb-slot', 'btn-collapse-poi-editor', 'btn-collapse-climb-editor', 'btn-ccam-collapse', 'btn-tempo-editor', 'btn-map-tempo-topdown', 'mini-profile-dock', 'tempo-editor-popover', 'tempo-pill-menu-popover', 'tempo-map-overlay', 'btn-collapse-tempo-editor', 'btn-map-climb-topdown', 'climb-map-overlay', 'btn-climb-map-edit', 'combo-map-overlay', 'btn-map-combo-topdown', 'btn-combo-map-quick', 'combo-manual-pc-box'].forEach(rmId => {
+        ['timeline-scrubber-bar', 'btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-map-trim-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor', 'btn-climb-editor', 'climb-editor-popover', 'climb-card-hud', 'poi-pc-tabs', 'poi-pc-climb-slot', 'btn-collapse-poi-editor', 'btn-collapse-climb-editor', 'btn-ccam-collapse', 'btn-tempo-editor', 'btn-map-tempo-topdown', 'tempo-editor-popover', 'tempo-pill-menu-popover', 'tempo-map-overlay', 'btn-collapse-tempo-editor', 'btn-map-climb-topdown', 'climb-map-overlay', 'btn-climb-map-edit', 'combo-map-overlay', 'btn-map-combo-topdown', 'btn-combo-map-quick', 'combo-manual-pc-box'].forEach(rmId => {
             const rmEl = document.getElementById(rmId);
             if (rmEl) rmEl.remove();
         });
@@ -80268,10 +80741,6 @@ Potiahnite po trase pre posunutie`;
         const cgHudOpacity = document.getElementById('cg-hud-opacity');
         if (cgHudOpacity) cgHudOpacity.remove();
 
-        hudMode = 'klasik';
-        document.getElementById('mini-hud')?.remove();
-        document.getElementById('hud-mode-group')?.remove();
-        document.getElementById('brand-banner')?.remove();
         document.getElementById('final-summary-brand-banner')?.remove();
 
         if (mapyLogoSizeSelect) mapyLogoSizeSelect.value = '32';
@@ -80472,6 +80941,11 @@ Potiahnite po trase pre posunutie`;
             if (profLbl) profLbl.innerHTML = 'Okno profilu <span style="font-size:9.5px; opacity:0.85;">(na šírku)</span>';
         }
         const cgHudBtn = document.getElementById('btn-toggle-hud')?.closest('.control-group');
+        const cgHudMode = document.getElementById('hud-mode-group');
+        if (cgHudMode) {
+            const hmLbl = cgHudMode.querySelector('label');
+            if (hmLbl) hmLbl.innerHTML = 'Typ okna štatistiky <span style="font-size:9.5px; opacity:0.85;">(na šírku)</span>';
+        }
         const cgHudItems = document.getElementById('cg-hud-items');
         const cgHudScaleHidden = document.getElementById('cg-hud-scale');
         const cgFontSizeHidden = document.getElementById('cg-font-size');
@@ -80758,7 +81232,7 @@ Potiahnite po trase pre posunutie`;
         const paneHud = document.createElement('div');
         paneHud.className = 'mob-sheet-pane';
         paneHud.dataset.mobPane = 'hud';
-        paneHud.appendChild(makeMobCard('Zobrazenie okien', [makeMobRow2(cgHudBtn, cgProfileBtn)]));
+        paneHud.appendChild(makeMobCard('Zobrazenie okien', [makeMobRow2(cgHudBtn, cgProfileBtn), cgHudMode]));
         paneHud.appendChild(makeMobCard('Zobrazené údaje', [cgHudItems]));
         paneHud.appendChild(makeMobCard('Farba & Teplota', [cgFontColor, cgTempOffset]));
         paneHud.appendChild(makeMobCard('Míľniky', [makeMobRow2(cgMilestoneKm, cgMilestoneFlash)]));
@@ -81194,7 +81668,12 @@ Potiahnite po trase pre posunutie`;
         const syncMobileViewportResize = () => {
             mobResizeRaf = null;
             syncMobDockHeightVar();
+            if (typeof syncHudToggleButtonUI === 'function') syncHudToggleButtonUI();
             updateHudVisibility();
+            if (isMiniProfileDockedActivePC && profileEnabled && rawPoints.length > 1) {
+                renderStaticProfile();
+                renderProfileDot(lastProfileProgress, lastProfileEle, true);
+            }
             map.invalidateSize({ pan: false });
             resizeRouteCanvas();
             if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof map3d !== 'undefined' && map3d) {
@@ -81207,12 +81686,27 @@ Potiahnite po trase pre posunutie`;
             if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
             if (typeof syncMobilePortraitSummaryAttributionClearance === 'function') syncMobilePortraitSummaryAttributionClearance();
         };
-        window.addEventListener('orientationchange', () => setTimeout(syncMobileViewportResize, 150));
+        window.addEventListener('orientationchange', () => {
+            setTimeout(syncMobileViewportResize, 150);
+            setTimeout(syncMobileViewportResize, 420);
+        });
+        if (window.matchMedia) {
+            try {
+                const mqPortrait = window.matchMedia('(orientation: portrait)');
+                const onOrientMqChange = () => setTimeout(syncMobileViewportResize, 60);
+                if (typeof mqPortrait.addEventListener === 'function') {
+                    mqPortrait.addEventListener('change', onOrientMqChange);
+                } else if (typeof mqPortrait.addListener === 'function') {
+                    mqPortrait.addListener(onOrientMqChange);
+                }
+            } catch (_) {}
+        }
         window.addEventListener('resize', () => {
             if (mobResizeRaf !== null) return;
             mobResizeRaf = requestAnimationFrame(syncMobileViewportResize);
         });
 
+        if (typeof syncHudToggleButtonUI === 'function') syncHudToggleButtonUI();
         updateHudVisibility();
         map.invalidateSize({ pan: false });
         resizeRouteCanvas();
