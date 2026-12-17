@@ -2,6 +2,12 @@
 // Build: v2.624 (Complete – Core, Video Output, Full UI, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
 // Place this file in: lang/cz.js
 (function () {
+    function czPlural(n, one, few, many) {
+        const k = Math.abs(Math.round(Number(n) || 0));
+        if (k === 1) return one;
+        if (k >= 2 && k <= 4) return few;
+        return many;
+    }
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
     window.CARTOLINKA_LANGS.cz = Object.assign(window.CARTOLINKA_LANGS.cz || {}, {
         "lang.buttonTitle": "Jazyk rozhraní ({lang})",
@@ -524,7 +530,7 @@
             "🔄 Zmeniť fotku": "🔄 Změnit fotku",
             "Pozícia: Auto • 40 %": "Pozice: Auto • 40 %",
             "Na trase": "Na trase",
-            "Mimo trasy": "Mimo trasy",
+            "Mimo trasy": "Mimo trasu",
             "📋 SÚHRN (": "📋 SOUHRN (",
             "📋 Súhrn štatistík jazdy": "📋 Souhrn statistik jízdy",
             "🗺️ Profil & Silueta: ZAP": "🗺️ Profil & Silueta: ZAP",
@@ -1615,9 +1621,22 @@
             "Včera": "Včera",
             "Pred 1 mesiacom": "Před 1 měsícem",
             "Pred 1 rokom": "Před 1 rokem",
-            "Táto trasa nemá uložené žiadne fotografie": "Tato trasa nemá uložené žádné fotografie"
+            "Táto trasa nemá uložené žiadne fotografie": "Tato trasa nemá uložené žádné fotografie",
+            "Súhrn jazdy": "Souhrn jízdy",
+            "Kilometer na trase (napr. 10.84)": "Kilometr na trase (např. 10.84)",
+            "Nahrajte trasu": "Nahrajte trasu"
         },
         patterns: [
+            // v2.624 audit fix: missing Czech dynamic patterns (Custom Path, Tempo zones, Bikepacking edit)
+            [/^([\d.]+ s) \(mimo zón ([\d.]+×)\)$/, '$1 (mimo zóny $2)'],
+            [/^DO: ([\d.]+ – [\d.]+ km) • ([\d.]+ km) → ✨ (\d+) zón \((.+)\)$/, (_, rng, len, n, mults) => `DO: ${rng} • ${len} → ✨ ${n} ${czPlural(n, 'zóna', 'zóny', 'zón')} (${mults})`],
+            [/^🟢 Auto-profil: ([\d.]+ – [\d.]+ km) → ✨ (\d+) zón \((.+)\)$/, (_, rng, n, mults) => `🟢 Auto-profil: ${rng} → ✨ ${n} ${czPlural(n, 'zóna', 'zóny', 'zón')} (${mults})`],
+            [/^✨ Auto-profil: (\d+) zón \((.+)\)$/, (_, n, rest) => `✨ Auto-profil: ${n} ${czPlural(n, 'zóna', 'zóny', 'zón')} (${rest})`],
+            [/^Bod (\d+) → štart letu na ([\d.]+ km) \(Statív čaká od 0\. km\) • (.+)$/, (_, n, km, rest) => `Bod ${n} → start letu na ${km} (Stativ čeká od 0. km) • ` + rest.replace('Ľavým ťahaním posunúť', 'Levým tažením posunout').replace('Pravým klikom Auto', 'Pravým klikem Auto').replace('Shift = prepnúť vetvu', 'Shift = přepnout větev')],
+            [/^Bod (\d+) → zastavenie na ([\d.]+ km) \(Statív do cieľa\) • (.+)$/, (_, n, km, rest) => `Bod ${n} → zastavení na ${km} (Stativ do cíle) • ` + rest.replace('Ľavým ťahaním posunúť', 'Levým tažením posunout').replace('Pravým klikom Auto', 'Pravým klikem Auto').replace('Shift = prepnúť vetvu', 'Shift = přepnout větev')],
+            [/^Bod (\d+) → hlavička na ([\d.]+ km) \(Ručne ukotvené\) • (.+)$/, (_, n, km, rest) => `Bod ${n} → hlavička na ${km} (Ručně ukotveno) • ` + rest.replace('Ľavým ťahaním posunúť', 'Levým tažením posunout').replace('Pravým klikom Auto', 'Pravým klikem Auto').replace('Shift = prepnúť vetvu', 'Shift = přepnout větev')],
+            [/^Bod (\d+) → hlavička na ([\d.]+ km) \(Auto\) • (.+)$/, (_, n, km, rest) => `Bod ${n} → hlavička na ${km} (Auto) • ` + rest.replace('Ľavým ťahaním posunúť po trase', 'Levým tažením posunout po trase').replace('Shift = prepnúť vetvu', 'Shift = přepnout větev')],
+            [/^✅ Upravuje sa \((\d+)\)$/, '✅ Upravuje se ($1)'],
             // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
             [/^Využité \(IndexedDB\):\s*([\d.]+)\s*MB z ([^•]+?)\s*•\s*Uložených trás:\s*(\d+)\s*•\s*Fotografií:\s*(\d+)$/, 'Využito (IndexedDB): $1 MB z $2 • Uložených tras: $3 • Fotografií: $4'],
             [/^Využité:\s*([\d.]+)\s*MB z 5\.00 MB\s*•\s*Uložených trás:\s*(\d+)\s*•\s*Fotografií:\s*(\d+)$/, 'Využito: $1 MB z 5.00 MB • Uložených tras: $2 • Fotografií: $3'],
@@ -1678,7 +1697,7 @@
             [/^V aplikácii je už načítaná trasa\. Chcete (\d+) vybraných súborov pridať ako ďalšie etapy alebo vytvoriť nový projekt\?$/, 'V aplikaci je již načtena trasa. Chcete $1 vybraných souborů přidat jako další etapy, nebo vytvořit nový projekt?'],
             [/^Bod (\d+) vo vzduchu \((~?\d+ m • Pitch >?\d+°)\)(.*?) • Ľavým ťahaním ↕ (zmeniť výšku|nastaviť vlastnú výšku) • Koliesko ±25 m(.*)$/, (_, n, info, lim, act, tail) => {
                 const limCz = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Hranice Pitch $1 překročena (bod je příliš daleko od trasy, přibližte ho nebo snižte reliéf)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Hranice Pitch $1 (min. výška $2)').replace(/Rozsah výšky:/g, 'Rozsah výšky:');
-                return `Bod ${n} ve vzduchu (${info})${limCz} • Levým tažením ↕ ${act === 'zmeniť výšku' ? 'změnit výšku' : 'nastavit vlastní výšku'} • Kolečko ±25 m${(tail || '').replace('Pravým klikom Auto', 'Pravým klikem Auto')}`;
+                return `Bod ${n} ve vzduchu (${info})${limCz} • Levým tažením ↕ ${act === 'zmeniť výšku' ? 'změnit výšku' : 'nastavit vlastní výšku'} • Kolečko ±25 m${(tail || '').replace(/Pravý klik = Auto|Pravým klikom Auto/g, 'Pravý klik = Auto')}`;
             }],
             [/^(OD|DO): ([\d.]+ km)(.*?) • Koľaj (\d+\/\d+) (.) \(TAB\)$/, '$1: $2$3 • Kolej $4 $5 (TAB)'],
             [/^DO: ([\d.]+ – [\d.]+ km) • ([\d.]+ km)(.*?) • Koľaj (\d+\/\d+) (.) \(TAB\)$/, 'DO: $1 • $2$3 • Kolej $4 $5 (TAB)'],
@@ -1802,9 +1821,9 @@
             [/^Súbor \.clink sa nepodarilo načítať:\s*(.+)$/, 'Soubor .clink se nepodařilo načíst: $1'],
             [/^Nepodarilo sa spracovať vybrané súbory:\s*(.+)$/, 'Nepodařilo se zpracovat vybrané soubory: $1'],
             [/^Súbor sa nepodarilo spracovať:\s*(.+)$/, 'Soubor se nepodařilo zpracovat: $1'],
-            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, 'Soubor .FIT se nepodařilo zpracovat: $1'],
+            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, (_, err) => 'Soubor .FIT se nepodařilo zpracovat: ' + (err === 'neplatný formát.' ? 'neplatný formát.' : err)],
             [/^Súbor sa nepodarilo načítať:\s*(.+)$/, 'Soubor se nepodařilo načíst: $1'],
-            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, '3D engine (MapLibre GL JS) se nepodařilo načíst: $1'],
+            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, (_, err) => '3D engine (MapLibre GL JS) se nepodařilo načíst: ' + (err === 'skontrolujte internetové pripojenie.' ? 'zkontrolujte internetové připojení.' : err)],
             [/^Nepodarilo sa spustiť režim celej obrazovky:\s*(.+)$/, 'Nepodařilo se spustit režim celé obrazovky: $1'],
             // Dynamic JS Tooltips
             [/^Naposledy použité:\s*(.+)$/, (_, lbl) => `Naposledy použité: ${translateUiString(lbl, 'cz')}`],
@@ -1823,8 +1842,14 @@
             [/^Uzol #(\d+) • Ľavým ťahaním presuniete • Pravým klikom zmažete$/, 'Uzel #$1 • Levým tažením přesunete • Pravým klikem smažete'],
             [/^Vložiť bod medzi (\d+) a (\d+) \(kliknutím alebo priamym potiahnutím\)$/, 'Vložit bod mezi $1 a $2 (kliknutím nebo přetažením)'],
             [/^Bod (\d+) • Ľavý ťah = poloha • Shift\+ťah \/ koliesko = výška \(3D Dron\) • Pravý klik = zmazať$/, 'Bod $1 • Levý tah = poloha • Shift+tah / kolečko = výška (3D Dron) • Pravý klik = smazat'],
-            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, 'Bod $1: vlastní výška $2 ($3)$4 • Klik = zadat číslo • Kolečko = ±25 m • Pravý klik = Auto'],
-            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, 'Bod $1: automatická výška ~$2 ($3)$4 • Klik = zadat číslo • Kolečko = ±25 m$5'],
+            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, (_, n, alt, pitch, lim) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Hranice Pitch $1 překročena (bod je příliš daleko od trasy, přibližte ho nebo snižte reliéf)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Hranice Pitch $1 (min. výška $2)').replace(/Rozsah výšky:/g, 'Rozsah výšky:');
+                return `Bod ${n}: vlastní výška ${alt} (${pitch})${limLoc} • Klik = zadat číslo • Kolečko = ±25 m • Pravý klik = Auto`;
+            }],
+            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, (_, n, alt, pitch, lim, tail) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Hranice Pitch $1 překročena (bod je příliš daleko od trasy, přibližte ho nebo snižte reliéf)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Hranice Pitch $1 (min. výška $2)').replace(/Rozsah výšky:/g, 'Rozsah výšky:');
+                return `Bod ${n}: automatická výška ~${alt} (${pitch})${limLoc} • Klik = zadat číslo • Kolečko = ±25 m${tail || ''}`;
+            }],
             [/^Bod (\d+) vo vzduchu \((.+?)\)(.*) • Ľavým ťahaním ↕ zmeniť výšku • Koliesko ±25 m(.*)$/, 'Bod $1 ve vzduchu ($2)$3 • Levým tažením ↕ změnit výšku • Kolečko ±25 m$4'],
             [/^Dĺžka úseku:\s*([\d.]+ km) • Približný vplyv na čas:\s*(.+)$/, 'Délka úseku: $1 • Přibližný vliv na čas: $2'],
             [/^Presunúť POI na GPS súradnice fotky \(vzdialenosť:\s*(.+)\)$/, 'Přesunout POI na GPS souřadnice fotky (vzdálenost: $1)'],

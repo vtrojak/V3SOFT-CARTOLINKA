@@ -1634,7 +1634,10 @@
             "Včera": "Yesterday",
             "Pred 1 mesiacom": "1 month ago",
             "Pred 1 rokom": "1 year ago",
-            "Táto trasa nemá uložené žiadne fotografie": "This track has no saved photos"
+            "Táto trasa nemá uložené žiadne fotografie": "This track has no saved photos",
+            "Súhrn jazdy": "Ride Summary",
+            "Kilometer na trase (napr. 10.84)": "Kilometer on route (e.g. 10.84)",
+            "Nahrajte trasu": "Load a route"
         },
         patterns: [
             // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
@@ -1697,7 +1700,7 @@
             [/^V aplikácii je už načítaná trasa\. Chcete (\d+) vybraných súborov pridať ako ďalšie etapy alebo vytvoriť nový projekt\?$/, 'A track is already loaded. Would you like to append $1 selected files as new stages or create a new project?'],
             [/^Bod (\d+) vo vzduchu \((~?\d+ m • Pitch >?\d+°)\)(.*?) • Ľavým ťahaním ↕ (zmeniť výšku|nastaviť vlastnú výšku) • Koliesko ±25 m(.*)$/, (_, n, info, lim, act, tail) => {
                 const limEn = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Pitch limit $1 exceeded (point too far from route, move closer or reduce terrain)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Pitch limit $1 (min alt $2)').replace(/Rozsah výšky:/g, 'Altitude range:');
-                return `Air node ${n} (${info})${limEn} • Left-drag ↕ to ${act === 'zmeniť výšku' ? 'adjust altitude' : 'set custom altitude'} • Scroll ±25 m${(tail || '').replace('Pravým klikom Auto', 'Right-click Auto')}`;
+                return `Air node ${n} (${info})${limEn} • Left-drag ↕ to ${act === 'zmeniť výšku' ? 'adjust altitude' : 'set custom altitude'} • Scroll ±25 m${(tail || '').replace(/Pravý klik = Auto|Pravým klikom Auto/g, 'Right-click = Auto')}`;
             }],
             [/^(OD|DO): ([\d.]+ km) • ([\d.]+ km)(.*?) → (.+)$/, (_, w, km, len, extra, rest) => `${w === 'OD' ? 'FROM' : 'TO'}: ${km} • ${len}${extra} → ${rest}`],
             [/^(OD|DO): ([\d.]+ km)(.*?) • Koľaj (\d+\/\d+) (.) \(TAB\)$/, (_, w, km, stat, br, arr) => `${w === 'OD' ? 'FROM' : 'TO'}: ${km}${stat} • Track ${br} ${arr} (TAB)`],
@@ -1853,9 +1856,9 @@
             [/^Súbor \.clink sa nepodarilo načítať:\s*(.+)$/, 'Failed to load .clink file: $1'],
             [/^Nepodarilo sa spracovať vybrané súbory:\s*(.+)$/, 'Failed to process selected files: $1'],
             [/^Súbor sa nepodarilo spracovať:\s*(.+)$/, 'Failed to process file: $1'],
-            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, 'Failed to parse .FIT file: $1'],
+            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, (_, err) => 'Failed to parse .FIT file: ' + (err === 'neplatný formát.' ? 'invalid format.' : err)],
             [/^Súbor sa nepodarilo načítať:\s*(.+)$/, 'Failed to load file: $1'],
-            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, 'Failed to load 3D engine (MapLibre GL JS): $1'],
+            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, (_, err) => 'Failed to load 3D engine (MapLibre GL JS): ' + (err === 'skontrolujte internetové pripojenie.' ? 'check your internet connection.' : err)],
             [/^Nepodarilo sa spustiť režim celej obrazovky:\s*(.+)$/, 'Failed to enter fullscreen mode: $1'],
 
             // Phase 4: Dynamic JS Tooltips
@@ -1877,8 +1880,14 @@
             [/^Uzol #(\d+) • Ľavým ťahaním presuniete • Pravým klikom zmažete$/, 'Node #$1 • Left-drag to move • Right-click to delete'],
             [/^Vložiť bod medzi (\d+) a (\d+) \(kliknutím alebo priamym potiahnutím\)$/, 'Insert waypoint between $1 and $2 (click or drag)'],
             [/^Bod (\d+) • Ľavý ťah = poloha • Shift\+ťah \/ koliesko = výška \(3D Dron\) • Pravý klik = zmazať$/, 'Waypoint $1 • Left-drag = move • Shift+drag / scroll = altitude (3D Drone) • Right-click = delete'],
-            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, 'Waypoint $1: custom altitude $2 ($3)$4 • Click = type value • Scroll = ±25 m • Right-click = Auto'],
-            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m$/, 'Waypoint $1: auto altitude ~$2 ($3)$4 • Click = type value • Scroll = ±25 m'],
+            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, (_, n, alt, pitch, lim) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Pitch limit $1 exceeded (point too far from route, move closer or reduce terrain)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Pitch limit $1 (min alt $2)').replace(/Rozsah výšky:/g, 'Altitude range:');
+                return `Waypoint ${n}: custom altitude ${alt} (${pitch})${limLoc} • Click = type value • Scroll = ±25 m • Right-click = Auto`;
+            }],
+            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, (_, n, alt, pitch, lim, tail) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Pitch limit $1 exceeded (point too far from route, move closer or reduce terrain)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Pitch limit $1 (min alt $2)').replace(/Rozsah výšky:/g, 'Altitude range:');
+                return `Waypoint ${n}: auto altitude ~${alt} (${pitch})${limLoc} • Click = type value • Scroll = ±25 m${tail || ''}`;
+            }],
             [/^Bod (\d+) vo vzduchu \((.+?)\)(.*) • Ľavým ťahaním ↕ zmeniť výšku • Koliesko ±25 m(.*)$/, 'Air node $1 ($2)$3 • Left-drag ↕ to adjust altitude • Scroll ±25 m$4'],
             [/^Bod (\d+) → štart letu na ([\d.]+ km) \(Statív čaká od 0\. km\) • (.+)$/, (_, n, km, rest) => `Waypoint ${n} → flight start at ${km} (Tripod waits from 0 km) • ` + rest.replace('Ľavým ťahaním posunúť', 'Left-drag to move').replace('Pravým klikom Auto', 'Right-click Auto').replace('Shift = prepnúť vetvu', 'Shift = switch branch')],
             [/^Bod (\d+) → zastavenie na ([\d.]+ km) \(Statív do cieľa\) • (.+)$/, (_, n, km, rest) => `Waypoint ${n} → hold at ${km} (Tripod to finish) • ` + rest.replace('Ľavým ťahaním posunúť', 'Left-drag to move').replace('Pravým klikom Auto', 'Right-click Auto').replace('Shift = prepnúť vetvu', 'Shift = switch branch')],
@@ -1905,7 +1914,6 @@
             [/^Fotografia pripravená \((.+?)\) • Klik = nastaviť veľkosť\/pozíciu alebo zmeniť • ✕ = vymazať$/, (_, meta) => `Photo ready (${meta.replace('Hore - Stred', 'Top - Center').replace('Vľavo', 'Left').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = adjust size/position or replace • ✕ = delete`],
             [/^Fotografia \((.+?)\) • Klik = veľkosť, pozícia alebo výmena • ✕ = zmazať$/, (_, meta) => `Photo (${meta.replace('Hore - Stred', 'Top - Center').replace('Vľavo', 'Left').replace('Vpravo', 'Right').replace('Stred', 'Center')}) • Click = size, position or replace • ✕ = delete`],
             [/^Zadajte výšku dronu \((.+?) pre limit Pitch (.+?)\), Enter = uložiť, prázdne = automaticky$/, 'Enter drone altitude ($1 for Pitch limit $2), Enter = save, empty = Auto'],
-            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m \(Shift ±5 m\)$/, 'Waypoint $1: auto altitude ~$2 ($3)$4 • Click = type value • Scroll = ±25 m (Shift ±5 m)'],
             [/^Zobraziť \/ skryť Ghost dráhu automatickej 3D kamery vo vzduchu \(~(\d+ m) nad terénom\)$/, 'Show / hide automatic 3D camera Ghost path in the air (~$1 above terrain)'],
             [/^Prevziať automatickú Ghost dráhu 3D kamery do 6–14 upraviteľných bodov a nastaviť výšku na (\d+ m)$/, 'Adopt automatic 3D camera Ghost path into 6–14 editable waypoints and set altitude to $1'],
             [/^Zobraziť \/ skryť spojnice k trase \((\d+) ručne posunuté kotvy • pravým klikom resetovať všetky terčíky na Auto\)$/, 'Show / hide route tether lines ($1 manually moved anchors • right-click to reset all targets to Auto)'],

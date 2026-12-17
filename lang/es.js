@@ -1615,7 +1615,10 @@
             "Včera": "Ayer",
             "Pred 1 mesiacom": "Hace 1 mes",
             "Pred 1 rokom": "Hace 1 año",
-            "Táto trasa nemá uložené žiadne fotografie": "Esta ruta no tiene fotos guardadas"
+            "Táto trasa nemá uložené žiadne fotografie": "Esta ruta no tiene fotos guardadas",
+            "Súhrn jazdy": "Resumen de ruta",
+            "Kilometer na trase (napr. 10.84)": "Kilómetro en la ruta (ej. 10.84)",
+            "Nahrajte trasu": "Cargar una ruta"
         },
         patterns: [
             // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
@@ -1678,7 +1681,7 @@
             [/^V aplikácii je už načítaná trasa\. Chcete (\d+) vybraných súborov pridať ako ďalšie etapy alebo vytvoriť nový projekt\?$/, 'Ya hay una ruta cargada. ¿Deseas añadir los $1 archivos elegidos como nuevas etapas o crear un proyecto nuevo?'],
             [/^Bod (\d+) vo vzduchu \((~?\d+ m • Pitch >?\d+°)\)(.*?) • Ľavým ťahaním ↕ (zmeniť výšku|nastaviť vlastnú výšku) • Koliesko ±25 m(.*)$/, (_, n, info, lim, act, tail) => {
                 const limEs = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Límite Pitch $1 superado (punto demasiado lejos de la ruta, acércalo o reduce el relieve)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Límite Pitch $1 (alt. mín. $2)').replace(/Rozsah výšky:/g, 'Rango de altura:');
-                return `Nodo aéreo ${n} (${info})${limEs} • Arrastrar clic izq. ↕ para ${act === 'zmeniť výšku' ? 'ajustar altura' : 'fijar altura propia'} • Rueda ±25 m${(tail || '').replace('Pravým klikom Auto', 'Clic derecho Auto')}`;
+                return `Nodo aéreo ${n} (${info})${limEs} • Arrastrar clic izq. ↕ para ${act === 'zmeniť výšku' ? 'ajustar altura' : 'fijar altura propia'} • Rueda ±25 m${(tail || '').replace(/Pravý klik = Auto|Pravým klikom Auto/g, 'Clic derecho = Auto')}`;
             }],
             [/^(OD|DO): ([\d.]+ km) • ([\d.]+ km)(.*?) → (.+)$/, (_, w, km, len, extra, rest) => `${w === 'OD' ? 'DE' : 'A'}: ${km} • ${len}${extra} → ${rest}`],
             [/^(OD|DO): ([\d.]+ km)(.*?) • Koľaj (\d+\/\d+) (.) \(TAB\)$/, (_, w, km, stat, br, arr) => `${w === 'OD' ? 'DE' : 'A'}: ${km}${stat} • Vía ${br} ${arr} (TAB)`],
@@ -1831,9 +1834,9 @@
             [/^Súbor \.clink sa nepodarilo načítať:\s*(.+)$/, 'No se pudo cargar el archivo .clink: $1'],
             [/^Nepodarilo sa spracovať vybrané súbory:\s*(.+)$/, 'No se pudieron procesar los archivos seleccionados: $1'],
             [/^Súbor sa nepodarilo spracovať:\s*(.+)$/, 'No se pudo procesar el archivo: $1'],
-            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, 'No se pudo analizar el archivo .FIT: $1'],
+            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, (_, err) => 'No se pudo analizar el archivo .FIT: ' + (err === 'neplatný formát.' ? 'formato no válido.' : err)],
             [/^Súbor sa nepodarilo načítať:\s*(.+)$/, 'No se pudo cargar el archivo: $1'],
-            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, 'No se pudo cargar el motor 3D (MapLibre GL JS): $1'],
+            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, (_, err) => 'No se pudo cargar el motor 3D (MapLibre GL JS): ' + (err === 'skontrolujte internetové pripojenie.' ? 'comprueba tu conexión a Internet.' : err)],
             [/^Nepodarilo sa spustiť režim celej obrazovky:\s*(.+)$/, 'No se pudo activar la pantalla completa: $1'],
 
             // Dynamic JS Tooltips
@@ -1855,8 +1858,14 @@
             [/^Uzol #(\d+) • Ľavým ťahaním presuniete • Pravým klikom zmažete$/, 'Nodo #$1 • Arrastrar clic izq. para mover • Clic derecho borra'],
             [/^Vložiť bod medzi (\d+) a (\d+) \(kliknutím alebo priamym potiahnutím\)$/, 'Insertar punto entre $1 y $2 (clic o arrastrar)'],
             [/^Bod (\d+) • Ľavý ťah = poloha • Shift\+ťah \/ koliesko = výška \(3D Dron\) • Pravý klik = zmazať$/, 'Punto $1 • Arrastrar = posición • Mayús+arrastrar / rueda = altura (Dron 3D) • Clic derecho = borrar'],
-            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, 'Punto $1: altura propia $2 ($3)$4 • Clic = escribir valor • Rueda = ±25 m • Clic derecho = Auto'],
-            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, 'Punto $1: altura auto ~$2 ($3)$4 • Clic = escribir valor • Rueda = ±25 m$5'],
+            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, (_, n, alt, pitch, lim) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Límite Pitch $1 superado (punto demasiado lejos de la ruta, acércalo o reduce el relieve)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Límite Pitch $1 (alt. mín. $2)').replace(/Rozsah výšky:/g, 'Rango de altura:');
+                return `Punto ${n}: altura propia ${alt} (${pitch})${limLoc} • Clic = escribir valor • Rueda = ±25 m • Clic derecho = Auto`;
+            }],
+            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, (_, n, alt, pitch, lim, tail) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Límite Pitch $1 superado (punto demasiado lejos de la ruta, acércalo o reduce el relieve)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Límite Pitch $1 (alt. mín. $2)').replace(/Rozsah výšky:/g, 'Rango de altura:');
+                return `Punto ${n}: altura auto ~${alt} (${pitch})${limLoc} • Clic = escribir valor • Rueda = ±25 m${tail || ''}`;
+            }],
             [/^Bod (\d+) vo vzduchu \((.+?)\)(.*) • Ľavým ťahaním ↕ zmeniť výšku • Koliesko ±25 m(.*)$/, 'Nodo aéreo $1 ($2)$3 • Arrastrar clic izq. ↕ para altura • Rueda ±25 m$4'],
             [/^Bod (\d+) → štart letu na ([\d.]+ km) \(Statív čaká od 0\. km\) • (.+)$/, (_, n, km, rest) => `Punto ${n} → inicio de vuelo en ${km} (Trípode espera desde 0 km) • ` + rest.replace('Ľavým ťahaním posunúť', 'Arrastrar clic izq.').replace('Pravým klikom Auto', 'Clic derecho Auto').replace('Shift = prepnúť vetvu', 'Mayús = cambiar rama')],
             [/^Bod (\d+) → zastavenie na ([\d.]+ km) \(Statív do cieľa\) • (.+)$/, (_, n, km, rest) => `Punto ${n} → parada en ${km} (Trípode hasta meta) • ` + rest.replace('Ľavým ťahaním posunúť', 'Arrastrar clic izq.').replace('Pravým klikom Auto', 'Clic derecho Auto').replace('Shift = prepnúť vetvu', 'Mayús = cambiar rama')],

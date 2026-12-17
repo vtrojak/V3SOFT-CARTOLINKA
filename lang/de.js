@@ -1615,7 +1615,10 @@
             "Včera": "Gestern",
             "Pred 1 mesiacom": "Vor 1 Monat",
             "Pred 1 rokom": "Vor 1 Jahr",
-            "Táto trasa nemá uložené žiadne fotografie": "Diese Route enthält keine gespeicherten Fotos"
+            "Táto trasa nemá uložené žiadne fotografie": "Diese Route enthält keine gespeicherten Fotos",
+            "Súhrn jazdy": "Fahrtzusammenfassung",
+            "Kilometer na trase (napr. 10.84)": "Kilometer auf der Route (z. B. 10.84)",
+            "Nahrajte trasu": "Route laden"
         },
         patterns: [
             // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
@@ -1678,7 +1681,7 @@
             [/^V aplikácii je už načítaná trasa\. Chcete (\d+) vybraných súborov pridať ako ďalšie etapy alebo vytvoriť nový projekt\?$/, 'Es ist bereits eine Route geladen. Möchten Sie $1 gewählte Dateien als weitere Etappen hinzufügen oder ein neues Projekt erstellen?'],
             [/^Bod (\d+) vo vzduchu \((~?\d+ m • Pitch >?\d+°)\)(.*?) • Ľavým ťahaním ↕ (zmeniť výšku|nastaviť vlastnú výšku) • Koliesko ±25 m(.*)$/, (_, n, info, lim, act, tail) => {
                 const limDe = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Pitch-Limit $1 überschritten (Punkt zu weit von Route, näher ziehen oder Relief senken)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Pitch-Limit $1 (min. Höhe $2)').replace(/Rozsah výšky:/g, 'Höhenbereich:');
-                return `Luftpunkt ${n} (${info})${limDe} • Mit LMT ↕ ${act === 'zmeniť výšku' ? 'Höhe ändern' : 'eigene Höhe setzen'} • Mausrad ±25 m${(tail || '').replace('Pravým klikom Auto', 'Rechtsklick Auto')}`;
+                return `Luftpunkt ${n} (${info})${limDe} • Mit LMT ↕ ${act === 'zmeniť výšku' ? 'Höhe ändern' : 'eigene Höhe setzen'} • Mausrad ±25 m${(tail || '').replace(/Pravý klik = Auto|Pravým klikom Auto/g, 'Rechtsklick = Auto')}`;
             }],
             [/^(OD|DO): ([\d.]+ km) • ([\d.]+ km)(.*?) → (.+)$/, (_, w, km, len, extra, rest) => `${w === 'OD' ? 'VON' : 'BIS'}: ${km} • ${len}${extra} → ${rest}`],
             [/^(OD|DO): ([\d.]+ km)(.*?) • Koľaj (\d+\/\d+) (.) \(TAB\)$/, (_, w, km, stat, br, arr) => `${w === 'OD' ? 'VON' : 'BIS'}: ${km}${stat} • Spur ${br} ${arr} (TAB)`],
@@ -1831,9 +1834,9 @@
             [/^Súbor \.clink sa nepodarilo načítať:\s*(.+)$/, '.clink-Datei konnte nicht geladen werden: $1'],
             [/^Nepodarilo sa spracovať vybrané súbory:\s*(.+)$/, 'Ausgewählte Dateien konnten nicht verarbeitet werden: $1'],
             [/^Súbor sa nepodarilo spracovať:\s*(.+)$/, 'Datei konnte nicht verarbeitet werden: $1'],
-            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, '.FIT-Datei konnte nicht verarbeitet werden: $1'],
+            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, (_, err) => '.FIT-Datei konnte nicht verarbeitet werden: ' + (err === 'neplatný formát.' ? 'ungültiges Format.' : err)],
             [/^Súbor sa nepodarilo načítať:\s*(.+)$/, 'Datei konnte nicht geladen werden: $1'],
-            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, '3D-Engine (MapLibre GL JS) konnte nicht geladen werden: $1'],
+            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, (_, err) => '3D-Engine (MapLibre GL JS) konnte nicht geladen werden: ' + (err === 'skontrolujte internetové pripojenie.' ? 'prüfen Sie Ihre Internetverbindung.' : err)],
             [/^Nepodarilo sa spustiť režim celej obrazovky:\s*(.+)$/, 'Vollbildmodus konnte nicht gestartet werden: $1'],
 
             // Dynamic JS Tooltips
@@ -1855,8 +1858,14 @@
             [/^Uzol #(\d+) • Ľavým ťahaním presuniete • Pravým klikom zmažete$/, 'Punkt #$1 • Mit LMT verschieben • Rechtsklick löscht'],
             [/^Vložiť bod medzi (\d+) a (\d+) \(kliknutím alebo priamym potiahnutím\)$/, 'Punkt zwischen $1 und $2 einfügen (klicken oder direkt ziehen)'],
             [/^Bod (\d+) • Ľavý ťah = poloha • Shift\+ťah \/ koliesko = výška \(3D Dron\) • Pravý klik = zmazať$/, 'Punkt $1 • LMT ziehen = Position • Umschalt+Ziehen / Rad = Höhe (3D-Drohne) • Rechtsklick = löschen'],
-            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, 'Punkt $1: eigene Höhe $2 ($3)$4 • Klick = Wert eingeben • Mausrad = ±25 m • Rechtsklick = Auto'],
-            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, 'Punkt $1: automatische Höhe ~$2 ($3)$4 • Klick = Wert eingeben • Mausrad = ±25 m$5'],
+            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, (_, n, alt, pitch, lim) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Pitch-Limit $1 überschritten (Punkt zu weit von Route, näher ziehen oder Relief senken)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Pitch-Limit $1 (min. Höhe $2)').replace(/Rozsah výšky:/g, 'Höhenbereich:');
+                return `Punkt ${n}: eigene Höhe ${alt} (${pitch})${limLoc} • Klick = Wert eingeben • Mausrad = ±25 m • Rechtsklick = Auto`;
+            }],
+            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, (_, n, alt, pitch, lim, tail) => {
+                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Pitch-Limit $1 überschritten (Punkt zu weit von Route, näher ziehen oder Relief senken)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Pitch-Limit $1 (min. Höhe $2)').replace(/Rozsah výšky:/g, 'Höhenbereich:');
+                return `Punkt ${n}: automatische Höhe ~${alt} (${pitch})${limLoc} • Klick = Wert eingeben • Mausrad = ±25 m${tail || ''}`;
+            }],
             [/^Bod (\d+) vo vzduchu \((.+?)\)(.*) • Ľavým ťahaním ↕ zmeniť výšku • Koliesko ±25 m(.*)$/, 'Luftpunkt $1 ($2)$3 • Mit LMT ↕ Höhe ändern • Mausrad ±25 m$4'],
             [/^Bod (\d+) → štart letu na ([\d.]+ km) \(Statív čaká od 0\. km\) • (.+)$/, (_, n, km, rest) => `Punkt ${n} → Flugstart bei ${km} (Stativ wartet ab 0 km) • ` + rest.replace('Ľavým ťahaním posunúť', 'Mit LMT verschieben').replace('Pravým klikom Auto', 'Rechtsklick Auto').replace('Shift = prepnúť vetvu', 'Umschalt = Zweig wechseln')],
             [/^Bod (\d+) → zastavenie na ([\d.]+ km) \(Statív do cieľa\) • (.+)$/, (_, n, km, rest) => `Punkt ${n} → Halt bei ${km} (Stativ bis Ziel) • ` + rest.replace('Ľavým ťahaním posunúť', 'Mit LMT verschieben').replace('Pravým klikom Auto', 'Rechtsklick Auto').replace('Shift = prepnúť vetvu', 'Umschalt = Zweig wechseln')],
