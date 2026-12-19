@@ -20709,6 +20709,10 @@
     const MAPLIBRE_CSS_FALLBACK_URL = `https://cdn.jsdelivr.net/npm/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.css`;
     const MAPLIBRE_JS_URL = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
     const MAPLIBRE_JS_FALLBACK_URL = `https://cdn.jsdelivr.net/npm/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
+    // Kontrolné súčty (SRI) platia LEN pre verziu 5.24.1. Pri zmene MAPLIBRE_VERSION ich treba prepočítať,
+    // inak prehliadač súbor zablokuje a 3D sa nenačíta.
+    const MAPLIBRE_JS_SRI = 'sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL';
+    const MAPLIBRE_CSS_SRI = 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK';
     const TERRAIN_DEM_TILES_MAPTERHORN = ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'];
     const MAX_TRACK_FILE_BYTES = 50 * 1024 * 1024;
     const MAX_CLINK_DECOMPRESSED_BYTES = 100 * 1024 * 1024;
@@ -41387,7 +41391,7 @@
             document.body.appendChild(a);
             a.click();
             a.remove();
-            setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+            setTimeout(() => URL.revokeObjectURL(dlUrl), 15000);
 
             if (clinkExportPopoverEl && btnClinkExportEl) {
                 setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
@@ -46064,6 +46068,7 @@
                 link.rel = 'stylesheet';
                 link.href = MAPLIBRE_CSS_URL;
                 link.crossOrigin = 'anonymous';
+                link.integrity = MAPLIBRE_CSS_SRI;
                 link.setAttribute('data-maplibre-css', '1');
                 link.onerror = () => {
                     if (link.href !== MAPLIBRE_CSS_FALLBACK_URL) {
@@ -46078,6 +46083,7 @@
                 const script = document.createElement('script');
                 script.src = jsUrls[idx];
                 script.crossOrigin = 'anonymous';
+                script.integrity = MAPLIBRE_JS_SRI;
                 script.async = true;
                 script.onload = () => {
                     if (typeof window.maplibregl !== 'undefined') {
@@ -63214,7 +63220,7 @@
         // Ak ide o práve otvorenú trasu, vyčistiť fotografie aj v RAM a prekresliť POI UI
         if (entry.isCurrent) {
             hidePoiHudImmediate();
-            if (typeof closePoiPhotoConfigPopover === 'function') closePoiPhotoConfigPopover();
+            if (typeof closePcPhotoConfigPopover === 'function') closePcPhotoConfigPopover();
             if (Array.isArray(poiItems)) {
                 poiItems.forEach(p => {
                     if (p && p.photoData) {
@@ -63272,7 +63278,7 @@
         if (entry.isCurrent) {
             hidePoiHudImmediate();
             hideFinalSummaryImmediate();
-            if (typeof closePoiPhotoConfigPopover === 'function') closePoiPhotoConfigPopover();
+            if (typeof closePcPhotoConfigPopover === 'function') closePcPhotoConfigPopover();
             clearPendingFormPhotoMeta();
             pendingFormPinConfetti = false;
             if (poiInputPhoto) poiInputPhoto.value = '';
