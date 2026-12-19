@@ -1497,12 +1497,14 @@
         body.is-mobile-browser #clink-export-popover #btn-clink-clear-filename,
         body.is-mobile-browser #clink-export-popover .clink-ext-badge,
         body.is-mobile-browser #clink-export-popover #btn-clink-do-export,
-        body.is-mobile-browser #clink-export-popover #btn-clink-do-share {
+        body.is-mobile-browser #clink-export-popover #btn-clink-do-share,
+        body.is-mobile-browser #clink-export-popover #btn-clink-share-app {
             height: 36px !important;
             font-size: 13px !important;
         }
         body.is-mobile-browser #clink-export-popover #btn-clink-do-export,
-        body.is-mobile-browser #clink-export-popover #btn-clink-do-share {
+        body.is-mobile-browser #clink-export-popover #btn-clink-do-share,
+        body.is-mobile-browser #clink-export-popover #btn-clink-share-app {
             padding: 0 6px !important;
             font-size: 12.5px !important;
         }
@@ -1752,6 +1754,40 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
                         0 3px 8px rgba(0, 0, 0, 0.6),
                         0 0 14px rgba(79, 195, 247, 0.65);
+        }
+        .clink-share-app-row {
+            display: flex;
+            width: 100%;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            box-sizing: border-box;
+        }
+        #btn-clink-share-app {
+            width: 100%;
+            height: 34px;
+            padding: 0 10px;
+            justify-content: center;
+            font-size: 11.5px;
+            font-weight: 800;
+            background: linear-gradient(180deg, #7e57c2 0%, #512da8 100%);
+            border: 1px solid #b39ddb;
+            border-bottom-color: #311b92;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 3px 6px rgba(0, 0, 0, 0.5),
+                        0 0 10px rgba(126, 87, 194, 0.45);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+        }
+        #btn-clink-share-app:hover:not(:disabled) {
+            background: linear-gradient(180deg, #8e67d4 0%, #5e35b1 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                        0 3px 8px rgba(0, 0, 0, 0.6),
+                        0 0 12px rgba(103, 58, 183, 0.55);
+        }
+        #btn-clink-share-app.is-shared-flash {
+            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%) !important;
+            border-color: #81c784 !important;
+            border-bottom-color: #1b5e20 !important;
         }
         #clink-status-toast {
             background: rgba(18, 18, 18, 0.88);
@@ -3708,7 +3744,251 @@
             font-weight: 900;
             color: #00e5ff;
             letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+        .btn-info-share-app {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 32px;
+            padding: 0 18px;
             margin-bottom: 8px;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            background: linear-gradient(180deg, #7e57c2 0%, #512da8 100%);
+            border: 1px solid rgba(179, 157, 219, 0.35);
+            border-bottom-color: #311b92;
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(81, 45, 168, 0.42);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .btn-info-share-app:hover:not(:disabled) {
+            background: linear-gradient(180deg, #8e67d4 0%, #5e35b1 100%);
+            border-color: rgba(179, 157, 219, 0.55);
+            box-shadow: 0 4px 14px rgba(103, 58, 183, 0.55);
+        }
+        .btn-info-share-app:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+        .btn-info-share-app.is-shared-flash {
+            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%) !important;
+            border-color: #66bb6a !important;
+            border-bottom-color: #1b5e20 !important;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.55) !important;
+        }
+
+        /* Vstavané modálne okno Zdieľať aplikáciu (fallback ak systémové Web Share okno nie je dostupné) */
+        #app-share-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 20500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            box-sizing: border-box;
+        }
+        #app-share-modal-overlay.open {
+            display: flex;
+        }
+        .app-share-modal-box {
+            width: 400px;
+            max-width: 94vw;
+            background: #1d1f24;
+            border: 1px solid #3c424d;
+            border-radius: 14px;
+            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.90);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            color: #f1f5f9;
+            box-sizing: border-box;
+        }
+        .app-share-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 16px;
+            background: #252830;
+            border-bottom: 1px solid #353b46;
+        }
+        .app-share-modal-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #00e5ff;
+            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #btn-close-app-share {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+            background: #3a3f4a;
+            border: 1px solid #4e5665;
+            color: #e2e8f0;
+            border-radius: 6px;
+        }
+        #btn-close-app-share:hover {
+            background: #c62828;
+            border-color: #ef5350;
+            color: #ffffff;
+        }
+        .app-share-modal-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .app-share-link-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            background: #262a33;
+            border: 1px solid #3c4352;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+        .app-share-link-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #00acc1 0%, #512da8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+        }
+        .app-share-link-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1 1 auto;
+            text-align: left;
+        }
+        .app-share-link-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .app-share-link-url {
+            font-size: 11px;
+            color: #94a3b8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: text;
+        }
+        #btn-app-share-copy-inline {
+            width: 34px;
+            min-width: 34px;
+            height: 34px;
+            padding: 0;
+            justify-content: center;
+            background: #333946;
+            border: 1px solid #4d5669;
+            color: #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        #btn-app-share-copy-inline:hover {
+            background: #424a5b;
+            border-color: #6b7790;
+            color: #ffffff;
+        }
+        #btn-app-share-copy-inline.is-copied {
+            background: #2e7d32 !important;
+            border-color: #66bb6a !important;
+            color: #ffffff !important;
+        }
+        .app-share-section-lbl {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #cbd5e1;
+            text-align: left;
+            letter-spacing: 0.3px;
+        }
+        .app-share-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .app-share-target-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: auto;
+            padding: 10px 6px;
+            border-radius: 10px;
+            background: #262a33;
+            border: 1px solid #383e4c;
+            color: #e2e8f0;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background 0.16s, border-color 0.16s, transform 0.1s;
+        }
+        .app-share-target-btn:hover {
+            background: #323846;
+            border-color: #556078;
+            color: #ffffff;
+        }
+        .app-share-target-btn:active {
+            transform: scale(0.97);
+        }
+        .app-share-app-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+        }
+        .app-share-app-icon svg {
+            width: 21px;
+            height: 21px;
+            fill: currentColor;
+            display: block;
+        }
+        .app-share-ico-wa { background: #25d366; }
+        .app-share-ico-fb { background: #1877f2; }
+        .app-share-ico-tg { background: #26a5e4; }
+        .app-share-ico-x  { background: #0f1419; border: 1px solid #3f4754; }
+        .app-share-ico-mail { background: #0284c7; }
+        .app-share-ico-copy { background: #6d28d9; }
+        .app-share-target-btn.is-copied .app-share-ico-copy {
+            background: #2e7d32;
+        }
+        .app-share-target-lbl {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .info-line {
             color: #e0e0e0;
@@ -13709,6 +13989,9 @@
             text-shadow: none !important;
         }
         body.pc-studio-cp.cp-theme-ice .poi-editor-header,
+        body.pc-studio-cp.cp-theme-ice .clink-share-app-row {
+            border-top-color: var(--cp-border) !important;
+        }
         body.pc-studio-cp.cp-theme-ice .clink-popover-header,
         body.pc-studio-cp.cp-theme-ice .climb-editor-header,
         body.pc-studio-cp.cp-theme-ice .tempo-editor-header,
@@ -14454,6 +14737,9 @@
         body.pc-studio-cp.cp-theme-retro #grad-config-panel .poi-editor-header,
         body.pc-studio-cp.cp-theme-retro #activity-menu-panel .poi-editor-header,
         body.pc-studio-cp.cp-theme-retro #panel-color-panel .poi-editor-header,
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-share-app-row {
+            border-top-color: var(--retro-border-dim) !important;
+        }
         body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-popover-header,
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover .climb-editor-header,
         body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-editor-header,
@@ -14674,6 +14960,7 @@
         body.pc-studio-cp.cp-theme-retro #clink-export-popover .clink-mode-btn.selected,
         body.pc-studio-cp.cp-theme-retro #clink-export-popover #btn-clink-do-export:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #clink-export-popover #btn-clink-do-share:not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #clink-export-popover #btn-clink-share-app:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.active:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover button.active-toggle:not(.inactive):not(:disabled),
         body.pc-studio-cp.cp-theme-retro #climb-editor-popover .btn-poi-row-toggle:not(.inactive):not(:disabled),
@@ -15960,6 +16247,9 @@
             color: #0284c7 !important;
         }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .poi-editor-header,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .clink-share-app-row {
+            border-top-color: rgba(15, 23, 42, 0.14) !important;
+        }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .clink-popover-header,
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .pphoto-cfg-hdr,
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .mob-modal-list-footer {
@@ -18492,6 +18782,9 @@
                     <button type="button" id="btn-clink-do-export" title="Bezstratovo skomprimovať (GZIP) a stiahnuť prenosný štýl (.clink) na disk">💾 Stiahnuť štýl</button>
                     <button type="button" id="btn-clink-do-share" title="Zdieľať prenosný štýl do aplikácií v zariadení (WhatsApp, Telegram, E-mail, Disk...)">📤 Zdieľať štýl</button>
                 </div>
+                <div class="clink-share-app-row">
+                    <button type="button" id="btn-clink-share-app" title="Zdieľať odkaz na aplikáciu V3SOFT CartoLinka">🔗 Zdieľať CartoLinku</button>
+                </div>
             </div>
             <div id="clink-status-toast" role="status" aria-live="polite"></div>
         </div>
@@ -19789,6 +20082,7 @@
         </div>
         <div class="info-modal-body">
             <div class="info-app-heading">V3SOFT CARTOLINKA</div>
+            <button type="button" id="btn-info-share-app" class="btn-info-share-app" title="Zdieľať odkaz na aplikáciu V3SOFT CartoLinka">🔗 Zdieľať CartoLinku</button>
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
@@ -19809,6 +20103,52 @@
                 <span class="btn-yt-play-icon">▶</span>
                 <span>VLADO TROJAK</span>
             </a>
+        </div>
+    </div>
+</div>
+
+<div id="app-share-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="app-share-modal-title">
+    <div class="app-share-modal-box">
+        <div class="app-share-modal-header">
+            <span class="app-share-modal-title" id="app-share-modal-title">📤 Zdieľanie</span>
+            <button type="button" id="btn-close-app-share" aria-label="Zavrieť" title="Zavrieť (Esc)">✕</button>
+        </div>
+        <div class="app-share-modal-body">
+            <div class="app-share-link-card">
+                <div class="app-share-link-badge" aria-hidden="true">🏔️</div>
+                <div class="app-share-link-meta">
+                    <div class="app-share-link-name">V3SOFT CartoLinka</div>
+                    <div class="app-share-link-url" id="app-share-url-display">https://vtrojak.github.io/V3SOFT-CARTOLINKA/</div>
+                </div>
+                <button type="button" id="btn-app-share-copy-inline" title="Kopírovať odkaz" aria-label="Kopírovať odkaz">📋</button>
+            </div>
+            <div class="app-share-section-lbl" id="app-share-section-lbl">Zdieľať pomocou</div>
+            <div class="app-share-apps-grid">
+                <a href="#" id="app-share-link-wa" class="app-share-target-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="app-share-app-icon app-share-ico-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m5.81 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.28-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.47.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z"/></svg></span>
+                    <span class="app-share-target-lbl">WhatsApp</span>
+                </a>
+                <a href="#" id="app-share-link-fb" class="app-share-target-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="app-share-app-icon app-share-ico-fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></span>
+                    <span class="app-share-target-lbl">Facebook</span>
+                </a>
+                <a href="#" id="app-share-link-tg" class="app-share-target-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="app-share-app-icon app-share-ico-tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42Z"/></svg></span>
+                    <span class="app-share-target-lbl">Telegram</span>
+                </a>
+                <a href="#" id="app-share-link-x" class="app-share-target-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="app-share-app-icon app-share-ico-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                    <span class="app-share-target-lbl">X</span>
+                </a>
+                <a href="#" id="app-share-link-mail" class="app-share-target-btn">
+                    <span class="app-share-app-icon app-share-ico-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg></span>
+                    <span class="app-share-target-lbl" id="app-share-lbl-mail">E-mail</span>
+                </a>
+                <button type="button" id="btn-app-share-copy-tile" class="app-share-target-btn">
+                    <span class="app-share-app-icon app-share-ico-copy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1Zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2Zm0 16H8V7h11v14Z"/></svg></span>
+                    <span class="app-share-target-lbl" id="app-share-lbl-copy">Kopírovať</span>
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -20523,7 +20863,10 @@
         'map-3d',
         'clink-status-toast',
         'tl-time-readout',
-        'tl-dist-readout'
+        'tl-dist-readout',
+        'btn-clink-share-app',
+        'btn-info-share-app',
+        'app-share-modal-overlay'
     ]);
 
     function isI18nUiExcludedElement(el) {
@@ -82621,6 +82964,7 @@ Potiahnite po trase pre posunutie`;
             const anyModalOpen = Boolean(
                 (helpModalOverlay && helpModalOverlay.classList.contains('open')) ||
                 (infoModalOverlay && infoModalOverlay.classList.contains('open')) ||
+                (document.getElementById('app-share-modal-overlay')?.classList.contains('open')) ||
                 (resetCacheModalOverlay && resetCacheModalOverlay.classList.contains('open')) ||
                 (bpModalEl && bpModalEl.classList.contains('open'))
             );
@@ -83237,6 +83581,346 @@ Potiahnite po trase pre posunutie`;
         })();
     })();
 
+    // =========================================================================
+    // ZDIEĽANIE APLIKÁCIE V3SOFT CARTOLINKA (EXPORT .CLINK + INFO, 8 JAZYKOV)
+    // =========================================================================
+    (function initCartoLinkaAppShare() {
+        const APP_SHARE_URL = 'https://vtrojak.github.io/V3SOFT-CARTOLINKA/';
+        const APP_SHARE_I18N = {
+            sk: {
+                label: '🔗 Zdieľať CartoLinku',
+                title: 'Zdieľať odkaz na aplikáciu V3SOFT CartoLinka',
+                modalTitle: '📤 Zdieľanie',
+                shareVia: 'Zdieľať pomocou',
+                copyBtn: 'Kopírovať',
+                copyTitle: 'Kopírovať odkaz do schránky',
+                mailBtn: 'E-mail',
+                shareTitle: 'V3SOFT CartoLinka – 3D animácia tvojich trás',
+                shareText: 'Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!',
+                copied: '✅ Odkaz skopírovaný!',
+                shared: '✅ Odkaz zdieľaný!'
+            },
+            cz: {
+                label: '🔗 Sdílet aplikaci',
+                title: 'Sdílet odkaz na aplikaci V3SOFT CartoLinka',
+                modalTitle: '📤 Sdílení',
+                shareVia: 'Sdílet pomocí',
+                copyBtn: 'Kopírovat',
+                copyTitle: 'Zkopírovat odkaz do schránky',
+                mailBtn: 'E-mail',
+                shareTitle: 'V3SOFT CartoLinka – 3D animace tvých tras',
+                shareText: 'Proměň své dobrodružství v poutavou 3D animaci. Zdarma!',
+                copied: '✅ Odkaz zkopírován!',
+                shared: '✅ Odkaz sdílen!'
+            },
+            en: {
+                label: '🔗 Share app',
+                title: 'Share link to V3SOFT CartoLinka app',
+                modalTitle: '📤 Share',
+                shareVia: 'Share using',
+                copyBtn: 'Copy link',
+                copyTitle: 'Copy link to clipboard',
+                mailBtn: 'Email',
+                shareTitle: 'V3SOFT CartoLinka – 3D animation of your routes',
+                shareText: 'Turn your adventure into a captivating 3D animation. Free!',
+                copied: '✅ Link copied!',
+                shared: '✅ Link shared!'
+            },
+            pl: {
+                label: '🔗 Udostępnij aplikację',
+                title: 'Udostępnij link do aplikacji V3SOFT CartoLinka',
+                modalTitle: '📤 Udostępnianie',
+                shareVia: 'Udostępnij przez',
+                copyBtn: 'Kopiuj',
+                copyTitle: 'Kopiuj link do schowka',
+                mailBtn: 'E-mail',
+                shareTitle: 'V3SOFT CartoLinka – animacja 3D Twoich tras',
+                shareText: 'Zamień swoją przygodę w efektowną animację 3D. Za darmo!',
+                copied: '✅ Link skopiowany!',
+                shared: '✅ Link udostępniony!'
+            },
+            de: {
+                label: '🔗 App teilen',
+                title: 'Link zur App V3SOFT CartoLinka teilen',
+                modalTitle: '📤 Teilen',
+                shareVia: 'Teilen über',
+                copyBtn: 'Kopieren',
+                copyTitle: 'Link in Zwischenablage kopieren',
+                mailBtn: 'E-Mail',
+                shareTitle: 'V3SOFT CartoLinka – 3D-Animation deiner Routen',
+                shareText: 'Verwandle dein Abenteuer in eine fesselnde 3D-Animation. Kostenlos!',
+                copied: '✅ Link kopiert!',
+                shared: '✅ Link geteilt!'
+            },
+            fr: {
+                label: "🔗 Partager l'application",
+                title: "Partager le lien de l'application V3SOFT CartoLinka",
+                modalTitle: '📤 Partager',
+                shareVia: 'Partager via',
+                copyBtn: 'Copier',
+                copyTitle: 'Copier le lien',
+                mailBtn: 'E-mail',
+                shareTitle: 'V3SOFT CartoLinka – Animation 3D de vos parcours',
+                shareText: 'Transformez votre aventure en une animation 3D captivante. Gratuit !',
+                copied: '✅ Lien copié !',
+                shared: '✅ Lien partagé !'
+            },
+            es: {
+                label: '🔗 Compartir aplicación',
+                title: 'Compartir enlace a la aplicación V3SOFT CartoLinka',
+                modalTitle: '📤 Compartir',
+                shareVia: 'Compartir con',
+                copyBtn: 'Copiar',
+                copyTitle: 'Copiar enlace',
+                mailBtn: 'Correo',
+                shareTitle: 'V3SOFT CartoLinka – Animación 3D de tus rutas',
+                shareText: 'Convierte tu aventura en una cautivadora animación 3D. ¡Gratis!',
+                copied: '✅ ¡Enlace copiado!',
+                shared: '✅ ¡Enlace compartido!'
+            },
+            pt: {
+                label: '🔗 Partilhar aplicação',
+                title: 'Partilhar ligação para a aplicação V3SOFT CartoLinka',
+                modalTitle: '📤 Partilhar',
+                shareVia: 'Partilhar através de',
+                copyBtn: 'Copiar',
+                copyTitle: 'Copiar ligação',
+                mailBtn: 'E-mail',
+                shareTitle: 'V3SOFT CartoLinka – Animação 3D das tuas rotas',
+                shareText: 'Transforma a tua aventura numa animação 3D envolvente. Grátis!',
+                copied: '✅ Ligação copiada!',
+                shared: '✅ Ligação partilhada!'
+            }
+        };
+
+        const btnExportShareApp = document.getElementById('btn-clink-share-app');
+        const btnInfoShareApp = document.getElementById('btn-info-share-app');
+        const shareButtons = [btnExportShareApp, btnInfoShareApp].filter(Boolean);
+        const shareModalOverlay = document.getElementById('app-share-modal-overlay');
+        const btnCloseShareModal = document.getElementById('btn-close-app-share');
+        const shareModalTitleEl = document.getElementById('app-share-modal-title');
+        const shareSectionLblEl = document.getElementById('app-share-section-lbl');
+        const btnCopyInline = document.getElementById('btn-app-share-copy-inline');
+        const btnCopyTile = document.getElementById('btn-app-share-copy-tile');
+        const lblCopyTile = document.getElementById('app-share-lbl-copy');
+        const lblMailTile = document.getElementById('app-share-lbl-mail');
+        const linkWa = document.getElementById('app-share-link-wa');
+        const linkFb = document.getElementById('app-share-link-fb');
+        const linkTg = document.getElementById('app-share-link-tg');
+        const linkX = document.getElementById('app-share-link-x');
+        const linkMail = document.getElementById('app-share-link-mail');
+        if (shareButtons.length === 0) return;
+
+        let shareBusy = false;
+
+        function getStrings() {
+            const lang = (typeof getAppLang === 'function') ? getAppLang() : 'sk';
+            return APP_SHARE_I18N[lang] || APP_SHARE_I18N.en;
+        }
+
+        function syncShareAppButtonsUI() {
+            const s = getStrings();
+            shareButtons.forEach(btn => {
+                if (!btn.classList.contains('is-shared-flash')) {
+                    btn.textContent = s.label;
+                }
+                btn.title = s.title;
+            });
+            if (shareModalTitleEl) shareModalTitleEl.textContent = s.modalTitle;
+            if (shareSectionLblEl) shareSectionLblEl.textContent = s.shareVia;
+            if (btnCopyInline) {
+                btnCopyInline.title = s.copyTitle;
+                btnCopyInline.setAttribute('aria-label', s.copyTitle);
+            }
+            if (lblCopyTile && !(btnCopyTile && btnCopyTile.classList.contains('is-copied'))) {
+                lblCopyTile.textContent = s.copyBtn;
+            }
+            if (lblMailTile) lblMailTile.textContent = s.mailBtn;
+
+            const encUrl = encodeURIComponent(APP_SHARE_URL);
+            const fullMsg = `${s.shareTitle} – ${s.shareText} ${APP_SHARE_URL}`;
+            if (linkWa) linkWa.href = `https://wa.me/?text=${encodeURIComponent(fullMsg)}`;
+            if (linkFb) linkFb.href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+            if (linkTg) linkTg.href = `https://t.me/share/url?url=${encUrl}&text=${encodeURIComponent(s.shareTitle + ' – ' + s.shareText)}`;
+            if (linkX) linkX.href = `https://twitter.com/intent/tweet?url=${encUrl}&text=${encodeURIComponent(s.shareTitle)}`;
+            if (linkMail) linkMail.href = `mailto:?subject=${encodeURIComponent(s.shareTitle)}&body=${encodeURIComponent(s.shareText + '\n\n' + APP_SHARE_URL)}`;
+        }
+
+        function closeAppShareModal() {
+            if (shareModalOverlay) shareModalOverlay.classList.remove('open');
+        }
+
+        function openAppShareModal() {
+            syncShareAppButtonsUI();
+            if (shareModalOverlay) shareModalOverlay.classList.add('open');
+        }
+
+        function flashShareButton(btn, msg) {
+            if (!btn) return;
+            if (btn._shareFlashTimer) clearTimeout(btn._shareFlashTimer);
+            btn.classList.add('is-shared-flash');
+            btn.textContent = msg;
+            btn._shareFlashTimer = setTimeout(() => {
+                btn.classList.remove('is-shared-flash');
+                const s = getStrings();
+                btn.textContent = s.label;
+                btn._shareFlashTimer = null;
+            }, 2200);
+        }
+
+        async function copyAppUrlToClipboard() {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(APP_SHARE_URL);
+                    return true;
+                } catch (err) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = APP_SHARE_URL;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return Boolean(ok);
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function triggerCopyInsideShareModal() {
+            const s = getStrings();
+            const ok = await copyAppUrlToClipboard();
+            if (!ok) return;
+            if (btnCopyInline) {
+                if (btnCopyInline._copyTmr) clearTimeout(btnCopyInline._copyTmr);
+                btnCopyInline.classList.add('is-copied');
+                btnCopyInline.textContent = '✓';
+                btnCopyInline._copyTmr = setTimeout(() => {
+                    btnCopyInline.classList.remove('is-copied');
+                    btnCopyInline.textContent = '📋';
+                    btnCopyInline._copyTmr = null;
+                }, 2000);
+            }
+            if (btnCopyTile && lblCopyTile) {
+                if (btnCopyTile._copyTmr) clearTimeout(btnCopyTile._copyTmr);
+                btnCopyTile.classList.add('is-copied');
+                lblCopyTile.textContent = '✓ OK';
+                btnCopyTile._copyTmr = setTimeout(() => {
+                    btnCopyTile.classList.remove('is-copied');
+                    lblCopyTile.textContent = getStrings().copyBtn;
+                    btnCopyTile._copyTmr = null;
+                }, 2000);
+            }
+            if (typeof showClinkToast === 'function') {
+                showClinkToast(s.copied, 2600);
+            }
+        }
+
+        async function handleShareAppClick(btn, closeExportPopover) {
+            if (shareBusy) return;
+            shareBusy = true;
+            const s = getStrings();
+            let usedNativeShare = false;
+            try {
+                const canUseNative = Boolean(
+                    typeof navigator !== 'undefined' &&
+                    typeof navigator.share === 'function' &&
+                    window.location.protocol !== 'file:'
+                );
+                if (canUseNative) {
+                    try {
+                        await navigator.share({
+                            title: s.shareTitle,
+                            text: s.shareText,
+                            url: APP_SHARE_URL
+                        });
+                        usedNativeShare = true;
+                    } catch (shareErr) {
+                        if (shareErr && shareErr.name === 'AbortError') {
+                            return;
+                        }
+                        // Niektoré prehliadače môžu odmietnuť kombináciu text + url – skúsime čisto title + url
+                        try {
+                            await navigator.share({
+                                title: s.shareTitle,
+                                url: APP_SHARE_URL
+                            });
+                            usedNativeShare = true;
+                        } catch (retryErr) {
+                            if (retryErr && retryErr.name === 'AbortError') {
+                                return;
+                            }
+                            console.warn('Web Share API nedostupné, otváram vstavané okno zdieľania:', retryErr);
+                            usedNativeShare = false;
+                        }
+                    }
+                }
+
+                if (usedNativeShare) {
+                    if (closeExportPopover && clinkExportPopoverEl && btnClinkExportEl) {
+                        setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
+                    } else {
+                        flashShareButton(btn, s.shared);
+                    }
+                    if (typeof showClinkToast === 'function') {
+                        showClinkToast(s.shared, 2800);
+                    }
+                    return;
+                }
+
+                // Fallback bez systémového Web Share okna (lokálny súbor, Firefox PC, Linux/macOS Chrome):
+                // otvorí prehľadné vstavané okno s výberom aplikácií a kopírovaním
+                if (closeExportPopover && clinkExportPopoverEl && btnClinkExportEl) {
+                    setEditorPopoverOpenState(clinkExportPopoverEl, btnClinkExportEl, false);
+                }
+                openAppShareModal();
+            } finally {
+                shareBusy = false;
+            }
+        }
+
+        if (btnExportShareApp) {
+            btnExportShareApp.addEventListener('click', () => handleShareAppClick(btnExportShareApp, true));
+        }
+        if (btnInfoShareApp) {
+            btnInfoShareApp.addEventListener('click', () => handleShareAppClick(btnInfoShareApp, false));
+        }
+        if (btnCloseShareModal) {
+            btnCloseShareModal.addEventListener('click', closeAppShareModal);
+        }
+        if (shareModalOverlay) {
+            shareModalOverlay.addEventListener('click', e => {
+                if (e.target === shareModalOverlay) closeAppShareModal();
+            });
+        }
+        if (btnCopyInline) {
+            btnCopyInline.addEventListener('click', triggerCopyInsideShareModal);
+        }
+        if (btnCopyTile) {
+            btnCopyTile.addEventListener('click', triggerCopyInsideShareModal);
+        }
+        [linkWa, linkFb, linkTg, linkX, linkMail].forEach(a => {
+            if (a) a.addEventListener('click', () => setTimeout(closeAppShareModal, 120));
+        });
+        // Capture-phase Esc: zavrie najprv okno zdieľania bez zatvorenia okna INFO pod ním
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && shareModalOverlay && shareModalOverlay.classList.contains('open')) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                closeAppShareModal();
+            }
+        }, true);
+
+        syncShareAppButtonsUI();
+        if (typeof onI18nChange === 'function') {
+            onI18nChange(syncShareAppButtonsUI);
+        }
+    })();
 </script>
 </body>
 </html>
