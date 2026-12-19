@@ -6205,7 +6205,7 @@
             max-width: 62vw !important;
         }
         body.is-mobile-browser #hud {
-            bottom: 36px !important;
+            bottom: var(--mob-hud-bottom, 36px) !important;
             right: 10px !important;
             min-width: 175px !important;
         }
@@ -15322,7 +15322,10 @@
             position: relative !important;
             overflow: hidden !important;
         }
-        body.is-mobile-browser.mob-studio-v25:not(.mobile-clean-rec):not(.cp-rec-hidden) #hud,
+        body.is-mobile-browser.mob-studio-v25:not(.mobile-clean-rec):not(.cp-rec-hidden) #hud {
+            bottom: var(--mob-hud-bottom, 16px) !important;
+            right: 10px !important;
+        }
         body.is-mobile-browser.mob-studio-v25:not(.mobile-clean-rec):not(.cp-rec-hidden) #mini-hud {
             bottom: 16px !important;
             right: 10px !important;
@@ -33176,7 +33179,66 @@
         return Math.max(12, Math.ceil(maxAttrBottomSpace + 8));
     }
 
+    function syncMobilePortraitHudAttributionClearance() {
+        const hudEl = document.getElementById('hud');
+        if (!hudEl) return;
+        if (!IS_MOBILE_BROWSER || !isMobilePortraitViewport()) {
+            hudEl.style.removeProperty('--mob-hud-bottom');
+            return;
+        }
+        const isCleanOrFullscreen = Boolean(
+            document.body.classList.contains('mobile-clean-rec') ||
+            document.body.classList.contains('cp-rec-hidden') ||
+            document.fullscreenElement ||
+            document.webkitFullscreenElement
+        );
+        const baseBottomPx = isCleanOrFullscreen ? 36 : 16;
+        if (document.body.classList.contains('mapy-logo-hidden')) {
+            hudEl.style.removeProperty('--mob-hud-bottom');
+            return;
+        }
+        const mapContainerEl = document.getElementById('map-container');
+        if (!mapContainerEl) {
+            hudEl.style.removeProperty('--mob-hud-bottom');
+            return;
+        }
+        const mr = mapContainerEl.getBoundingClientRect();
+        if (!mr || mr.width <= 0 || mr.height <= 0) {
+            hudEl.style.removeProperty('--mob-hud-bottom');
+            return;
+        }
+
+        const scaleVal = (parseFloat(document.getElementById('hud-scale')?.value) || 40) / 100;
+        const hudW = (hudEl.offsetWidth > 4)
+            ? Math.round(hudEl.offsetWidth * scaleVal)
+            : Math.max(105, Math.round(260 * scaleVal));
+        const hudLeftX = mr.right - 10 - hudW;
+
+        let neededBottom = baseBottomPx;
+        const checkAttrEl = (el) => {
+            if (!el || el.style.display === 'none') return;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden') return;
+            const r = el.getBoundingClientRect();
+            if (r.height <= 2 || r.width <= 2) return;
+            if (r.right + 8 > hudLeftX) {
+                const fromBottom = Math.max(0, mr.bottom - r.top);
+                neededBottom = Math.max(neededBottom, Math.ceil(fromBottom + 8));
+            }
+        };
+
+        checkAttrEl(document.getElementById('map-bottom-attribution'));
+        checkAttrEl(document.getElementById('mapy-attribution'));
+
+        if (neededBottom > baseBottomPx) {
+            hudEl.style.setProperty('--mob-hud-bottom', `${neededBottom}px`);
+        } else {
+            hudEl.style.removeProperty('--mob-hud-bottom');
+        }
+    }
+
     function syncMobilePortraitSummaryAttributionClearance() {
+        syncMobilePortraitHudAttributionClearance();
         if (!finalSummaryHudEl) return;
         if (!isMobilePortraitViewport()) {
             finalSummaryHudEl.style.removeProperty('--mob-summary-bottom');
@@ -37046,6 +37108,9 @@
             profileHud.style.display = 'none';
         }
 
+        if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+            syncMobilePortraitHudAttributionClearance();
+        }
         if (typeof updateBrandBannerLayout === 'function') {
             updateBrandBannerLayout();
         }
@@ -63089,6 +63154,9 @@
                 if (!IS_MOBILE_BROWSER && typeof updatePoiPhotoPosition === 'function') {
                     updatePoiPhotoPosition();
                 }
+                if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+                    syncMobilePortraitHudAttributionClearance();
+                }
                 if (typeof updateComboLegendLayout === 'function') {
                     updateComboLegendLayout();
                 }
@@ -63120,6 +63188,9 @@
         } else {
             // Pri vstupe do fullscreen zaznamenáme presný rozmer fullscreen okna a zosynchronizujeme fotky
             setTimeout(() => {
+                if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+                    syncMobilePortraitHudAttributionClearance();
+                }
                 if (!IS_MOBILE_BROWSER && typeof updatePoiPhotoPosition === 'function') {
                     updatePoiPhotoPosition();
                 }
