@@ -11,6 +11,28 @@
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
     <title>V3SOFT CartoLinka v2.625</title>
+    <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
+    <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
+    <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="V3SOFT CartoLinka">
+    <meta property="og:locale" content="sk_SK">
+    <meta property="og:url" content="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
+    <meta property="og:title" content="V3SOFT CartoLinka – 3D animácia tvojich trás">
+    <meta property="og:description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
+    <meta property="og:image" content="https://vtrojak.github.io/V3SOFT-CARTOLINKA/og-preview.jpg">
+    <meta property="og:image:secure_url" content="https://vtrojak.github.io/V3SOFT-CARTOLINKA/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="V3SOFT CartoLinka – 3D animácia tvojich trás">
+    <!-- X (Twitter) Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
+    <meta name="twitter:title" content="V3SOFT CartoLinka – 3D animácia tvojich trás">
+    <meta name="twitter:description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
+    <meta name="twitter:image" content="https://vtrojak.github.io/V3SOFT-CARTOLINKA/og-preview.jpg">
+    <meta name="twitter:image:alt" content="V3SOFT CartoLinka – 3D animácia tvojich trás">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
     <style>
         :root {
@@ -3460,21 +3482,24 @@
             height: 32px;
             font-size: 12px;
         }
-        /* Horný riadok s tlačidlom VIDEO NÁVOD v okne HELP (PC aj mobil bez rozhodenia hlavičky) */
+        /* Horný riadok s tlačidlami VIDEO NÁVOD a DEMO v okne HELP (PC aj mobil bez rozhodenia hlavičky) */
         .help-video-bar {
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
             margin: 0 0 18px 0;
             width: 100%;
             box-sizing: border-box;
         }
-        .btn-help-video {
+        .btn-help-video,
+        .btn-help-demo {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            min-width: 210px;
+            min-width: 190px;
             max-width: 100%;
             height: 38px;
             padding: 0 22px;
@@ -3485,26 +3510,44 @@
             text-transform: uppercase;
             text-decoration: none;
             box-sizing: border-box;
-            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
-            border: 1px solid #ff5252;
-            border-bottom-color: #8e0000;
             color: #ffffff !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-                        0 4px 14px rgba(229, 57, 53, 0.55);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
             cursor: pointer;
             transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+        }
+        .btn-help-video {
+            background: linear-gradient(180deg, #ff1744 0%, #c62828 100%);
+            border: 1px solid #ff5252;
+            border-bottom-color: #8e0000;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 4px 14px rgba(229, 57, 53, 0.55);
         }
         .btn-help-video:hover:not(:disabled):not(.is-disabled) {
             background: linear-gradient(180deg, #ff4569 0%, #d32f2f 100%);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
                         0 5px 18px rgba(255, 23, 68, 0.72);
         }
-        .btn-help-video:active:not(:disabled):not(.is-disabled) {
+        .btn-help-demo {
+            min-width: 150px;
+            background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
+            border: 1px solid #4dd0e1;
+            border-bottom-color: #004d40;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                        0 4px 14px rgba(0, 188, 212, 0.45);
+        }
+        .btn-help-demo:hover:not(:disabled):not(.is-disabled) {
+            background: linear-gradient(180deg, #26c6da 0%, #00897b 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                        0 5px 18px rgba(38, 198, 218, 0.65);
+        }
+        .btn-help-video:active:not(:disabled):not(.is-disabled),
+        .btn-help-demo:active:not(:disabled):not(.is-disabled) {
             transform: translateY(1px) scale(0.98);
         }
         .btn-help-video:disabled,
-        .btn-help-video.is-disabled {
+        .btn-help-video.is-disabled,
+        .btn-help-demo:disabled,
+        .btn-help-demo.is-disabled {
             background: linear-gradient(180deg, #525252 0%, #3a3a3a 100%) !important;
             border: 1px solid #5a5a5a !important;
             border-bottom-color: #262626 !important;
@@ -3516,12 +3559,18 @@
         }
         body.is-mobile-browser .help-video-bar {
             margin-bottom: 14px;
+            gap: 8px;
+            flex-wrap: nowrap;
         }
-        body.is-mobile-browser .btn-help-video {
-            width: 100%;
+        body.is-mobile-browser .btn-help-video,
+        body.is-mobile-browser .btn-help-demo {
+            flex: 1 1 0;
+            width: auto;
             min-width: 0;
             height: 38px;
-            font-size: 13px;
+            padding: 0 10px;
+            gap: 6px;
+            font-size: 12.5px;
         }
 
         /* Responzívne tabuľky odporúčanej PC a mobilnej zostavy v okne HELP */
@@ -19020,6 +19069,10 @@
                     <span class="btn-yt-play-icon" aria-hidden="true">▶</span>
                     <span>VIDEO NÁVOD</span>
                 </button>
+                <button type="button" id="btn-help-demo" class="btn-help-demo" title="DEMO">
+                    <span class="btn-yt-play-icon" aria-hidden="true">🏔️</span>
+                    <span>DEMO</span>
+                </button>
             </div>
             <div id="help-content-pro">
             <div class="help-section">
@@ -20762,6 +20815,35 @@
     const TRACK_STORE_RETENTION_DAYS = 90; // Automatické kompletné mazanie trás neotvorených > 90 dní
     const TRACK_STORE_RETENTION_MS = TRACK_STORE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
     const TRACK_META_INDEX_KEY = 'gpx_meta_index';
+    const DEMO_CLINK_URL = './demo.clink';
+    const DEMO_DISMISSED_STORAGE_KEY = 'cartolinka_demo_dismissed';
+    let demoMemoryOnlyDepth = 0;
+    let demoLoadInProgress = false;
+    let currentTrackIsDemo = false;
+
+    function markCartoLinkaDemoDismissed() {
+        if (demoMemoryOnlyDepth > 0) return;
+        try {
+            if (localStorage.getItem(DEMO_DISMISSED_STORAGE_KEY) !== '1') {
+                localStorage.setItem(DEMO_DISMISSED_STORAGE_KEY, '1');
+            }
+        } catch (err) {}
+    }
+
+    function hasAnySavedTrackInTrackStore() {
+        let found = false;
+        trackStoreCache.forEach((val, key) => {
+            if (found || !key || key === TRACK_META_INDEX_KEY) return;
+            const parsed = parseTrackStorageKey(key);
+            if (parsed && !parsed.isDefault) found = true;
+        });
+        if (found) return true;
+        try {
+            const idx = getTrackMetaIndex();
+            if (idx && typeof idx === 'object' && Object.keys(idx).length > 0) return true;
+        } catch (err) {}
+        return false;
+    }
 
     const trackStoreCache = new Map();
     const trackStorePendingWrites = new Map();
@@ -20842,6 +20924,7 @@
     }
 
     function touchTrackMeta(groupId, info = {}) {
+        if (demoMemoryOnlyDepth > 0) return;
         if (!groupId || groupId === 'default' || groupId === 'legacy:default') return;
         const idx = getTrackMetaIndex();
         const prev = (idx[groupId] && typeof idx[groupId] === 'object') ? idx[groupId] : {};
@@ -21314,6 +21397,8 @@
 
     function trackStoreSetItem(key, value, label = 'dáta', opts = {}) {
         if (!key) return false;
+        if (demoMemoryOnlyDepth > 0) return true;
+        if (key !== TRACK_META_INDEX_KEY) markCartoLinkaDemoDismissed();
         const strVal = String(value);
         let ok = true;
         if (trackStoreMode === 'ls') {
@@ -41488,7 +41573,24 @@
         }
     }
 
-    async function importClinkFile(file) {
+    function applyPcDemoCustomCamPresentation() {
+        if (IS_MOBILE_BROWSER) return;
+        customCamState.showOverlay = false;
+        if (typeof ccamEditingAltWpIndex !== 'undefined' && ccamEditingAltWpIndex >= 0 && typeof closeCustomCamAltInlineEditor === 'function') {
+            closeCustomCamAltInlineEditor(true);
+        }
+        if (typeof ccamHoveredWpIndex !== 'undefined') ccamHoveredWpIndex = -1;
+        if (typeof setCustomCamBarCollapsed === 'function') setCustomCamBarCollapsed(true);
+        if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof syncCustomCam3DLayers === 'function') {
+            syncCustomCam3DLayers(true);
+        }
+        if (typeof renderCustomCamOverlayPositions === 'function') renderCustomCamOverlayPositions();
+    }
+
+    async function importClinkFile(file, opts = {}) {
+        const isDemo = Boolean(opts && opts.isDemo);
+        if (isDemo) demoMemoryOnlyDepth++;
         try {
             await ensureTrackStoreReady();
             const buf = await file.arrayBuffer();
@@ -41497,13 +41599,18 @@
             const targetViewMode = ((data.style && data.style.viewMode === '3d') || isClinkPureDem) ? '3d' : '2d';
 
             if (data.exportType === 'project') {
+                if (!isDemo && currentTrackIsDemo && !IS_MOBILE_BROWSER) {
+                    customCamState.showOverlay = true;
+                    if (typeof setCustomCamBarCollapsed === 'function') setCustomCamBarCollapsed(false);
+                }
                 const hasBpMultiData = Boolean(
                     data.bikepacking &&
                     Array.isArray(data.bikepacking.stages) &&
                     data.bikepacking.stages.length >= 2
                 );
                 if (!IS_MOBILE_BROWSER && hasBpMultiData && typeof restoreBikepackingProjectFromClink === 'function') {
-                    await restoreBikepackingProjectFromClink(data, file.name, targetViewMode);
+                    await restoreBikepackingProjectFromClink(data, file.name, targetViewMode, { isDemo });
+                    if (isDemo) applyPcDemoCustomCamPresentation();
                     return;
                 }
                 if (!data.track || typeof data.track.rawXml !== 'string' || data.track.rawXml.length < 20) {
@@ -41524,17 +41631,23 @@
                 if (!loadedOk) {
                     throw new Error('GPX / TCX trasu vnútri súboru .clink sa nepodarilo spracovať.');
                 }
+                if (isDemo && !IS_MOBILE_BROWSER) {
+                    customCamState.showOverlay = false;
+                }
                 if (typeof setViewDimMode === 'function') {
                     await setViewDimMode(targetViewMode);
                 }
                 if (data.track && data.track.customCam && typeof applyCustomCamTrackData === 'function') {
-                    applyCustomCamTrackData(data.track.customCam, { saveAfter: true });
+                    applyCustomCamTrackData(data.track.customCam, { saveAfter: !isDemo });
                     if (data.style && data.style.cameraMode === 'custom' && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC()) {
                         const camSelImp = document.getElementById('camera-mode');
                         if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
                         if (camSelImp) camSelImp.value = 'custom';
                         if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
                     }
+                }
+                if (isDemo && !IS_MOBILE_BROWSER) {
+                    applyPcDemoCustomCamPresentation();
                 }
                 if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
                 if (typeof is3DModeActive === 'function' && is3DModeActive()) {
@@ -41569,13 +41682,18 @@
                 }
                 clinkCustomBaseNameProject = importedClinkBase || sanitizeExportFileName(data.track.fileName, '');
                 clinkFilenameUserEdited = false;
-                saveUserSettingsToStorage(false);
+                if (!isDemo) saveUserSettingsToStorage(false);
                 if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
                 setClinkProjectDirty(false);
                 syncExportWidgetState();
                 if (typeof mobileCollapseDrawersFn === 'function') mobileCollapseDrawersFn(true);
-                const mobBpNote = (IS_MOBILE_BROWSER && hasBpMultiData) ? ` (spojená trasa – ${data.bikepacking.stages.length} etáp)` : '';
-                showClinkToast(`📦 Projekt načítaný: ${file.name}${mobBpNote}`, 3800);
+                if (isDemo) {
+                    if (!IS_MOBILE_BROWSER) applyPcDemoCustomCamPresentation();
+                    showClinkToast('DEMO', 2800);
+                } else {
+                    const mobBpNote = (IS_MOBILE_BROWSER && hasBpMultiData) ? ` (spojená trasa – ${data.bikepacking.stages.length} etáp)` : '';
+                    showClinkToast(`📦 Projekt načítaný: ${file.name}${mobBpNote}`, 3800);
+                }
                 } finally {
                     clinkDirtySuspendDepth = Math.max(0, clinkDirtySuspendDepth - 1);
                 }
@@ -41627,7 +41745,13 @@
             }
         } catch (err) {
             console.error('Chyba pri importe .clink:', err);
-            i18nAlert('Súbor .clink sa nepodarilo načítať: ' + (err && err.message ? err.message : err));
+            if (!isDemo) {
+                i18nAlert('Súbor .clink sa nepodarilo načítať: ' + (err && err.message ? err.message : err));
+            } else {
+                throw err;
+            }
+        } finally {
+            if (isDemo) demoMemoryOnlyDepth = Math.max(0, demoMemoryOnlyDepth - 1);
         }
     }
 
@@ -42221,6 +42345,8 @@
                     if (typeof initHawkOutroForLoadedTrack === 'function') {
                         initHawkOutroForLoadedTrack('gpx_v2_hawk_' + trackStorageId, tr.hawkOutro || null, true);
                     }
+                    currentTrackIsDemo = (demoMemoryOnlyDepth > 0);
+                    if (!currentTrackIsDemo) markCartoLinkaDemoDismissed();
                     if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
                     if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
                     return true;
@@ -42496,6 +42622,13 @@
                 if (typeof initHawkOutroForLoadedTrack === 'function') {
                     initHawkOutroForLoadedTrack('gpx_v2_hawk_' + trackStorageId, null);
                 }
+                if (demoMemoryOnlyDepth === 0 && currentTrackIsDemo && !IS_MOBILE_BROWSER) {
+                    customCamState.showOverlay = true;
+                    if (typeof setCustomCamBarCollapsed === 'function') setCustomCamBarCollapsed(false);
+                    if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+                }
+                currentTrackIsDemo = (demoMemoryOnlyDepth > 0);
+                if (!currentTrackIsDemo) markCartoLinkaDemoDismissed();
                 if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
                 if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
                 return true;
@@ -43793,7 +43926,8 @@
         };
     }
 
-    async function restoreBikepackingProjectFromClink(data, sourceClinkFileName, targetViewMode) {
+    async function restoreBikepackingProjectFromClink(data, sourceClinkFileName, targetViewMode, opts = {}) {
+        const isDemo = Boolean(opts && opts.isDemo);
         const bpData = data && data.bikepacking;
         if (!bpData || !Array.isArray(bpData.stages) || bpData.stages.length < 2) {
             throw new Error('Bikepacking projekt v súbore .clink neobsahuje platné etapy.');
@@ -43951,10 +44085,14 @@
             }
             clinkCustomBaseNameProject = sanitizeExportFileName(sourceClinkFileName, '');
             clinkFilenameUserEdited = false;
-            saveUserSettingsToStorage(false);
+            if (!isDemo) saveUserSettingsToStorage(false);
             setClinkProjectDirty(false);
             syncExportWidgetState();
-            showClinkToast(`🎒 Bikepacking projekt načítaný: ${sourceClinkFileName} (${formatBpStageCountLabel(restoredStages.length)})`, 4000);
+            if (isDemo) {
+                showClinkToast('DEMO', 2800);
+            } else {
+                showClinkToast(`🎒 Bikepacking projekt načítaný: ${sourceClinkFileName} (${formatBpStageCountLabel(restoredStages.length)})`, 4000);
+            }
         } finally {
             clinkDirtySuspendDepth = Math.max(0, clinkDirtySuspendDepth - 1);
         }
@@ -63548,9 +63686,11 @@
                     'mapy_com_api_key',
                     'arcgis_esri_api_key',
                     'cartolinka_user_settings',
+                    DEMO_DISMISSED_STORAGE_KEY,
                     CUSTOM_GRAD_DEFAULTS_STORAGE_KEY,
                     CARTOLINKA_LANG_STORAGE_KEY
                 ]);
+                markCartoLinkaDemoDismissed();
                 const keysToRemove = [];
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i);
@@ -64043,7 +64183,7 @@
     };
 
     function saveUserSettingsToStorage(markDirty = true) {
-        if (isRestoringUserSettings) return;
+        if (isRestoringUserSettings || demoMemoryOnlyDepth > 0) return;
         syncCurrentActivityGradFromDom();
         try {
             const settings = {
@@ -64150,6 +64290,7 @@
                 climbCardPos: climbCardPos
             };
             if (safeLocalStorageSetItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify(settings), 'používateľské nastavenia')) {
+                markCartoLinkaDemoDismissed();
                 if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
             }
             if (markDirty && typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
@@ -70127,24 +70268,26 @@
             });
         }
         if (btnCcamCollapseEl) {
-            const syncCcamCollapseUI = () => {
-                customCamBarEl.classList.toggle('ccam-collapsed', customCamBarCollapsed);
-                btnCcamCollapseEl.textContent = customCamBarCollapsed ? '▼' : '▲';
-                btnCcamCollapseEl.classList.toggle('is-collapsed', customCamBarCollapsed);
-                btnCcamCollapseEl.setAttribute('aria-expanded', customCamBarCollapsed ? 'false' : 'true');
-                btnCcamCollapseEl.title = customCamBarCollapsed
-                    ? 'Rozbaliť okno Vlastná dráha späť na plnú veľkosť'
-                    : 'Zbaliť okno Vlastná dráha do jedného riadku';
-                syncCustomCamBarPosition();
-            };
             btnCcamCollapseEl.addEventListener('mousedown', e => e.stopPropagation());
             btnCcamCollapseEl.addEventListener('dblclick', e => e.stopPropagation());
             btnCcamCollapseEl.addEventListener('click', e => {
                 e.stopPropagation();
-                customCamBarCollapsed = !customCamBarCollapsed;
-                syncCcamCollapseUI();
+                setCustomCamBarCollapsed(!customCamBarCollapsed);
             });
         }
+    }
+
+    function setCustomCamBarCollapsed(collapsed) {
+        if (IS_MOBILE_BROWSER || !customCamBarEl || !btnCcamCollapseEl) return;
+        customCamBarCollapsed = Boolean(collapsed);
+        customCamBarEl.classList.toggle('ccam-collapsed', customCamBarCollapsed);
+        btnCcamCollapseEl.textContent = customCamBarCollapsed ? '▼' : '▲';
+        btnCcamCollapseEl.classList.toggle('is-collapsed', customCamBarCollapsed);
+        btnCcamCollapseEl.setAttribute('aria-expanded', customCamBarCollapsed ? 'false' : 'true');
+        btnCcamCollapseEl.title = customCamBarCollapsed
+            ? 'Rozbaliť okno Vlastná dráha späť na plnú veľkosť'
+            : 'Zbaliť okno Vlastná dráha do jedného riadku';
+        if (typeof syncCustomCamBarPosition === 'function') syncCustomCamBarPosition();
     }
 
     function syncCustomCamTopDownButtonUI() {
@@ -83000,6 +83143,98 @@ Potiahnite po trase pre posunutie`;
         });
 
         updatePwaUiState();
+    })();
+
+    // =========================================================================
+    // UKÁŽKOVÁ TRASA ./demo.clink (PRVÉ SPUSTENIE LEN V RAM + TLAČIDLO DEMO V HELP)
+    // =========================================================================
+    async function loadBundledDemoClink(opts = {}) {
+        const isAutoFirstRun = Boolean(opts && opts.isAutoFirstRun);
+        if (window.location.protocol === 'file:') return false;
+        if (demoLoadInProgress) return false;
+
+        const btnHelpDemo = document.getElementById('btn-help-demo');
+        demoLoadInProgress = true;
+        if (btnHelpDemo) btnHelpDemo.disabled = true;
+        try {
+            if (typeof stopCurrentAnimation === 'function') {
+                stopCurrentAnimation();
+            }
+            const cacheBust = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD)
+                ? `?v=${encodeURIComponent(CARTOLINKA_I18N_BUILD)}`
+                : '';
+            const resp = await fetch(`${DEMO_CLINK_URL}${cacheBust}`, { cache: 'no-cache' });
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status}`);
+            }
+            const buf = await resp.arrayBuffer();
+            if (!buf || buf.byteLength < 16) {
+                throw new Error('Prázdny súbor demo.clink');
+            }
+            const demoFileLike = {
+                name: 'demo.clink',
+                size: buf.byteLength,
+                arrayBuffer: async () => buf
+            };
+            await importClinkFile(demoFileLike, { isDemo: true });
+            return true;
+        } catch (err) {
+            if (!isAutoFirstRun) {
+                console.warn('Načítanie demo.clink zlyhalo:', err);
+                if (typeof showClinkToast === 'function') showClinkToast('DEMO ❌', 2600);
+            }
+            return false;
+        } finally {
+            demoLoadInProgress = false;
+            if (btnHelpDemo) {
+                const isLocal = (window.location.protocol === 'file:');
+                btnHelpDemo.disabled = isLocal;
+                btnHelpDemo.classList.toggle('is-disabled', isLocal);
+            }
+        }
+    }
+
+    (function initCartoLinkaDemoFeature() {
+        const isLocalFile = (window.location.protocol === 'file:');
+        const btnHelpDemo = document.getElementById('btn-help-demo');
+        if (btnHelpDemo) {
+            btnHelpDemo.disabled = isLocalFile;
+            btnHelpDemo.classList.toggle('is-disabled', isLocalFile);
+            btnHelpDemo.addEventListener('click', () => {
+                if (isLocalFile || demoLoadInProgress) return;
+                if (helpModalOverlay) helpModalOverlay.classList.remove('open');
+                loadBundledDemoClink({ isAutoFirstRun: false });
+            });
+        }
+
+        if (isLocalFile) return;
+
+        let alreadyDismissed = false;
+        let hasUserSettings = false;
+        try {
+            alreadyDismissed = (localStorage.getItem(DEMO_DISMISSED_STORAGE_KEY) === '1');
+            hasUserSettings = Boolean(localStorage.getItem(USER_SETTINGS_STORAGE_KEY));
+        } catch (err) {}
+
+        if (alreadyDismissed || hasUserSettings) return;
+
+        (async () => {
+            try {
+                await ensureTrackStoreReady(2500);
+                if (hasAnySavedTrackInTrackStore()) return;
+                if (typeof originalRawPoints !== 'undefined' && Array.isArray(originalRawPoints) && originalRawPoints.length > 0) return;
+                let dismissedNow = false;
+                let settingsNow = false;
+                try {
+                    dismissedNow = (localStorage.getItem(DEMO_DISMISSED_STORAGE_KEY) === '1');
+                    settingsNow = Boolean(localStorage.getItem(USER_SETTINGS_STORAGE_KEY));
+                } catch (err) {}
+                if (dismissedNow || settingsNow) return;
+                await loadBundledDemoClink({ isAutoFirstRun: true });
+            } catch (err) {
+                console.warn('Automatické načítanie demo.clink preskočené:', err);
+            }
+        })();
     })();
 
 </script>
