@@ -22321,6 +22321,11 @@
     let gl3dOutroHeadOpacity = 1.0;
     let gl3dLastDemRefreshMs = 0;
     let gl3dDemRefreshTrailingTimer = null;
+    let gl3dDemSliceRaf = null;
+    let gl3dDemSliceCursor = 0;
+    let gl3dDemSliceActive = false;
+    let gl3dDemSlicePending = false;
+    let gl3dUserInteractUntilMs = 0;
     let gl3dDemTileGen = 1;
     let gl3dDemSweepCursor = 0;
     const _demQueryLngLat = [0, 0];
@@ -33203,16 +33208,23 @@
             return;
         }
         const mr = mapContainerEl.getBoundingClientRect();
-        if (!mr || mr.width <= 0 || mr.height <= 0) {
+        const contW = Math.max(mr ? (mr.width || 0) : 0, mapContainerEl.clientWidth || 0, window.innerWidth || 0);
+        const contH = Math.max(mr ? (mr.height || 0) : 0, mapContainerEl.clientHeight || 0, window.innerHeight || 0);
+        if (contW <= 0 || contH <= 0) {
             hudEl.style.removeProperty('--mob-hud-bottom');
             return;
         }
 
-        const scaleVal = (parseFloat(document.getElementById('hud-scale')?.value) || 40) / 100;
-        const hudW = (hudEl.offsetWidth > 4)
-            ? Math.round(hudEl.offsetWidth * scaleVal)
-            : Math.max(105, Math.round(260 * scaleVal));
-        const hudLeftX = mr.right - 10 - hudW;
+        const cssScaleRaw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hud-scale'));
+        const scaleVal = (Number.isFinite(cssScaleRaw) && cssScaleRaw > 0.1)
+            ? cssScaleRaw
+            : ((parseFloat(document.getElementById('hud-scale')?.value) || 40) / 100);
+        const rawHudW = hudEl.offsetWidth || 0;
+        const hudW = (rawHudW > 4)
+            ? Math.ceil(rawHudW * scaleVal)
+            : Math.max(105, Math.ceil(260 * scaleVal));
+        const hudLeftRel = contW - 10 - hudW;
+        const hudLeftViewport = (mr && mr.right > 0) ? (mr.right - 10 - hudW) : hudLeftRel;
 
         let neededBottom = baseBottomPx;
         const checkAttrEl = (el) => {
@@ -33220,10 +33232,22 @@
             const cs = getComputedStyle(el);
             if (cs.display === 'none' || cs.visibility === 'hidden') return;
             const r = el.getBoundingClientRect();
-            if (r.height <= 2 || r.width <= 2) return;
-            if (r.right + 8 > hudLeftX) {
-                const fromBottom = Math.max(0, mr.bottom - r.top);
-                neededBottom = Math.max(neededBottom, Math.ceil(fromBottom + 8));
+            const elW = Math.max(r.width || 0, el.offsetWidth || 0);
+            const elH = Math.max(r.height || 0, el.offsetHeight || 0);
+            if (elH <= 2 || elW <= 2) return;
+
+            const leftCss = parseFloat(cs.left);
+            const attrRightRel = (Number.isFinite(leftCss) ? leftCss : 10) + elW;
+            const overlapsX = (attrRightRel + 10 > hudLeftRel) ||
+                (r.width > 2 && (r.right + 10 > hudLeftViewport));
+            if (overlapsX) {
+                const botCss = parseFloat(cs.bottom);
+                const cssFromBottom = (Number.isFinite(botCss) ? botCss : 10) + elH;
+                const rectFromBottom = (r.height > 2 && mr && mr.bottom > 0)
+                    ? Math.max(0, mr.bottom - r.top)
+                    : 0;
+                const fromBottom = Math.max(cssFromBottom, rectFromBottom);
+                neededBottom = Math.max(neededBottom, Math.ceil(fromBottom + 10));
             }
         };
 
@@ -33416,6 +33440,9 @@
             return;
         }
 
+        if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+            syncMobilePortraitHudAttributionClearance();
+        }
         if (!playEntrance) {
             for (let i = 0; i < els.length; i++) {
                 if (!els[i]) continue;
@@ -33430,6 +33457,9 @@
             hudEntranceRaf = null;
             hudEntranceRaf2 = requestAnimationFrame(() => {
                 hudEntranceRaf2 = null;
+                if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+                    syncMobilePortraitHudAttributionClearance();
+                }
                 syncHudEntranceModeClasses();
                 for (let i = 0; i < els.length; i++) {
                     if (!els[i]) continue;
@@ -38688,6 +38718,7 @@
             }
             if (IS_MOBILE_BROWSER && typeof syncMobilePortraitSummaryAttributionClearance === 'function') {
                 syncMobilePortraitSummaryAttributionClearance();
+                requestAnimationFrame(() => syncMobilePortraitSummaryAttributionClearance());
             }
             return true;
         } else {
@@ -50423,6 +50454,9 @@
     }
 
     function build3DCustomGlRouteData(points) {
+        if (typeof cancel3DCustomGlDemSlicePass === 'function') {
+            cancel3DCustomGlDemSlicePass(true);
+        }
         if (!MAP3D_CUSTOM_GL_ENABLED || !points || points.length < 2) {
             gl3dVertCount = 0;
             return;
@@ -50433,10 +50467,87 @@
         const totalKm = points[n - 1].cumDist || 0;
         const maxSegKm = IS_MOBILE_BROWSER ? Math.max(0.016, totalKm / 16000) : Math.max(0.012, totalKm / 26000);
 
+        // Adaptívna 3D decimácia len pre veľmi dlhé a husté 1 Hz záznamy (zachováva ostré zákruty, skoky, dvojkoľajky aj zmeny kombo aktivít)
+        const decimateThreshold = IS_MOBILE_BROWSER ? 8500 : 15000;
+        let keptIndices = null;
+        if (n > decimateThreshold && totalKm > 5) {
+            const targetVerts = IS_MOBILE_BROWSER ? 8000 : 14500;
+            const minStepKm = Math.min(0.024, Math.max(0.006, totalKm / targetVerts));
+            const cornerStepKm = 0.0025;
+            const kept = [0];
+            let prevIdx = 0;
+            let prevPt = points[0];
+            let prevMx = lonToMerc0X(prevPt.lon);
+            let prevMy = latToMerc0Y(prevPt.lat);
+            let prevOx = Number.isFinite(prevPt.laneOx) ? prevPt.laneOx : 0.0;
+            let prevOy = Number.isFinite(prevPt.laneOy) ? prevPt.laneOy : 0.0;
+            let prevHasOv = (typeof prevPt.overwriteDist === 'number' && prevPt.overwriteDist >= 0);
+            let prevCombo = prevPt.comboAct;
+
+            for (let i = 1; i < n - 1; i++) {
+                const p = points[i];
+                const nextP = points[i + 1];
+                const dStep = Math.max(0, (p.cumDist || 0) - (prevPt.cumDist || 0));
+                const ox = Number.isFinite(p.laneOx) ? p.laneOx : 0.0;
+                const oy = Number.isFinite(p.laneOy) ? p.laneOy : 0.0;
+                const hasOv = (typeof p.overwriteDist === 'number' && p.overwriteDist >= 0);
+
+                let mustKeep = (
+                    dStep >= minStepKm ||
+                    Boolean(p.bpArcBefore) ||
+                    Boolean(nextP && nextP.bpArcBefore) ||
+                    hasOv !== prevHasOv ||
+                    p.comboAct !== prevCombo ||
+                    (Math.abs(ox - prevOx) + Math.abs(oy - prevOy)) > 0.08
+                );
+
+                let curMx = 0, curMy = 0;
+                let hasMerc = false;
+                if (!mustKeep && dStep >= cornerStepKm && nextP) {
+                    curMx = lonToMerc0X(p.lon);
+                    curMy = latToMerc0Y(p.lat);
+                    hasMerc = true;
+                    const vx1 = curMx - prevMx;
+                    const vy1 = curMy - prevMy;
+                    const vx2 = lonToMerc0X(nextP.lon) - curMx;
+                    const vy2 = latToMerc0Y(nextP.lat) - curMy;
+                    const len1Sq = vx1 * vx1 + vy1 * vy1;
+                    const len2Sq = vx2 * vx2 + vy2 * vy2;
+                    if (len1Sq > 1e-18 && len2Sq > 1e-18) {
+                        const cosAng = (vx1 * vx2 + vy1 * vy2) / Math.sqrt(len1Sq * len2Sq);
+                        if (cosAng < 0.94) {
+                            mustKeep = true;
+                        }
+                    }
+                }
+
+                if (mustKeep) {
+                    kept.push(i);
+                    prevIdx = i;
+                    prevPt = p;
+                    prevMx = hasMerc ? curMx : lonToMerc0X(p.lon);
+                    prevMy = hasMerc ? curMy : latToMerc0Y(p.lat);
+                    prevOx = ox;
+                    prevOy = oy;
+                    prevHasOv = hasOv;
+                    prevCombo = p.comboAct;
+                }
+            }
+            if (prevIdx !== n - 1) {
+                kept.push(n - 1);
+            }
+            if (kept.length < n) {
+                keptIndices = kept;
+            }
+        }
+
+        const segSourceCount = keptIndices ? keptIndices.length : n;
         let vertCount = 1;
-        for (let i = 0; i < n - 1; i++) {
-            const isBpJump = Boolean(points[i + 1] && points[i + 1].bpArcBefore);
-            const segKm = Math.max(0, (points[i + 1].cumDist || 0) - (points[i].cumDist || 0));
+        for (let j = 0; j < segSourceCount - 1; j++) {
+            const idxA = keptIndices ? keptIndices[j] : j;
+            const idxB = keptIndices ? keptIndices[j + 1] : (j + 1);
+            const isBpJump = Boolean(points[idxB] && points[idxB].bpArcBefore);
+            const segKm = Math.max(0, (points[idxB].cumDist || 0) - (points[idxA].cumDist || 0));
             const subs = isBpJump ? 1 : ((segKm > maxSegKm) ? Math.min(64, Math.ceil(segKm / maxSegKm)) : 1);
             vertCount += subs;
         }
@@ -50525,9 +50636,11 @@
         const p0Ov = (typeof p0.overwriteDist === 'number') ? p0.overwriteDist : -1.0;
         writeVertex(p0.lon, p0.lat, p0.ele || 0, p0.cumDist || 0, map3dPointMetrics[0] || 0, p0Ox, p0Oy, p0Ov, 0, 0);
 
-        for (let i = 0; i < n - 1; i++) {
-            const a = points[i];
-            const b = points[i + 1];
+        for (let j = 0; j < segSourceCount - 1; j++) {
+            const idxA = keptIndices ? keptIndices[j] : j;
+            const idxB = keptIndices ? keptIndices[j + 1] : (j + 1);
+            const a = points[idxA];
+            const b = points[idxB];
             const dA = a.cumDist || 0;
             const dB = b.cumDist || 0;
             const isBpJump = Boolean(b && b.bpArcBefore);
@@ -50535,8 +50648,8 @@
             const subs = isBpJump ? 1 : ((segKm > maxSegKm) ? Math.min(64, Math.ceil(segKm / maxSegKm)) : 1);
             const eA = a.ele || 0;
             const eB = b.ele || 0;
-            const mA = map3dPointMetrics[i] || 0;
-            const mB = map3dPointMetrics[i + 1] || 0;
+            const mA = map3dPointMetrics[idxA] || 0;
+            const mB = map3dPointMetrics[idxB] || 0;
             const oxA = Number.isFinite(a.laneOx) ? a.laneOx : 0.0;
             const oxB = Number.isFinite(b.laneOx) ? b.laneOx : 0.0;
             const oyA = Number.isFinite(a.laneOy) ? a.laneOy : 0.0;
@@ -50556,6 +50669,18 @@
                 } else if (ovB >= 0.0) {
                     ovVal = (f >= 0.5) ? ovB : -1.0;
                 }
+                let srcSeg = idxA;
+                let srcFrac = f;
+                if (idxB !== idxA + 1) {
+                    if (s === subs) {
+                        srcSeg = (idxB < n - 1) ? idxB : (n - 2);
+                        srcFrac = (idxB < n - 1) ? 0.0 : 1.0;
+                    } else {
+                        const origPos = idxA + (idxB - idxA) * f;
+                        srcSeg = Math.min(n - 2, Math.floor(origPos));
+                        srcFrac = origPos - srcSeg;
+                    }
+                }
                 writeVertex(
                     a.lon + (b.lon - a.lon) * f,
                     a.lat + (b.lat - a.lat) * f,
@@ -50565,8 +50690,8 @@
                     oxA + (oxB - oxA) * f,
                     oyA + (oyB - oyA) * f,
                     ovVal,
-                    i,
-                    f
+                    srcSeg,
+                    srcFrac
                 );
             }
         }
@@ -50661,7 +50786,153 @@
         }
     }
 
-    // Úplná obnova výšok Z do VBO (pred štartom, v náhľade, pri zmene reliéfu alebo mimo animácie)
+    function cancel3DCustomGlDemSlicePass(clearPending = true) {
+        if (gl3dDemRefreshTrailingTimer) {
+            clearTimeout(gl3dDemRefreshTrailingTimer);
+            gl3dDemRefreshTrailingTimer = null;
+        }
+        if (gl3dDemSliceRaf !== null) {
+            cancelAnimationFrame(gl3dDemSliceRaf);
+            gl3dDemSliceRaf = null;
+        }
+        gl3dDemSliceActive = false;
+        if (clearPending) {
+            gl3dDemSlicePending = false;
+        }
+    }
+
+    function step3DCustomGlEditorDemSlice() {
+        gl3dDemSliceRaf = null;
+        if (!gl3dDemSliceActive || !MAP3D_CUSTOM_GL_ENABLED || gl3dVertCount < 2 || !map3d || !map3dReady) {
+            gl3dDemSliceActive = false;
+            return;
+        }
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) {
+            gl3dDemSliceActive = false;
+            return;
+        }
+        const now = performance.now();
+        if (isMapUserPanning || now < gl3dUserInteractUntilMs) {
+            gl3dDemSliceActive = false;
+            gl3dDemSlicePending = true;
+            schedule3DCustomGlDemSlicePass(160);
+            return;
+        }
+
+        const cfg3d = get3DCameraSettings();
+        const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
+        const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const zoomTagNow = Math.max(1, Math.min(25, Math.floor((typeof map3d.getZoom === 'function') ? map3d.getZoom() : 14)));
+        const zTol = Math.max(1e-9, gl3dInvEarthCirc * 0.18);
+        const curGen = gl3dDemTileGen;
+        gl3dLastTerrainExag = exag;
+
+        const maxVertsPerSlice = IS_MOBILE_BROWSER ? 220 : 520;
+        const timeBudgetMs = IS_MOBILE_BROWSER ? 1.15 : 2.15;
+        const tStart = now;
+
+        let minChanged = gl3dVertCount;
+        let maxChanged = -1;
+        let processed = 0;
+        let i = gl3dDemSliceCursor;
+
+        while (i < gl3dVertCount && processed < maxVertsPerSlice) {
+            let newZ = 0.0;
+            if (hasTerrain) {
+                const demEle = safeQuery3DTerrainElevation(gl3dLons[i], gl3dLats[i]);
+                if (demEle !== null) {
+                    newZ = compute3DMercZForVertex(demEle, gl3dLats[i]);
+                    gl3dDemResolved[i] = zoomTagNow;
+                    gl3dDemVertGen[i] = curGen;
+                } else {
+                    newZ = compute3DMercZForVertex(gl3dRawGpxEles[i] * exag, gl3dLats[i]);
+                    gl3dDemResolved[i] = 0;
+                    gl3dDemVertGen[i] = 0;
+                }
+            } else {
+                gl3dDemResolved[i] = 25;
+                gl3dDemVertGen[i] = curGen;
+            }
+            const zIdx = i * 8 + 2;
+            if (Math.abs(gl3dVboData[zIdx] - newZ) > zTol) {
+                gl3dVboData[zIdx] = newZ;
+                if (i < minChanged) minChanged = i;
+                if (i > maxChanged) maxChanged = i;
+            }
+            i++;
+            processed++;
+            if ((processed & 15) === 0 && (performance.now() - tStart) >= timeBudgetMs) {
+                break;
+            }
+        }
+        gl3dDemSliceCursor = i;
+
+        if (maxChanged >= minChanged) {
+            if (!gl3dVboDirty || gl3dDirtyEndIdx < gl3dDirtyStartIdx) {
+                gl3dDirtyStartIdx = minChanged;
+                gl3dDirtyEndIdx = maxChanged;
+            } else {
+                if (minChanged < gl3dDirtyStartIdx) gl3dDirtyStartIdx = minChanged;
+                if (maxChanged > gl3dDirtyEndIdx) gl3dDirtyEndIdx = maxChanged;
+            }
+            gl3dVboDirty = true;
+            if (is3DCustomGlActive() && typeof map3d.triggerRepaint === 'function') {
+                map3d.triggerRepaint();
+            }
+        }
+
+        if (gl3dDemSliceCursor < gl3dVertCount) {
+            gl3dDemSliceRaf = requestAnimationFrame(step3DCustomGlEditorDemSlice);
+        } else {
+            gl3dDemSliceActive = false;
+            gl3dLastDemRefreshMs = performance.now();
+            if (gl3dDemSlicePending) {
+                schedule3DCustomGlDemSlicePass(140);
+            }
+        }
+    }
+
+    function schedule3DCustomGlDemSlicePass(delayMs = 0) {
+        if (!MAP3D_CUSTOM_GL_ENABLED || gl3dVertCount < 2 || !map3d || !map3dReady) return;
+        if (isAnimating || is3DIntroRunning || is3DOutroRunning || is3DWarmupDemoRunning) return;
+
+        const nowMs = performance.now();
+        const userBusy = Boolean(isMapUserPanning || nowMs < gl3dUserInteractUntilMs);
+        if (userBusy || delayMs > 0) {
+            if (gl3dDemSliceRaf !== null) {
+                cancelAnimationFrame(gl3dDemSliceRaf);
+                gl3dDemSliceRaf = null;
+            }
+            gl3dDemSliceActive = false;
+            const waitMs = userBusy
+                ? Math.max(150, Math.ceil(gl3dUserInteractUntilMs - nowMs) + 40)
+                : Math.max(16, delayMs);
+            if (gl3dDemRefreshTrailingTimer) {
+                clearTimeout(gl3dDemRefreshTrailingTimer);
+                gl3dDemRefreshTrailingTimer = null;
+            }
+            gl3dDemRefreshTrailingTimer = setTimeout(() => {
+                gl3dDemRefreshTrailingTimer = null;
+                if (gl3dDemSlicePending) {
+                    schedule3DCustomGlDemSlicePass(0);
+                }
+            }, waitMs);
+            return;
+        }
+
+        if (gl3dDemRefreshTrailingTimer) {
+            clearTimeout(gl3dDemRefreshTrailingTimer);
+            gl3dDemRefreshTrailingTimer = null;
+        }
+        if (!gl3dDemSliceActive) {
+            gl3dDemSliceActive = true;
+            gl3dDemSlicePending = false;
+            gl3dDemSliceCursor = 0;
+            gl3dDemSliceRaf = requestAnimationFrame(step3DCustomGlEditorDemSlice);
+        }
+    }
+
+    // Úplná obnova výšok Z do VBO (forceAll = okamžite pred štartom / pri zmene reliéfu; v 3D editore časovo rozdelená bez sekania)
     function refresh3DCustomGlTerrainElevations(forceAll = false) {
         if (!MAP3D_CUSTOM_GL_ENABLED || gl3dVertCount < 2 || !map3d || !map3dReady) return;
         const cfg3d = get3DCameraSettings();
@@ -50672,24 +50943,25 @@
             gl3dDemTileGen = ((gl3dDemTileGen + 1) & 0xFFFF) || 1;
             return;
         }
-        const now = performance.now();
-        const minIntervalMs = IS_MOBILE_BROWSER ? 240 : 180;
-        const elapsedMs = now - gl3dLastDemRefreshMs;
-        if (!forceAll && !exagChanged && elapsedMs < minIntervalMs) {
-            if (!gl3dDemRefreshTrailingTimer) {
-                const waitMs = Math.max(24, Math.ceil(minIntervalMs - elapsedMs) + 12);
-                gl3dDemRefreshTrailingTimer = setTimeout(() => {
-                    gl3dDemRefreshTrailingTimer = null;
-                    refresh3DCustomGlTerrainElevations(false);
-                }, waitMs);
+
+        if (!forceAll && !exagChanged) {
+            gl3dDemTileGen = ((gl3dDemTileGen + 1) & 0xFFFF) || 1;
+            gl3dDemSlicePending = true;
+            const nowMs = performance.now();
+            const userBusy = Boolean(isMapUserPanning || nowMs < gl3dUserInteractUntilMs);
+            const minCooldownMs = IS_MOBILE_BROWSER ? 220 : 160;
+            const elapsedMs = nowMs - gl3dLastDemRefreshMs;
+            if (userBusy) {
+                schedule3DCustomGlDemSlicePass(160);
+            } else if (!gl3dDemSliceActive) {
+                const waitMs = (elapsedMs < minCooldownMs) ? Math.max(20, Math.ceil(minCooldownMs - elapsedMs)) : 0;
+                schedule3DCustomGlDemSlicePass(waitMs);
             }
             return;
         }
-        if (gl3dDemRefreshTrailingTimer) {
-            clearTimeout(gl3dDemRefreshTrailingTimer);
-            gl3dDemRefreshTrailingTimer = null;
-        }
-        gl3dLastDemRefreshMs = now;
+
+        cancel3DCustomGlDemSlicePass(true);
+        gl3dLastDemRefreshMs = performance.now();
 
         const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
         const zoomTagNow = Math.max(1, Math.min(25, Math.floor((typeof map3d.getZoom === 'function') ? map3d.getZoom() : 14)));
@@ -53776,36 +54048,76 @@
                 stop3DOutroSequence(false, false);
             }
         };
+        const pause3DDemSliceForInteract = (holdMs = 240) => {
+            gl3dUserInteractUntilMs = Math.max(gl3dUserInteractUntilMs, performance.now() + holdMs);
+            if (gl3dDemSliceActive || gl3dDemSlicePending) {
+                cancel3DCustomGlDemSlicePass(false);
+                gl3dDemSlicePending = true;
+            }
+        };
+        const resume3DDemSliceAfterInteract = () => {
+            if (!isMapUserPanning && gl3dDemSlicePending && !isAnimating && !is3DIntroRunning && !is3DOutroRunning && !is3DWarmupDemoRunning) {
+                gl3dUserInteractUntilMs = performance.now() + 80;
+                schedule3DCustomGlDemSlicePass(100);
+            }
+        };
         map3d.on('dragstart', e => {
-            if (e && e.originalEvent) isMapUserPanning = true;
+            if (e && e.originalEvent) {
+                isMapUserPanning = true;
+                pause3DDemSliceForInteract(260);
+            }
             onUser3DInteract(e);
         });
         map3d.on('dragend', e => {
             isMapUserPanning = false;
             if (e && e.originalEvent) mapPanSuppressClickUntilMs = performance.now() + 180;
+            resume3DDemSliceAfterInteract();
         });
         map3d.on('rotatestart', e => {
-            if (e && e.originalEvent) isMapUserPanning = true;
+            if (e && e.originalEvent) {
+                isMapUserPanning = true;
+                pause3DDemSliceForInteract(260);
+            }
             onUser3DInteract(e);
         });
         map3d.on('rotateend', e => {
             isMapUserPanning = false;
             if (e && e.originalEvent) mapPanSuppressClickUntilMs = performance.now() + 180;
+            resume3DDemSliceAfterInteract();
         });
         map3d.on('pitchstart', e => {
-            if (e && e.originalEvent) isMapUserPanning = true;
+            if (e && e.originalEvent) {
+                isMapUserPanning = true;
+                pause3DDemSliceForInteract(260);
+            }
             onUser3DInteract(e);
         });
         map3d.on('pitchend', e => {
             isMapUserPanning = false;
             if (e && e.originalEvent) mapPanSuppressClickUntilMs = performance.now() + 180;
+            resume3DDemSliceAfterInteract();
         });
-        map3d.on('wheel', onUser3DInteract);
+        map3d.on('wheel', e => {
+            if (e && e.originalEvent) {
+                pause3DDemSliceForInteract(260);
+                if (gl3dDemSlicePending) schedule3DCustomGlDemSlicePass(260);
+            }
+            onUser3DInteract(e);
+        });
         map3d.on('mousedown', onUser3DInteract);
-        map3d.on('touchstart', onUser3DInteract);
+        map3d.on('touchstart', e => {
+            if (e && e.originalEvent) {
+                pause3DDemSliceForInteract(260);
+            }
+            onUser3DInteract(e);
+        });
+        map3d.on('moveend', () => {
+            resume3DDemSliceAfterInteract();
+        });
 
         // Ošetrenie straty a obnovenia WebGL kontextu (reset GPU ovládača / prepnutie karty)
         map3d.on('webglcontextlost', () => {
+            cancel3DCustomGlDemSlicePass(true);
             cancel3DCustomGlFade();
             map3dCustomGlReady = false;
             ccamAirGlReady = false;
@@ -55148,10 +55460,7 @@
         let lastFrameMs = null;
         let elapsedSec = 0;
 
-        if (gl3dDemRefreshTrailingTimer) {
-            clearTimeout(gl3dDemRefreshTrailingTimer);
-            gl3dDemRefreshTrailingTimer = null;
-        }
+        cancel3DCustomGlDemSlicePass(true);
         is3DIntroRunning = true;
         updatePlayStopButtonState();
 
@@ -55272,10 +55581,7 @@
 
             intro3DRaf = null;
             is3DIntroRunning = false;
-            if (gl3dDemRefreshTrailingTimer) {
-                clearTimeout(gl3dDemRefreshTrailingTimer);
-                gl3dDemRefreshTrailingTimer = null;
-            }
+            cancel3DCustomGlDemSlicePass(true);
 
             cam3dBearingDeg = pose.endBearing;
             cam3dPrevBearingDeg = pose.endBearing;
@@ -55434,10 +55740,7 @@
         if (warmup3DDemoTrackSeq > 0) {
             warmup3DDemoCompletedSeq = warmup3DDemoTrackSeq;
         }
-        if (gl3dDemRefreshTrailingTimer) {
-            clearTimeout(gl3dDemRefreshTrailingTimer);
-            gl3dDemRefreshTrailingTimer = null;
-        }
+        cancel3DCustomGlDemSlicePass(true);
         reset3DOutroVisualOverrides();
 
         if (!restorePreview) return;
@@ -55631,10 +55934,7 @@
             cachedPreparedTempoReady = true;
         }
 
-        if (gl3dDemRefreshTrailingTimer) {
-            clearTimeout(gl3dDemRefreshTrailingTimer);
-            gl3dDemRefreshTrailingTimer = null;
-        }
+        cancel3DCustomGlDemSlicePass(true);
 
         is3DWarmupDemoRunning = true;
         isPreviewMode = false;
@@ -57218,10 +57518,7 @@
         gl3dHeadDistKm = 0;
         gl3dHeadSearchIdx = 0;
         gl3dCometSearchIdx = 0;
-        if (gl3dDemRefreshTrailingTimer) {
-            clearTimeout(gl3dDemRefreshTrailingTimer);
-            gl3dDemRefreshTrailingTimer = null;
-        }
+        cancel3DCustomGlDemSlicePass(true);
         cancel3DCustomGlFade();
         gl3dOpacity = 1.0;
         const mapElStop = document.getElementById('map');
@@ -57511,6 +57808,9 @@
         }
 
         refreshHotSettingsCache();
+        if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+            syncMobilePortraitHudAttributionClearance();
+        }
         const resumeStartFrac = (startFromOpts && Number.isFinite(startFromOpts.frac) && startFromOpts.frac > 0.0005 && startFromOpts.frac < 0.999)
             ? Math.max(0, Math.min(0.999, startFromOpts.frac))
             : 0;
@@ -60327,6 +60627,9 @@
                 map3d.resize();
             }
             prepareSceneBeforeStart();
+            if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+                syncMobilePortraitHudAttributionClearance();
+            }
 
             if (is3DModeActive()) {
                 cancel3DRecPrewarm();
@@ -63201,6 +63504,9 @@
                     markClimbCardLayoutDirty(true);
                 }
             }, 150);
+            if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
+                setTimeout(() => syncMobilePortraitHudAttributionClearance(), 450);
+            }
         }
     };
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -82283,6 +82589,28 @@ Potiahnite po trase pre posunutie`;
             if (mobResizeRaf !== null) return;
             mobResizeRaf = requestAnimationFrame(syncMobileViewportResize);
         });
+        if (typeof ResizeObserver === 'function') {
+            try {
+                let mobAttrClearanceRaf = null;
+                const scheduleMobAttrClearance = () => {
+                    if (mobAttrClearanceRaf !== null) return;
+                    mobAttrClearanceRaf = requestAnimationFrame(() => {
+                        mobAttrClearanceRaf = null;
+                        if (typeof syncMobilePortraitSummaryAttributionClearance === 'function') {
+                            syncMobilePortraitSummaryAttributionClearance();
+                        }
+                        if (typeof updatePoiPhotoPosition === 'function') {
+                            updatePoiPhotoPosition();
+                        }
+                    });
+                };
+                const mobAttrRo = new ResizeObserver(scheduleMobAttrClearance);
+                ['map-bottom-attribution', 'mapy-attribution', 'hud', 'map-container'].forEach(id => {
+                    const obsEl = document.getElementById(id);
+                    if (obsEl) mobAttrRo.observe(obsEl);
+                });
+            } catch (_) {}
+        }
 
         if (typeof syncHudToggleButtonUI === 'function') syncHudToggleButtonUI();
         updateHudVisibility();
