@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – French Language Pack (FR)
-// Build: v2.624 (Complete – Core, Video Output, Full UI, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
+// Build: v2.626 (Complete – Core, Video Output, Full UI, Cinema Record v2.626 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
 // Place this file in: lang/fr.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1617,10 +1617,36 @@
             "Pred 1 rokom": "Il y a 1 an",
             "Táto trasa nemá uložené žiadne fotografie": "Ce parcours ne contient aucune photo enregistrée",
             "Súhrn jazdy": "Résumé de sortie",
-            "Kilometer na trase (napr. 10.84)": "Kilomètre sur le tracé (ex. 10.84)",
-            "Nahrajte trasu": "Charger un tracé"
+            "Rozlíšenie": "Résolution",
+            "Cieľové rozlíšenie video súboru (HD 720p výrazne znižuje záťaž grafiky na slabších notebookoch)": "Résolution cible du fichier vidéo (HD 720p réduit nettement la charge GPU sur les portables modestes)",
+            "Natívne (obrazovka)": "Native (écran)",
+            "Full HD (1920×1080)": "Full HD (1920×1080)",
+            "HD (1280×720)": "HD (1280×720)",
+            "Dátový tok obrazu (vyšší = vizuálne bezstratový master; 15 Mbps je ideálne pre HD 720p)": "Débit vidéo (plus élevé = master visuellement sans perte ; 15 Mbps est idéal pour HD 720p)",
+            "HD (15 Mbps)": "HD (15 Mbps)",
+            "MP4 · H.264 (experimentálne)": "MP4 · H.264 (expérimental)",
+            "MP4 (experimentálne – odporúčaný Chrome/Edge)": "MP4 (expérimental – Chrome/Edge recommandé)",
+            "WebM (VP9 · odporúčané)": "WebM (VP9 · recommandé)",
+            "✅ Celá obrazovka (F11) aktívna — pripravené na čistý záznam bez líšt prehliadača.": "✅ Plein écran (F11) actif — prêt pour un enregistrement propre sans barres du navigateur.",
+            "⚠️ Tento prehliadač nepodporuje automatický orez bez líšt — najprv stlačte F11 pre celú obrazovku (pre plný komfort a MP4 CFR odporúčame Chrome alebo Edge).": "⚠️ Ce navigateur ne prend pas en charge le recadrage automatique sans barres — appuyez d'abord sur F11 pour le plein écran (pour un confort optimal et MP4 CFR, utilisez Chrome ou Edge).",
+            "HD 720p · vybrať priečinok": "HD 720p · choisir le dossier",
+            "HD 720p · stiahnuť po skončení": "HD 720p · télécharger à la fin",
+            "Full HD 1080p · vybrať priečinok": "Full HD 1080p · choisir le dossier",
+            "Full HD 1080p · stiahnuť po skončení": "Full HD 1080p · télécharger à la fin",
+            "⚠️ V tomto prehliadači chýba priamy tok snímok pre MP4 — pri 3D môže video trhať. Odporúčame zvoliť WebM alebo prehliadač Chrome/Edge.": "⚠️ Ce navigateur ne dispose pas du flux direct d'images pour MP4 — la vidéo 3D peut saccader. Nous recommandons WebM ou Chrome/Edge.",
+            "⚠️ Vybrali ste celé okno alebo obrazovku namiesto karty. Pre čistý záznam bez líšt zvoľte v dialógu záložku „Karta“ (CartoLinka).": "⚠️ Vous avez sélectionné une fenêtre ou un écran entier au lieu d'un onglet. Pour un enregistrement propre sans barres, choisissez l'onglet « Onglet » (CartoLinka) dans la fenêtre.",
+            "⚠️ Vyberte záložku „Karta“ (nie celé okno), aby záznam neobsahoval lišty prehliadača.": "⚠️ Sélectionnez « Onglet » (et non toute la fenêtre) pour exclure les barres du navigateur.",
+            "🖥️ Potvrdiť celú obrazovku": "🖥️ Confirmer le plein écran",
+            "Prehliadač po výbere okna nepovolil automatický prechod na celú obrazovku. Kliknite nižšie (alebo stlačte": "Le navigateur a bloqué le passage automatique en plein écran après la sélection. Cliquez ci-dessous (ou appuyez sur",
+            ") pre čistý záznam bez líšt prehliadača.": ") pour un enregistrement propre sans barres du navigateur.",
+            "🖥️ Celá obrazovka a spustiť záznam": "🖥️ Plein écran et lancer l'enregistrement",
+            "⏺️ Nahrať aj tak": "⏺️ Enregistrer quand même",
+            "✕ Zrušiť": "✕ Annuler",
+            "⏹️ Záznam bol zrušený.": "⏹️ L'enregistrement a été annulé."
         },
         patterns: [
+            // v2.626: Cinema Record resolution pill (native/1080p/720p)
+            [/^(\d+×\d+)\s*·\s*natívne(.*)$/, '$1 · natif$2'],
             // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
             [/^Využité \(IndexedDB\):\s*([\d.]+)\s*MB z ([^•]+?)\s*•\s*Uložených trás:\s*(\d+)\s*•\s*Fotografií:\s*(\d+)$/, (_, mb, cap, tr, ph) => `Utilisé (IndexedDB) : ${mb} Mo sur ${cap.replace('GB', 'Go').replace('MB', 'Mo')} • Parcours stockés : ${tr} • Photos : ${ph}`],
             [/^Využité:\s*([\d.]+)\s*MB z 5\.00 MB\s*•\s*Uložených trás:\s*(\d+)\s*•\s*Fotografií:\s*(\d+)$/, 'Utilisé : $1 Mo sur 5.00 Mo • Parcours stockés : $2 • Photos : $3'],
@@ -1681,7 +1707,7 @@
             [/^V aplikácii je už načítaná trasa\. Chcete (\d+) vybraných súborov pridať ako ďalšie etapy alebo vytvoriť nový projekt\?$/, 'Un parcours est déjà chargé. Voulez-vous ajouter les $1 fichiers choisis comme nouvelles étapes ou créer un nouveau projet ?'],
             [/^Bod (\d+) vo vzduchu \((~?\d+ m • Pitch >?\d+°)\)(.*?) • Ľavým ťahaním ↕ (zmeniť výšku|nastaviť vlastnú výšku) • Koliesko ±25 m(.*)$/, (_, n, info, lim, act, tail) => {
                 const limFr = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Limite Pitch $1 dépassée (point trop éloigné du tracé, rapprochez-le ou réduisez le relief)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Limite Pitch $1 (alt. min. $2)').replace(/Rozsah výšky:/g, 'Plage d\'altitude :');
-                return `Point aérien ${n} (${info})${limFr} • Glisser clic gauche ↕ pour ${act === 'zmeniť výšku' ? 'ajuster l\'altitude' : 'définir une altitude perso'} • Molette ±25 m${(tail || '').replace(/Pravý klik = Auto|Pravým klikom Auto/g, 'Clic droit = Auto')}`;
+                return `Point aérien ${n} (${info})${limFr} • Glisser clic gauche ↕ pour ${act === 'zmeniť výšku' ? 'ajuster l\'altitude' : 'définir une altitude perso'} • Molette ±25 m${(tail || '').replace('Pravým klikom Auto', 'Clic droit Auto')}`;
             }],
             [/^(OD|DO): ([\d.]+ km) • ([\d.]+ km)(.*?) → (.+)$/, (_, w, km, len, extra, rest) => `${w === 'OD' ? 'DE' : 'À'} : ${km} • ${len}${extra} → ${rest}`],
             [/^(OD|DO): ([\d.]+ km)(.*?) • Koľaj (\d+\/\d+) (.) \(TAB\)$/, (_, w, km, stat, br, arr) => `${w === 'OD' ? 'DE' : 'À'} : ${km}${stat} • Voie ${br} ${arr} (TAB)`],
@@ -1748,9 +1774,9 @@
             [/^🖥️ Monitor:\s*(\d+)\s*Hz ✓ \(presná zhoda s (\d+) fps\)$/, '🖥️ Moniteur : $1 Hz ✓ (correspondance exacte avec $2 fps)'],
             [/^🖥️ Monitor:\s*(\d+)\s*Hz ✓ \(presný (\d+)× násobok (\d+) fps\)$/, '🖥️ Moniteur : $1 Hz ✓ (multiple exact $2× de $3 fps)'],
             [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok (\d+) fps\) — (.+)$/, '⚠️ Votre écran tourne à ~$1 Hz (pas un multiple de $2 fps) — réglez la fréquence du système sur un multiple de $2 Hz puis appuyez sur F5.'],
-            [/^📁 Cieľový súbor pripravený:\s*(.+)$/, '📁 Fichier cible prêt : $1'],
-            [/^🎬 (.+?) · priamy stream do vybraného priečinka$/, '🎬 $1 · flux direct dans le dossier choisi'],
-            [/^🎬 (.+?) · stiahnutie do Downloads \(pre priamy výber priečinka použite Chrome\/Edge\)$/, '🎬 $1 · téléchargement dans Téléchargements (utilisez Chrome/Edge pour choisir le dossier)'],
+            [/^📁 Cieľový súbor pripravený:\s*(.+)$/, (_, rest) => "📁 Fichier cible prêt : " + rest.replace(/\(strihový\)/g, "(montage)").replace(/\(experimentálne\)/g, "(expérimental)")],
+            [/^🎬 (.+?) · priamy stream do vybraného priečinka$/, (_, meta) => '🎬 ' + meta.replace(/\(strihový\)/g, "(montage)").replace(/\(experimentálne\)/g, "(expérimental)") + " · flux direct dans le dossier choisi"],
+            [/^🎬 (.+?) · stiahnutie do Downloads \(pre priamy výber priečinka použite Chrome\/Edge\)$/, (_, meta) => '🎬 ' + meta.replace(/\(strihový\)/g, "(montage)").replace(/\(experimentálne\)/g, "(expérimental)") + " · téléchargement dans Téléchargements (utilisez Chrome/Edge pour choisir le dossier)"],
             [/^📍 Sólo úprava: Etapa (\d+)\/(\d+) – (.+)$/, '📍 Édition solo : Étape $1/$2 – $3'],
             [/^🏔️ Najvyšší bod trasy(.*)$/, '🏔️ Point culminant du tracé$1'],
             [/^🎯 Vlastný bod \((.+?)\)(.*)$/, '🎯 Point libre ($1)$2'],
@@ -1834,9 +1860,9 @@
             [/^Súbor \.clink sa nepodarilo načítať:\s*(.+)$/, 'Impossible de charger le fichier .clink : $1'],
             [/^Nepodarilo sa spracovať vybrané súbory:\s*(.+)$/, 'Impossible de traiter les fichiers sélectionnés : $1'],
             [/^Súbor sa nepodarilo spracovať:\s*(.+)$/, 'Impossible de traiter le fichier : $1'],
-            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, (_, err) => 'Impossible d\'analyser le fichier .FIT : ' + (err === 'neplatný formát.' ? 'format invalide.' : err)],
+            [/^Súbor \.FIT sa nepodarilo spracovať:\s*(.+)$/, 'Impossible d\'analyser le fichier .FIT : $1'],
             [/^Súbor sa nepodarilo načítať:\s*(.+)$/, 'Impossible de charger le fichier : $1'],
-            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, (_, err) => 'Impossible de charger le moteur 3D (MapLibre GL JS) : ' + (err === 'skontrolujte internetové pripojenie.' ? 'vérifiez votre connexion Internet.' : err)],
+            [/^3D engine \(MapLibre GL JS\) sa nepodarilo načítať:\s*(.+)$/, 'Impossible de charger le moteur 3D (MapLibre GL JS) : $1'],
             [/^Nepodarilo sa spustiť režim celej obrazovky:\s*(.+)$/, 'Impossible de passer en mode plein écran : $1'],
 
             // Dynamic JS Tooltips
@@ -1858,14 +1884,8 @@
             [/^Uzol #(\d+) • Ľavým ťahaním presuniete • Pravým klikom zmažete$/, 'Point #$1 • Glisser clic gauche pour déplacer • Clic droit supprime'],
             [/^Vložiť bod medzi (\d+) a (\d+) \(kliknutím alebo priamym potiahnutím\)$/, 'Insérer un point entre $1 et $2 (clic ou glisser)'],
             [/^Bod (\d+) • Ľavý ťah = poloha • Shift\+ťah \/ koliesko = výška \(3D Dron\) • Pravý klik = zmazať$/, 'Point $1 • Glisser = position • Maj+glisser / molette = altitude (Drone 3D) • Clic droit = supprimer'],
-            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, (_, n, alt, pitch, lim) => {
-                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Limite Pitch $1 dépassée (point trop éloigné du tracé, rapprochez-le ou réduisez le relief)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Limite Pitch $1 (alt. min. $2)').replace(/Rozsah výšky:/g, 'Plage d\'altitude :');
-                return `Point ${n} : altitude perso ${alt} (${pitch})${limLoc} • Clic = saisir valeur • Molette = ±25 m • Clic droit = Auto`;
-            }],
-            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, (_, n, alt, pitch, lim, tail) => {
-                const limLoc = (lim || '').replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, 'Limite Pitch $1 dépassée (point trop éloigné du tracé, rapprochez-le ou réduisez le relief)').replace(/Hranica Pitch (\d+°) \(min\. výška (\d+ m)\)/g, 'Limite Pitch $1 (alt. min. $2)').replace(/Rozsah výšky:/g, 'Plage d\'altitude :');
-                return `Point ${n} : altitude auto ~${alt} (${pitch})${limLoc} • Clic = saisir valeur • Molette = ±25 m${tail || ''}`;
-            }],
+            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m • Pravý klik = Auto$/, 'Point $1 : altitude perso $2 ($3)$4 • Clic = saisir valeur • Molette = ±25 m • Clic droit = Auto'],
+            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±25 m(.*)$/, 'Point $1 : altitude auto ~$2 ($3)$4 • Clic = saisir valeur • Molette = ±25 m$5'],
             [/^Bod (\d+) vo vzduchu \((.+?)\)(.*) • Ľavým ťahaním ↕ zmeniť výšku • Koliesko ±25 m(.*)$/, 'Point aérien $1 ($2)$3 • Glisser clic gauche ↕ pour l\'altitude • Molette ±25 m$4'],
             [/^Bod (\d+) → štart letu na ([\d.]+ km) \(Statív čaká od 0\. km\) • (.+)$/, (_, n, km, rest) => `Point ${n} → départ du vol à ${km} (Trépied attend dès 0 km) • ` + rest.replace('Ľavým ťahaním posunúť', 'Glisser clic gauche').replace('Pravým klikom Auto', 'Clic droit Auto').replace('Shift = prepnúť vetvu', 'Maj = changer de branche')],
             [/^Bod (\d+) → zastavenie na ([\d.]+ km) \(Statív do cieľa\) • (.+)$/, (_, n, km, rest) => `Point ${n} → arrêt à ${km} (Trépied jusqu'à l'arrivée) • ` + rest.replace('Ľavým ťahaním posunúť', 'Glisser clic gauche').replace('Pravým klikom Auto', 'Clic droit Auto').replace('Shift = prepnúť vetvu', 'Maj = changer de branche')],
