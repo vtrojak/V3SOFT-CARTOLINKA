@@ -75043,21 +75043,28 @@ Klik = presunúť POI na presné súradnice fotky`;
         return `+${Math.round(st.gainM)} m`;
     }
 
+    const CLIMB_GENERIC_RE = /^(?:Stúpanie|Climb|Stoupání|Podjazd|Anstieg|Montée|Subida)$/i;
+    const CLIMB_GENERIC_NUM_RE = /^(?:Stúpanie|Climb|Stoupání|Podjazd|Anstieg|Montée|Subida)\s*#(\d+)$/i;
+    const DESC_GENERIC_RE = /^(?:Zjazd|Descent|Sjezd|Abfahrt|Descente|Bajada|Descida)$/i;
+    const DESC_GENERIC_NUM_RE = /^(?:Zjazd|Descent|Sjezd|Abfahrt|Descente|Bajada|Descida)\s*#(\d+)$/i;
+    const CLIMB_EPIC_RE = /^(?:Epické stúpanie|Epic Climb|Epické stoupání|Epicki podjazd|Epischer Anstieg|Ascension épique|Subida épica)$/i;
+    const AUTO_HIGHEST_PT_RE = /^(?:Najvyšší bod|Highest Point|Nejvyšší bod|Najwyższy punkt|Höchster Punkt|Point culminant|Punto más alto|Ponto mais alto)$/i;
+
     function localizeGenericClimbName(rawName, isDescent = false) {
         const s = String(rawName || '').trim();
         if (!s) return isDescent ? t('climb.defaultDescent') : t('climb.defaultClimb');
-        if (/^(?:Epické stúpanie|Epic Climb|Epické stoupání|Epicki podjazd|Epischer Anstieg)$/i.test(s)) {
+        if (CLIMB_EPIC_RE.test(s)) {
             return t('climb.epicClimb');
         }
-        if (/^(?:Stúpanie|Climb|Stoupání|Podjazd|Anstieg)$/i.test(s)) {
+        if (CLIMB_GENERIC_RE.test(s) || (!isDescent && AUTO_HIGHEST_PT_RE.test(s))) {
             return t('climb.defaultClimb');
         }
-        if (/^(?:Zjazd|Descent|Sjezd|Abfahrt)$/i.test(s)) {
+        if (DESC_GENERIC_RE.test(s)) {
             return t('climb.defaultDescent');
         }
-        const mClimb = s.match(/^(?:Stúpanie|Climb|Stoupání|Podjazd|Anstieg)\s*#(\d+)$/i);
+        const mClimb = s.match(CLIMB_GENERIC_NUM_RE);
         if (mClimb) return `${t('climb.defaultClimb')} #${mClimb[1]}`;
-        const mDesc = s.match(/^(?:Zjazd|Descent|Sjezd|Abfahrt)\s*#(\d+)$/i);
+        const mDesc = s.match(DESC_GENERIC_NUM_RE);
         if (mDesc) return `${t('climb.defaultDescent')} #${mDesc[1]}`;
         return s;
     }
@@ -75065,9 +75072,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     function getNextDefaultClimbOrDescentName(isDescent, excludeId = null) {
         const prefix = (isDescent ? t('climb.defaultDescent') : t('climb.defaultClimb')) + ' #';
         const usedNums = new Set();
-        const re = isDescent
-            ? /^(?:Zjazd|Descent|Sjezd|Abfahrt)\s*#(\d+)$/i
-            : /^(?:Stúpanie|Climb|Stoupání|Podjazd|Anstieg)\s*#(\d+)$/i;
+        const re = isDescent ? DESC_GENERIC_NUM_RE : CLIMB_GENERIC_NUM_RE;
         if (Array.isArray(climbItems)) {
             for (let i = 0; i < climbItems.length; i++) {
                 const c = climbItems[i];
@@ -75084,9 +75089,9 @@ Klik = presunúť POI na presné súradnice fotky`;
     function maybeSyncDefaultClimbNameDirection(item) {
         if (!item || item.isAuto || !item._stats || !item._stats.valid) return;
         const curName = String(item.name || '').trim();
-        if (item._stats.isDescent && /^(?:Stúpanie|Climb|Stoupání|Podjazd|Anstieg)\s*#\d+$/i.test(curName)) {
+        if (item._stats.isDescent && CLIMB_GENERIC_NUM_RE.test(curName)) {
             item.name = getNextDefaultClimbOrDescentName(true, item.id);
-        } else if (!item._stats.isDescent && /^(?:Zjazd|Descent|Sjezd|Abfahrt)\s*#\d+$/i.test(curName)) {
+        } else if (!item._stats.isDescent && DESC_GENERIC_NUM_RE.test(curName)) {
             item.name = getNextDefaultClimbOrDescentName(false, item.id);
         }
     }
@@ -75273,13 +75278,14 @@ Klik = presunúť POI na presné súradnice fotky`;
 
     function findBestPoiNameNearClimbSummit(summitDispKm) {
         if (!Array.isArray(poiItems) || poiItems.length === 0) return null;
-        const excludedAuto = new Set(['max_speed', 'pause', 'temp_high', 'temp_low', 'lowest_point', 'steepest_climb']);
+        const excludedAuto = new Set(['highest_point', 'lowest_point', 'steepest_climb', 'max_speed', 'max_temp', 'min_temp', 'break_pause']);
         let best = null;
         let bestScore = Infinity;
         for (let i = 0; i < poiItems.length; i++) {
             const p = poiItems[i];
             if (!p || !p.name) continue;
-            if (p.isAuto && excludedAuto.has(p.autoType)) continue;
+            const at = String(p.autoType || '');
+            if (p.isAuto && (excludedAuto.has(at) || at.startsWith('break_pause_'))) continue;
             const dKm = Math.abs((Number(p.km) || 0) - summitDispKm);
             if (dKm > 0.45) continue;
             const bonus = p.isAuto ? 0.15 : 0.0;
@@ -75291,9 +75297,8 @@ Klik = presunúť POI na presné súradnice fotky`;
         }
         if (!best) return null;
         let clean = String(best.name).trim();
-        clean = clean.replace(/^Najvyšší bod\s*\([^)]*\)\s*/i, '').trim();
-        if (!clean || /^Najvyšší bod/i.test(best.name)) return null;
         clean = clean.replace(/\s*\(\s*\d[\d\s.,]*\s*m(?:\s*n\.\s*m\.)?\s*\)\s*$/i, '').trim();
+        if (!clean || AUTO_HIGHEST_PT_RE.test(clean)) return null;
         return clean ? sanitizeClimbName(clean, '') : null;
     }
 
@@ -75532,6 +75537,14 @@ Klik = presunúť POI na presné súradnice fotky`;
                 saveClimbsToStorage();
             } else {
                 recomputeAllClimbStats();
+            }
+        }
+        if (Array.isArray(climbItems) && climbItems.length > 0) {
+            for (let i = 0; i < climbItems.length; i++) {
+                const c = climbItems[i];
+                if (!c) continue;
+                const nextName = localizeGenericClimbName(c.name, Boolean(c._stats && c._stats.isDescent));
+                if (nextName !== c.name) c.name = nextName;
             }
         }
         renderClimbList();
