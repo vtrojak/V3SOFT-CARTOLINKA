@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – French Language Pack (FR)
-// Build: v2.626 (Complete – Core, Video Output, Full UI, Cinema Record v2.626 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs)
+// Build: v2.627 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges
 // Place this file in: lang/fr.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1642,9 +1642,102 @@
             "🖥️ Celá obrazovka a spustiť záznam": "🖥️ Plein écran et lancer l'enregistrement",
             "⏺️ Nahrať aj tak": "⏺️ Enregistrer quand même",
             "✕ Zrušiť": "✕ Annuler",
-            "⏹️ Záznam bol zrušený.": "⏹️ L'enregistrement a été annulé."
+            "⏹️ Záznam bol zrušený.": "⏹️ L'enregistrement a été annulé.",
+            // v2.627: Portal – Tunnels & Bridges
+            "🚇 Portal – Tunely a Mosty": "🚇 Portal – Tunnels et Ponts",
+            "Portal – Tunely a Mosty": "Portal – Tunnels et Ponts",
+            "Skrytie alebo prerušované zobrazenie tunelov pod kopcami a vzdušné vykreslenie mostov s bielymi piliermi. Úseky označíte 2 klikmi priamo v mape.": "Masquez ou affichez en pointillés les tunnels sous les reliefs et tracez les ponts en aérien avec piliers blancs. Marquez les tronçons en 2 clics sur la carte.",
+            "🚇 Portal (": "🚇 Portal (",
+            "Otvoriť editor Portal – skrytie alebo prerušované zobrazenie tunelov a vzdušné vykreslenie mostov s bielymi piliermi (len PC, prehráva sa aj na mobile z .clink)": "Ouvrir l'éditeur Portal – tunnels masqués ou pointillés et ponts aériens à piliers blancs (PC uniquement, lecture mobile via .clink)",
+            "Na trase sa našli možné tunely alebo mosty": "Tunnels ou ponts possibles détectés sur l'itinéraire",
+            "Dočasne zrovnať 3D mapu na kolmý pohľad zhora (0°) pre presné označenie tunelov a mostov": "Basculer temporairement la carte 3D en vue de dessus (0°) pour marquer précisément tunnels et ponts",
+            "Zbaliť / rozbaliť okno Portal do jedného riadku": "Réduire / développer la fenêtre Portal sur une ligne",
+            "Zavrieť editor Portal (Esc)": "Fermer l'éditeur Portal (Échap)",
+            "💡 Možný výskyt tunela alebo mosta na trase:": "💡 Tunnel ou pont potentiel détecté sur l'itinéraire :",
+            "💡 Na trase sa možno nachádza 1 tunel alebo most:": "💡 1 tunnel ou pont potentiel sur l'itinéraire :",
+            "✕ Skryť": "✕ Masquer",
+            "Skryť tieto upozornenia pre aktuálnu trasu": "Masquer ces suggestions pour cet itinéraire",
+            "🚇 Portal: ZAP": "🚇 Portal : ON",
+            "🚇 Portal: VYP": "🚇 Portal : OFF",
+            "Zapnúť alebo vypnúť všetky tunely a mosty na trase": "Activer ou désactiver tous les tunnels et ponts sur l'itinéraire",
+            "Zobraziť portály na mape: 1. klik na trasu = OD, 2. klik = DO • Ťahajte uzly OD/DO • 🔒 zamkne úsek": "Afficher les portails sur la carte : 1er clic = DE, 2e clic = À • Glissez DE/À • 🔒 verrouille le tronçon",
+            "Rýchla voľba typu úseku pre 2-klikové pridávanie priamo v mape": "Sélection rapide du type de tronçon pour l'ajout en 2 clics sur la carte",
+            "🌉 Most": "🌉 Pont",
+            "🔎 Skontrolovať": "🔎 Analyser",
+            "Znova skontrolovať trasu na možný výskyt tunelov (GPS skok / kopec nad trasou) a mostov (čiara vysoko nad terénom)": "Réanalyser l'itinéraire pour détecter tunnels (saut GPS / relief au-dessus) et ponts (ligne au-dessus du terrain)",
+            "Vymazať všetky tunely a mosty pre túto trasu": "Supprimer tous les tunnels et ponts de cet itinéraire",
+            "Začiatočný portál (km)": "Portail d'entrée (km)",
+            "Výstupný portál (km)": "Portail de sortie (km)",
+            "Typ úseku": "Type de tronçon",
+            "Tunel = skrytá alebo prerušovaná čiara pod kopcom • Most = čiara vzduchom s tenkými bielymi piliermi": "Tunnel = ligne masquée ou pointillée sous le relief • Pont = ligne aérienne avec fins piliers blancs",
+            "Názov (voliteľný)": "Nom (facultatif)",
+            "Napr. Tunel Branisko / Most Valy": "Ex. Tunnel du Mont-Blanc / Viaduc de Millau",
+            "Voliteľný názov štítku pri prejazde portálom": "Nom facultatif de l'étiquette à l'entrée du portail",
+            "Pridať nový tunel alebo most": "Ajouter un nouveau tunnel ou pont",
+            "• Uzly": "• Glissez",
+            "plynulo ťahajte po trase • Klik na bublinku alebo": "finement le long de la trace • Clic sur la bulle ou",
+            "sprístupní": "affiche",
+            "úchyty na tvarovanie krivky tunela/mosta (pravý klik na číslo uzlík zmaže, pravý klik na": "poignées pour sculpter la courbe du tunnel/pont (clic droit sur un nœud le supprime, clic droit sur",
+            "resetuje krivku).": "réinitialise la courbe).",
+            "Zatiaľ nie sú pridané žiadne tunely ani mosty. Označte úsek 2 klikmi na trase (OD → DO) alebo ho pridajte vyššie.": "Aucun tunnel ni pont ajouté. Marquez un tronçon en 2 clics sur la trace (DE → À) ou ajoutez-le ci-dessus.",
+            "🎯 Ukázať": "🎯 Voir",
+            "Vycentrovať mapu na tento úsek": "Centrer la carte sur ce tronçon",
+            "Pridať tento návrh do zoznamu Portal": "Ajouter cette suggestion à la liste Portal",
+            "⚠️ Úsek musí mať dĺžku aspoň 15 metrov.": "⚠️ Le tronçon doit mesurer au moins 15 mètres.",
+            "Vypnúť tento úsek": "Désactiver ce tronçon",
+            "Zapnúť tento úsek": "Activer ce tronçon",
+            "Typ objektu (Tunel / Most)": "Type d'ouvrage (Tunnel / Pont)",
+            "Názov mosta": "Nom du pont",
+            "Názov tunela": "Nom du tunnel",
+            "🪜 Piliere": "🪜 Piliers",
+            "V 3D sa čiara mosta vedie vzduchom s tenkými bielymi zvislými piliermi (bez tieňa)": "En 3D, le pont traverse dans les airs avec de fins piliers blancs verticaux (sans ombre)",
+            "Štýl vykreslenia čiary v tuneli": "Style de tracé de la ligne dans le tunnel",
+            "Skrytý": "Masqué",
+            "Prerušovaný": "Pointillé",
+            "Tvarovať krivku úseku pridávaním uzlíkov na mape (napr. presná podzemná dráha tunela z mapy)": "Sculpter la courbe du tronçon en ajoutant des nœuds sur la carte (ex. tracé souterrain exact du tunnel)",
+            "Zrovnanie falošného zuba výšky a sklonu medzi portálmi: ZAP": "Lissage du faux pic d'altitude et de pente entre portails : ON",
+            "Zrovnanie falošného zuba výšky medzi portálmi: VYP": "Lissage du faux pic d'altitude entre portails : OFF",
+            "Zobraziť štítok s názvom a dĺžkou pri prejazde portálom: ZAP": "Afficher l'étiquette avec nom et longueur à l'entrée : ON",
+            "Zobraziť štítok pri prejazde portálom: VYP": "Afficher l'étiquette à l'entrée : OFF",
+            "Odomknúť portály pre presun": "Déverrouiller les portails pour les déplacer",
+            "Zamknúť portály proti náhodnému posunutiu": "Verrouiller les portails contre tout déplacement accidentel",
+            "Vycentrovať mapu na tento úsek a vyskúšať náhľad štítku": "Centrer la carte sur ce tronçon et prévisualiser l'étiquette",
+            "Odstrániť tento portál": "Supprimer ce portail",
+            "🚇 Tunel bol automaticky prepnutý na „Prerušovaný“, aby bola tvarovaná podzemná dráha viditeľná.": "🚇 Tunnel passé automatiquement en « Pointillé » pour rendre le tracé souterrain sculpté visible.",
+            "🔒 Tento portál je zamknutý – najskôr ho odomknite kliknutím na 🔒.": "🔒 Ce portail est verrouillé – déverrouillez-le d'abord en cliquant sur 🔒.",
+            "Kliknite pre výber portálu a zobrazenie + úchytov tvarovania krivky": "Cliquez pour sélectionner le portail et afficher les poignées + de courbe",
+            "Zamknutý úsek (odomknite kliknutím na 🔒)": "Tronçon verrouillé (déverrouillez via 🔒)",
+            "Odomknúť portál": "Déverrouiller le portail",
+            "Zamknúť portál proti náhodnému posunu": "Verrouiller le portail contre tout glissement accidentel",
+            "Kliknite alebo potiahnite pre pridanie nového uzlíka krivky": "Cliquez ou glissez pour ajouter un nouveau nœud de courbe",
+            "🔎 Na trase sa nezistil žiadny podozrivý tunel ani most (môžete ich však označiť ručne).": "🔎 Aucun tunnel ni pont suspect détecté sur l'itinéraire (vous pouvez toutefois les marquer manuellement)."
         },
         patterns: [
+            // v2.627: Portal – Tunnels & Bridges
+            [/^Na trase sa našli možné tunely alebo mosty \((\d+)\)$/, "Tunnels ou ponts possibles détectés sur l'itinéraire ($1)"],
+            [/^💡 Na trase sa možno nachádza viac tunelov \/ mostov \((\d+)\):$/, "💡 Plusieurs tunnels / ponts potentiels sur l'itinéraire ($1) :"],
+            [/^(🌉|🚇) (Možný most|Možný tunel): ([\d.-]+) – ([\d.-]+) km \((\d+) m • (.+)\)$/, (_, ico, tLbl, sKm, eKm, lenM, det) => {
+                const lbl = (tLbl === 'Možný most') ? "Pont possible" : "Tunnel possible";
+                const dTr = det
+                    .replace(/GPS skok (\d+) m/g, "saut GPS $1 m")
+                    .replace(/kopec ~(\d+) m nad trasou/g, "relief ~$1 m au-dessus de la trace")
+                    .replace(/kopec ~(\d+) m/g, "relief ~$1 m")
+                    .replace(/výška ~(\d+) m nad terénom/g, "hauteur ~$1 m au-dessus du sol");
+                return `${ico} ${lbl}: ${sKm} – ${eKm} km (${lenM} m • ${dTr})`;
+            }],
+            [/^(🌉 Pridaný most|🚇 Pridaný tunel): (.+)$/, (_, pfx, rest) => `${pfx.includes('most') ? "🌉 Pont ajouté" : "🚇 Tunnel ajouté"}: ${rest}`],
+            [/^🪜 Krivka \((\d+)\)$/, "🪜 Courbe ($1)"],
+            [/^Tvarovanie krivky ZAP \((\d+) uzlíkov\) • Klikajte do mapy alebo ťahajte \+ • Pravý klik na ➰ vymaže uzlíky$/, "Courbe activée ($1 nœuds) • Cliquez la carte ou glissez + • Clic droit sur ➰ efface les nœuds"],
+            [/^Vlastná krivka \((\d+) uzlíkov\) • Klik = upravovať krivku v mape • Pravý klik = zmazať uzlíky a vrátiť pôvodnú stopu$/, "Courbe personnalisée ($1 nœuds) • Clic = éditer la courbe • Clic droit = supprimer et restaurer la trace"],
+            [/^➰ Tvarovanie krivky \((.+)\): klikajte do mapy alebo ťahajte \+ pre pridanie uzlíkov • pravý klik na uzlík ho zmaže • Esc ukončí$/, "➰ Courbe ($1) : cliquez la carte ou glissez + pour ajouter des nœuds • clic droit supprime • Échap termine"],
+            [/^↺ Krivka pre (.+) bola vrátená na pôvodnú trasu\.$/, "↺ Courbe pour $1 réinitialisée sur le tracé d'origine."],
+            [/^(🌉|🚇) Uzol #(\d+) • (.+)$/, `$1 Nœud #$2 • $3`],
+            [/^(🌉|🚇) (OD|DO): ([\d.-]+ km) • (.+)$/, (_, ico, w, km, len) => `${ico} ${w === 'OD' ? "DE" : "À"}: ${km} • ${len}`],
+            [/^Potiahnite po trase pre jemné nastavenie portálu (OD|DO) \(([\d.-]+ km)\)$/, (_, w, km) => `Glissez le long de la trace pour ajuster le portail ${w === 'OD' ? "DE" : "À"} (${km})`],
+            [/^Uzlík krivky #(\d+) • Ľavým ťahaním tvarujete krivku • Pravým klikom zmažete$/, "Nœud de courbe #$1 • Glisser gauche pour sculpter • Clic droit pour supprimer"],
+            [/^(🌉|🚇) Portál OD označený \(([\d.-]+ km)\) – kliknite na trasu pre portál DO \(Esc \/ pravý klik zruší\)$/, "$1 Portail DE marqué ($2) – cliquez sur la trace pour le portail À (Échap / clic droit annule)"],
+            [/^(🌉 Most|🚇 Tunel) DO: ([\d.-]+ km) • (\d+ m)$/, (_, obj, km, len) => `${obj.includes('Most') ? "🌉 Pont" : "🚇 Tunnel"} À: ${km} • ${len}`],
+            [/^🔎 Nájdených možných tunelov\/mostov: (\d+)$/, "🔎 Tunnels/ponts potentiels trouvés : $1"],
             // v2.626: Cinema Record resolution pill (native/1080p/720p)
             [/^(\d+×\d+)\s*·\s*natívne(.*)$/, '$1 · natif$2'],
             // v2.624: RESET Track Manager, 1 GB cap & 90-day auto-cleanup
