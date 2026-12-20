@@ -19917,8 +19917,16 @@
                     </table>
                 </div>
                 <div class="help-api-guide">
-                    <h4>⚡ Tip pre notebooky s dvoma grafikami (Windows 11):</h4>
-                    Ak máte herný alebo výkonný notebook s integrovanou aj dedikovanou grafikou (NVIDIA / AMD) a 3D prelet s neónom nejde na plných 60 fps, v <em>Nastaveniach Windows → Systém → Obrazovka → Grafika</em> pridajte váš prehliadač (Chrome / Edge) a zvoľte <strong>Vysoký výkon</strong> (dedikovaná GPU) a v nastaveniach prehliadača overte zapnutú <strong>Hardvérovú akceleráciu</strong>.
+                    <h4>⚡ Tip: Seká 3D mapa? Zapnite hardvérovú (grafickú) akceleráciu (Windows 11)</h4>
+                    <ol>
+                        <li><strong>Prehliadač Chrome:</strong> Otvorte <em>Nastavenia → Systém</em> (alebo zadajte do adresného riadku <code>chrome://settings/system</code>), zapnite <strong>Používať grafickú akceleráciu, ak je k dispozícii</strong> a reštartujte prehliadač.</li>
+                        <li><strong>Prehliadač Edge:</strong> Otvorte <em>Nastavenia → Systém a výkon → Systém</em> (<code>edge://settings/system</code>), zapnite <strong>Použiť grafickú akceleráciu, ak je k dispozícii</strong> a reštartujte prehliadač.</li>
+                        <li><strong>Prehliadač Firefox:</strong> Otvorte <em>Nastavenia → Všeobecné → Výkon</em>, zrušte <em>Použiť odporúčané nastavenia výkonu</em> a nechajte zaškrtnuté <strong>Použiť hardvérovú akceleráciu, ak je dostupná</strong>.</li>
+                        <li><strong>Windows 11 (najmä notebooky s dvoma grafikami):</strong> V <em>Nastavenia → Systém → Obrazovka → Grafika</em> vyberte váš prehliadač (Chrome / Edge / Firefox) a zvoľte <strong>Vysoký výkon</strong> (dedikovaná GPU NVIDIA / AMD). V hornej časti <em>Predvolené / Pokročilé nastavenia grafiky</em> skontrolujte aj zapnuté <strong>Hardvérovo akcelerované plánovanie GPU</strong> a vypnite šetrič batérie.</li>
+                    </ol>
+                    <div style="margin-top:6px;">
+                        <strong>Rýchla kontrola:</strong> V Chrome/Edge otvorte adresu <code>chrome://gpu</code> (resp. <code>edge://gpu</code>) – pri položkách <em>WebGL</em> a <em>WebGL2</em> musí byť uvedené <strong>Hardware accelerated</strong>.
+                    </div>
                 </div>
             </div>
             </div>
@@ -20072,6 +20080,14 @@
                     <div class="help-item">
                         <span class="help-item-title">Mobil / tablet:</span>
                         Pre 2D a ľahšie 3D stačí stredná trieda Androidu (6 GB RAM) alebo iPhone 12/13. Pre plynulý <strong>3D prelet s neónom a nahrávaním obrazovky</strong> odporúčame výkonnejší Android (<strong>Snapdragon 8 Gen 2/3/Elite, Dimensity 9200+, 8 – 12 GB RAM</strong>) alebo <strong>iPhone 14 Pro / 15 / 16</strong> (príp. iPad M1+), aktualizovaný <strong>Chrome / Safari</strong> a stabilnú <strong>Wi-Fi alebo 5G</strong> sieť.
+                    </div>
+                    <div class="help-api-guide">
+                        <h4>⚡ Tip (Windows 11): Ako zapnúť hardvérovú akceleráciu, ak 3D seká</h4>
+                        <ol>
+                            <li><strong>Chrome / Edge:</strong> Otvorte <code>chrome://settings/system</code> (alebo <code>edge://settings/system</code>), zapnite <strong>Používať grafickú akceleráciu, ak je k dispozícii</strong> a prehliadač reštartujte.</li>
+                            <li><strong>Windows 11 (notebooky s 2 grafikami):</strong> V <em>Nastavenia → Systém → Obrazovka → Grafika</em> vyberte prehliadač a nastavte <strong>Vysoký výkon</strong> (dedikovaná GPU).</li>
+                            <li><strong>Kontrola:</strong> Na adrese <code>chrome://gpu</code> musí byť pri <em>WebGL2</em> uvedené <strong>Hardware accelerated</strong>.</li>
+                        </ol>
                     </div>
                 </div></div>
         </div>
