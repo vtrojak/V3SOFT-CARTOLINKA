@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.627 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges
+// Build: v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -156,7 +156,20 @@
         'poi.bpTransferDist': 'Transfer {km} km',
 
         // Phase 2: On-Screen 3D Terrain Attribution
-        'attr.terrain3d': '3D terrain (DEM):'
+        'attr.terrain3d': '3D terrain (DEM):',
+        // v2.627/v2.628: 4th HUD row & Flight (Let)
+        "nav.air": "Flight",
+        "nav.airTitle": "🪂 Flight (3D Air)",
+        "nav.airHint": "Flight (3D air, altitude calibration, shadow & drop-lines – Flight activity only, key 7)",
+        "hud.cad": "Cadence (rpm)",
+        "hud.cadFoot": "Cadence (spm)",
+        "hud.alt": "Altitude (m)",
+        "hud.vam": "VAM (m/h)",
+        "hud.miniAlt": "m asl",
+        "poi.airTakeoff": "Takeoff",
+        "poi.airMaxAlt": "Max Altitude",
+        "poi.airMaxThermal": "Strongest Thermal",
+        "poi.airLanding": "Landing"
     });
 
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
@@ -1729,9 +1742,129 @@
             "Odomknúť portál": "Unlock portal",
             "Zamknúť portál proti náhodnému posunu": "Lock portal against accidental dragging",
             "Kliknite alebo potiahnite pre pridanie nového uzlíka krivky": "Click or drag to insert a new curve node",
-            "🔎 Na trase sa nezistil žiadny podozrivý tunel ani most (môžete ich však označiť ručne).": "🔎 No suspected tunnel or bridge detected on the route (you can still mark them manually)."
+            "🔎 Na trase sa nezistil žiadny podozrivý tunel ani most (môžete ich však označiť ručne).": "🔎 No suspected tunnel or bridge detected on the route (you can still mark them manually).",
+            // v2.627/v2.628: 4th HUD row, Flight (Let), Vario/AGL, 3D Curtain & 3D Drone 2500/12000 m
+            "FIT / GPX / TCX / IGC / CLINK": "FIT / GPX / TCX / IGC / CLINK",
+            "Nahrať záznam trasy (.fit – odporúčaný, .gpx, .tcx, .igc na PC) alebo uložený projekt / štýl (.clink)": "Load a track log (.fit – recommended, .gpx, .tcx, .igc on PC) or a saved project / style (.clink)",
+            "Let": "Flight",
+            "Vzduch": "Air",
+            "Let (Paragliding / Vetroň / Lietadlo – len PC, prehrávanie na mobile cez .clink): prepne do 3D letového režimu bez skreslenia terénu": "Flight (Paragliding / Glider / Plane – PC authoring, mobile playback via .clink): switches to 3D airborne flight mode with 1.0× terrain",
+            "Vário (m/s)": "Vario (m/s)",
+            "🪂 Vário (m/s)": "🪂 Vario (m/s)",
+            "Min: -- | Priemer: -- | Max: -- m/s": "Min: -- | Avg: -- | Max: -- m/s",
+            "Klesanie MIN (m/s)": "Sink MIN (m/s)",
+            "MID od (m/s)": "MID from (m/s)",
+            "MID do (m/s)": "MID to (m/s)",
+            "Stúpanie MAX (m/s)": "Climb MAX (m/s)",
+            "Rýchlosť klesania v m/s (napr. -2.0), pod ktorou farba dosiahne plnú sýtosť MIN": "Sink rate in m/s (e.g. -2.0) below which the color reaches full MIN saturation",
+            "Spodná hranica neutrálneho pásma MID pre Vário v m/s (napr. -0.5)": "Lower bound of the neutral MID Vario band in m/s (e.g. -0.5)",
+            "Horná hranica neutrálneho pásma MID pre Vário v m/s (napr. +0.3)": "Upper bound of the neutral MID Vario band in m/s (e.g. +0.3)",
+            "Rýchlosť stúpania v termike v m/s (napr. +2.5), nad ktorou farba dosiahne plnú sýtosť MAX": "Thermal climb rate in m/s (e.g. +2.5) above which the color reaches full MAX saturation",
+            "Automaticky dopočítať pásma Vária z aktuálneho letu (P2/P98)": "Automatically calculate Vario thresholds from the current flight (P2/P98)",
+            "Vrátiť Vário na vaše uložené pevné predvoľby (FIX)": "Restore Vario to your saved fixed presets (FIX)",
+            "Uložiť tieto hodnoty Vária do pamäte ako pevné FIX predvoľby": "Save these Vario thresholds as fixed FIX presets",
+            "Min: silné klesanie (záporné m/s)": "Min: strong sink (negative m/s)",
+            "Mid: pokojný let / slabé opadanie (m/s)": "Mid: smooth glide / slight sink (m/s)",
+            "Max: silné stúpanie v termike (+m/s)": "Max: strong thermal climb (+m/s)",
+            "KAD": "CAD",
+            "VÝŠKA": "ALT",
+            "VAM": "VAM",
+            "VÁRIO": "VARIO",
+            "AGL": "AGL",
+            "M/S": "M/S",
+            "AGL M": "AGL M",
+            "Výška nad zemou (AGL m)": "Height above ground (AGL m)",
+            "Zobraziť / skryť vyhladenú kadenciu (rpm / spm) (potiahnutím zmeníte poradie)": "Show / hide smoothed cadence (rpm / spm) (drag to reorder)",
+            "Zobraziť / skryť aktuálnu nadmorskú výšku (mnm) (potiahnutím zmeníte poradie)": "Show / hide live altitude (m asl) (drag to reorder)",
+            "Zobraziť / skryť rýchlosť stúpania VAM (m/h, 30 s kĺzavý priemer) (potiahnutím zmeníte poradie)": "Show / hide climb rate VAM (m/h, 30 s rolling average) (drag to reorder)",
+            "Zobraziť / skryť letecké Vário (m/s, rýchlosť stúpania / klesania) (potiahnutím zmeníte poradie)": "Show / hide flight Vario (m/s vertical climb / sink rate) (drag to reorder)",
+            "Zobraziť / skryť výšku nad terénom AGL (m, vyžaduje 3D DEM) (potiahnutím zmeníte poradie)": "Show / hide height above terrain AGL (m, requires 3D DEM) (drag to reorder)",
+            "🏔️ Výška & Kalibrácia DEM": "🏔️ Altitude & DEM Calibration",
+            "Letová čiara sa vykresľuje vo svojej fyzickej 3D nadmorskej výške. Ochrana podlahy bráni prepadnutiu pod terén.": "The flight line renders at its physical 3D altitude. Terrain floor clamp prevents sinking under the ground.",
+            "Automaticky zarovná štart letu na 3D DEM terén (kompenzuje barometrický posun)": "Automatically aligns takeoff to 3D DEM terrain (compensates barometric pressure offset)",
+            "Auto-kalibrácia: čakám na 3D DEM…": "Auto-calibration: waiting for 3D DEM…",
+            "Auto-kalibrácia: VYP (čistá výška zo súboru)": "Auto-calibration: OFF (raw file altitude)",
+            "✅ Auto-kalibrácia štartu: ZAP": "✅ Takeoff Auto-Calibration: ON",
+            "⭕ Auto-kalibrácia štartu: VYP": "⭕ Takeoff Auto-Calibration: OFF",
+            "Korekcia výšky": "Altitude offset",
+            "Ručné jemné doladenie výšky celej letovej čiary v metroch (-300 m až +300 m)": "Manual fine-tuning of the entire flight track altitude in meters (-300 m to +300 m)",
+            "Vrátiť ručnú korekciu výšky na 0 m": "Reset manual altitude offset to 0 m",
+            "🌑 Vizuál 3D stopy & Tieň": "🌑 3D Flight Visuals & Shadow",
+            "3D závoj, výškovo ladený pozemný tieň, zvislé lúče a smerová ikona hlavičky (1:1 aj na mobile cez .clink).": "3D curtain, AGL-responsive ground shadow, vertical drop-lines, and oriented head icon (1:1 on mobile via .clink).",
+            "🪟 3D Závoj: ZAP": "🪟 3D Curtain: ON",
+            "⭕ 3D Závoj: VYP": "⭕ 3D Curtain: OFF",
+            "Polopriehľadná 3D stena spájajúca letovú čiaru s terénom vo farbe aktuálneho farbenia / Vária": "Translucent 3D wall connecting the flight line to the terrain in the active line / Vario color",
+            "Priehľadnosť závoja": "Curtain opacity",
+            "Sýtosť 3D výškového závoja (10 % – 60 %)": "Opacity of the 3D altitude curtain (10% – 60%)",
+            "🌑 Pozemný tieň: ZAP": "🌑 Ground Shadow: ON",
+            "⭕ Pozemný tieň: VYP": "⭕ Ground Shadow: OFF",
+            "Zobraziť tmavú tieňovú stopu na povrchu terénu priamo pod letom": "Show a dark shadow trace on the terrain directly beneath the flight",
+            "Zvislé výškové lúče": "Vertical drop-lines",
+            "Zvislé stĺpiky spájajúce letovú čiaru so zemou (optimalizované na jeden WebGL priechod)": "Vertical lines connecting the flight path to the ground (single WebGL pass)",
+            "Vypnuté": "Off",
+            "Len pod hlavičkou": "Head only",
+            "Riedke + hlavička (odporúčané)": "Sparse + head (recommended)",
+            "Husté + hlavička": "Dense + head",
+            "Lúč pod hlavičkou": "Head drop-line",
+            "Farba hlavného zvislého lúča priamo pod hlavičkou letu": "Color of the main vertical drop-line directly under the flight head",
+            "Biela (neutrálna)": "White (neutral)",
+            "Podľa farby čiary / Vária": "Match line / Vario color",
+            "Ikona hlavičky letu": "Flight head icon",
+            "Čisto biela smerová ikona letu v 3D hlavičke (automaticky sa natáča podľa kurzu, 1:1 aj na mobile)": "Pure-white oriented 3D flight head icon (rotates smoothly with course, 1:1 on mobile)",
+            "⚪ Bodka (klasická)": "⚪ Dot (classic)",
+            "🪂 Padák (pôdorys)": "🪂 Paraglider (top-down)",
+            "🛩️ Vetroň": "🛩️ Glider",
+            "🚁 Dron": "🚁 Drone",
+            "ℹ️ Letový prehľad": "ℹ️ Flight Overview",
+            "Max. výška": "Max Altitude",
+            "Min. výška": "Min Altitude",
+            "Rozsah výšok": "Altitude Span",
+            "Bodov letu": "Flight Points",
+            "Max. stúpanie": "Max Climb",
+            "Max. klesanie": "Max Sink",
+            "Let (3D vzduch, kalibrácia výšky, tieň a zvislé lúče – kláves 7)": "Flight (3D air, altitude calibration, shadow & drop-lines – key 7)",
+            "Dostupné len pre aktivitu 🪂 Let": "Available only for 🪂 Flight activity",
+            "Viacdňové etapy (Bikepacking) sú v režime 🪂 Let vypnuté": "Multi-day stages (Bikepacking) are disabled in 🪂 Flight mode",
+            "🪂 Rozpoznaný let – aktivovaný 3D letový režim": "🪂 Flight detected – 3D flight mode activated",
+            "ℹ️ V tomto lete sa nenašla žiadna ďalšia oddelená termika.": "ℹ️ No other separate thermal was found in this flight.",
+            "Súbory .IGC a príprava letového režimu sú dostupné na PC. Hotový let na mobile prehráte cez exportovaný súbor .clink.": ".IGC files and flight mode authoring are available on PC. Play finished flights on mobile via an exported .clink file.",
+            "Globálna výška letu 3D dronu nad terénom v metroch (50 m – 2500 m, v režime Let až 12000 m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)": "Global 3D drone altitude above terrain in meters (50 m – 2,500 m, up to 12,000 m in Flight mode; click any waypoint pill for custom altitude)"
         },
         patterns: [
+            // v2.628 Flight (Let) & Extended 3D Drone (2500 / 12000 m) dynamic patterns
+            [/^Auto-kalibrácia štartu: ([+-]?\d+ m)$/, "Takeoff auto-calibration: $1"],
+            [/^🪂 IGC let načítaný \((\d+) bodov\) – aktivovaný režim Let$/, "🪂 IGC flight loaded ($1 points) – Flight mode activated"],
+            [/^Globálna výška letu 3D dronu nad terénom v metroch \(50 m – (\d+) m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok\)$/, "Global 3D drone altitude above terrain in meters (50 m – $1 m; click any waypoint pill for custom altitude)"],
+            [/^Bod (\d+) vo vzduchu \((~?\d+ m • Pitch >?\d+°)\)(.*?) • Ľavým ťahaním ↕ (zmeniť výšku|nastaviť vlastnú výšku) • Koliesko ±(\d+) m(.*)$/, (_, n, info, lim, act, step, tail) => {
+                const limTr = (lim || '')
+                    .replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, "Pitch limit $1 exceeded (waypoint too far from route, move closer or lower relief)")
+                    .replace(/Hranica Pitch (\d+°) \(min\. výška (\d+) m\)/g, "Pitch limit $1 (min. altitude $2 m)")
+                    .replace(/Rozsah výšky: (\d+)–(\d+) m/g, "Altitude range: $1–$2 m");
+                const tailTr = (tail || '').replace('Pravý klik = Auto', "Right-click = Auto");
+                return `Air node ${n} (${info})${limTr} • Left-drag ↕ to ${act === "zmeniť výšku" ? "adjust altitude" : "set custom altitude"} • Scroll ±${step} m${tailTr}`;
+            }],
+            [/^Bod (\d+): vlastná výška (\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±(\d+) m • Pravý klik = Auto$/, (_, n, alt, pt, lim, step) => {
+                const limTr = (lim || '')
+                    .replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, "Pitch limit $1 exceeded (waypoint too far from route, move closer or lower relief)")
+                    .replace(/Hranica Pitch (\d+°) \(min\. výška (\d+) m\)/g, "Pitch limit $1 (min. altitude $2 m)")
+                    .replace(/Rozsah výšky: (\d+)–(\d+) m/g, "Altitude range: $1–$2 m");
+                return "Waypoint $1: custom altitude $2 ($3)$4 • Click = type value • Scroll = ±$5 m • Right-click = Auto".replace('$1', n).replace('$2', alt).replace('$3', pt).replace('$4', limTr).replace('$5', step);
+            }],
+            [/^Bod (\d+): automatická výška ~(\d+ m) \((.+?)\)(.*) • Klik = zadať číslo • Koliesko = ±(\d+) m \(Shift ±(\d+) m\)$/, (_, n, alt, pt, lim, step, fine) => {
+                const limTr = (lim || '')
+                    .replace(/Hranica Pitch (\d+°) prekročená \(bod je príliš ďaleko od trasy, priblížte ho alebo znížte reliéf\)/g, "Pitch limit $1 exceeded (waypoint too far from route, move closer or lower relief)")
+                    .replace(/Hranica Pitch (\d+°) \(min\. výška (\d+) m\)/g, "Pitch limit $1 (min. altitude $2 m)")
+                    .replace(/Rozsah výšky: (\d+)–(\d+) m/g, "Altitude range: $1–$2 m");
+                return "Waypoint $1: auto altitude ~$2 ($3)$4 • Click = type value • Scroll = ±$5 m (Shift ±$6 m)".replace('$1', n).replace('$2', alt).replace('$3', pt).replace('$4', limTr).replace('$5', step).replace('$6', fine);
+            }],
+            [/^Dĺžka letu: (.+)$/, "Flight Distance: $1"],
+            [/^Nastúpané v termikách: (.+)$/, "Thermal Gain: $1"],
+            [/^Max\. výška: (.+) m n\. m\.$/, "Max Altitude: $1 m asl"],
+            [/^Max\. výška: --$/, "Max Altitude: --"],
+            [/^Max\. stúpanie: (.+)$/, "Max Climb: $1"],
+            [/^Max\. klesanie: (.+)$/, "Max Sink: $1"],
+            [/^Trvanie letu: (.+)$/, "Flight Duration: $1"],
+            [/^Min: (.+?) \| Priemer: (.+?) \| Max: (.+?) m\/s$/, "Min: $1 | Avg: $2 | Max: $3 m/s"],
             // v2.627: Portal – Tunnels & Bridges
             [/^Na trase sa našli možné tunely alebo mosty \((\d+)\)$/, "Possible tunnels or bridges detected on the route ($1)"],
             [/^💡 Na trase sa možno nachádza viac tunelov \/ mostov \((\d+)\):$/, "💡 Possible tunnels / bridges detected on the route ($1):"],
