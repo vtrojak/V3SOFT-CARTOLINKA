@@ -5075,12 +5075,22 @@
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice .btn-sum-move:disabled {
             opacity: 0.35 !important;
         }
+        .hud-items-toggles {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: none;
+            cursor: grab;
+        }
         .hud-items-toggles .btn-mini-toggle {
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
-            touch-action: pan-y;
+            touch-action: none;
             cursor: grab;
+        }
+        .hud-items-toggles .btn-mini-toggle:disabled {
+            pointer-events: none;
         }
         .hud-items-toggles .btn-mini-toggle.hud-tile-dragging {
             opacity: 0.30 !important;
@@ -5103,6 +5113,11 @@
             cursor: grabbing !important;
             user-select: none !important;
             -webkit-user-select: none !important;
+        }
+        body.hud-tile-reordering #mob-sheet-scroll,
+        body.hud-tile-reordering #cp-inspector-scroll {
+            touch-action: none !important;
+            overscroll-behavior: none !important;
         }
         .summary-row-item.poi-disabled {
             opacity: 0.52;
@@ -35289,7 +35304,7 @@
         const allowHr    = (!hasLoadedTrack || hasHrData);
         const allowTemp  = (!hasLoadedTrack || hasTempData);
         const allowCad   = !isMotoActivity && !isAirAct && (!hasLoadedTrack || hasCadData);
-        const allowVam   = !isMotoActivity && !isAirAct && (!hasLoadedTrack || hasTimeData);
+        const allowVam   = !isFootActivity && !isMotoActivity && !isAirAct && (!hasLoadedTrack || hasTimeData);
 
         // 1. Farbenie (#line-color-mode) a sekcie v okne ⚙️ Config (#grad-config-panel)
         const modeSelect = document.getElementById('line-color-mode');
@@ -35398,6 +35413,7 @@
         } else if (isFootActivity) {
             showSpeed = false;
             showPwr = false;
+            showVam = false;
             showVario = false;
             showAgl = false;
             if (applyDefaults) {
@@ -39992,7 +40008,7 @@
         const canShowSlopeHud = showSlope && !isAirActHud;
         const canShowCadHud   = showCad && hasCadData && !isMotoActHud && !isAirActHud;
         const canShowAltHud   = showAlt;
-        const canShowVamHud   = showVam && hasTimeData && !isMotoActHud && !isAirActHud;
+        const canShowVamHud   = showVam && hasTimeData && !isFootActHud && !isMotoActHud && !isAirActHud;
         const canShowVarioHud = showVario && hasTimeData && isAirActHud;
         const canShowAglHud   = showAgl && isAirActHud;
 
@@ -64520,7 +64536,7 @@
                         }
                     }
 
-                    if (hudEnabled && showVam && hasTimeData && interpTime && currentTrackActivity !== 'moto') {
+                    if (hudEnabled && showVam && hasTimeData && interpTime && currentTrackActivity !== 'moto' && currentTrackActivity !== 'turistika' && currentTrackActivity !== 'beh' && currentTrackActivity !== 'air') {
                         const rawVam = computeVamMphAtPoint(activePoints, targetIntIndex, frac, interpTime);
                         const emaAlphaVam = 1 - Math.exp(-telemetryDt / 0.70);
                         if (!emaVamInitialized) {
@@ -64762,7 +64778,7 @@
                 if (showAlt) {
                     setHudText('alt', Math.round(finalPt.ele || 0));
                 }
-                if (showVam && hasTimeData && currentTrackActivity !== 'moto') {
+                if (showVam && hasTimeData && currentTrackActivity !== 'moto' && currentTrackActivity !== 'turistika' && currentTrackActivity !== 'beh' && currentTrackActivity !== 'air') {
                     setHudText('vam', Math.max(0, Math.round(emaVamMph)));
                 }
                 if (showVario && hasTimeData && isAirActivity()) {
@@ -69570,14 +69586,16 @@
         return out;
     }
 
-    function applyHudItemsOrder(newOrder) {
+    function applyHudItemsOrder(newOrder, skipTogglesDom = false) {
         hudItemsOrder = normalizeHudItemsOrder(newOrder);
-        const togglesWrap = document.getElementById('hud-items-toggles');
-        if (togglesWrap) {
-            for (let i = 0; i < hudItemsOrder.length; i++) {
-                const btn = document.getElementById('toggle-item-' + hudItemsOrder[i]);
-                if (btn && btn.parentElement === togglesWrap) {
-                    togglesWrap.appendChild(btn);
+        if (!skipTogglesDom) {
+            const togglesWrap = document.getElementById('hud-items-toggles');
+            if (togglesWrap) {
+                for (let i = 0; i < hudItemsOrder.length; i++) {
+                    const btn = document.getElementById('toggle-item-' + hudItemsOrder[i]);
+                    if (btn && btn.parentElement === togglesWrap) {
+                        togglesWrap.appendChild(btn);
+                    }
                 }
             }
         }
@@ -69610,15 +69628,35 @@
         let pointerId = null;
         let isTouchDrag = false;
         let dragStarted = false;
+        let touchScrollMode = false;
+        let scrollParent = null;
         let startX = 0;
         let startY = 0;
+        let lastX = 0;
+        let lastY = 0;
         let offsetX = 0;
         let offsetY = 0;
         let holdTimer = null;
         let ghostEl = null;
         let orderChanged = false;
 
-        // Potlačenie nechceného kliku (ZAP/VYP) bezprostredne po ukončení presunu dlaždice
+        const getAllTiles = () => Array.from(wrap.querySelectorAll('.btn-mini-toggle[data-hud-key]'));
+
+        const findVisibleTileAt = (clientX, clientY, pad = 0, excludeEl = null) => {
+            const tiles = getAllTiles();
+            for (let i = 0; i < tiles.length; i++) {
+                const t = tiles[i];
+                if (t === excludeEl) continue;
+                const r = t.getBoundingClientRect();
+                if (r.width <= 0 || r.height <= 0) continue;
+                if (clientX >= r.left - pad && clientX <= r.right + pad && clientY >= r.top - pad && clientY <= r.bottom + pad) {
+                    return t;
+                }
+            }
+            return null;
+        };
+
+        // Potlačenie nechceného kliku (ZAP/VYP) bezprostredne po ukončení presunu alebo swipu dlaždice
         wrap.addEventListener('click', (e) => {
             if (performance.now() < hudTileSuppressClickUntil) {
                 e.preventDefault();
@@ -69626,12 +69664,19 @@
             }
         }, true);
 
-        // Potlačenie kontextového menu pri podržaní prsta na mobile
+        // Potlačenie kontextového menu pri podržaní prsta na mobile (aj na disabled dlaždiciach)
         wrap.addEventListener('contextmenu', (e) => {
-            if (e.target.closest('.btn-mini-toggle[data-hud-key]')) {
+            if (e.target === wrap || (e.target && e.target.closest('.btn-mini-toggle[data-hud-key]'))) {
                 e.preventDefault();
             }
         });
+
+        // Zabránenie natívnemu scrollu / pull-to-refresh na iOS Safari a Androide počas presunu dlaždice
+        window.addEventListener('touchmove', (e) => {
+            if (dragStarted && e.cancelable) {
+                e.preventDefault();
+            }
+        }, { passive: false });
 
         const clearHoldTimer = () => {
             if (holdTimer) {
@@ -69642,18 +69687,34 @@
 
         const beginDrag = (btn, clientX, clientY) => {
             dragStarted = true;
+            touchScrollMode = false;
             orderChanged = false;
             const rect = btn.getBoundingClientRect();
+            const cs = window.getComputedStyle(btn);
             offsetX = clientX - rect.left;
             offsetY = clientY - rect.top;
 
             ghostEl = btn.cloneNode(true);
             ghostEl.removeAttribute('id');
+            ghostEl.disabled = false;
             ghostEl.classList.add('hud-tile-drag-ghost');
             ghostEl.style.width = rect.width + 'px';
             ghostEl.style.height = rect.height + 'px';
             ghostEl.style.left = (clientX - offsetX) + 'px';
             ghostEl.style.top = (clientY - offsetY) + 'px';
+            ghostEl.style.boxSizing = 'border-box';
+            ghostEl.style.display = 'flex';
+            ghostEl.style.alignItems = 'center';
+            ghostEl.style.justifyContent = 'center';
+            ghostEl.style.padding = cs.padding;
+            ghostEl.style.borderRadius = cs.borderRadius;
+            ghostEl.style.background = cs.backgroundImage && cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
+            ghostEl.style.border = `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}`;
+            ghostEl.style.color = cs.color;
+            ghostEl.style.fontSize = cs.fontSize;
+            ghostEl.style.fontWeight = cs.fontWeight;
+            ghostEl.style.fontFamily = cs.fontFamily;
+            ghostEl.style.letterSpacing = cs.letterSpacing;
             document.body.appendChild(ghostEl);
 
             btn.classList.add('hud-tile-dragging');
@@ -69661,7 +69722,8 @@
             if (isTouchDrag && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
                 try { navigator.vibrate(18); } catch (_) {}
             }
-            try { btn.setPointerCapture(pointerId); } catch (_) {}
+            // Pointer capture na stabilnom kontajneri wrap (nikdy sa neodpája z DOM pri prehadzovaní dlaždíc)
+            try { wrap.setPointerCapture(pointerId); } catch (_) {}
         };
 
         const moveDrag = (clientX, clientY) => {
@@ -69669,18 +69731,20 @@
             ghostEl.style.left = (clientX - offsetX) + 'px';
             ghostEl.style.top = (clientY - offsetY) + 'px';
 
-            const tiles = Array.from(wrap.querySelectorAll('.btn-mini-toggle[data-hud-key]'));
-            let targetTile = null;
-            for (let i = 0; i < tiles.length; i++) {
-                const t = tiles[i];
-                if (t === activeBtn) continue;
-                const r = t.getBoundingClientRect();
-                if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
-                    targetTile = t;
-                    break;
+            // Jemný auto-scroll panelu pri ťahaní k hornému/dolnému okraju (mobil aj PC)
+            if (scrollParent) {
+                const sr = scrollParent.getBoundingClientRect();
+                const edge = 36;
+                if (clientY < sr.top + edge && scrollParent.scrollTop > 0) {
+                    scrollParent.scrollTop -= Math.max(4, Math.round((sr.top + edge - clientY) * 0.35));
+                } else if (clientY > sr.bottom - edge && scrollParent.scrollTop + scrollParent.clientHeight < scrollParent.scrollHeight) {
+                    scrollParent.scrollTop += Math.max(4, Math.round((clientY - (sr.bottom - edge)) * 0.35));
                 }
             }
+
+            const targetTile = findVisibleTileAt(clientX, clientY, 3, activeBtn);
             if (targetTile) {
+                const tiles = getAllTiles();
                 const activeIdx = tiles.indexOf(activeBtn);
                 const targetIdx = tiles.indexOf(targetTile);
                 if (activeIdx !== -1 && targetIdx !== -1 && activeIdx !== targetIdx) {
@@ -69689,9 +69753,8 @@
                     } else {
                         wrap.insertBefore(activeBtn, targetTile);
                     }
-                    const nextOrder = Array.from(wrap.querySelectorAll('.btn-mini-toggle[data-hud-key]'))
-                        .map(el => el.getAttribute('data-hud-key'));
-                    applyHudItemsOrder(nextOrder);
+                    const nextOrder = getAllTiles().map(el => el.getAttribute('data-hud-key'));
+                    applyHudItemsOrder(nextOrder, true);
                     orderChanged = true;
                 }
             }
@@ -69699,6 +69762,13 @@
 
         const endDrag = () => {
             clearHoldTimer();
+            if (pointerId !== null) {
+                try {
+                    if (wrap.hasPointerCapture && wrap.hasPointerCapture(pointerId)) {
+                        wrap.releasePointerCapture(pointerId);
+                    }
+                } catch (_) {}
+            }
             if (dragStarted) {
                 hudTileSuppressClickUntil = performance.now() + 350;
                 if (activeBtn) activeBtn.classList.remove('hud-tile-dragging');
@@ -69708,45 +69778,81 @@
                     if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage(true);
                     if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
                 }
+            } else if (touchScrollMode) {
+                hudTileSuppressClickUntil = performance.now() + 250;
             }
             ghostEl = null;
             activeBtn = null;
             pointerId = null;
             dragStarted = false;
+            touchScrollMode = false;
+            scrollParent = null;
             isTouchDrag = false;
             orderChanged = false;
         };
 
         wrap.addEventListener('pointerdown', (e) => {
             if (e.button !== undefined && e.button !== 0) return;
-            const btn = e.target.closest('.btn-mini-toggle[data-hud-key]');
-            if (!btn || btn.disabled) return;
+            // Hit-test nájde všetky viditeľné dlaždice (vrátane :disabled, ktoré prepúšťajú udalosť na wrap)
+            const directBtn = e.target && e.target.closest ? e.target.closest('.btn-mini-toggle[data-hud-key]') : null;
+            const btn = (directBtn && directBtn.parentElement === wrap)
+                ? directBtn
+                : findVisibleTileAt(e.clientX, e.clientY, 2);
+            if (!btn) return;
+
             activeBtn = btn;
             pointerId = e.pointerId;
             isTouchDrag = (e.pointerType === 'touch' || e.pointerType === 'pen');
             dragStarted = false;
+            touchScrollMode = false;
+            scrollParent = wrap.closest('#mob-sheet-scroll, #cp-inspector-scroll');
             startX = e.clientX;
             startY = e.clientY;
+            lastX = e.clientX;
+            lastY = e.clientY;
             clearHoldTimer();
 
             if (isTouchDrag) {
                 holdTimer = setTimeout(() => {
-                    if (activeBtn) beginDrag(activeBtn, startX, startY);
-                }, 250);
+                    if (activeBtn && !touchScrollMode && !dragStarted) {
+                        beginDrag(activeBtn, lastX, lastY);
+                    }
+                }, 220);
             }
         });
 
         window.addEventListener('pointermove', (e) => {
             if (!activeBtn || e.pointerId !== pointerId) return;
+            const prevY = lastY;
+            lastX = e.clientX;
+            lastY = e.clientY;
             const dx = e.clientX - startX;
             const dy = e.clientY - startY;
             const dist = Math.hypot(dx, dy);
+
+            if (touchScrollMode) {
+                if (scrollParent) {
+                    scrollParent.scrollTop -= (e.clientY - prevY);
+                }
+                if (e.cancelable) e.preventDefault();
+                return;
+            }
+
             if (!dragStarted) {
                 if (isTouchDrag) {
-                    if (dist > 8) {
+                    if (dist > 9) {
                         clearHoldTimer();
-                        activeBtn = null;
-                        pointerId = null;
+                        if (Math.abs(dy) >= Math.abs(dx) * 0.75 && scrollParent) {
+                            // Rýchly vertikálny ťah prstom = plynulé scrollovanie panelu
+                            touchScrollMode = true;
+                            scrollParent.scrollTop -= (e.clientY - startY);
+                            if (e.cancelable) e.preventDefault();
+                        } else {
+                            // Rýchly vodorovný ťah prstom po dlaždici = okamžitý štart presunu
+                            beginDrag(activeBtn, e.clientX, e.clientY);
+                            if (e.cancelable) e.preventDefault();
+                            moveDrag(e.clientX, e.clientY);
+                        }
                     }
                     return;
                 } else {
