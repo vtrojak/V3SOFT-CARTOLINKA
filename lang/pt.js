@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Portuguese Language Pack (PT)
-// Build: v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
 // Place this file in: lang/pt.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1809,9 +1809,21 @@
             "🪂 Rozpoznaný let – aktivovaný 3D letový režim": "🪂 Voo detetado – modo de voo 3D ativado",
             "ℹ️ V tomto lete sa nenašla žiadna ďalšia oddelená termika.": "ℹ️ Não foi encontrada outra térmica separada neste voo.",
             "Súbory .IGC a príprava letového režimu sú dostupné na PC. Hotový let na mobile prehráte cez exportovaný súbor .clink.": "Os ficheiros .IGC e a preparação do modo voo estão disponíveis no PC. Reproduza o voo no telemóvel através de um ficheiro .clink exportado.",
-            "Globálna výška letu 3D dronu nad terénom v metroch (50 m – 2500 m, v režime Let až 12000 m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)": "Altitude global do drone 3D acima do terreno em metros (50 m – 2500 m, até 12000 m no modo Voo; clique na etiqueta de um ponto para altitude própria)"
+            "Globálna výška letu 3D dronu nad terénom v metroch (50 m – 2500 m, v režime Let až 12000 m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)": "Altitude global do drone 3D acima do terreno em metros (50 m – 2500 m, até 12000 m no modo Voo; clique na etiqueta de um ponto para altitude própria)",
+            // v2.629 – 2-Row MINI HUD, Stage + Total Strip & Long Route Duration (1800 s)
+            "Presné celkové trvanie animácie celej trasy v sekundách (1 – 1800 s, až 30 min pre dlhé 200+ km trasy)": "Duração total exata de toda a animação em segundos (1–1800 s, até 30 min para rotas longas de 200+ km)",
+            "Riadky MINI HUD": "Linhas MINI HUD",
+            "Rozloženie spodného MINI HUD na 1 riadok alebo vyvážené 2 riadky (na mobile na šírku sa od 5 údajov zalomí automaticky)": "Disposição do MINI HUD inferior em 1 linha ou 2 linhas equilibradas (em telemóvel na horizontal divide-se automaticamente a partir de 5 dados)",
+            "☰ 1 riadok": "☰ 1 linha",
+            "☷ 2 riadky": "☷ 2 linhas",
+            "CELKOM": "TOTAL",
+            "Kumulatívne štatistiky všetkých etáp": "Estatísticas acumuladas de todas as etapas",
+            "📊 Etapa + Celkom (MINI HUD prúžok)": "📊 Etapa + Total (faixa MINI HUD)",
+            "V hornom riadku MINI HUD beží aktuálna etapa od 0, v spodnom kompaktnom prúžku kumulatívne km, m, celkový čas (hh:mm / Xd hh:mm) a číslo etapy": "A linha superior do MINI HUD mostra a etapa atual a partir de 0 e a faixa inferior compacta mostra os acumulados de km, m, tempo total (hh:mm / Xd hh:mm) e número da etapa",
+            "Zvoľte kumulatívne sčítanie, denné nulovanie od 0 alebo kombinovaný režim Etapa + Celkom s kompaktným spodným prúžkom v MINI HUD.": "Escolha soma acumulada, reinício diário a partir de 0 ou o modo combinado Etapa + Total com faixa inferior compacta no MINI HUD."
         },
         patterns: [
+            [/^Etapa (\d+)\/(\d+)$/, "Etapa $1/$2"],
             // v2.628 Flight (Let) & Extended 3D Drone (2500 / 12000 m) dynamic patterns
             [/^Auto-kalibrácia štartu: ([+-]?\d+ m)$/, "Auto-calibração descolagem: $1"],
             [/^🪂 IGC let načítaný \((\d+) bodov\) – aktivovaný režim Let$/, "🪂 Voo IGC carregado ($1 pontos) – modo Voo ativado"],
@@ -2060,7 +2072,7 @@
             [/^🎒 Načítaný Bikepacking projekt \((.+)\)$/, '🎒 Projeto Bikepacking carregado ($1)'],
             [/^✅ FIT trasa načítaná \((\d+) bodov\)$/, (_, n) => `✅ Rota FIT carregada (${n} ${n === '1' ? 'ponto' : 'pontos'})`],
             [/^✅ Video uložené:\s*(.+)$/, (_, rest) => '✅ Vídeo guardado: ' + rest.replace(/natív\./g, 'nativo').replace(/dopln\. v pohybe/g, 'completados em movimento').replace(/0 výpadkov v pohybe/g, '0 fotogramas perdidos').replace(/ukončené používateľom/g, 'parado pelo utilizador')],
-            [/^▶ AI pripravené:\s*(.+)$/, (_, rest) => '▶ IA pronta: ' + rest.replace(/Esri Satelitná \(API\)/g, 'Esri Satélite (API)').replace(/Esri Satelitná/g, 'Esri Satélite').replace(/Google Satelitná/g, 'Google Satélite').replace(/· Sklon ·/g, '· Declive ·').replace(/· Tempo ·/g, '· Ritmo ·').replace(/· Rýchlosť ·/g, '· Velocidade ·').replace(/· Čiara ·/g, '· Linha ·').replace(/tempo zón/g, 'zonas tempo').replace(/Sledovanie/g, 'Seguimento').replace(/Celá trasa/g, 'Rota completa').replace(/Jastrab/g, 'Falcão').replace(/Oddialenie \+ Oblet/g, 'Afastar + Órbita').replace(/Oblet/g, 'Órbita')],
+            [/^▶ AI pripravené:\s*(.+)$/, (_, rest) => '▶ IA pronta: ' + rest.replace(/Esri Satelitná \(API\)/g, 'Esri Satélite (API)').replace(/Esri Satelitná/g, 'Esri Satélite').replace(/Google Satelitná/g, 'Google Satélite').replace(/· Sklon ·/g, '· Declive ·').replace(/· Tempo ·/g, '· Ritmo ·').replace(/· Rýchlosť ·/g, '· Velocidade ·').replace(/· Vário ·/g, "· Vário ·").replace(/· Čiara ·/g, '· Linha ·').replace(/tempo zón/g, 'zonas tempo').replace(/Sledovanie/g, 'Seguimento').replace(/Celá trasa/g, 'Rota completa').replace(/Jastrab/g, 'Falcão').replace(/Oddialenie \+ Oblet/g, 'Afastar + Órbita').replace(/Oblet/g, 'Órbita')],
             [/^⚠️ Na opačnú vetvu sa nedá prepnúť kvôli poradiu bodov(.*)\.$/, '⚠️ Não é possível mudar para o ramo oposto devido à ordem dos pontos$1.'],
             [/^🔀 Bod #(\d+) prepnutý na vetvu (\d+\/\d+) \((.+)\)$/, '🔀 Ponto #$1 mudado para o ramo $2 ($3)'],
             [/^⛰️ Nájdených (\d+) stúpaní na trase(.*)\.$/, (_, n, rest) => `⛰️ ${n} ${n === '1' ? 'subida encontrada' : 'subidas encontradas'} na rota${(rest || '').replace(/zamknutých zachovaných/g, 'bloqueadas preservadas')}.`],
@@ -2169,6 +2181,7 @@
                     .replace(/(\d+) obl\./g, '$1 arcos')
                     .replace(/(\d+) dráh/g, '$1 trajetos')
                     .replace(/(\d+) foto/g, '$1 fotos')
+                    .replace(/HUD Etapa \+ Celkom/g, "HUD Etapa + Total")
                     .replace(/HUD denne od 0/g, 'HUD diário de 0');
                 return `🎒 Projeto Bikepacking (${detPt}) + ajustes ${dim} + edição individual e global • GZIP (sem chave API).`;
             }]
