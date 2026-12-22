@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.631 (PC 16:9 / 9:16 WYSIWYG Portrait Mode, WebGL2 Worker Recording, 100/120 fps HFR & Mobile Read-Only Climber) + v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1938,9 +1938,29 @@
             "Závoj preberie aktuálnu farbu alebo gradient čiary trasy": "Curtain inherits the active route line color or gradient",
             "🖌️ Vlastná": "🖌️ Custom",
             "Závoj použije vlastnú zvolenú farbu": "Curtain uses your custom chosen color",
-            "Vlastná farba 3D závoja pod mostami (predvolene biela)": "Custom color for 3D bridge curtain (default white)"
+            "Vlastná farba 3D závoja pod mostami (predvolene biela)": "Custom color for 3D bridge curtain (default white)",
+            // v2.631 – PC 16:9 / 9:16 WYSIWYG Portrait, WebGL2 Worker & 100/120 fps HFR
+            "Prepínač formátu plátna 16:9 a 9:16": "Canvas aspect ratio switcher 16:9 and 9:16",
+            "Širokouhlý formát 16:9 (YouTube / TV)": "Widescreen 16:9 format (YouTube / TV)",
+            "Vertikálny formát 9:16 na výšku (YouTube Shorts / Reels / TikTok)": "Vertical 9:16 portrait format (YouTube Shorts / Reels / TikTok)",
+            "Cieľová snímková frekvencia video záznamu (100/120 fps vyžaduje 100/120 Hz monitor)": "Target video recording frame rate (100/120 fps requires a 100/120 Hz monitor)",
+            "100 fps (HFR)": "100 fps (HFR)",
+            "120 fps (HFR)": "120 fps (HFR)",
+            "Full HD na výšku (1080×1920)": "Portrait Full HD (1080×1920)",
+            "HD na výšku (720×1280)": "Portrait HD (720×1280)",
+            "Nahrá 16:9 video v zvolenom rozlíšení priamo do vybraného priečinka": "Records 16:9 video at the selected resolution directly to your chosen folder"
         },
         patterns: [
+            // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
+            [/^Natívne 9:16 \((\d+×\d+)\)$/, "Native 9:16 ($1)"],
+            [/^9:16 · (\d+×\d+) · 9:16 natívne(.*)$/, "9:16 · $1 · Native 9:16$2"],
+            [/^9:16 · (\d+×\d+) · vybrať priečinok$/, "9:16 · $1 · choose folder"],
+            [/^9:16 · (\d+×\d+) · stiahnuť po skončení$/, "9:16 · $1 · download when finished"],
+            [/^Nahrá vertikálne 9:16 video \((\d+×\d+)\) priamo do vybraného priečinka$/, "Records vertical 9:16 video ($1) directly to your chosen folder"],
+            [/^⚠️ Monitor beží na ~(\d+) Hz — pre plynulý 100 fps HFR záznam prepnite Windows na 100 Hz \(alebo 200 Hz\) a stlačte F5\.$/, "⚠️ Monitor runs at ~$1 Hz — for smooth 100 fps HFR recording, switch Windows to 100 Hz (or 200 Hz) and press F5."],
+            [/^⚠️ Monitor beží na ~(\d+) Hz — pre plynulý 120 fps HFR záznam prepnite Windows na 120 Hz \(alebo 240 Hz\) a stlačte F5\.$/, "⚠️ Monitor runs at ~$1 Hz — for smooth 120 fps HFR recording, switch Windows to 120 Hz (or 240 Hz) and press F5."],
+            [/^🎬 (.+?) · monitor natívne (\d+×\d+) \(HQ upscale\) · priamy stream do vybraného priečinka$/, (_, meta, dim) => '🎬 ' + meta.replace(/\(strihový\)/g, "(edit-ready)").replace(/\(experimentálne\)/g, "(experimental)") + ' · ' + "monitor native" + ' ' + dim + ' (HQ upscale) · ' + "direct stream to chosen folder"],
+            [/^🎬 (.+?) · monitor natívne (\d+×\d+) \(HQ upscale\) · stiahnutie do Downloads \(pre priamy výber priečinka použite Chrome\/Edge\)$/, (_, meta, dim) => '🎬 ' + meta.replace(/\(strihový\)/g, "(edit-ready)").replace(/\(experimentálne\)/g, "(experimental)") + ' · ' + "monitor native" + ' ' + dim + ' (HQ upscale) · ' + "download to Downloads (use Chrome/Edge to choose folder directly)"],
             // v2.630 – Bulk/Default Photos, Bulk POI Modal, Mobile POI Crosshair & Bridge 3D Curtain
             [/^Limit fotografií dosiahnutý \((\d+\/\d+)\) – najprv odstráňte niektorú fotografiu • Kliknutím otvoríte hromadné a predvolené nastavenie fotiek$/, "Photo limit reached ($1) – remove an existing photo first • Click to open bulk & default photo settings"],
             [/^Hromadné a predvolené nastavenie fotografií \((\d+)\/(\d+) • predvolené: (.+?) (\d+) %\)$/, (_, n, m, p, sc) => { const tp = ((p) => (p === 'Hore - Stred' ? "Top - Center" : p === 'Vľavo' ? "Left" : p === 'Vpravo' ? "Right" : p === 'Stred' ? "Center" : 'Auto'))(p); return `Bulk & default photo settings (${n}/${m} • default: ${tp} ${sc} %)`; }],
