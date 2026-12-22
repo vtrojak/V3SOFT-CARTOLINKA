@@ -5168,6 +5168,83 @@
             background: rgba(0, 255, 65, 0.08);
             border-color: var(--retro-border-dark);
         }
+        .changelog-hotfix-box {
+            background: rgba(255, 152, 0, 0.11);
+            border: 1px solid rgba(255, 179, 0, 0.48);
+            border-left: 3.5px solid #ffab00;
+            border-radius: 7px;
+            padding: 9px 11px;
+            font-size: 12.8px;
+            line-height: 1.54;
+            color: #ffecc7;
+            text-align: left;
+        }
+        .changelog-hotfix-box strong {
+            color: #ffffff;
+        }
+        .changelog-hotfix-box code {
+            background: rgba(255, 179, 0, 0.16);
+            border: 1px solid rgba(255, 193, 7, 0.38);
+            border-radius: 4px;
+            padding: 0 5px;
+            font-size: 11.8px;
+            color: #ffd54f;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .changelog-hotfix-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 7px;
+            margin-right: 6px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 900;
+            letter-spacing: 0.45px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+            border: 1px solid #ffd54f;
+            color: #ffffff;
+            vertical-align: 1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+        }
+        body.pc-studio-cp.cp-theme-ice .changelog-hotfix-box,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .changelog-hotfix-box {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            border-left-color: #ea580c;
+            color: #7c2d12;
+        }
+        body.pc-studio-cp.cp-theme-ice .changelog-hotfix-box strong,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .changelog-hotfix-box strong {
+            color: #431407;
+        }
+        body.pc-studio-cp.cp-theme-ice .changelog-hotfix-box code,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .changelog-hotfix-box code {
+            background: rgba(234, 88, 12, 0.10);
+            border-color: rgba(234, 88, 12, 0.28);
+            color: #c2410c;
+        }
+        body.pc-studio-cp.cp-theme-retro .changelog-hotfix-box {
+            background: rgba(255, 179, 0, 0.08);
+            border-color: #ffb300;
+            border-left-color: #ffd54f;
+            color: #ffe082;
+        }
+        body.pc-studio-cp.cp-theme-retro .changelog-hotfix-box strong {
+            color: #fff3c4;
+        }
+        body.pc-studio-cp.cp-theme-retro .changelog-hotfix-box code {
+            background: rgba(255, 179, 0, 0.14);
+            border-color: #ffb300;
+            color: #ffd54f;
+        }
+        body.pc-studio-cp.cp-theme-retro .changelog-hotfix-badge {
+            background: #ffb300;
+            border-color: #ffe082;
+            color: #000000;
+            text-shadow: none;
+        }
         .btn-info-share-app {
             display: inline-flex;
             align-items: center;
@@ -24220,6 +24297,7 @@
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
                     <span class="changelog-group-badge" id="changelog-current-badge">v2.632</span>
                 </div>
+                <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
             </div>
             <div class="changelog-history-divider" id="changelog-history-wrap">
@@ -99538,6 +99616,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>Oprava MP4 záznamu pre strihové editory (DaVinci Resolve a i.):</strong> pridaná prísna validácia AVCC snímok (<code>mp4IsValidAvccSample</code>) pred záložnou Annex-B konverziou. Zabraňuje náhodnému poškodeniu malých H.264 snímok (256 – 511 B, typicky v 2D videách alebo pri statickom obraze), ktoré mohli spôsobiť chybu dekódovania pri renderovaní.'
+                },
                 items: [
                     '<strong>Kompletná revízia slovenskej nápovedy (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> návod je po novom usporiadaný presne podľa skutočných sekcií rozhrania (<em>Rýchly štart → Horná lišta → 1. Mapa → 2. Čiara → 3. Kamera &amp; 3D → 4. HUD → 5. Obsah → 6. Etapy → 7. Let → Časová os &amp; Skratky → CINEMA &amp; Hz → Mobil → Hardvér</em>) s klikateľným obsahom, jasným popisom každého tlačidla, ako ho použiť, zjednoteným limitom <code>20</code> fotografií a zachovanými všetkými tipmi, varovaniami a postupmi.',
                     '<strong>Nové tlačidlo <code>PDF</code> na stiahnutie nápovedy (PC &amp; Mobil):</strong> vedľa <code>VIDEO NÁVOD</code> a <code>DEMO</code> pribudlo kompaktné tlačidlo v jednom riadku bez pretekania (na mobile ako ikonka sťahovania). Exportuje čisté vektorové PDF aktuálne zobrazeného návodu (<code>PRO</code> alebo <code>HOBBY</code>) cez vstavanú tlač bez externých knižníc — funguje aj offline.',
@@ -99578,6 +99660,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>MP4 Recording Fix for Video Editors (DaVinci Resolve &amp; others):</strong> added strict AVCC sample validation (<code>mp4IsValidAvccSample</code>) before fallback Annex-B conversion. Prevents false corruption of small H.264 frames (256–511 B, typically in 2D videos or static scenes) that could trigger decoding errors during rendering.'
+                },
                 items: [
                     '<strong>Reorganized Slovak User Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> restructured to mirror the actual app layout (<em>Quick Start → Top Bar → 1. Map → 2. Line → 3. Camera &amp; 3D → 4. HUD → 5. Content → 6. Stages → 7. Flight → Timeline &amp; Shortcuts → CINEMA &amp; Hz → Mobile → Hardware</em>) with clickable table of contents, button-by-button usage guide, unified <code>20</code>-photo limit, and all tips and warnings preserved.',
                     '<strong>New <code>PDF</code> Download Button in Help (PC &amp; Mobile):</strong> placed beside <code>VIDEO GUIDE</code> and <code>DEMO</code> on a single non-wrapping row (compact download icon on mobile). Exports the active guide mode (<code>PRO</code> or <code>HOBBY</code>) as crisp vector PDF via built-in print with zero external libraries — works offline too.',
@@ -99620,6 +99706,7 @@ Potiahnite po trase pre posunutie`;
         const verValEl = document.getElementById('changelog-ver-val');
         const sectionTitleEl = document.getElementById('changelog-section-title');
         const curBadgeEl = document.getElementById('changelog-current-badge');
+        const hotfixWrapEl = document.getElementById('changelog-hotfix-wrap');
         const listEl = document.getElementById('changelog-list');
         const historyWrapEl = document.getElementById('changelog-history-wrap');
         const historyHeadingEl = document.getElementById('changelog-history-heading');
@@ -99644,6 +99731,16 @@ Potiahnite po trase pre posunutie`;
             if (verValEl) verValEl.textContent = CHANGELOG_VERSION;
             if (curBadgeEl) curBadgeEl.textContent = CHANGELOG_VERSION;
             if (sectionTitleEl) sectionTitleEl.textContent = pack.sectionTitle;
+            if (hotfixWrapEl) {
+                if (pack.hotfix && pack.hotfix.text) {
+                    hotfixWrapEl.style.display = 'block';
+                    const hfBadge = pack.hotfix.badge ? `<span class="changelog-hotfix-badge">${pack.hotfix.badge}</span>` : '';
+                    hotfixWrapEl.innerHTML = `<div class="changelog-hotfix-box">${hfBadge}${pack.hotfix.text}</div>`;
+                } else {
+                    hotfixWrapEl.style.display = 'none';
+                    hotfixWrapEl.innerHTML = '';
+                }
+            }
             if (listEl) {
                 listEl.innerHTML = pack.items.map(item => `<li>${item}</li>`).join('');
             }
