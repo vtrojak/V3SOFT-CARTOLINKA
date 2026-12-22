@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – German Language Pack (DE)
-// Build: v2.631 (PC 16:9 / 9:16 WYSIWYG-Hochformat, WebGL2-Worker-Aufnahme, 100/120 fps HFR & Read-Only-Climber mobil) + v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.632 (Überarbeitete PRO/HOBBY-Anleitung, PDF-Export & Auto/Mobil/PC-Oberflächenumschalter) + v2.631
 // Place this file in: lang/de.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -25,6 +25,21 @@
         "top.settingsTitleMob": "Panel-Design (Dunkel / ICE), Anleitung, Info und Speicher",
         "top.settingsPopoverTitle": "⚙️ Einstellungen",
         "top.settingsPopoverTitlePc": "⚙️ Oberfläche & System",
+        "uiMode.label": "🖥️ App-Oberfläche",
+        "uiMode.auto": "Auto",
+        "uiMode.mobile": "📱 Mobil",
+        "uiMode.pc": "🖥️ PC",
+        "uiMode.autoTitle": "Automatische Oberfläche je nach Gerät",
+        "uiMode.mobileTitle": "Immer die Touch-Mobiloberfläche verwenden (Mobile Studio)",
+        "uiMode.pcTitle": "Immer die vollständige PC-Oberfläche verwenden (PC Studio)",
+        "uiMode.dirtyConfirm": "Die aktuelle Route enthält ungespeicherte Änderungen. Beim Wechsel der Oberfläche wird die Seite neu geladen und ungespeicherte Bearbeitungen gehen verloren. Fortfahren?",
+        "pcWarn.title": "Wechsel zur PC-Oberfläche",
+        "pcWarn.p1": "Die PC-Oberfläche ist nicht für Mobilgeräte und Tablets konzipiert. Nach dem Wechsel kann es zu instabilem oder unerwartetem Verhalten, eingeschränkter Touch-Bedienung und Darstellungsproblemen auf kleineren Bildschirmen kommen.",
+        "pcWarn.p2": "Einige erweiterte Funktionen — insbesondere die direkte Videoaufnahme (<strong>CINEMA → Record</strong>) und Rechtsklick-Aktionen — funktionieren möglicherweise nicht korrekt oder gar nicht.",
+        "pcWarn.risk": "<strong>Die Nutzung der PC-Oberfläche auf einem Mobilgerät erfolgt auf eigenes Risiko.</strong> Eine Rückkehr ist jederzeit über <strong>⚙️ Einstellungen → Auto / Mobil</strong> möglich.",
+        "pcWarn.dirty": "⚠️ Die aktuelle Route enthält ungespeicherte Änderungen — beim Wechsel wird die Seite neu geladen und ungespeicherte Bearbeitungen gehen verloren.",
+        "pcWarn.cancel": "Abbrechen",
+        "pcWarn.accept": "Akzeptieren",
         "top.undoTitle": "Rückgängig (Strg+Z) – noch keine Änderungen",
         "top.undoTitleMob": "1 Schritt rückgängig",
         "top.redoTitle": "Wiederholen (Strg+Y / Strg+Umschalt+Z)",
@@ -156,6 +171,10 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.de = {
         exact: {
+            "Rozhranie aplikácie": "App-Oberfläche",
+            "Stiahnuť návod ako PDF": "Anleitung als PDF herunterladen",
+            "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Aktuelle Anleitung (PRO oder HOBBY) als klares PDF herunterladen / speichern",
+            "Načítať ukážkový projekt demo.clink": "Beispielprojekt demo.clink laden",
             "+ Pridať": "+ Hinzufügen",
             "ZAP": "EIN",
             "VYP": "AUS",

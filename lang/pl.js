@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Polish Language Pack (PL)
-// Build: v2.631 (Tryb pionowy PC 16:9 / 9:16 WYSIWYG, nagrywanie WebGL2 Worker, 100/120 fps HFR i podgląd Climber na telefonie) + v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.632 (Zrewidowana instrukcja PRO/HOBBY, eksport PDF i przełącznik interfejsu Auto/Mobilny/PC) + v2.631
 // Place this file in: lang/pl.js
 (function () {
     function plPlural(n, one, few, many) {
@@ -33,6 +33,21 @@
         "top.settingsTitleMob": "Motyw panelu (Ciemny / ICE), Instrukcja, Info i Pamięć",
         "top.settingsPopoverTitle": "⚙️ Ustawienia",
         "top.settingsPopoverTitlePc": "⚙️ Interfejs i system",
+        "uiMode.label": "🖥️ Interfejs aplikacji",
+        "uiMode.auto": "Auto",
+        "uiMode.mobile": "📱 Mobilny",
+        "uiMode.pc": "🖥️ PC",
+        "uiMode.autoTitle": "Automatyczny interfejs zależny od urządzenia",
+        "uiMode.mobileTitle": "Zawsze używaj dotykowego interfejsu mobilnego (Mobile Studio)",
+        "uiMode.pcTitle": "Zawsze używaj pełnego interfejsu PC (PC Studio)",
+        "uiMode.dirtyConfirm": "Bieżąca trasa zawiera niezapisane zmiany. Przełączenie interfejsu przeładuje stronę, a niezapisane zmiany zostaną utracone. Kontynuować?",
+        "pcWarn.title": "Przełączenie na interfejs PC",
+        "pcWarn.p1": "Interfejs PC nie jest przeznaczony dla urządzeń mobilnych i tabletów. Po przełączeniu może dochodzić do niestabilnego lub nieprzewidywalnego działania aplikacji, utrudnionej obsługi dotykiem oraz problemów z układem na mniejszym ekranie.",
+        "pcWarn.p2": "Niektóre zaawansowane funkcje — zwłaszcza bezpośrednie nagrywanie wideo (<strong>CINEMA → Record</strong>) oraz akcje prawego przycisku myszy — mogą nie działać poprawnie lub wcale.",
+        "pcWarn.risk": "<strong>Korzystanie z interfejsu PC na urządzeniu mobilnym odbywa się na własne ryzyko.</strong> Powrót jest zawsze możliwy przez <strong>⚙️ Ustawienia → Auto / Mobilny</strong>.",
+        "pcWarn.dirty": "⚠️ Bieżąca trasa ma niezapisane zmiany — przełączenie przeładuje stronę i niezapisane edycje zostaną utracone.",
+        "pcWarn.cancel": "Anuluj",
+        "pcWarn.accept": "Akceptuję",
         "top.undoTitle": "Cofnij (Ctrl+Z) – brak zmian",
         "top.undoTitleMob": "Cofnij o 1 krok",
         "top.redoTitle": "Ponów (Ctrl+Y / Ctrl+Shift+Z)",
@@ -164,6 +179,10 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.pl = {
         exact: {
+            "Rozhranie aplikácie": "Interfejs aplikacji",
+            "Stiahnuť návod ako PDF": "Pobierz instrukcję jako PDF",
+            "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Pobierz / zapisz bieżącą instrukcję (PRO lub HOBBY) jako czysty PDF",
+            "Načítať ukážkový projekt demo.clink": "Wczytaj przykładowy projekt demo.clink",
             "+ Pridať": "+ Dodaj",
             "ZAP": "WŁ",
             "VYP": "WYŁ",

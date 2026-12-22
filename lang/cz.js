@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Czech Language Pack (CZ)
-// Build: v2.631 (PC 16:9 / 9:16 WYSIWYG režim na výšku, WebGL2 Worker záznam, 100/120 fps HFR a read-only Climber na mobilu) + v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.632 (Revidovaný PRO/HOBBY návod, PDF export návodu a přepínač rozhraní Auto/Mobil/PC) + v2.631
 // Place this file in: lang/cz.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -25,6 +25,21 @@
         "top.settingsTitleMob": "Styl panelu (Tmavý / ICE), Návod, Info a Paměť",
         "top.settingsPopoverTitle": "⚙️ Nastavení",
         "top.settingsPopoverTitlePc": "⚙️ Rozhraní a systém",
+        "uiMode.label": "🖥️ Rozhraní aplikace",
+        "uiMode.auto": "Auto",
+        "uiMode.mobile": "📱 Mobil",
+        "uiMode.pc": "🖥️ PC",
+        "uiMode.autoTitle": "Automatické rozhraní podle zařízení",
+        "uiMode.mobileTitle": "Vždy použít dotykové mobilní rozhraní (Mobile Studio)",
+        "uiMode.pcTitle": "Vždy použít plné PC rozhraní (PC Studio)",
+        "uiMode.dirtyConfirm": "V aktuální trase jsou neuložené změny. Přepnutím rozhraní se stránka znovu načte a neuložené úpravy se ztratí. Pokračovat?",
+        "pcWarn.title": "Přepnutí do PC rozhraní",
+        "pcWarn.p1": "PC rozhraní není určeno pro mobilní zařízení a tablety. Po přepnutí může docházet k nestabilnímu nebo nepředvídanému chování aplikace, zhoršenému ovládání dotykem a problémům s rozložením na menším displeji.",
+        "pcWarn.p2": "Některé pokročilé funkce — zejména přímý záznam videa (<strong>CINEMA → Record</strong>) a akce pravým tlačítkem myši — nemusí fungovat korektně nebo vůbec.",
+        "pcWarn.risk": "<strong>Používání PC rozhraní na mobilním zařízení je na vlastní riziko.</strong> Návrat zpět je kdykoli možný přes <strong>⚙️ Nastavení → Auto / Mobil</strong>.",
+        "pcWarn.dirty": "⚠️ V aktuální trase jsou neuložené změny — přepnutím se stránka znovu načte a neuložené úpravy se ztratí.",
+        "pcWarn.cancel": "Zrušit",
+        "pcWarn.accept": "Přijímám",
         "top.undoTitle": "Zpět (Ctrl+Z) – zatím bez úprav",
         "top.undoTitleMob": "Zpět o 1 krok",
         "top.redoTitle": "Znovu (Ctrl+Y / Ctrl+Shift+Z)",
@@ -156,6 +171,10 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.cz = {
         exact: {
+            "Rozhranie aplikácie": "Rozhraní aplikace",
+            "Stiahnuť návod ako PDF": "Stáhnout návod jako PDF",
+            "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Stáhnout / uložit aktuální návod (PRO nebo HOBBY) jako čisté PDF",
+            "Načítať ukážkový projekt demo.clink": "Načíst ukázkový projekt demo.clink",
             "+ Pridať": "+ Přidat",
             "ZAP": "ZAP",
             "VYP": "VYP",

@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – French Language Pack (FR)
-// Build: v2.631 (Mode portrait PC 16:9 / 9:16 WYSIWYG, capture WebGL2 Worker, 100/120 fps HFR et Climber lecture seule sur mobile) + v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.632 (Guide PRO/HOBBY révisé, export PDF et sélecteur d’interface Auto/Mobile/PC) + v2.631
 // Place this file in: lang/fr.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -25,6 +25,21 @@
         "top.settingsTitleMob": "Thème du panneau (Sombre / ICE), Guide, Info et Cache",
         "top.settingsPopoverTitle": "⚙️ Réglages",
         "top.settingsPopoverTitlePc": "⚙️ Interface & Système",
+        "uiMode.label": "🖥️ Interface de l’application",
+        "uiMode.auto": "Auto",
+        "uiMode.mobile": "📱 Mobile",
+        "uiMode.pc": "🖥️ PC",
+        "uiMode.autoTitle": "Interface automatique selon l’appareil",
+        "uiMode.mobileTitle": "Toujours utiliser l’interface mobile tactile (Mobile Studio)",
+        "uiMode.pcTitle": "Toujours utiliser l’interface PC complète (PC Studio)",
+        "uiMode.dirtyConfirm": "Le parcours actuel contient des modifications non enregistrées. Changer d’interface rechargera la page et les modifications non enregistrées seront perdues. Continuer ?",
+        "pcWarn.title": "Passer à l’interface PC",
+        "pcWarn.p1": "L’interface PC n’est pas conçue pour les appareils mobiles et tablettes. Après le basculement, l’application peut présenter un comportement instable ou imprévisible, un contrôle tactile dégradé et des problèmes d’affichage sur petit écran.",
+        "pcWarn.p2": "Certaines fonctions avancées — notamment l’enregistrement vidéo direct (<strong>CINEMA → Record</strong>) et les actions par clic droit — peuvent ne pas fonctionner correctement, voire pas du tout.",
+        "pcWarn.risk": "<strong>L’utilisation de l’interface PC sur un appareil mobile se fait à vos propres risques.</strong> Vous pouvez revenir à tout moment via <strong>⚙️ Paramètres → Auto / Mobile</strong>.",
+        "pcWarn.dirty": "⚠️ Le parcours actuel contient des modifications non enregistrées — le basculement rechargera la page et ces modifications seront perdues.",
+        "pcWarn.cancel": "Annuler",
+        "pcWarn.accept": "J’accepte",
         "top.undoTitle": "Annuler (Ctrl+Z) – aucune modification",
         "top.undoTitleMob": "Annuler 1 étape",
         "top.redoTitle": "Rétablir (Ctrl+Y / Ctrl+Maj+Z)",
@@ -156,6 +171,10 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.fr = {
         exact: {
+            "Rozhranie aplikácie": "Interface de l’application",
+            "Stiahnuť návod ako PDF": "Télécharger le guide en PDF",
+            "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Télécharger / enregistrer le guide actuel (PRO ou HOBBY) en PDF propre",
+            "Načítať ukážkový projekt demo.clink": "Charger le projet de démonstration demo.clink",
             "+ Pridať": "+ Ajouter",
             "ZAP": "ON",
             "VYP": "OFF",

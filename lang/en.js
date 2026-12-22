@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.631 (PC 16:9 / 9:16 WYSIWYG Portrait Mode, WebGL2 Worker Recording, 100/120 fps HFR & Mobile Read-Only Climber) + v2.630 (Bulk/Default POI Photos, Bulk POI Modal & Photo-Only POIs, Mobile POI Crosshair, Portal 3D Bridge Curtain & 60fps GPU Cache) + v2.629 (incl. Air Follow Camera & AI Play, 200+ km Pacing 1800s/300s, 2-Row MINI HUD, Stage+Total Strip) + v2.628 (Complete – Core, Video Output, Full UI, Cinema Record v2.627 Resolution/15Mbps/Firefox F11/Tab Guard/FS Confirm, IndexedDB 1 GB Cap, 90-Day Auto-Cleanup, Track Manager, 10-Photo Limit, Bikepacking, All Tooltips, Toasts, Export & Dialogs), Portal v2.627 Tunnels & Bridges, Flight/Let (.igc, 3D Curtain, Vario/AGL, Oriented Head, 3D Drone 2500/12000 m)
+// Build: v2.632 (Revised PRO/HOBBY Guide, PDF Guide Export & Auto/Mobile/PC UI Switcher) + v2.631
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -28,6 +28,21 @@
         'top.settingsTitleMob': 'Panel theme (Dark / ICE), Guide, Info & Cache',
         'top.settingsPopoverTitle': '⚙️ Settings',
         'top.settingsPopoverTitlePc': '⚙️ Interface & System',
+        "uiMode.label": "🖥️ App Interface",
+        "uiMode.auto": "Auto",
+        "uiMode.mobile": "📱 Mobile",
+        "uiMode.pc": "🖥️ PC",
+        "uiMode.autoTitle": "Automatic interface based on device",
+        "uiMode.mobileTitle": "Always use touch Mobile interface (Mobile Studio)",
+        "uiMode.pcTitle": "Always use full PC interface (PC Studio)",
+        "uiMode.dirtyConfirm": "Your current route has unsaved changes. Switching interface will reload the page and unsaved edits will be lost. Continue?",
+        "pcWarn.title": "Switch to PC Interface",
+        "pcWarn.p1": "The PC interface is not designed for mobile devices or tablets. After switching, you may experience unstable or unexpected behavior, impaired touch control, and layout issues on smaller screens.",
+        "pcWarn.p2": "Some advanced features — especially direct video recording (<strong>CINEMA → Record</strong>) and right-click actions — may not work properly or at all.",
+        "pcWarn.risk": "<strong>Using the PC interface on a mobile device is at your own risk.</strong> You can switch back anytime via <strong>⚙️ Settings → Auto / Mobile</strong>.",
+        "pcWarn.dirty": "⚠️ Your current route has unsaved changes — switching will reload the page and unsaved edits will be lost.",
+        "pcWarn.cancel": "Cancel",
+        "pcWarn.accept": "I Accept",
         'top.undoTitle': 'Undo (Ctrl+Z) – no edits yet',
         'top.undoTitleMob': 'Undo 1 step',
         'top.redoTitle': 'Redo (Ctrl+Y / Ctrl+Shift+Z)',
@@ -175,6 +190,10 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.en = {
         exact: {
+            "Rozhranie aplikácie": "App interface",
+            "Stiahnuť návod ako PDF": "Download guide as PDF",
+            "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Download / save current guide (PRO or HOBBY) as clean PDF",
+            "Načítať ukážkový projekt demo.clink": "Load sample project demo.clink",
             "+ Pridať": "+ Add",
             "ZAP": "ON",
             "VYP": "OFF",
