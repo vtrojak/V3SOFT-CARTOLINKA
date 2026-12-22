@@ -69838,6 +69838,22 @@
         ]); // presne 32 bajtov
     }
 
+    function mp4IsValidAvccSample(u8) {
+        if (!u8 || u8.length < 5) return false;
+        let pos = 0;
+        let nalCount = 0;
+        while (pos + 4 <= u8.length) {
+            const len = ((u8[pos] << 24) | (u8[pos + 1] << 16) | (u8[pos + 2] << 8) | u8[pos + 3]) >>> 0;
+            if (len === 0 || pos + 4 + len > u8.length) return false;
+            const nalHdr = u8[pos + 4];
+            const nalType = nalHdr & 0x1f;
+            if ((nalHdr & 0x80) !== 0 || nalType === 0 || nalType > 23) return false;
+            pos += 4 + len;
+            nalCount++;
+        }
+        return nalCount > 0 && pos === u8.length;
+    }
+
     function mp4IsAnnexB(u8) {
         if (!u8 || u8.length < 4) return false;
         return (u8[0] === 0 && u8[1] === 0 && (u8[2] === 1 || (u8[2] === 0 && u8[3] === 1)));
@@ -70961,7 +70977,7 @@
             ctx.lastOutputPerfMs = performance.now();
 
             let sampleBytes = raw;
-            if (mp4IsAnnexB(raw)) {
+            if (!mp4IsValidAvccSample(raw) && mp4IsAnnexB(raw)) {
                 const conv = mp4AnnexBToAvccSample(raw);
                 sampleBytes = conv.sample;
                 if (conv.sps && !ctx.fallbackSps) ctx.fallbackSps = conv.sps.slice();
