@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.630</title>
+    <title>V3SOFT CartoLinka v2.631</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -10629,9 +10629,47 @@
            Mobilná verzia je úplne vynechaná (CSS + DOM remove + JS guard)
            ========================================================================= */
         body.is-mobile-browser #btn-climb-editor,
-        body.is-mobile-browser #climb-editor-popover,
-        body.is-mobile-browser #climb-card-hud {
+        body.is-mobile-browser #climb-editor-popover {
             display: none !important;
+        }
+        /* Mobilné read-only zobrazenie okna Climber z .clink projektu (bez editora) */
+        body.is-mobile-browser #climb-card-hud {
+            padding: 11px 15px 10px 15px;
+            gap: 6px;
+            border-radius: 12px;
+            z-index: 9040;
+        }
+        @media (orientation: portrait) {
+            body.is-mobile-browser #climb-card-hud {
+                left: 50% !important;
+                right: auto !important;
+                bottom: auto !important;
+                transform-origin: top center !important;
+                transform: translate3d(-50%, -20px, 0) scale(var(--climb-mob-scale, 0.62));
+            }
+            body.is-mobile-browser #climb-card-hud.climb-card-visible {
+                transform: translate3d(-50%, 0, 0) scale(var(--climb-mob-scale, 0.62));
+            }
+            body.is-mobile-browser #climb-card-hud.climb-card-fade-out {
+                transform: translate3d(-50%, -16px, 0) scale(calc(var(--climb-mob-scale, 0.62) * 0.94)) !important;
+            }
+        }
+        @media (orientation: landscape) {
+            body.is-mobile-browser #climb-card-hud {
+                left: 10px !important;
+                right: auto !important;
+                transform-origin: bottom left !important;
+                transform: translate3d(-34px, 0, 0) scale(var(--climb-mob-scale, 0.50));
+            }
+            body.is-mobile-browser #climb-card-hud.climb-pos-top-left {
+                transform-origin: top left !important;
+            }
+            body.is-mobile-browser #climb-card-hud.climb-card-visible {
+                transform: translate3d(0, 0, 0) scale(var(--climb-mob-scale, 0.50));
+            }
+            body.is-mobile-browser #climb-card-hud.climb-card-fade-out {
+                transform: translate3d(-28px, 0, 0) scale(calc(var(--climb-mob-scale, 0.50) * 0.94)) !important;
+            }
         }
         #btn-climb-editor {
             height: 34px;
@@ -13006,12 +13044,20 @@
         body.mobile-clean-rec #hawk-pick-banner,
         #map-container:fullscreen #hawk-target-3d-marker,
         #map-container:-webkit-full-screen #hawk-target-3d-marker,
+        #cp-cinema-fs-shell:fullscreen #hawk-target-3d-marker,
+        #cp-cinema-fs-shell:-webkit-full-screen #hawk-target-3d-marker,
         #map-container:fullscreen .hawk-range-label,
         #map-container:-webkit-full-screen .hawk-range-label,
+        #cp-cinema-fs-shell:fullscreen .hawk-range-label,
+        #cp-cinema-fs-shell:-webkit-full-screen .hawk-range-label,
         #map-container:fullscreen #hawk-pick-cursor-badge,
         #map-container:-webkit-full-screen #hawk-pick-cursor-badge,
+        #cp-cinema-fs-shell:fullscreen #hawk-pick-cursor-badge,
+        #cp-cinema-fs-shell:-webkit-full-screen #hawk-pick-cursor-badge,
         #map-container:fullscreen #hawk-pick-banner,
-        #map-container:-webkit-full-screen #hawk-pick-banner {
+        #map-container:-webkit-full-screen #hawk-pick-banner,
+        #cp-cinema-fs-shell:fullscreen #hawk-pick-banner,
+        #cp-cinema-fs-shell:-webkit-full-screen #hawk-pick-banner {
             display: none !important;
         }
         .hawk-marker-ring {
@@ -13189,7 +13235,10 @@
         }
         body.pc-studio-cp.cp-rec-hidden #cp-rail,
         body.pc-studio-cp.cp-rec-hidden #cp-inspector,
-        body.pc-studio-cp.cp-rec-hidden #cp-timeline-dock {
+        body.pc-studio-cp.cp-rec-hidden #cp-timeline-dock,
+        body.pc-studio-cp.mobile-clean-rec #cp-rail,
+        body.pc-studio-cp.mobile-clean-rec #cp-inspector,
+        body.pc-studio-cp.mobile-clean-rec #cp-timeline-dock {
             display: none !important;
         }
 
@@ -15142,12 +15191,364 @@
             position: relative;
             background: #0a0d12;
         }
-        body.pc-studio-cp #map-container {
+        /* Obal mapy pre čistý Fullscreen (16:9 aj centrovaný 9:16 pillarbox bez orezu) */
+        #cp-cinema-fs-shell {
             flex: 1 1 auto;
             min-height: 0;
             width: 100%;
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
+            background: #06080c;
+        }
+        #cp-cinema-fs-shell:fullscreen,
+        #cp-cinema-fs-shell:-webkit-full-screen {
+            width: 100vw !important;
+            height: 100vh !important;
+            background: #000000 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+        }
+        body.pc-studio-cp #map-container {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        /* PC WYSIWYG plátno 9:16 (v2.631A – striktne iba PC, mobil nedotknutý) */
+        body.pc-studio-cp.pc-portrait-9x16 #cp-cinema-fs-shell {
+            background: radial-gradient(circle at 50% 45%, #121824 0%, #05070b 74%);
+        }
+        body.pc-studio-cp.pc-portrait-9x16.cp-rec-hidden #cp-cinema-fs-shell,
+        body.pc-studio-cp.pc-portrait-9x16.mobile-clean-rec #cp-cinema-fs-shell,
+        body.pc-studio-cp.pc-portrait-9x16 #cp-cinema-fs-shell:fullscreen,
+        body.pc-studio-cp.pc-portrait-9x16 #cp-cinema-fs-shell:-webkit-full-screen {
+            background: #000000 !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #map-container {
+            flex: 0 0 auto !important;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 14px 48px rgba(0, 0, 0, 0.78);
+        }
+        body.pc-studio-cp.pc-portrait-9x16.cp-rec-hidden #map-container,
+        body.pc-studio-cp.pc-portrait-9x16.mobile-clean-rec #map-container,
+        body.pc-studio-cp.pc-portrait-9x16 #cp-cinema-fs-shell:fullscreen #map-container,
+        body.pc-studio-cp.pc-portrait-9x16 #cp-cinema-fs-shell:-webkit-full-screen #map-container {
+            box-shadow: none !important;
+        }
+        #cp-aspect-switch .cp-dim-opt {
+            min-width: 46px;
+            padding: 0 10px;
+            letter-spacing: 0.3px;
+        }
+
+        /* =========================================================================
+           PC PORTRAIT 9:16 HUD, POI, CLIMBER & SÚHRN (v2.631C – LEN PC 9:16)
+           16:9 aj mobilné rozhranie sú kompletne nedotknuté
+           ========================================================================= */
+        body.pc-studio-cp.pc-portrait-9x16 #mapy-attribution {
+            top: 14px;
+            left: 14px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            gap: 3px;
+            max-width: calc(52% - 14px);
+            box-sizing: border-box;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #mapy-attribution .mapy-logo-img {
+            height: min(var(--mapy-logo-height), 34px);
+            max-width: 100%;
+            object-fit: contain;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #mapy-attribution .mapy-copyright-text {
+            font-size: 9.5px;
+            line-height: 1.15;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #map-bottom-attribution {
+            left: 14px;
+            bottom: 8px;
+            padding: 4px 9px;
+            font-size: 10px;
+            border-radius: 7px;
+            max-width: calc(100% - 28px);
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #brand-banner,
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-brand-banner {
+            height: 25px;
+            min-height: 25px;
+            max-height: 25px;
+            padding: 0 10px;
+            border-radius: 7px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #brand-banner .brand-banner-text,
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-brand-banner .brand-banner-text {
+            font-size: 20px;
+            letter-spacing: 0.4px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #hud {
+            right: 14px;
+            bottom: 44px;
+            padding: 14px 20px;
+            min-width: 175px;
+            border-radius: 12px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #profile-hud {
+            top: var(--pc-p916-profile-top, 14px);
+            right: 14px;
+            min-width: 230px;
+            max-width: calc(100% - 28px);
+            padding: 13px 18px 12px 18px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #mini-hud {
+            bottom: 44px;
+            padding: 12px 18px;
+            border-radius: 12px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #combo-legend-hud {
+            left: 14px;
+            padding: 7px 11px;
+            gap: 10px;
+            border-radius: 10px;
+            max-width: calc(100% - 28px);
+            flex-wrap: wrap;
+            white-space: normal;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #combo-legend-hud .combo-legend-swatch {
+            width: 18px;
+            height: 5px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #combo-legend-hud .combo-legend-icon {
+            width: 16px;
+            height: 16px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #combo-legend-hud .combo-legend-label {
+            font-size: 14px;
+            letter-spacing: 0.45px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #poi-hud {
+            top: var(--pc-p916-poi-top, 16px);
+            max-width: calc((100% - 24px) / max(0.35, var(--hud-scale)));
+            gap: 9px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 .poi-hud-window {
+            padding: 12px 18px;
+            border-radius: 12px;
+            white-space: normal;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 .poi-hud-name {
+            overflow-wrap: break-word;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 .poi-3d-sign {
+            max-width: 310px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #poi-photo-hud.photo-zones-pc .poi-photo-zone {
+            gap: 8px;
+            max-width: calc(100% - 24px);
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #poi-photo-hud.photo-zones-pc .poi-photo-zone-left {
+            left: 14px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #poi-photo-hud.photo-zones-pc .poi-photo-zone-profile {
+            right: 14px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #poi-photo-hud.photo-zones-pc .poi-photo-window {
+            padding: 7px;
+            border-radius: 11px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #poi-photo-hud.photo-zones-pc .poi-photo-img {
+            border-radius: 7px;
+        }
+
+        /* Climber v PC 9:16: centrovaný v hornej tretine pod POI/atribútmi, nikdy neposúva MINI HUD */
+        body.pc-studio-cp.pc-portrait-9x16 #climb-card-hud {
+            left: 50% !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform-origin: top center !important;
+            padding: 12px 16px 11px 16px;
+            gap: 7px;
+            border-radius: 13px;
+            transform: translate3d(-50%, -22px, 0) scale(var(--climb-p916-scale, 0.62));
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #climb-card-hud.climb-card-visible {
+            transform: translate3d(-50%, 0, 0) scale(var(--climb-p916-scale, 0.62));
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #climb-card-hud.climb-card-fade-out {
+            transform: translate3d(-50%, -18px, 0) scale(calc(var(--climb-p916-scale, 0.62) * 0.94)) !important;
+        }
+
+        /* Záverečný súhrn v PC 9:16 – Klasický / Duálny (vertikálne pod sebou) */
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) {
+            grid-template-columns: 1fr !important;
+            gap: 10px;
+            width: calc(100% - 28px);
+            max-width: 520px;
+            transform-origin: center center;
+            transform: translate(-50%, -50%) scale(calc(var(--sum-p916-scale, 1) * 0.92));
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side).final-summary-visible {
+            transform: translate(-50%, -50%) scale(var(--sum-p916-scale, 1));
+            animation: finalSummaryP916CenterIn 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes finalSummaryP916CenterIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(calc(var(--sum-p916-scale, 1) * 0.90));
+            }
+            65% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(calc(var(--sum-p916-scale, 1) * 1.02));
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(var(--sum-p916-scale, 1));
+            }
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-card {
+            width: 100%;
+            min-width: 0;
+            padding: 14px 16px;
+            gap: 10px;
+            border-radius: 13px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-header {
+            font-size: 13px;
+            letter-spacing: 1.6px;
+            padding-bottom: 7px;
+            margin-bottom: 0;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-rows-wrap {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 12px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-row {
+            grid-template-columns: 24px minmax(0, 1fr);
+            column-gap: 8px;
+            min-width: 0;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .hud-icon {
+            width: 22px;
+            height: 22px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-text-col {
+            min-width: 0;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-val {
+            font-size: 19px;
+            line-height: 1.1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-lbl {
+            font-size: 9.5px;
+            letter-spacing: 0.8px;
+            margin-top: 1px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-visual-card {
+            min-width: 0;
+            gap: 10px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-vis-subhdr {
+            font-size: 10px;
+            letter-spacing: 0.9px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-vis-top {
+            flex: 0 0 auto;
+            height: 98px;
+            min-height: 92px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud:not(.summary-3d-side) .final-summary-vis-bottom {
+            flex: 0 0 auto;
+            height: 158px;
+            min-height: 145px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.visual-only-summary-mode:not(.summary-3d-side) .final-summary-vis-top {
+            height: 120px;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.visual-only-summary-mode:not(.summary-3d-side) .final-summary-vis-bottom {
+            height: 220px;
+        }
+
+        /* Záverečný súhrn v PC 9:16 – Filmový 3D záver (kompaktná spodná 2-stĺpcová karta, horné 2/3 voľné pre 3D oblet) */
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side {
+            top: auto !important;
+            bottom: var(--pc-p916-sum-bottom, 38px) !important;
+            left: 50% !important;
+            right: auto !important;
+            width: calc(100% - 28px) !important;
+            max-width: 520px !important;
+            transform-origin: bottom center !important;
+            transform: translate(-50%, 26px) scale(1) !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side.final-summary-visible {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translate(-50%, 0) scale(1) !important;
+            animation: finalSummaryBottomGlow 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-card {
+            width: 100% !important;
+            min-width: 0 !important;
+            padding: 12px 15px !important;
+            gap: 8px !important;
+            border-radius: 13px !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-header {
+            font-size: 12px !important;
+            letter-spacing: 1.5px !important;
+            padding-bottom: 6px !important;
+            margin-bottom: 0 !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-rows-wrap {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 8px 12px !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-row {
+            grid-template-columns: 22px minmax(0, 1fr) !important;
+            column-gap: 7px !important;
+            min-width: 0 !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .hud-icon {
+            width: 20px !important;
+            height: 20px !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-text-col {
+            min-width: 0 !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-val {
+            font-size: 17px !important;
+            line-height: 1.12 !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-hud.summary-3d-side .final-summary-lbl {
+            font-size: 9px !important;
+            letter-spacing: 0.7px !important;
+            margin-top: 1px !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-brand-banner.banner-3d-side {
+            left: 50% !important;
+            right: auto !important;
+            top: auto !important;
+            transform: translate(-50%, 14px);
+        }
+        body.pc-studio-cp.pc-portrait-9x16 #final-summary-brand-banner.banner-3d-side.final-summary-visible {
+            transform: translate(-50%, 0);
         }
 
         /* Plávajúca pilulka 🧭 Zhora (0°) na mape počas 3D úprav v mape (horný stred – mimo loga Mapy.com) */
@@ -15163,6 +15564,8 @@
         body.mobile-clean-rec #cp-topdown-host,
         #map-container:fullscreen #cp-topdown-host,
         #map-container:-webkit-full-screen #cp-topdown-host,
+        #cp-cinema-fs-shell:fullscreen #cp-topdown-host,
+        #cp-cinema-fs-shell:-webkit-full-screen #cp-topdown-host,
         body.cp-rec-hidden #mob-trim-banner,
         body.mobile-clean-rec #mob-trim-banner,
         #map-container:fullscreen #mob-trim-banner,
@@ -20695,7 +21098,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.630</span>
+                <span class="app-version-num">v2.631</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -23075,8 +23478,8 @@
                     <span class="help-item-title">🎥 CINEMA – Preview &amp; priamy video záznam Record (PC) / Celá obrazovka (Mobil):</span>
                     Na <strong>počítači (PC)</strong> tlačidlo <strong>🎥 CINEMA</strong> otvorí dialógové okno s voľbou dvoch režimov (na mobile červená ikona kamery <strong>🎥</strong> v spodnom docku priamo spustí čistú celú obrazovku):
                     <br>• <strong>🖥️ Preview (Náhľad / externé nahrávanie):</strong> Skryje celé ovládacie štúdio, prepne mapu na celú obrazovku a po tichom odpočte na pozadí (2D: <strong>5 s</strong>; 3D: <strong>5 až 10 s</strong> s prednačítaním koridoru dlaždíc bez skokov) automaticky spustí čistú animáciu – ideálne aj pre externé programy (OBS Studio, Nvidia ShadowPlay). Klávesom <code>Esc</code> sa kedykoľvek vrátite späť.
-                    <br>• <strong>⏺️ Record (Priamy 16:9 video záznam na disk – len PC):</strong> Umožňuje nahrať vysokokvalitný video súbor v <strong>natívnom rozlíšení monitora</strong> alebo v úspornejšom <strong>Full HD (1080p) / HD (720p)</strong> priamo z prehliadača bez potreby OBS:
-                    <br>&nbsp;&nbsp;1. <em>Rozlíšenie, kvalita, frekvencia monitora a strihové CFR MP4:</em> Pri otvorení okna sa automaticky zmeria aktuálna obnovovacia frekvencia monitora (Hz) a overí zhoda s vybraným snímkovaním (<strong>50 fps PAL</strong> alebo <strong>60 fps</strong>). V okne zvolíte <strong>rozlíšenie</strong> (<strong>Natívne / Full HD 1920×1080 / HD 1280×720</strong> — HD 720p výrazne uľaví slabším notebookom s integrovanou grafikou), dátový tok (<strong>15 / 30 / 60 / 100 Mbps</strong>) a formát (<strong>MP4 H.264 CFR</strong> alebo <strong>WebM VP9</strong>). Režim <strong>MP4</strong> v Chrome/Edge používa hardvérový <code>WebCodecs</code> enkóder synchronizovaný priamo s príchodom snímok (bez fázového mikro-trhania), dávkový zápis na disk a klasický nefragmentovaný MP4 muxer (<strong>CFR</strong>, 0 B-frames, Rec.709, kľúčová snímka každú 1 s) — výsledný súbor natívne bez konverzie otvoria aj staršie strižne (<em>PowerDirector 15</em>) aj moderné NLE (<em>DaVinci Resolve, Adobe Premiere Pro</em>).
+                    <br>• <strong>⏺️ Record (Priamy 16:9 aj 9:16 video záznam na disk – len PC):</strong> Prepínačom <strong><code>16:9 | 9:16</code></strong> v hornej lište zvolíte širokouhlý formát (YouTube / TV) alebo vertikálny WYSIWYG formát na výšku (Shorts / Reels / TikTok). V okne Record potom nahráte video priamo z prehliadača bez potreby OBS:
+                    <br>&nbsp;&nbsp;1. <em>Rozlíšenie, snímkovanie (50/60/100/120 fps), WebGL2 Worker a strihové CFR MP4:</em> Pri otvorení okna sa automaticky zmeria aktuálna obnovovacia frekvencia monitora (Hz) a overí celočíselná zhoda s vybraným snímkovaním (<strong>50 fps PAL</strong>, <strong>60 fps</strong> alebo <strong>HFR 100 / 120 fps</strong>). Pre <strong>100 / 120 fps</strong> odporúčame zladiť monitor na <strong>100 / 120 Hz</strong> a zvoliť <em>Natívne 9:16</em> alebo nižší bitrate (napr. 30 Mbps), aby sa nepreplnila fronta enkódera. V okne zvolíte <strong>rozlíšenie</strong> (<strong>Natívne / Full HD 1920×1080 (1080×1920) / HD 1280×720 (720×1280)</strong>), dátový tok (<strong>15 / 30 / 60 / 100 Mbps</strong>) a formát (<strong>MP4 H.264 CFR</strong> alebo <strong>WebM VP9</strong>). Režim <strong>MP4</strong> v Chrome/Edge spracúva orez a škálovanie v samostatnom <strong>Web Workeri cez WebGL2 GPU blit</strong> (nulová záťaž hlavného 3D vlákna), používa <code>WebCodecs</code> (pre 100/120 fps automaticky H.264 Level 5.2), presnú VSync CFR bránu, dávkový zápis na disk a klasický nefragmentovaný MP4 muxer (<strong>CFR</strong>, 0 B-frames, Rec.709, kľúčová snímka každú 1 s) — výsledný súbor natívne otvoria staršie strižne (<em>PowerDirector 15</em>) aj moderné NLE (<em>DaVinci Resolve, Adobe Premiere Pro</em>).
                     <br>&nbsp;&nbsp;2. <em>Výber cieľového priečinka a priamy stream na disk:</em> Po kliknutí na <strong>Record</strong> si v systémovom prieskumníku sami vyberiete priečinok a názov súboru (v Chrome/Edge sa video zapisuje priebežne priamo na disk s 0 MB záťažou RAM; v ostatných prehliadačoch sa po skončení stiahne do priečinka <em>Stiahnuté súbory</em>). Následne jedným klikom potvrdíte zdieľanie aktuálnej <strong>karty</strong> (nie celého okna).
                     <br>&nbsp;&nbsp;3. <em>Čistý orez bez lišty a kurzora (Chrome / Edge vs. Firefox):</em> V <strong>Chrome / Edge</strong> sa záznam automaticky oreže presne na plochu mapy (<code>CropTarget</code>), skryje kurzor myši a <strong>spustí sa až po skončení 5–10 s tichého prednačítania</strong> (s 0,35 s čistým úvodným záberom), takže v ňom nie je čakanie ani systémová hláška fullscreenu. Vo <strong>Firefoxe</strong> (ktorý nepodporuje <code>CropTarget</code> ani <code>MediaStreamTrackProcessor</code>) aplikácia automaticky predvolí plynulý formát <strong>WebM (30 Mbps)</strong> a zobrazí živý strážca celej obrazovky — pred záznamom stačí stlačiť <strong><code>F11</code></strong> (pre najlepší komfort a strihové <strong>MP4 CFR</strong> odporúčame <strong>Chrome alebo Edge</strong>).
                     <br>&nbsp;&nbsp;4. <em>Automatické ukončenie aj bezpečný <code>Esc</code>:</em> Po dobehnutí trasy a záverečného súhrnu (2D / 3D Classic: +4,5 s; konečný 3D záver: +3,5 s; plynulý <em>Oblet / Jastrab</em>: +8 s krúženia) sa záznam sám ukončí, korektne uzavrie súbor a vráti vás do editora. Kedykoľvek počas nahrávania môžete záznam bezpečne ukončiť a uložiť stlačením klávesu <code>Esc</code>.
@@ -23099,8 +23502,8 @@
             <div class="help-section">
                 <h3>9. Mobilná verzia rozhrania – Mobile Studio (prípona „M“)</h3>
                 <div class="help-item">
-                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.630M):</span>
-                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.630M</em>):
+                    <span class="help-item-title">3-zónové dotykové rozhranie pod palcom (v2.631M):</span>
+                    Pri otvorení aplikácie na smartfóne alebo tablete (Android, iOS, iPadOS) sa rozhranie automaticky prepne do moderného dotykového režimu (v názve verzie pribudne písmeno <strong>M</strong>, napr. <em>v2.631M</em>). Pri otvorení <code>.clink</code> projektu vytvoreného na PC sa počas prehrávania / <em>Cinema</em> na mobile <strong>automaticky zobrazuje aj okno ⛰️ Climber</strong> v read-only režime (na výšku v hornej tretine, na šírku kompaktne vľavo bez kolízie s HUD):
                     <br>• <strong>Štíhla horná lišta:</strong> Obsahuje logo <em>CartoLinka</em>, tlačidlo <strong>📂 Otvoriť</strong> (priamy výber GPX / TCX / <code>.clink</code>), <strong>💾 Uložiť</strong> (so zeleným indikátorom neuložených zmien) a <strong>⚙️</strong> (vyskakovacie menu s prepínačom <strong>Tmavý / ❄️ Denný režim ICE</strong>, <em>INFO</em>, <em>HELP</em> a <em>RESET pamäte</em> s farebným upozornením zaplnenia).
                     <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> V dosahu palca dole sedí pilulkový prepínač <strong>2D | 3D</strong>, tlačidlo <strong>▶ AI</strong> (okamžitá automatická 3D príprava celej scény jedným ťuknutím), <strong>▶ PLAY / ■ STOP</strong> a červená ikona kamery <strong>🎥</strong> (celá obrazovka) a pod nimi 5 logických záložiek zhodných s PC (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                     <br>• <strong>Výsuvný Bottom Sheet so živou mapou nad ním:</strong> Ťuknutím na záložku sa zo spodku plynulo vysunie zaoblený panel s kartami (v 3D režime označený odznakom <code>3D</code> v hlavičke), zatiaľ čo horná časť mapy ostáva <strong>100 % živá a otočná</strong>. Hárok zatvoríte krížikom <strong>✕</strong>, opätovným ťuknutím na aktívnu záložku alebo <strong>stiahnutím tiahla palcom nadol</strong>; pri <em>▶ PLAY</em> aj po spustení celej obrazovky <em>🎥</em> sa zbalí automaticky. Po otočení telefónu <strong>na šírku (landscape)</strong> sa spodný dock zlúči do 1 úzkeho pruhu a výsuvný panel sa plynulo ukotví k ľavému okraju (šírka 340 px), takže pravá časť mapy ostáva celý čas voľná.
@@ -23410,7 +23813,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.630</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.631</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -23442,13 +23845,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.630</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.631</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.630</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.631</span>
                 </div>
                 <ul class="changelog-list" id="changelog-list"></ul>
             </div>
@@ -23609,9 +24012,11 @@
                     </div>
                     <div class="cinema-rec-opt-col">
                         <label for="cinema-rec-fps">Snímkovanie</label>
-                        <select id="cinema-rec-fps" title="Cieľová snímková frekvencia video záznamu">
+                        <select id="cinema-rec-fps" title="Cieľová snímková frekvencia video záznamu (100/120 fps vyžaduje 100/120 Hz monitor)">
                             <option value="50">50 fps (PAL)</option>
                             <option value="60" selected>60 fps</option>
+                            <option value="100">100 fps (HFR)</option>
+                            <option value="120">120 fps (HFR)</option>
                         </select>
                     </div>
                     <div class="cinema-rec-opt-col">
@@ -25309,6 +25714,7 @@
     initCartoLinkaTrackStore();
 
     let currentViewMode = '2d'; // Predvolene vždy 2D (3D sa na PC aj mobile načítava až na vyžiadanie)
+    let pcCanvasAspect = '16:9'; // PC WYSIWYG pomer plátna ('16:9' alebo '9:16'; na mobile vždy '16:9')
     let map3d = null;
     let map3dReady = false;
     let map3dHasRouteLoaded = false;
@@ -25456,6 +25862,10 @@
         stream: null,
         videoTrack: null,
         recorder: null,
+        relayCleanup: null,
+        isPortrait9x16: false,
+        recordedWidth: 0,
+        recordedHeight: 0,
         webCodecsCtx: null,
         fileHandle: null,
         writable: null,
@@ -27617,6 +28027,7 @@
         legendEl.style.display = 'flex';
 
         if (!IS_MOBILE_BROWSER) {
+            const isPc916 = isPcPortrait9x16Active();
             const mapyAttr = document.getElementById('mapy-attribution');
             const mapyHidden = document.body.classList.contains('mapy-logo-hidden');
             const mapyVisible = Boolean(
@@ -27624,9 +28035,10 @@
                 mapyAttr.style.display !== 'none' &&
                 mapyAttr.offsetHeight > 0
             );
-            const topPx = mapyVisible ? Math.round(20 + mapyAttr.offsetHeight + 10) : 20;
+            const baseTop = isPc916 ? 14 : 20;
+            const topPx = mapyVisible ? Math.round(baseTop + mapyAttr.offsetHeight + (isPc916 ? 8 : 10)) : baseTop;
             legendEl.style.top = topPx + 'px';
-            legendEl.style.left = '40px';
+            legendEl.style.left = isPc916 ? '14px' : '40px';
         } else {
             syncMobilePortraitPoiHudTopOffset();
             if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
@@ -34558,9 +34970,151 @@
         return 4 / 3;
     }
 
+    function isPcPortrait9x16Active() {
+        return Boolean(!IS_MOBILE_BROWSER && pcCanvasAspect === '9:16');
+    }
+
+    // Jednotný pomocník pre aktuálne CSS rozmery plátna mapy (WYSIWYG 16:9 aj 9:16, editor aj fullscreen)
+    function getStageViewportDimensions() {
+        const mapCont = document.getElementById('map-container');
+        if (mapCont && mapCont.clientWidth > 0 && mapCont.clientHeight > 0) {
+            return { w: Math.round(mapCont.clientWidth), h: Math.round(mapCont.clientHeight) };
+        }
+        return {
+            w: Math.round(window.innerWidth || 1280),
+            h: Math.round(window.innerHeight || 720)
+        };
+    }
+
+    // Cieľový DOM prvok pre Fullscreen API: v 9:16 na PC čierny obal #cp-cinema-fs-shell, v 16:9/mobile priamo #map-container
+    function getCinemaFullscreenTargetElement() {
+        const mapCont = document.getElementById('map-container');
+        if (isPcPortrait9x16Active()) {
+            return document.getElementById('cp-cinema-fs-shell') || mapCont;
+        }
+        return mapCont;
+    }
+
+    let lastPcPortraitStageDims = { w: 0, h: 0 };
+    let pcPortraitResizeRafId = 0;
+
+    function syncPcCanvasAspectLayout(forceResize = false) {
+        if (IS_MOBILE_BROWSER) return;
+        const portrait = isPcPortrait9x16Active();
+        document.body.classList.toggle('pc-portrait-9x16', portrait);
+
+        const btn16 = document.getElementById('cp-aspect-16x9');
+        const btn9 = document.getElementById('cp-aspect-9x16');
+        if (btn16) {
+            btn16.classList.toggle('active', !portrait);
+            btn16.setAttribute('aria-pressed', !portrait ? 'true' : 'false');
+        }
+        if (btn9) {
+            btn9.classList.toggle('active', portrait);
+            btn9.setAttribute('aria-pressed', portrait ? 'true' : 'false');
+        }
+
+        const mapCont = document.getElementById('map-container');
+        const fsShell = document.getElementById('cp-cinema-fs-shell');
+        if (!mapCont) return;
+
+        let dimsChanged = false;
+        if (portrait && fsShell) {
+            const availW = Math.floor(fsShell.clientWidth || window.innerWidth || 0);
+            const availH = Math.floor(fsShell.clientHeight || window.innerHeight || 0);
+            if (availW > 0 && availH > 0) {
+                let targetH = availH;
+                let targetW = Math.round(targetH * (9 / 16));
+                if (targetW > availW) {
+                    targetW = availW;
+                    targetH = Math.round(targetW * (16 / 9));
+                }
+                // Párne celočíselné rozmery pre čistý H.264 / CropTarget záznam bez podpixelového rozmazania
+                targetW = Math.max(180, targetW & ~1);
+                targetH = Math.max(320, targetH & ~1);
+                if (mapCont.style.width !== `${targetW}px` || mapCont.style.height !== `${targetH}px`) {
+                    mapCont.style.width = `${targetW}px`;
+                    mapCont.style.height = `${targetH}px`;
+                }
+                if (lastPcPortraitStageDims.w !== targetW || lastPcPortraitStageDims.h !== targetH) {
+                    lastPcPortraitStageDims = { w: targetW, h: targetH };
+                    dimsChanged = true;
+                }
+            }
+        } else {
+            if (mapCont.style.width !== '' || mapCont.style.height !== '') {
+                mapCont.style.width = '';
+                mapCont.style.height = '';
+                dimsChanged = true;
+            }
+            if (lastPcPortraitStageDims.w !== 0 || lastPcPortraitStageDims.h !== 0) {
+                lastPcPortraitStageDims = { w: 0, h: 0 };
+                dimsChanged = true;
+            }
+        }
+
+        if (dimsChanged || forceResize) {
+            if (typeof triggerPcStudioMapResize === 'function') {
+                triggerPcStudioMapResize();
+            } else {
+                try { if (typeof map !== 'undefined' && map) map.invalidateSize({ pan: false }); } catch (_) {}
+                try { if (typeof resizeRouteCanvas === 'function') resizeRouteCanvas(); } catch (_) {}
+                try { if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof map3d !== 'undefined' && map3d) map3d.resize(); } catch (_) {}
+            }
+            if (typeof updateHudVisibility === 'function') updateHudVisibility();
+            if (typeof syncMiniHudAutoFitScale === 'function') syncMiniHudAutoFitScale();
+            if (typeof updateBrandBannerLayout === 'function') updateBrandBannerLayout();
+            if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
+            if (typeof updateComboLegendLayout === 'function') updateComboLegendLayout();
+            if (typeof markClimbCardLayoutDirty === 'function') markClimbCardLayoutDirty(true);
+            if (typeof ccamAirGlDirty !== 'undefined') ccamAirGlDirty = true;
+            if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof map3d !== 'undefined' && map3d && typeof map3d.triggerRepaint === 'function') {
+                map3d.triggerRepaint();
+            }
+            if (typeof finalSummaryHudEl !== 'undefined' && finalSummaryHudEl && finalSummaryHudEl.classList.contains('final-summary-visible')) {
+                if (typeof renderFinalSummaryVisualCanvases === 'function') renderFinalSummaryVisualCanvases();
+                if (typeof updateFinalSummaryBannerLayout === 'function') updateFinalSummaryBannerLayout();
+            }
+        }
+    }
+
+    function setPcCanvasAspect(nextAspect, opts = {}) {
+        const normalized = (!IS_MOBILE_BROWSER && nextAspect === '9:16') ? '9:16' : '16:9';
+        const changed = (pcCanvasAspect !== normalized);
+        if (changed && (isAnimating || is3DIntroRunning || is3DOutroRunning)) {
+            stopCurrentAnimation();
+        }
+        pcCanvasAspect = normalized;
+        if (changed && typeof clearPendingCinemaRecordTarget === 'function') {
+            clearPendingCinemaRecordTarget();
+        }
+        syncPcCanvasAspectLayout(changed || Boolean(opts && opts.forceResize));
+
+        if (!(opts && opts.silentSave) && changed) {
+            saveUserSettingsToStorage(opts.markDirty !== false);
+        }
+        if (typeof syncCinemaModeModalUI === 'function') {
+            const cModal = document.getElementById('cinema-mode-modal-overlay');
+            if (cModal && cModal.classList.contains('open')) {
+                syncCinemaModeModalUI();
+            }
+        }
+        if (changed && !(opts && opts.skipPreviewRefresh) && rawPoints && rawPoints.length > 1) {
+            requestAnimationFrame(() => {
+                if (!isAnimating && rawPoints && rawPoints.length > 1) {
+                    if (typeof renderTrimmedRoutePreview === 'function') {
+                        renderTrimmedRoutePreview(false);
+                    }
+                    if (typeof syncMiniHudAutoFitScale === 'function') syncMiniHudAutoFitScale();
+                    if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
+                }
+            });
+        }
+    }
+
     let lastObservedPcFullscreenSize = null; // { w, h, scrW, scrH }
 
-    // Vráti rozmery fullscreen zobrazenia na PC (bez horného panela nástrojov a líšt prehliadača)
+    // Vráti rozmery fullscreen zobrazenia na PC (bez horného panela nástrojov a líšt prehliadača; rešpektuje 9:16)
     function getPcFullscreenDisplayDimensions() {
         const mapCont = document.getElementById('map-container');
         const isFsNow = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -34568,6 +35122,32 @@
         const scrH = (window.screen && window.screen.height > 0) ? Math.round(window.screen.height) : 0;
         const curContW = (mapCont && mapCont.clientWidth > 0) ? mapCont.clientWidth : (window.innerWidth || 1280);
         const curContH = (mapCont && mapCont.clientHeight > 0) ? mapCont.clientHeight : (window.innerHeight || 720);
+
+        // PC 9:16 režim: vždy počítame presnú vertikálnu šírku 9:16 (nikdy celú 16:9 šírku monitora)
+        if (isPcPortrait9x16Active()) {
+            if (isFsNow || document.body.classList.contains('cp-rec-hidden') || document.body.classList.contains('mobile-clean-rec')) {
+                return { w: Math.max(180, curContW), h: Math.max(320, curContH), isFullscreenNow: true, isPortrait9x16: true };
+            }
+            let maxFsW = Math.max(curContW, window.innerWidth || 0, scrW);
+            let maxFsH = Math.max(curContH, window.innerHeight || 0, scrH);
+            if (scrW > 0 && scrH > 0 && window.innerWidth > scrW * 1.03) {
+                const zoomOutRatio = window.innerWidth / scrW;
+                maxFsW = Math.max(maxFsW, Math.round(scrW * zoomOutRatio));
+                maxFsH = Math.max(maxFsH, Math.round(scrH * zoomOutRatio));
+            }
+            let estH = maxFsH;
+            let estW = Math.round(estH * (9 / 16));
+            if (estW > maxFsW) {
+                estW = maxFsW;
+                estH = Math.round(estW * (16 / 9));
+            }
+            return {
+                w: Math.max(180, estW & ~1),
+                h: Math.max(320, estH & ~1),
+                isFullscreenNow: false,
+                isPortrait9x16: true
+            };
+        }
 
         if (isFsNow) {
             const fsW = Math.max(curContW, window.innerWidth || 0);
@@ -34773,9 +35353,15 @@
         if (IS_MOBILE_BROWSER) {
             return computeMobilePhotoZoneGeometry();
         }
+        const isPc916 = isPcPortrait9x16Active();
         const fsDim = getPcFullscreenDisplayDimensions();
-        const contW = fsDim.w;
-        const contH = fsDim.h;
+        const stageDim = getStageViewportDimensions();
+        // V PC 9:16 použijeme aktuálnu šírku/výšku WYSIWYG plátna pre presné 1:1 bezkolízne zarovnanie
+        const contW = isPc916 ? Math.max(180, stageDim.w) : fsDim.w;
+        const contH = isPc916 ? Math.max(320, stageDim.h) : fsDim.h;
+        const sidePad = isPc916 ? 14 : 40;
+        const topBase = isPc916 ? 14 : 20;
+        const hudBotBase = isPc916 ? 44 : 65;
         const scaleVal = parseFloat(document.getElementById('hud-scale')?.value || 70) / 100;
         const profileHudEl = document.getElementById('profile-hud');
         const hudEl = document.getElementById('hud');
@@ -34792,88 +35378,107 @@
         const mapyVis = Boolean(mapyEl && mapyEl.style.display !== 'none' && mapyEl.offsetHeight > 0 && !document.body.classList.contains('mapy-logo-hidden'));
         const botAttrVis = Boolean(botAttrEl && botAttrEl.style.display !== 'none' && botAttrEl.offsetHeight > 0 && !document.body.classList.contains('mapy-logo-hidden'));
         const comboVis = Boolean(comboEl && comboEl.style.display !== 'none' && comboEl.offsetHeight > 0);
+        const miniFitMult = (miniHudEl && parseFloat(miniHudEl.style.getPropertyValue('--mini-hud-fit-mult'))) || 1;
+        const effMiniScale = scaleVal * miniFitMult;
 
-        // 1. Zóna VĽAVO HORE (left: 40px, pod logom Mapy.com / Kombo legendou, nad spodnými atribútmi)
-        let leftTop = 20;
+        // 1. Zóna VĽAVO HORE (pod logom Mapy.com / Kombo legendou, nad spodnými atribútmi)
+        let leftTop = topBase;
         if (mapyVis) {
-            leftTop = Math.max(leftTop, Math.round(20 + mapyEl.offsetHeight + 12));
+            leftTop = Math.max(leftTop, Math.round(topBase + mapyEl.offsetHeight + 10));
         }
         if (comboVis) {
-            const cTop = parseFiniteFloat(comboEl.style.top, 20);
+            const cTop = parseFiniteFloat(comboEl.style.top, topBase);
             const cH = Math.round(comboEl.offsetHeight * scaleVal);
-            leftTop = Math.max(leftTop, Math.round(cTop + cH + 12));
+            leftTop = Math.max(leftTop, Math.round(cTop + cH + 10));
         }
         let leftBottomLimit = contH - 22;
         if (botAttrVis) {
-            leftBottomLimit = Math.min(leftBottomLimit, Math.round(contH - 12 - botAttrEl.offsetHeight - 12));
+            leftBottomLimit = Math.min(leftBottomLimit, Math.round(contH - 12 - botAttrEl.offsetHeight - 10));
         }
         if (miniVis) {
-            const scaledMiniW = miniHudEl.offsetWidth * scaleVal;
-            const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
-            const miniLeftEdgeX = (contW - scaledMiniW) * 0.5 + (miniHudClimbShiftPx || 0);
-            if (miniLeftEdgeX < 40 + 160) {
-                const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 35 : 0;
-                const miniTopY = contH - 65 - scaledMiniH - miniBannerExtra;
+            const scaledMiniW = miniHudEl.offsetWidth * effMiniScale;
+            const scaledMiniH = miniHudEl.offsetHeight * effMiniScale;
+            const miniLeftEdgeX = (contW - scaledMiniW) * 0.5 + (isPc916 ? 0 : (miniHudClimbShiftPx || 0));
+            if (isPc916 || miniLeftEdgeX < sidePad + 160) {
+                const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 31 : 0;
+                const miniTopY = contH - hudBotBase - scaledMiniH - miniBannerExtra;
                 leftBottomLimit = Math.min(leftBottomLimit, Math.round(miniTopY - 12));
             }
         }
         const leftAvailH = Math.max(0, leftBottomLimit - leftTop);
-        const leftAvailW = Math.max(160, Math.min(contW - 80, Math.round(contW * 0.48)));
+        const leftAvailW = isPc916
+            ? Math.max(140, Math.min(contW - sidePad * 2, Math.round(contW * 0.86)))
+            : Math.max(160, Math.min(contW - 80, Math.round(contW * 0.48)));
 
-        // 2. Zóna POD PROFILOM (pravý horný roh fotky fixný na right: 40px)
-        let profileTop = 20;
+        // 2. Zóna POD PROFILOM (pravý horný roh fotky)
+        const profStartTop = isPc916
+            ? parseFiniteFloat(getComputedStyle(document.documentElement).getPropertyValue('--pc-p916-profile-top'), topBase)
+            : topBase;
+        let profileTop = topBase;
         if (profileVis) {
             const scaledProfH = profileHudEl.offsetHeight * scaleVal;
-            profileTop = Math.round(20 + scaledProfH + 12);
+            profileTop = Math.round(profStartTop + scaledProfH + 10);
             // Režim C (vypnutý HUD, zapnutý Profil): banner CartoLinka leží 6 px pod profilom
             if (!klasikVis && !miniVis && brandVis) {
-                profileTop += 35;
+                profileTop += (isPc916 ? 31 : 35);
             }
         } else if (brandVis && ((!klasikVis && !miniVis) || isWideMiniHudActivePC)) {
             // Režim D alebo B2 (MINI HUD 3+): banner CartoLinka ako TV logo vpravo hore
-            profileTop = 61;
+            profileTop = isPc916 ? 48 : 61;
         }
 
         let profileBottomLimit = contH - 22;
         let profileBlockedByKlasik = false;
         if (klasikVis) {
             const scaledHudH = hudEl.offsetHeight * scaleVal;
-            const klasikTopY = contH - 65 - scaledHudH - (brandVis ? 35 : 0);
-            profileBottomLimit = Math.min(profileBottomLimit, Math.round(klasikTopY - 14));
+            const klasikTopY = contH - hudBotBase - scaledHudH - (brandVis ? (isPc916 ? 31 : 35) : 0);
+            profileBottomLimit = Math.min(profileBottomLimit, Math.round(klasikTopY - 12));
             profileBlockedByKlasik = true;
         } else if (miniVis) {
-            const scaledMiniW = miniHudEl.offsetWidth * scaleVal;
-            const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
-            const miniRightEdgeX = (contW + scaledMiniW) * 0.5 + (miniHudClimbShiftPx || 0);
-            if (miniRightEdgeX > contW - 40 - 120) {
-                const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 35 : 0;
-                const miniTopY = contH - 65 - scaledMiniH - miniBannerExtra;
+            const scaledMiniW = miniHudEl.offsetWidth * effMiniScale;
+            const scaledMiniH = miniHudEl.offsetHeight * effMiniScale;
+            const miniRightEdgeX = (contW + scaledMiniW) * 0.5 + (isPc916 ? 0 : (miniHudClimbShiftPx || 0));
+            if (isPc916 || miniRightEdgeX > contW - sidePad - 120) {
+                const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 31 : 0;
+                const miniTopY = contH - hudBotBase - scaledMiniH - miniBannerExtra;
                 profileBottomLimit = Math.min(profileBottomLimit, Math.round(miniTopY - 12));
             }
         }
         const profileAvailH = Math.max(0, profileBottomLimit - profileTop);
-        const profileAvailW = Math.max(160, contW - 80);
+        const profileAvailW = isPc916
+            ? Math.max(140, Math.min(contW - sidePad * 2, Math.round(contW * 0.86)))
+            : Math.max(160, contW - 80);
 
         // 3. Zóna POD BANNEROM (hore v strede)
         const has2DPoiBanner = Boolean(poiHudEl && poiHudEl.childElementCount > 0);
         const poiUnscaledH = has2DPoiBanner ? (poiHudEl.offsetHeight || 86) : 0;
-        const bannerTop = has2DPoiBanner ? Math.round(20 + poiUnscaledH * scaleVal + 12) : 20;
+        const poiTopBase = isPc916
+            ? parseFiniteFloat(getComputedStyle(document.documentElement).getPropertyValue('--pc-p916-poi-top'), topBase)
+            : topBase;
+        let bannerTop = has2DPoiBanner ? Math.round(poiTopBase + poiUnscaledH * scaleVal + 10) : poiTopBase;
+        if (isPc916) {
+            bannerTop = Math.max(bannerTop, leftTop, profileTop);
+        }
         let bannerBottomLimit = contH - 24;
         if (miniVis) {
-            const scaledMiniH = miniHudEl.offsetHeight * scaleVal;
-            const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 35 : 0;
-            bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(contH - 65 - scaledMiniH - miniBannerExtra - 14));
+            const scaledMiniH = miniHudEl.offsetHeight * effMiniScale;
+            const miniBannerExtra = (brandVis && !isWideMiniHudActivePC) ? 31 : 0;
+            bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(contH - hudBotBase - scaledMiniH - miniBannerExtra - 12));
+        } else if (isPc916 && klasikVis) {
+            const scaledHudH = hudEl.offsetHeight * scaleVal;
+            bannerBottomLimit = Math.min(bannerBottomLimit, Math.round(contH - hudBotBase - scaledHudH - (brandVis ? 31 : 0) - 12));
         }
-        const bannerAvailH = Math.max(120, bannerBottomLimit - bannerTop);
-        const bannerAvailW = Math.max(180, Math.min(contW - 80, Math.round(contW * 0.86)));
+        const bannerAvailH = Math.max(100, bannerBottomLimit - bannerTop);
+        const bannerAvailW = Math.max(160, Math.min(contW - sidePad * 2, Math.round(contW * 0.88)));
 
         // 4. Zóna STRED OBRAZOVKY
-        const centerAvailW = Math.max(200, contW - 80);
+        const centerAvailW = Math.max(180, contW - sidePad * 2);
         const centerAvailH = Math.max(160, contH - 64);
 
         return {
             isMobile: false,
-            isPortrait: false,
+            isPortrait: isPc916,
+            isPcPortrait9x16: isPc916,
             contW,
             contH,
             useMiniDefault: Boolean(hudEnabled && hudMode === 'mini'),
@@ -34920,8 +35525,9 @@
         const maxOuterW = Math.min(maxOuterWByW, maxOuterWByH);
         const maxOuterH = Math.max(0, ((maxOuterW - chromePx) / asp) + chromePx);
 
-        if (geom.isMobile) {
-            const allowed = Boolean(z.allowed && maxOuterW >= 72 && maxOuterH >= 72);
+        if (geom.isMobile || geom.isPcPortrait9x16) {
+            const minSide = geom.isPcPortrait9x16 ? 110 : 72;
+            const allowed = Boolean(z.allowed && maxOuterW >= minSide && maxOuterH >= minSide);
             return {
                 zoneName,
                 allowed,
@@ -34989,7 +35595,9 @@
             return { zone: 'center', fit: centerFit, fellBackFromProfile: Boolean(firstZone === 'profile') };
         }
 
-        const preferredZone = (normPos === 'auto') ? (geom.useMiniDefault ? 'profile' : 'banner') : normPos;
+        const preferredZone = (normPos === 'auto')
+            ? (geom.isPcPortrait9x16 ? 'banner' : (geom.useMiniDefault ? 'profile' : 'banner'))
+            : normPos;
         const fitPref = computePcPhotoSlotFit(preferredZone, asp, geom);
         if ((preferredZone === 'profile' || preferredZone === 'left') && !fitPref.allowed) {
             const fitFallback = computePcPhotoSlotFit('banner', asp, geom);
@@ -35015,12 +35623,13 @@
         const chromePx = geom.isMobile ? 12 : 20;
         let targetOuterW;
 
-        if (geom.isMobile) {
-            const maxW = Math.max(72, resolved.fit.maxOuterW || 160);
+        if (geom.isMobile || geom.isPcPortrait9x16) {
+            const minW = geom.isPcPortrait9x16 ? 120 : 72;
+            const maxW = Math.max(minW, resolved.fit.maxOuterW || 220);
             const normFrac = Math.max(0, Math.min(1, (reqPct - POI_PHOTO_SCALE_MIN) / (POI_PHOTO_SCALE_MAX - POI_PHOTO_SCALE_MIN)));
-            const minRatio = (!geom.isPortrait && resolved.fit.availH < 245 && resolved.zone !== 'center') ? 0.48 : 0.40;
+            const minRatio = (!geom.isPortrait && resolved.fit.availH < 245 && resolved.zone !== 'center') ? 0.48 : 0.42;
             const scaleRatio = minRatio + normFrac * (1.0 - minRatio);
-            targetOuterW = Math.max(72, Math.min(maxW, Math.round(maxW * scaleRatio)));
+            targetOuterW = Math.max(minW, Math.min(maxW, Math.round(maxW * scaleRatio)));
         } else {
             const effPct = resolved.fit.allowed
                 ? Math.max(POI_PHOTO_SCALE_MIN, Math.min(reqPct, resolved.fit.maxAllowedPct))
@@ -38825,10 +39434,48 @@
         const opacityVal = parseInt(document.getElementById('hud-opacity')?.value);
         const currentOpacityPct = isNaN(opacityVal) ? (IS_MOBILE_BROWSER ? 85 : 80) : opacityVal;
 
+        finalSummaryBannerEl.classList.toggle('banner-dark-mode', currentOpacityPct <= 49);
+
+        if (isPcPortrait9x16Active()) {
+            const stageDim = getStageViewportDimensions();
+            const botAttrEl = document.getElementById('map-bottom-attribution');
+            const botAttrVis = Boolean(botAttrEl && botAttrEl.style.display !== 'none' && botAttrEl.offsetHeight > 0 && !document.body.classList.contains('mapy-logo-hidden'));
+            const botClear = botAttrVis ? (botAttrEl.offsetHeight + 18) : 16;
+
+            if (finalSummaryHudEl.classList.contains('summary-3d-side')) {
+                finalSummaryHudEl.style.setProperty('--pc-p916-sum-bottom', `${botClear}px`);
+                const sumW = Math.max(140, finalSummaryHudEl.offsetWidth || Math.round(stageDim.w - 28));
+                const sumH = finalSummaryHudEl.offsetHeight || 160;
+                finalSummaryBannerEl.classList.add('banner-3d-side');
+                finalSummaryBannerEl.style.width = sumW.toFixed(2) + 'px';
+                finalSummaryBannerEl.style.left = '50%';
+                finalSummaryBannerEl.style.right = 'auto';
+                finalSummaryBannerEl.style.top = 'auto';
+                finalSummaryBannerEl.style.bottom = `${Math.round(botClear + sumH + 6)}px`;
+            } else {
+                const rawW = finalSummaryHudEl.offsetWidth || 360;
+                const rawH = finalSummaryHudEl.offsetHeight || 400;
+                const maxAvailH = Math.max(260, stageDim.h - 90);
+                const fitScale = Math.max(0.55, Math.min(1.0, maxAvailH / Math.max(1, rawH + 34)));
+                finalSummaryHudEl.style.setProperty('--sum-p916-scale', fitScale.toFixed(4));
+                const visW = Math.max(140, rawW * fitScale);
+                const visH = rawH * fitScale;
+                finalSummaryBannerEl.classList.remove('banner-3d-side');
+                finalSummaryBannerEl.style.width = visW.toFixed(2) + 'px';
+                finalSummaryBannerEl.style.right = 'auto';
+                finalSummaryBannerEl.style.bottom = 'auto';
+                finalSummaryBannerEl.style.left = '50%';
+                finalSummaryBannerEl.style.top = `calc(50% + ${(visH / 2 + 6).toFixed(2)}px)`;
+            }
+            return;
+        }
+
+        finalSummaryHudEl.style.removeProperty('--sum-p916-scale');
+        finalSummaryHudEl.style.removeProperty('--pc-p916-sum-bottom');
+        finalSummaryBannerEl.style.bottom = 'auto';
         const sumW = finalSummaryHudEl.offsetWidth * scaleVal;
         const sumH = finalSummaryHudEl.offsetHeight * scaleVal;
 
-        finalSummaryBannerEl.classList.toggle('banner-dark-mode', currentOpacityPct <= 49);
         finalSummaryBannerEl.style.width = Math.max(140, sumW).toFixed(2) + 'px';
         if (finalSummaryHudEl.classList.contains('summary-3d-side')) {
             finalSummaryBannerEl.classList.add('banner-3d-side');
@@ -39046,7 +39693,7 @@
         if (bpArc2dRest) bpArc2dRest.classList.remove('route-end-fade');
         const map3dEl = document.getElementById('map-3d');
         if (map3dEl) map3dEl.classList.remove('map-end-filter');
-        if (!IS_MOBILE_BROWSER && typeof climbCardHudEl !== 'undefined' && climbCardHudEl) climbCardHudEl.classList.remove('climb-card-fade-out', 'climb-entry-delayed');
+        if (typeof climbCardHudEl !== 'undefined' && climbCardHudEl) climbCardHudEl.classList.remove('climb-card-fade-out', 'climb-entry-delayed');
         if (!IS_MOBILE_BROWSER && typeof resetMiniHudClimbShift === 'function') resetMiniHudClimbShift(false);
         if (typeof restore3DRouteOpacity === 'function') restore3DRouteOpacity();
     }
@@ -39074,7 +39721,7 @@
         if (!IS_MOBILE_BROWSER && typeof cancelMiniHudClimbReturnTimer === 'function') {
             cancelMiniHudClimbReturnTimer();
         }
-        if (!IS_MOBILE_BROWSER && typeof fadeOutClimbCardEffect === 'function') {
+        if (typeof fadeOutClimbCardEffect === 'function') {
             fadeOutClimbCardEffect();
         }
     }
@@ -42391,15 +43038,60 @@
 
         banner.style.display = 'flex';
 
+        const isPc916 = isPcPortrait9x16Active();
+        const sidePad = isPc916 ? 14 : 40;
+        const topBase = isPc916 ? 14 : 20;
+        const hudBotBase = isPc916 ? 44 : 65;
+
+        // V PC 9:16 strážime bezkolízne horné odsadenie #profile-hud a #poi-hud (aj pri otvorenom bočnom inšpektore)
+        if (isPc916) {
+            const stageDim = getStageViewportDimensions();
+            const mapyEl = document.getElementById('mapy-attribution');
+            const mapyVis = Boolean(mapyEl && mapyEl.style.display !== 'none' && mapyEl.offsetHeight > 0 && !document.body.classList.contains('mapy-logo-hidden'));
+            const mapyRight = mapyVis ? (sidePad + mapyEl.offsetWidth) : 0;
+            const mapyBottom = mapyVis ? (topBase + mapyEl.offsetHeight) : 0;
+
+            let profTopPx = topBase;
+            if (profileVisible && profileHud) {
+                const profW = (profileHud.offsetWidth || 240) * scaleVal;
+                if (mapyVis && (mapyRight + 10 + profW + sidePad) > stageDim.w) {
+                    profTopPx = Math.round(mapyBottom + 8);
+                }
+            }
+            document.documentElement.style.setProperty('--pc-p916-profile-top', `${profTopPx}px`);
+
+            let poiTopPx = topBase;
+            if (mapyVis) {
+                poiTopPx = Math.max(poiTopPx, Math.round(mapyBottom + 10));
+            }
+            const comboEl = document.getElementById('combo-legend-hud');
+            if (comboEl && comboEl.style.display !== 'none' && comboEl.offsetHeight > 0) {
+                const cTop = parseFiniteFloat(comboEl.style.top, topBase);
+                poiTopPx = Math.max(poiTopPx, Math.round(cTop + comboEl.offsetHeight * scaleVal + 10));
+            }
+            if (profileVisible && profileHud) {
+                const profBottom = profTopPx + (profileHud.offsetHeight || 110) * scaleVal;
+                poiTopPx = Math.max(poiTopPx, Math.round(profBottom + 10));
+            } else if ((!klasikVisible && !miniVisible) || (miniVisible && isWideMiniHudActivePC)) {
+                if (!document.body.classList.contains('cartolinka-logo-hidden')) {
+                    poiTopPx = Math.max(poiTopPx, topBase + 32);
+                }
+            }
+            document.documentElement.style.setProperty('--pc-p916-poi-top', `${poiTopPx}px`);
+        } else {
+            document.documentElement.style.removeProperty('--pc-p916-profile-top');
+            document.documentElement.style.removeProperty('--pc-p916-poi-top');
+        }
+
         if (!klasikVisible && !miniVisible && !profileVisible) {
             // Režim D: Vypnutý HUD aj PROFIL -> vpravo hore, uzamknutá 100% biela a čierny nápis, bez škálovania
             banner.classList.add('banner-standalone-locked');
             banner.classList.remove('banner-dark-mode', 'mini-hud-shift-glide');
             banner.style.setProperty('--brand-banner-shift-x', '0px');
             banner.style.width = 'auto';
-            banner.style.top = '20px';
+            banner.style.top = `${topBase}px`;
             banner.style.bottom = 'auto';
-            banner.style.right = '40px';
+            banner.style.right = `${sidePad}px`;
             banner.style.left = 'auto';
             return;
         }
@@ -42413,32 +43105,34 @@
             const hudH = hud.offsetHeight * scaleVal;
             banner.classList.remove('mini-hud-shift-glide');
             banner.style.setProperty('--brand-banner-shift-x', '0px');
-            banner.style.width = Math.max(140, hudW).toFixed(2) + 'px';
-            banner.style.bottom = (65 + hudH + 6).toFixed(2) + 'px';
+            banner.style.width = Math.max(isPc916 ? 120 : 140, hudW).toFixed(2) + 'px';
+            banner.style.bottom = (hudBotBase + hudH + 6).toFixed(2) + 'px';
             banner.style.top = 'auto';
-            banner.style.right = '40px';
+            banner.style.right = `${sidePad}px`;
             banner.style.left = 'auto';
         } else if (miniVisible) {
             if (isWideMiniHudActivePC) {
-                // Režim B2 (PC, MINI HUD s 5+ údajmi): logo CartoLinka ako TV logo vpravo hore (rešpektuje priehľadnosť HUD)
+                // Režim B2 (PC, MINI HUD s 3+ údajmi): logo CartoLinka ako TV logo vpravo hore (rešpektuje priehľadnosť HUD)
                 banner.classList.remove('mini-hud-shift-glide');
                 banner.style.setProperty('--brand-banner-shift-x', '0px');
                 banner.style.width = 'auto';
-                banner.style.top = '20px';
+                banner.style.top = `${topBase}px`;
                 banner.style.bottom = 'auto';
-                banner.style.right = '40px';
+                banner.style.right = `${sidePad}px`;
                 banner.style.left = 'auto';
             } else {
-                // Režim B1: Zapnutý MINI HUD (≤ 4 údaje) -> prikotvený 6px nad pravým horným rohom #mini-hud, synchrónne sa posúva s ním
+                // Režim B1: Zapnutý MINI HUD (≤ 2 údaje) -> prikotvený 6px nad pravým horným rohom #mini-hud
                 const mapCont = document.getElementById('map-container');
                 const contW = mapCont ? mapCont.clientWidth : window.innerWidth;
-                const miniW = miniHud.offsetWidth * scaleVal;
-                const miniH = miniHud.offsetHeight * scaleVal;
-                const rightPx = Math.max(0, (contW - miniW) / 2);
-                const curShift = (typeof miniHudClimbShiftPx === 'number' && Number.isFinite(miniHudClimbShiftPx)) ? miniHudClimbShiftPx : 0;
+                const fitMult = parseFloat(miniHud.style.getPropertyValue('--mini-hud-fit-mult')) || 1;
+                const effMiniScale = scaleVal * fitMult;
+                const miniW = miniHud.offsetWidth * effMiniScale;
+                const miniH = miniHud.offsetHeight * effMiniScale;
+                const rightPx = Math.max(sidePad, (contW - miniW) / 2);
+                const curShift = (!isPc916 && typeof miniHudClimbShiftPx === 'number' && Number.isFinite(miniHudClimbShiftPx)) ? miniHudClimbShiftPx : 0;
                 banner.style.setProperty('--brand-banner-shift-x', curShift.toFixed(1) + 'px');
                 banner.style.width = 'auto';
-                banner.style.bottom = (65 + miniH + 6).toFixed(2) + 'px';
+                banner.style.bottom = (hudBotBase + miniH + 6).toFixed(2) + 'px';
                 banner.style.top = 'auto';
                 banner.style.right = rightPx.toFixed(2) + 'px';
                 banner.style.left = 'auto';
@@ -42447,12 +43141,15 @@
             // Režim C: Vypnutý HUD, zapnutý PROFIL -> prikotvený 6px pod oknom #profile-hud, šírka presne podľa okna profilu
             const profW = profileHud.offsetWidth * scaleVal;
             const profH = profileHud.offsetHeight * scaleVal;
+            const profTopNow = isPc916
+                ? parseFiniteFloat(getComputedStyle(document.documentElement).getPropertyValue('--pc-p916-profile-top'), topBase)
+                : topBase;
             banner.classList.remove('mini-hud-shift-glide');
             banner.style.setProperty('--brand-banner-shift-x', '0px');
-            banner.style.width = Math.max(140, profW).toFixed(2) + 'px';
-            banner.style.top = (20 + profH + 6).toFixed(2) + 'px';
+            banner.style.width = Math.max(isPc916 ? 120 : 140, profW).toFixed(2) + 'px';
+            banner.style.top = (profTopNow + profH + 6).toFixed(2) + 'px';
             banner.style.bottom = 'auto';
-            banner.style.right = '40px';
+            banner.style.right = `${sidePad}px`;
             banner.style.left = 'auto';
         }
     }
@@ -42680,7 +43377,7 @@
             effHudMode === 'mini' && (
                 IS_MOBILE_BROWSER
                     ? (!isMobilePortrait && visibleItemCount >= 5)
-                    : (miniHudRowMode === 2 && visibleItemCount >= 2)
+                    : ((miniHudRowMode === 2 && visibleItemCount >= 2) || (isPcPortrait9x16Active() && visibleItemCount >= 4))
             )
         );
         if (miniRow1El && miniRow2El) {
@@ -42903,10 +43600,14 @@
             return;
         }
         const availH = (mapCont && mapCont.clientHeight) ? mapCont.clientHeight : (window.innerHeight || 720);
-        const targetMaxW = IS_MOBILE_BROWSER ? Math.max(160, availW - 20) : (availW * 0.94);
+        const isPc916 = isPcPortrait9x16Active();
+        const targetMaxW = IS_MOBILE_BROWSER
+            ? Math.max(160, availW - 20)
+            : (isPc916 ? Math.max(180, availW - 24) : (availW * 0.94));
+        const minFitFloor = isPc916 ? 0.34 : 0.42;
         let curRenderedW = unscaledW * baseScale;
         let mult = (curRenderedW > targetMaxW)
-            ? Math.max(0.42, Math.min(1, targetMaxW / curRenderedW))
+            ? Math.max(minFitFloor, Math.min(1, targetMaxW / curRenderedW))
             : 1;
 
         // Mobil na šírku: poistka proti vertikálnemu prekrytiu s horným bannerom/POI pri 2 riadkoch + kumulatívnom prúžku
@@ -46707,7 +47408,7 @@
         if (!preserveSavedItems && typeof updateAutoSummaryOnTrim === 'function') {
             updateAutoSummaryOnTrim();
         }
-        if (!IS_MOBILE_BROWSER && typeof updateClimbsOnTrim === 'function') {
+        if (typeof updateClimbsOnTrim === 'function') {
             updateClimbsOnTrim(preserveSavedItems);
         }
         if (typeof updateTempoZonesOnTrim === 'function') {
@@ -46767,7 +47468,7 @@
             if (typeof updateAutoSummaryOnTrim === 'function') {
                 updateAutoSummaryOnTrim();
             }
-            if (!IS_MOBILE_BROWSER && typeof updateClimbsOnTrim === 'function') {
+            if (typeof updateClimbsOnTrim === 'function') {
                 updateClimbsOnTrim(false);
             }
             if (typeof updateTempoZonesOnTrim === 'function') {
@@ -47587,6 +48288,7 @@
         const clonedGradByAct = JSON.parse(JSON.stringify(gradConfigByActivity || createDefaultGradConfigByActivity()));
         const styleObj = {
             viewMode: (typeof is3DModeActive === 'function' && is3DModeActive()) ? '3d' : '2d',
+            pcCanvasAspect: IS_MOBILE_BROWSER ? '16:9' : pcCanvasAspect,
             mapStyle: document.getElementById('map-style').value,
             topoDim: document.getElementById('topo-dim') ? document.getElementById('topo-dim').value : '40',
             lineColorMode: document.getElementById('line-color-mode').value,
@@ -47738,7 +48440,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.630M' : 'v2.630',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.631M' : 'v2.631',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -47825,7 +48527,7 @@
                 customCam: (typeof serializeCustomCamTrackData === 'function' && (customCamState.waypoints.length > 0 || (!IS_MOBILE_BROWSER && document.getElementById('camera-mode')?.value === 'custom')))
                     ? serializeCustomCamTrackData()
                     : null,
-                climbs: (!IS_MOBILE_BROWSER && typeof serializeClimbTrackData === 'function')
+                climbs: (typeof serializeClimbTrackData === 'function')
                     ? serializeClimbTrackData()
                     : null,
                 tempoZones: (typeof serializeTempoTrackData === 'function')
@@ -48708,6 +49410,9 @@
                     if (tr.trimStatsMode === 'zero' || tr.trimStatsMode === 'preserve') {
                         safeStyle.trimStatsMode = tr.trimStatsMode;
                     }
+                    if (!IS_MOBILE_BROWSER && safeStyle.pcCanvasAspect !== '9:16' && safeStyle.pcCanvasAspect !== '16:9') {
+                        safeStyle.pcCanvasAspect = '16:9';
+                    }
                     applyUserSettingsObject(safeStyle, { deferTrailOverlapCheck: true });
 
                     // Obnovenie presných POI bodov vrátane vložených fotografií a 3D špendlíkov
@@ -48832,7 +49537,7 @@
                     } else if (typeof resetCustomCamWaypointsOnlyForNewTrack === 'function') {
                         resetCustomCamWaypointsOnlyForNewTrack();
                     }
-                    if (!IS_MOBILE_BROWSER && typeof initClimbsForLoadedTrack === 'function') {
+                    if (typeof initClimbsForLoadedTrack === 'function') {
                         initClimbsForLoadedTrack('gpx_v2_climbs_' + trackStorageId, Array.isArray(tr.climbs) ? tr.climbs : null, true);
                     }
                     if (typeof initTempoZonesForLoadedTrack === 'function') {
@@ -49123,8 +49828,8 @@
                 if (typeof loadCustomCamFromStorage === 'function') {
                     loadCustomCamFromStorage('gpx_v2_customcam_' + trackStorageId);
                 }
-                if (!IS_MOBILE_BROWSER && typeof initClimbsForLoadedTrack === 'function') {
-                    initClimbsForLoadedTrack('gpx_v2_climbs_' + trackStorageId, null);
+                if (typeof initClimbsForLoadedTrack === 'function') {
+                    initClimbsForLoadedTrack('gpx_v2_climbs_' + trackStorageId, null, false);
                 }
                 if (typeof initTempoZonesForLoadedTrack === 'function') {
                     initTempoZonesForLoadedTrack('gpx_v2_tempo_' + trackStorageId, null);
@@ -49972,7 +50677,7 @@
             customCam: (typeof serializeCustomCamTrackData === 'function')
                 ? serializeCustomCamTrackData()
                 : null,
-            climbs: (!IS_MOBILE_BROWSER && typeof serializeClimbTrackData === 'function')
+            climbs: (typeof serializeClimbTrackData === 'function')
                 ? serializeClimbTrackData()
                 : null,
             tempoZones: (typeof serializeTempoTrackData === 'function')
@@ -57281,6 +57986,8 @@
         gl3dCometSearchIdx = 0;
         gl3dLastColorMode = currentLineColorMode;
         gl3dVboDirty = true;
+        gl3dAirShadowDirty = true;
+        gl3dAirCurtainDirty = true;
         gl3dDirtyStartIdx = 0;
         gl3dDirtyEndIdx = gl3dVertCount - 1;
         gl3dDemSweepCursor = 0;
@@ -58190,6 +58897,8 @@
                     map3dCustomGlFailed = false;
                     if (gl3dVertCount >= 2) {
                         gl3dVboDirty = true;
+                        gl3dAirShadowDirty = true;
+                        gl3dAirCurtainDirty = true;
                         gl3dDirtyStartIdx = 0;
                         gl3dDirtyEndIdx = gl3dVertCount - 1;
                     }
@@ -61771,6 +62480,8 @@
             ccamAirGlDirty = true;
             ccamAirHasMatrix = false;
             gl3dVboDirty = true;
+            gl3dAirShadowDirty = true;
+            gl3dAirCurtainDirty = true;
             gl3dDirtyStartIdx = 0;
             gl3dDirtyEndIdx = Math.max(0, gl3dVertCount - 1);
         });
@@ -61791,6 +62502,8 @@
             map3dCustomGlFailed = false;
             map3dCustomGlWasActive = false;
             gl3dVboDirty = true;
+            gl3dAirShadowDirty = true;
+            gl3dAirCurtainDirty = true;
             gl3dDirtyStartIdx = 0;
             gl3dDirtyEndIdx = Math.max(0, gl3dVertCount - 1);
             handle3DStyleReady(true);
@@ -62151,8 +62864,11 @@
         }
         cam3dStaticCenter = [(minLon + maxLon) * 0.5, (minLat + maxLat) * 0.5];
         const cfg3d = get3DCameraSettings();
+        const fitPad3d = IS_MOBILE_BROWSER
+            ? 42
+            : (isPcPortrait9x16Active() ? { top: 76, bottom: 88, left: 32, right: 32 } : 95);
         map3d.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
-            padding: IS_MOBILE_BROWSER ? 42 : 95,
+            padding: fitPad3d,
             pitch: cfg3d.pitch,
             bearing: 0,
             duration: 0
@@ -63807,15 +64523,17 @@
         const scaleVal = (parseFloat(document.getElementById('hud-scale')?.value) || (IS_MOBILE_BROWSER ? 40 : 70)) / 100;
         const fontPx = parseFloat(document.getElementById('hud-font-size')?.value) || (IS_MOBILE_BROWSER ? 32 : 40);
         const isMobilePortrait = IS_MOBILE_BROWSER && window.matchMedia && window.matchMedia('(orientation: portrait)').matches;
-        if (isMobilePortrait) {
+        const isPc916Outro = isPcPortrait9x16Active();
+        if (isMobilePortrait || isPc916Outro) {
             const activeCount = Math.max(1, summaryItems.filter(s => s.enabled).length);
             const gridRows = Math.ceil(activeCount / 2);
-            const estCardH = Math.min(H * 0.42, Math.max(96, gridRows * 38 + 56));
-            const attrClearance = (typeof getMobilePortraitAttributionClearancePx === 'function')
-                ? getMobilePortraitAttributionClearancePx()
-                : 12;
-            const bottomPad = Math.min(Math.round(H * 0.62), Math.round(estCardH + attrClearance + 16));
-            return { top: 26, bottom: bottomPad, left: 24, right: 24 };
+            const rowH = isPc916Outro ? 44 : 38;
+            const estCardH = Math.min(H * 0.42, Math.max(108, gridRows * rowH + (isPc916Outro ? 74 : 56)));
+            const attrClearance = isPc916Outro
+                ? 42
+                : ((typeof getMobilePortraitAttributionClearancePx === 'function') ? getMobilePortraitAttributionClearancePx() : 12);
+            const bottomPad = Math.min(Math.round(H * 0.60), Math.round(estCardH + attrClearance + (isPc916Outro ? 26 : 16)));
+            return { top: isPc916Outro ? 48 : 26, bottom: bottomPad, left: 26, right: 26 };
         }
         const estCardW = Math.min(W * 0.40, Math.max(210, (fontPx * 8.6 + 76) * scaleVal));
         return {
@@ -65153,7 +65871,7 @@
         if (typeof hidePoiHudImmediate === 'function') {
             hidePoiHudImmediate();
         }
-        if (!IS_MOBILE_BROWSER && typeof hideClimbCardImmediate === 'function') {
+        if (typeof hideClimbCardImmediate === 'function') {
             hideClimbCardImmediate(true);
         }
         if (animationRef) {
@@ -65632,7 +66350,7 @@
         if (!handoffOpts || activePoiWindows.length > 0 || active3DPoiPins.length > 0 || (typeof countActivePhotoWindowsInHud === 'function' && countActivePhotoWindowsInHud() > 0)) {
             hidePoiHudImmediate();
         }
-        if (!IS_MOBILE_BROWSER && typeof hideClimbCardImmediate === 'function') {
+        if (typeof hideClimbCardImmediate === 'function') {
             const climbCardNeedsReset = Boolean(
                 !handoffOpts ||
                 previewClimbId !== null ||
@@ -67496,7 +68214,7 @@
             }
 
             // Výpočet a vyhladenie telemetrie v HUD (~20 Hz / 50 ms) – počas letu na presunovom oblúku HUD ostáva ZMRAZENÝ
-            const needClimbSlidingSlope = Boolean(!IS_MOBILE_BROWSER && climbCardEnabled && climbItems.length > 0);
+            const needClimbSlidingSlope = Boolean(climbCardEnabled && climbItems.length > 0);
             if (!isOnTransferArc && (hudEnabled || needClimbSlidingSlope)) {
                 hudTelemetryAccumSec += stepDt;
                 if (!hudTelemetryPrimed || hudTelemetryAccumSec >= HUD_TELEMETRY_STEP_SEC || physicsFinished) {
@@ -68496,6 +69214,9 @@
     function scheduleCinemaPlaybackStart(delayMs = 250) {
         setTimeout(() => {
             if (!isRecFullscreenOrCleanActive()) return;
+            if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+                syncPcCanvasAspectLayout(false);
+            }
             map.invalidateSize();
             resizeRouteCanvas();
             if (is3DModeActive() && map3d) {
@@ -68951,11 +69672,15 @@
         const encH = Math.max(2, height & ~1);
         const bitrate = Math.max(4000000, bitrateMbps * 1000000);
         const isOver1080p = (encW * encH) > 2073600;
-        const codecs = (!isOver1080p && bitrateMbps <= 50)
-            ? ['avc1.64002a', 'avc1.640032', 'avc1.640033', 'avc1.4d402a', 'avc1.42e02a']
-            : ['avc1.640032', 'avc1.640033', 'avc1.640034', 'avc1.64002a', 'avc1.4d4032', 'avc1.4d402a'];
+        const isTallPortrait = encH > 1088;
+        const isHighFps = fps > 60;
+        const codecs = isHighFps
+            ? ['avc1.640034', 'avc1.4d4034', 'avc1.640033', 'avc1.640032', 'avc1.4d4033', 'avc1.64002a']
+            : ((!isOver1080p && !isTallPortrait && bitrateMbps <= 50)
+                ? ['avc1.64002a', 'avc1.640032', 'avc1.640033', 'avc1.4d402a', 'avc1.42e02a']
+                : ['avc1.640032', 'avc1.640033', 'avc1.640034', 'avc1.64002a', 'avc1.4d4032', 'avc1.4d4033', 'avc1.4d402a']);
 
-        const hwModes = ['prefer-hardware', 'no-preference'];
+        const hwModes = ['prefer-hardware', 'no-preference', 'prefer-software'];
         for (let h = 0; h < hwModes.length; h++) {
             for (let c = 0; c < codecs.length; c++) {
                 const candidate = {
@@ -69001,6 +69726,292 @@
         });
     }
 
+    function createWebCodecsEncodeWorker() {
+        if (typeof Worker !== 'function' || typeof Blob !== 'function' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
+            return null;
+        }
+        const workerSrc = `
+            let encoder = null;
+            let encW = 0;
+            let encH = 0;
+            let isPortrait9x16 = false;
+            let cropNorm = null;
+            let maxQueue = 16;
+            let glCanvas = null;
+            let gl = null;
+            let glProg = null;
+            let glTex = null;
+            let glVbo = null;
+            let glCropLoc = null;
+            let glFailed = false;
+            let scaleCanvas = null;
+            let scaleCtx = null;
+            let reportedBlitPath = '';
+
+            function initGlBlit(w, h) {
+                if (glFailed || typeof OffscreenCanvas === 'undefined') return false;
+                if (gl && glCanvas && glCanvas.width === w && glCanvas.height === h) return true;
+                try {
+                    glCanvas = new OffscreenCanvas(w, h);
+                    gl = glCanvas.getContext('webgl2', {
+                        alpha: false,
+                        antialias: false,
+                        depth: false,
+                        stencil: false,
+                        preserveDrawingBuffer: false,
+                        powerPreference: 'high-performance'
+                    });
+                    if (!gl) {
+                        glFailed = true;
+                        return false;
+                    }
+                    const NL = String.fromCharCode(10);
+                    const vsSrc = [
+                        '#version 300 es',
+                        'in vec2 aPos;',
+                        'uniform vec4 uCrop;',
+                        'out vec2 vUv;',
+                        'void main() {',
+                        '  vec2 t = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);',
+                        '  vUv = uCrop.xy + t * uCrop.zw;',
+                        '  gl_Position = vec4(aPos, 0.0, 1.0);',
+                        '}'
+                    ].join(NL);
+                    const fsSrc = [
+                        '#version 300 es',
+                        'precision mediump float;',
+                        'uniform sampler2D uTex;',
+                        'in vec2 vUv;',
+                        'out vec4 fragColor;',
+                        'void main() { fragColor = texture(uTex, vUv); }'
+                    ].join(NL);
+                    const compile = (type, src) => {
+                        const sh = gl.createShader(type);
+                        gl.shaderSource(sh, src);
+                        gl.compileShader(sh);
+                        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+                            throw new Error(gl.getShaderInfoLog(sh) || 'shader');
+                        }
+                        return sh;
+                    };
+                    const vs = compile(gl.VERTEX_SHADER, vsSrc);
+                    const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+                    glProg = gl.createProgram();
+                    gl.attachShader(glProg, vs);
+                    gl.attachShader(glProg, fs);
+                    gl.linkProgram(glProg);
+                    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
+                        throw new Error(gl.getProgramInfoLog(glProg) || 'link');
+                    }
+                    gl.deleteShader(vs);
+                    gl.deleteShader(fs);
+                    gl.useProgram(glProg);
+
+                    glVbo = gl.createBuffer();
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glVbo);
+                    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+                    const posLoc = gl.getAttribLocation(glProg, 'aPos');
+                    gl.enableVertexAttribArray(posLoc);
+                    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+                    glCropLoc = gl.getUniformLocation(glProg, 'uCrop');
+                    gl.uniform1i(gl.getUniformLocation(glProg, 'uTex'), 0);
+
+                    glTex = gl.createTexture();
+                    gl.activeTexture(gl.TEXTURE0);
+                    gl.bindTexture(gl.TEXTURE_2D, glTex);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                    gl.viewport(0, 0, w, h);
+                    return true;
+                } catch (_) {
+                    glFailed = true;
+                    gl = null;
+                    glCanvas = null;
+                    return false;
+                }
+            }
+
+            self.onmessage = async (ev) => {
+                const msg = ev.data;
+                if (!msg) return;
+                if (msg.type === 'init') {
+                    encW = msg.encW || 0;
+                    encH = msg.encH || 0;
+                    isPortrait9x16 = Boolean(msg.isPortrait9x16);
+                    cropNorm = (msg.cropNorm && msg.cropNorm.w > 0.05 && msg.cropNorm.h > 0.05) ? msg.cropNorm : null;
+                    maxQueue = msg.maxQueue || 16;
+                    try {
+                        encoder = new VideoEncoder({
+                            output: (chunk, meta) => {
+                                if (!chunk || chunk.byteLength === 0) return;
+                                const raw = new Uint8Array(chunk.byteLength);
+                                chunk.copyTo(raw);
+                                let avccDesc = null;
+                                const desc = meta && meta.decoderConfig && meta.decoderConfig.description;
+                                if (desc) {
+                                    if (desc instanceof ArrayBuffer) {
+                                        avccDesc = new Uint8Array(desc.slice(0));
+                                    } else if (ArrayBuffer.isView(desc)) {
+                                        avccDesc = new Uint8Array(desc.buffer.slice(desc.byteOffset, desc.byteOffset + desc.byteLength));
+                                    }
+                                }
+                                const transfers = [raw.buffer];
+                                if (avccDesc) transfers.push(avccDesc.buffer);
+                                self.postMessage({
+                                    type: 'chunk',
+                                    data: raw,
+                                    chunkType: chunk.type,
+                                    avccDesc,
+                                    q: encoder ? encoder.encodeQueueSize : 0
+                                }, transfers);
+                            },
+                            error: (err) => {
+                                self.postMessage({ type: 'error', message: (err && err.message) ? err.message : String(err) });
+                            }
+                        });
+                        encoder.configure(msg.encConfig);
+                        self.postMessage({ type: 'ready' });
+                    } catch (err) {
+                        self.postMessage({ type: 'init_failed', message: (err && err.message) ? err.message : String(err) });
+                    }
+                    return;
+                }
+                if (msg.type === 'encode') {
+                    const srcFrame = msg.frame;
+                    if (!srcFrame) return;
+                    let frameToEncode = null;
+                    let usedPath = '';
+                    try {
+                        if (!encoder || encoder.state !== 'configured') return;
+                        if (encoder.encodeQueueSize > maxQueue) {
+                            self.postMessage({ type: 'dropped_queue', q: encoder.encodeQueueSize });
+                            return;
+                        }
+                        const fw = srcFrame.displayWidth || srcFrame.codedWidth || 0;
+                        const fh = srcFrame.displayHeight || srcFrame.codedHeight || 0;
+                        if (!fw || !fh) return;
+                        const tsUs = msg.tsUs;
+                        const durUs = msg.durationUs;
+                        let sx = 0, sy = 0, sw = fw, sh = fh;
+                        if (isPortrait9x16) {
+                            const srcRatio = fw / Math.max(1, fh);
+                            if (srcRatio > (9 / 16) + 0.04) {
+                                if (cropNorm) {
+                                    sx = Math.max(0, Math.min(fw - 2, Math.round(cropNorm.x * fw)));
+                                    sy = Math.max(0, Math.min(fh - 2, Math.round(cropNorm.y * fh)));
+                                    sw = Math.max(2, Math.min(fw - sx, Math.round(cropNorm.w * fw)));
+                                    sh = Math.max(2, Math.min(fh - sy, Math.round(cropNorm.h * fh)));
+                                } else {
+                                    sw = Math.min(fw, Math.max(2, Math.round(fh * (9 / 16)) & ~1));
+                                    sh = fh;
+                                    sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                                }
+                            } else if (srcRatio < (9 / 16) - 0.04) {
+                                sw = fw;
+                                sh = Math.min(fh, Math.max(2, Math.round(fw * (16 / 9)) & ~1));
+                                sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                            }
+                        }
+                        const exactMatch = (sx === 0 && sy === 0 && sw === fw && sh === fh && fw === encW && fh === encH);
+                        if (exactMatch) {
+                            try {
+                                frameToEncode = new VideoFrame(srcFrame, { timestamp: tsUs, duration: durUs });
+                                usedPath = 'direct';
+                            } catch (_) {
+                                frameToEncode = null;
+                            }
+                        }
+                        // Čistý GPU-to-GPU WebGL2 orez a škálovanie vo Workeri (0 CPU readback, 100 % čistý (0,0) HW VideoFrame)
+                        if (!frameToEncode && initGlBlit(encW, encH)) {
+                            try {
+                                gl.activeTexture(gl.TEXTURE0);
+                                gl.bindTexture(gl.TEXTURE_2D, glTex);
+                                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcFrame);
+                                gl.uniform4f(glCropLoc, sx / fw, sy / fh, sw / fw, sh / fh);
+                                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                                frameToEncode = new VideoFrame(glCanvas, { timestamp: tsUs, duration: durUs });
+                                usedPath = 'webgl2';
+                            } catch (_) {
+                                glFailed = true;
+                                frameToEncode = null;
+                            }
+                        }
+                        // Fallback Canvas 2D vo vedľajšom vlákne
+                        if (!frameToEncode && typeof OffscreenCanvas !== 'undefined') {
+                            if (!scaleCanvas || scaleCanvas.width !== encW || scaleCanvas.height !== encH) {
+                                scaleCanvas = new OffscreenCanvas(encW, encH);
+                                scaleCtx = scaleCanvas.getContext('2d', { alpha: false });
+                                if (scaleCtx) {
+                                    scaleCtx.imageSmoothingEnabled = true;
+                                    scaleCtx.imageSmoothingQuality = 'high';
+                                }
+                            }
+                            if (scaleCtx) {
+                                scaleCtx.drawImage(srcFrame, sx, sy, sw, sh, 0, 0, encW, encH);
+                                frameToEncode = new VideoFrame(scaleCanvas, { timestamp: tsUs, duration: durUs });
+                                usedPath = 'canvas2d';
+                            }
+                        }
+                        if (frameToEncode) {
+                            if (usedPath && usedPath !== reportedBlitPath) {
+                                reportedBlitPath = usedPath;
+                                self.postMessage({ type: 'blit_path', path: usedPath });
+                            }
+                            encoder.encode(frameToEncode, { keyFrame: Boolean(msg.isKey) });
+                            self.postMessage({ type: 'qsize', q: encoder.encodeQueueSize });
+                        }
+                    } catch (encErr) {
+                        self.postMessage({ type: 'error', message: (encErr && encErr.message) ? encErr.message : String(encErr) });
+                    } finally {
+                        if (frameToEncode) { try { frameToEncode.close(); } catch (_) {} }
+                        try { srcFrame.close(); } catch (_) {}
+                    }
+                    return;
+                }
+                if (msg.type === 'flush') {
+                    try {
+                        if (encoder && encoder.state === 'configured') {
+                            await encoder.flush();
+                        }
+                    } catch (_) {}
+                    try {
+                        if (encoder && encoder.state !== 'closed') {
+                            encoder.close();
+                        }
+                    } catch (_) {}
+                    encoder = null;
+                    if (gl) {
+                        try {
+                            if (glTex) gl.deleteTexture(glTex);
+                            if (glVbo) gl.deleteBuffer(glVbo);
+                            if (glProg) gl.deleteProgram(glProg);
+                        } catch (_) {}
+                    }
+                    gl = null;
+                    glCanvas = null;
+                    glTex = null;
+                    glVbo = null;
+                    glProg = null;
+                    scaleCanvas = null;
+                    scaleCtx = null;
+                    self.postMessage({ type: 'flushed' });
+                }
+            };
+        `;
+        try {
+            const blob = new Blob([workerSrc], { type: 'text/javascript' });
+            const url = URL.createObjectURL(blob);
+            const worker = new Worker(url);
+            return { worker, url };
+        } catch (err) {
+            console.warn('[CartoLinka Record] Web Worker fallback na hlavné vlákno:', err);
+            return null;
+        }
+    }
+
     async function startWebCodecsMp4Capture() {
         const ctx = cinemaRecState.webCodecsCtx;
         if (!ctx || ctx.started || ctx.stopped) return false;
@@ -69010,11 +70021,19 @@
         if (!videoTrack) return false;
 
         const fps = ctx.fps;
+        const isHighFps = fps > 60;
+        const maxQueue = isHighFps ? 24 : 16;
         const frameDurMs = 1000 / fps;
         const frameDurUsExact = 1000000 / fps;
         const frameDurUsNominal = Math.round(frameDurUsExact);
 
         ctx.encoderReady = false;
+        ctx.worker = null;
+        ctx.workerUrl = null;
+        ctx.workerReady = false;
+        ctx.workerBlitPath = '';
+        ctx.workerQueueSize = 0;
+        ctx.resolveWorkerFlush = null;
         ctx.baseFrameTsUs = null;
         ctx.lastCapturedRawTsUs = null;
         ctx.startPerfMs = 0;
@@ -69024,7 +70043,81 @@
         ctx.nativeFrames = 0;
         ctx.dupFrames = 0;
         ctx.motionDupFrames = 0;
+        ctx.capMotionDups = 0;
+        ctx.pacerMotionDups = 0;
+        ctx.droppedEarlyFrames = 0;
+        ctx.maxNativeDtMs = 0;
+        ctx.minNativeDtMs = Infinity;
+        ctx.rafMaxMs = 0;
+        ctx.rafStalls = 0;
+        ctx.lastRafDtMs = 0;
+        ctx.rafMonitorId = null;
+        ctx.hitchEvents = [];
         ctx.droppedQueueFrames = 0;
+
+        // Plnoplošný damage-rect keep-alive pre 9:16 (v2.631H):
+        // Dva neviditeľné 2×2 px body v protichodných rohoch #cp-cinema-fs-shell (#000000 <-> #010101),
+        // úplne mimo orezu 9:16. Rozširujú Viz damage_rect z ~27 % na 100 % obrazovky (ako pri 16:9),
+        // čím zabraňujú 250 ms pauzám Chromium VideoCaptureOracle.
+        ctx.damageKeepAliveEls = null;
+        if (ctx.isPortrait9x16) {
+            const fsShellKeep = document.getElementById('cp-cinema-fs-shell');
+            if (fsShellKeep) {
+                const dTL = document.createElement('div');
+                const dBR = document.createElement('div');
+                dTL.style.cssText = 'position:absolute;top:0;left:0;width:2px;height:2px;background:#000000;pointer-events:none;z-index:1;';
+                dBR.style.cssText = 'position:absolute;bottom:0;right:0;width:2px;height:2px;background:#000000;pointer-events:none;z-index:1;';
+                fsShellKeep.appendChild(dTL);
+                fsShellKeep.appendChild(dBR);
+                ctx.damageKeepAliveEls = [dTL, dBR];
+            }
+        }
+
+        // Ľahký rAF monitor (0 ms réžia): rozlíši zásek 3D/DOM hlavného vlákna od výpadku Chrome snímania
+        let lastRafMonMs = 0;
+        let damageToggleBit = 0;
+        const stepRafMonitor = (tsMs) => {
+            if (ctx.stopped) {
+                ctx.rafMonitorId = null;
+                return;
+            }
+            if (ctx.damageKeepAliveEls) {
+                damageToggleBit ^= 1;
+                const col = damageToggleBit ? '#010101' : '#000000';
+                ctx.damageKeepAliveEls[0].style.backgroundColor = col;
+                ctx.damageKeepAliveEls[1].style.backgroundColor = col;
+            }
+            if (lastRafMonMs > 0) {
+                const rdt = tsMs - lastRafMonMs;
+                ctx.lastRafDtMs = rdt;
+                if (typeof isAnimating !== 'undefined' && isAnimating) {
+                    if (rdt > ctx.rafMaxMs) ctx.rafMaxMs = rdt;
+                    if (rdt > Math.max(35, frameDurMs * 1.75)) ctx.rafStalls++;
+                }
+            }
+            lastRafMonMs = tsMs;
+            ctx.rafMonitorId = requestAnimationFrame(stepRafMonitor);
+        };
+        ctx.rafMonitorId = requestAnimationFrame(stepRafMonitor);
+
+        const recordHitchSample = (srcTag, gapMs, fillsCount) => {
+            if (typeof isAnimating === 'undefined' || !isAnimating) return;
+            if (srcTag === 'cap') ctx.capMotionDups += fillsCount;
+            else if (srcTag === 'pacer') ctx.pacerMotionDups += fillsCount;
+            if (ctx.hitchEvents.length >= 12) return;
+            const tSec = ctx.startPerfMs > 0 ? ((performance.now() - ctx.startPerfMs) / 1000) : 0;
+            const kmNow = (typeof currentRenderHeadDist === 'number' && Number.isFinite(currentRenderHeadDist))
+                ? (typeof getDisplayDist === 'function' ? getDisplayDist(currentRenderHeadDist) : currentRenderHeadDist)
+                : 0;
+            const poiVis = (typeof activePoiWindows !== 'undefined' && Array.isArray(activePoiWindows))
+                ? activePoiWindows.filter(w => w && !w.closing).length : 0;
+            const pinVis = (typeof active3DPoiPins !== 'undefined' && Array.isArray(active3DPoiPins))
+                ? active3DPoiPins.length : 0;
+            const clmOn = (typeof activeClimbDisplayId !== 'undefined' && activeClimbDisplayId !== null) ? 1 : 0;
+            ctx.hitchEvents.push(
+                `${tSec.toFixed(1)}s@${kmNow.toFixed(1)}km(${srcTag}:+${fillsCount},gap=${Math.round(gapMs)}ms,raf=${Math.round(ctx.lastRafDtMs)}ms,p=${poiVis}/${pinVis},c=${clmOn})`
+            );
+        };
         ctx.queueStallSinceMs = 0;
         ctx.queueStallWarned = false;
         ctx.pumpErrors = 0;
@@ -69034,12 +70127,59 @@
         ctx.pendingDiskChunks = [];
         ctx.pendingDiskBytes = 0;
 
-        // Kódovanie 1 CFR slotu priamo z VideoFrame alebo <video> s plnou ochranou proti výnimkám aj zahlteniu fronty
+        // Kódovanie 1 CFR slotu (prioritne zero-copy prenos do Web Workera mimo hlavného 3D vlákna, inak lokálny fallback)
         const encodeFrameIntoSlot = (srcObj, isNative) => {
-            if (ctx.stopped || !ctx.encoderReady || !ctx.encoder || ctx.encoder.state !== 'configured') return false;
-            if (ctx.writeFailed) return false;
+            if (ctx.stopped || !ctx.encoderReady || ctx.writeFailed || !srcObj) return false;
             const nowQ = performance.now();
-            if (ctx.encoder.encodeQueueSize > 16) {
+            const isVideoEl = (typeof HTMLVideoElement !== 'undefined' && srcObj instanceof HTMLVideoElement);
+            const idx = ctx.nextFrameIdx;
+            const tsUs = Math.round(idx * frameDurUsExact);
+            const isKey = (idx % fps === 0);
+
+            // Rýchla cesta 1: Samostatný Web Worker (0 ms blokovanie 3D animácie aj pri 9:16 1080×1920 upscale a 100/120 fps)
+            if (ctx.worker && ctx.workerReady && !isVideoEl && typeof srcObj.clone === 'function') {
+                if ((ctx.workerQueueSize || 0) > maxQueue) {
+                    ctx.droppedQueueFrames++;
+                    if (!ctx.queueStallSinceMs) ctx.queueStallSinceMs = nowQ;
+                    if (!ctx.queueStallWarned && (nowQ - ctx.queueStallSinceMs) > 4000 && (nowQ - ctx.lastOutputPerfMs) > 4000) {
+                        ctx.queueStallWarned = true;
+                        console.warn(`[CartoLinka Record] Worker VideoEncoder fronta stojí > 4 s (queue=${ctx.workerQueueSize}, dropped=${ctx.droppedQueueFrames})`);
+                    }
+                    return false;
+                }
+                ctx.queueStallSinceMs = 0;
+                let cloned = null;
+                try {
+                    cloned = srcObj.clone();
+                    ctx.workerQueueSize = (ctx.workerQueueSize || 0) + 1;
+                    ctx.worker.postMessage({
+                        type: 'encode',
+                        frame: cloned,
+                        tsUs,
+                        durationUs: frameDurUsNominal,
+                        isKey
+                    }, [cloned]);
+                    ctx.nextFrameIdx++;
+                    ctx.lastEncodedPerfMs = performance.now();
+                    if (isNative) {
+                        ctx.nativeFrames++;
+                    } else {
+                        ctx.dupFrames++;
+                        if (typeof isAnimating !== 'undefined' && isAnimating) {
+                            ctx.motionDupFrames++;
+                        }
+                    }
+                    return true;
+                } catch (wErr) {
+                    if (cloned) { try { cloned.close(); } catch (_) {} }
+                    console.error('[CartoLinka Record] Chyba odoslania snímky do Workera:', wErr);
+                    return false;
+                }
+            }
+
+            // Fallback cesta 2: Lokálny VideoEncoder na hlavnom vlákne (napr. pre <video> fallback)
+            if (!ctx.encoder || ctx.encoder.state !== 'configured') return false;
+            if (ctx.encoder.encodeQueueSize > maxQueue) {
                 ctx.droppedQueueFrames++;
                 if (!ctx.queueStallSinceMs) ctx.queueStallSinceMs = nowQ;
                 if (!ctx.queueStallWarned && (nowQ - ctx.queueStallSinceMs) > 4000 && (nowQ - ctx.lastOutputPerfMs) > 4000) {
@@ -69049,25 +70189,55 @@
                 return false;
             }
             ctx.queueStallSinceMs = 0;
-            if (!srcObj) return false;
 
-            const idx = ctx.nextFrameIdx;
-            const tsUs = Math.round(idx * frameDurUsExact);
-            const isKey = (idx % fps === 0);
             const encW = ctx.width;
             const encH = ctx.height;
             let frameToEncode = null;
 
-            const isVideoEl = (typeof HTMLVideoElement !== 'undefined' && srcObj instanceof HTMLVideoElement);
             const fw = isVideoEl ? srcObj.videoWidth : (srcObj.displayWidth || srcObj.codedWidth);
             const fh = isVideoEl ? srcObj.videoHeight : (srcObj.displayHeight || srcObj.codedHeight);
             if (!fw || !fh) return false;
 
-            if (fw === encW && fh === encH) {
+            let sx = 0, sy = 0, sw = fw, sh = fh;
+            if (ctx.isPortrait9x16) {
+                const srcRatio = fw / Math.max(1, fh);
+                if (srcRatio > (9 / 16) + 0.04) {
+                    // Zdrojový frame je širší (napr. bez CropTarget v 16:9 fullscreene) -> vyrežeme presný stredný 9:16 pás
+                    sw = Math.min(fw, Math.max(2, Math.round(fh * (9 / 16))));
+                    sh = fh;
+                    sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                    sy = 0;
+                } else if (srcRatio < (9 / 16) - 0.04) {
+                    sw = fw;
+                    sh = Math.min(fh, Math.max(2, Math.round(fw * (16 / 9))));
+                    sx = 0;
+                    sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                }
+            }
+            const needsCropOrScale = (sx !== 0 || sy !== 0 || sw !== fw || sh !== fh || fw !== encW || fh !== encH);
+
+            if (!needsCropOrScale) {
                 try {
                     frameToEncode = new VideoFrame(srcObj, { timestamp: tsUs, duration: frameDurUsNominal });
                 } catch (_) {
                     frameToEncode = null;
+                }
+            }
+            if (!frameToEncode && !isVideoEl && Math.abs(sw - encW) <= 2 && Math.abs(sh - encH) <= 2 && fw >= encW && fh >= encH) {
+                const cw = srcObj.codedWidth || fw;
+                const ch = srcObj.codedHeight || fh;
+                const vx = Math.max(0, Math.min(cw - encW, Math.round(sx + (sw - encW) * 0.5))) & ~1;
+                const vy = Math.max(0, Math.min(ch - encH, Math.round(sy + (sh - encH) * 0.5))) & ~1;
+                if (vx >= 0 && vy >= 0 && (vx + encW) <= cw && (vy + encH) <= ch) {
+                    try {
+                        frameToEncode = new VideoFrame(srcObj, {
+                            timestamp: tsUs,
+                            duration: frameDurUsNominal,
+                            visibleRect: { x: vx, y: vy, width: encW, height: encH }
+                        });
+                    } catch (_) {
+                        frameToEncode = null;
+                    }
                 }
             }
             if (!frameToEncode) {
@@ -69077,9 +70247,13 @@
                             ? new OffscreenCanvas(encW, encH)
                             : Object.assign(document.createElement('canvas'), { width: encW, height: encH });
                         ctx.scaleCtx = ctx.scaleCanvas.getContext('2d', { alpha: false });
+                        if (ctx.scaleCtx) {
+                            ctx.scaleCtx.imageSmoothingEnabled = true;
+                            ctx.scaleCtx.imageSmoothingQuality = 'high';
+                        }
                     }
                     if (ctx.scaleCtx) {
-                        ctx.scaleCtx.drawImage(srcObj, 0, 0, encW, encH);
+                        ctx.scaleCtx.drawImage(srcObj, sx, sy, sw, sh, 0, 0, encW, encH);
                         frameToEncode = new VideoFrame(ctx.scaleCanvas, { timestamp: tsUs, duration: frameDurUsNominal });
                     }
                 } catch (scaleErr) {
@@ -69152,8 +70326,13 @@
             const nextSlotUs = ctx.nextFrameIdx * frameDurUsExact;
             const dtFromLastUs = (ctx.lastCapturedRawTsUs !== null) ? (safeTsUs - ctx.lastCapturedRawTsUs) : frameDurUsExact;
 
-            // Zahodí iba zjavne príliš skorú medzisnímku (< 0,48 taktu od predošlej zakódovanej, napr. 8,3 ms pri 120 Hz -> 60 fps)
-            if (dtFromLastUs < frameDurUsExact * 0.48 && relUs < nextSlotUs - frameDurUsExact * 0.42) {
+            // Presná CFR brána (v2.631E):
+            // 1) Zahodí polovičné VSync medzisnímky (10 ms pri 100 Hz -> 50 fps, 8,33 ms pri 120 Hz -> 60 fps -> prah 0,62×T namiesto chybného 0,48×T)
+            // 2) Bezpodmienečne zahodí nadbytočnú snímku, ak prúd predbieha CFR slot o >= 0,45×T (zabraňuje natiahnutiu encodedSec > realSec)
+            const isHalfStepEarly = (dtFromLastUs < frameDurUsExact * 0.62 && relUs < nextSlotUs - frameDurUsExact * 0.15);
+            const isAheadOfCfrSlot = (relUs < nextSlotUs - frameDurUsExact * 0.45);
+            if (isHalfStepEarly || isAheadOfCfrSlot) {
+                ctx.droppedEarlyFrames++;
                 if (isOwnedVideoFrame) {
                     if (ctx.latestFrame) {
                         try { ctx.latestFrame.close(); } catch (_) {}
@@ -69174,17 +70353,28 @@
                 if (!encodeFrameIntoSlot(fillSrc, false)) break;
                 fills++;
             }
+            if (fills > 0 && isMotionActive) {
+                recordHitchSample('cap', dtFromLastUs / 1000, fills);
+            }
 
             // Jemné PLL doladenie bázy pri plynulom 1:1 behu (absorbuje 59.94 vs 60.00 Hz bez periodického duplikovania)
             if (fills === 0) {
                 const phaseErrUs = relUs - (ctx.nextFrameIdx * frameDurUsExact);
-                if (Math.abs(phaseErrUs) < frameDurUsExact * 0.48) {
+                if (Math.abs(phaseErrUs) < frameDurUsExact * 0.45) {
                     ctx.baseFrameTsUs += phaseErrUs * 0.06;
                 }
             }
 
-            // Zakódovať samotnú čerstvú natívnu snímku
+            // Zakódovať samotnú čerstvú natívnu snímku + zaznamenať min/max rozostup počas aktívneho pohybu
+            const prevCapTsUs = ctx.lastCapturedRawTsUs;
             if (encodeFrameIntoSlot(srcObj, true)) {
+                if (isMotionActive && prevCapTsUs !== null && fills === 0) {
+                    const dtMs = (safeTsUs - prevCapTsUs) / 1000;
+                    if (dtMs > 0.5 && dtMs < 2000) {
+                        if (dtMs > ctx.maxNativeDtMs) ctx.maxNativeDtMs = dtMs;
+                        if (dtMs < ctx.minNativeDtMs) ctx.minNativeDtMs = dtMs;
+                    }
+                }
                 ctx.lastCapturedRawTsUs = safeTsUs;
             }
 
@@ -69298,11 +70488,13 @@
             srcW = st.width || Math.round((rect ? rect.width : window.innerWidth) * dpr);
             srcH = st.height || Math.round((rect ? rect.height : window.innerHeight) * dpr);
         }
-        const encDim = computeCinemaTargetDimensions(ctx.resolution || cinemaRecState.resolution || 'native', srcW, srcH);
+        const encDim = computeCinemaTargetDimensions(ctx.resolution || cinemaRecState.resolution || 'native', srcW, srcH, Boolean(ctx.isPortrait9x16));
         const encW = encDim.width;
         const encH = encDim.height;
         ctx.width = encW;
         ctx.height = encH;
+        cinemaRecState.recordedWidth = encW;
+        cinemaRecState.recordedHeight = encH;
 
         const encConfig = await selectWebCodecsH264Config(encW, encH, ctx.fps, ctx.bitrateMbps);
         if (!encConfig) {
@@ -69334,60 +70526,176 @@
             });
         }
 
-        // 4. Vytvoriť a nakonfigurovať VideoEncoder (s dávkovým zápisom ~4 MB na presné pozície na disku)
-        const encoder = new VideoEncoder({
-            output: (chunk, meta) => {
-                if (!chunk || chunk.byteLength === 0) return;
-                ctx.lastOutputPerfMs = performance.now();
-                const raw = new Uint8Array(chunk.byteLength);
-                chunk.copyTo(raw);
+        // 4. Vytvoriť a nakonfigurovať VideoEncoder (prioritne v samostatnom Web Workeri pre 0 ms vplyv na 3D rAF, inak hlavné vlákno)
+        const handleEncodedChunkOutput = (raw, chunkType, descObj) => {
+            if (!raw || raw.byteLength === 0) return;
+            ctx.lastOutputPerfMs = performance.now();
 
-                let sampleBytes = raw;
-                if (mp4IsAnnexB(raw)) {
-                    const conv = mp4AnnexBToAvccSample(raw);
-                    sampleBytes = conv.sample;
-                    if (conv.sps && !ctx.fallbackSps) ctx.fallbackSps = conv.sps.slice();
-                    if (conv.pps && !ctx.fallbackPps) ctx.fallbackPps = conv.pps.slice();
-                }
+            let sampleBytes = raw;
+            if (mp4IsAnnexB(raw)) {
+                const conv = mp4AnnexBToAvccSample(raw);
+                sampleBytes = conv.sample;
+                if (conv.sps && !ctx.fallbackSps) ctx.fallbackSps = conv.sps.slice();
+                if (conv.pps && !ctx.fallbackPps) ctx.fallbackPps = conv.pps.slice();
+            }
 
-                if (!ctx.avccBytes) {
-                    const desc = (meta && meta.decoderConfig) ? meta.decoderConfig.description : null;
-                    const avcc = mp4ExtractAvccFromDescription(desc, ctx.fallbackSps, ctx.fallbackPps);
-                    if (avcc) ctx.avccBytes = avcc;
-                }
+            if (!ctx.avccBytes) {
+                const avcc = mp4ExtractAvccFromDescription(descObj, ctx.fallbackSps, ctx.fallbackPps);
+                if (avcc) ctx.avccBytes = avcc;
+            }
 
-                const offset = ctx.mdatPayloadStart + ctx.mdatPayloadBytes;
-                const size = sampleBytes.byteLength;
-                const isKey = (chunk.type === 'key');
-                ctx.samples.push({ offset, size, isKey });
-                ctx.mdatPayloadBytes += size;
-                cinemaRecState.bytesWritten += size;
-                cinemaRecState.encodedFrames = ctx.samples.length;
+            const offset = ctx.mdatPayloadStart + ctx.mdatPayloadBytes;
+            const size = sampleBytes.byteLength;
+            const isKey = (chunkType === 'key');
+            ctx.samples.push({ offset, size, isKey });
+            ctx.mdatPayloadBytes += size;
+            cinemaRecState.bytesWritten += size;
+            cinemaRecState.encodedFrames = ctx.samples.length;
 
-                if (cinemaRecState.writable) {
-                    ctx.pendingDiskChunks.push(sampleBytes);
-                    ctx.pendingDiskBytes += size;
-                    flushWebCodecsDiskBatch(ctx, false);
-                } else {
-                    cinemaRecState.blobChunks.push(sampleBytes);
-                }
-            },
-            error: err => {
-                console.error('[CartoLinka Record] WebCodecs VideoEncoder error:', err);
-                if (cinemaRecState.active && !cinemaRecState.finalizing) {
-                    finishCinemaRecording('error');
+            if (cinemaRecState.writable) {
+                ctx.pendingDiskChunks.push(sampleBytes);
+                ctx.pendingDiskBytes += size;
+                flushWebCodecsDiskBatch(ctx, false);
+            } else {
+                cinemaRecState.blobChunks.push(sampleBytes);
+            }
+        };
+
+        let workerStartedOk = false;
+        if (ctx.reader) {
+            const wBundle = createWebCodecsEncodeWorker();
+            if (wBundle && wBundle.worker) {
+                ctx.worker = wBundle.worker;
+                ctx.workerUrl = wBundle.url;
+                workerStartedOk = await new Promise(resolve => {
+                    let settled = false;
+                    const doneInit = (ok) => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(initTimer);
+                        resolve(ok);
+                    };
+                    const initTimer = setTimeout(() => doneInit(false), 1500);
+                    ctx.worker.onmessage = (ev) => {
+                        const msg = ev.data;
+                        if (!msg) return;
+                        if (msg.type === 'ready') {
+                            ctx.workerReady = true;
+                            doneInit(true);
+                            return;
+                        }
+                        if (msg.type === 'init_failed') {
+                            console.warn('[CartoLinka Record] Worker VideoEncoder init zlyhal, prepínam na hlavné vlákno:', msg.message);
+                            doneInit(false);
+                            return;
+                        }
+                        if (msg.type === 'chunk') {
+                            if (typeof msg.q === 'number') ctx.workerQueueSize = msg.q;
+                            else ctx.workerQueueSize = Math.max(0, (ctx.workerQueueSize || 0) - 1);
+                            handleEncodedChunkOutput(msg.data, msg.chunkType, msg.avccDesc);
+                            return;
+                        }
+                        if (msg.type === 'qsize') {
+                            if (typeof msg.q === 'number') ctx.workerQueueSize = msg.q;
+                            return;
+                        }
+                        if (msg.type === 'blit_path') {
+                            ctx.workerBlitPath = msg.path || '';
+                            return;
+                        }
+                        if (msg.type === 'dropped_queue') {
+                            ctx.droppedQueueFrames++;
+                            if (typeof msg.q === 'number') ctx.workerQueueSize = msg.q;
+                            return;
+                        }
+                        if (msg.type === 'flushed') {
+                            if (typeof ctx.resolveWorkerFlush === 'function') {
+                                const fn = ctx.resolveWorkerFlush;
+                                ctx.resolveWorkerFlush = null;
+                                fn();
+                            }
+                            return;
+                        }
+                        if (msg.type === 'error') {
+                            console.error('[CartoLinka Record] Worker VideoEncoder error:', msg.message);
+                            if (!settled) {
+                                doneInit(false);
+                            } else if (cinemaRecState.active && !cinemaRecState.finalizing) {
+                                finishCinemaRecording('error');
+                            }
+                        }
+                    };
+                    ctx.worker.onerror = (wErr) => {
+                        console.error('[CartoLinka Record] Worker chyba:', wErr);
+                        if (!settled) {
+                            doneInit(false);
+                        } else if (cinemaRecState.active && !cinemaRecState.finalizing) {
+                            finishCinemaRecording('error');
+                        }
+                    };
+                    let cropNormForWorker = null;
+                    if (ctx.isPortrait9x16) {
+                        const shellElW = document.getElementById('cp-cinema-fs-shell');
+                        const mapElW = document.getElementById('map-container');
+                        if (shellElW && mapElW) {
+                            const sr = shellElW.getBoundingClientRect();
+                            const mr = mapElW.getBoundingClientRect();
+                            if (sr.width > 50 && sr.height > 50 && mr.width > 50 && mr.height > 50 && mr.width < sr.width - 8) {
+                                cropNormForWorker = {
+                                    x: Math.max(0, (mr.left - sr.left) / sr.width),
+                                    y: Math.max(0, (mr.top - sr.top) / sr.height),
+                                    w: Math.min(1, mr.width / sr.width),
+                                    h: Math.min(1, mr.height / sr.height)
+                                };
+                            }
+                        }
+                    }
+                    ctx.worker.postMessage({
+                        type: 'init',
+                        encConfig,
+                        encW,
+                        encH,
+                        isPortrait9x16: Boolean(ctx.isPortrait9x16),
+                        cropNorm: cropNormForWorker,
+                        maxQueue
+                    });
+                });
+                if (!workerStartedOk) {
+                    try { ctx.worker.terminate(); } catch (_) {}
+                    if (ctx.workerUrl) { try { URL.revokeObjectURL(ctx.workerUrl); } catch (_) {} }
+                    ctx.worker = null;
+                    ctx.workerUrl = null;
+                    ctx.workerReady = false;
                 }
             }
-        });
-
-        try {
-            encoder.configure(encConfig);
-        } catch (cfgErr) {
-            console.error('VideoEncoder.configure zlyhal:', cfgErr);
-            try { encoder.close(); } catch (_) {}
-            return false;
         }
-        ctx.encoder = encoder;
+
+        if (!workerStartedOk) {
+            const encoder = new VideoEncoder({
+                output: (chunk, meta) => {
+                    if (!chunk || chunk.byteLength === 0) return;
+                    const raw = new Uint8Array(chunk.byteLength);
+                    chunk.copyTo(raw);
+                    const desc = (meta && meta.decoderConfig) ? meta.decoderConfig.description : null;
+                    handleEncodedChunkOutput(raw, chunk.type, desc);
+                },
+                error: err => {
+                    console.error('[CartoLinka Record] WebCodecs VideoEncoder error:', err);
+                    if (cinemaRecState.active && !cinemaRecState.finalizing) {
+                        finishCinemaRecording('error');
+                    }
+                }
+            });
+
+            try {
+                encoder.configure(encConfig);
+            } catch (cfgErr) {
+                console.error('VideoEncoder.configure zlyhal:', cfgErr);
+                try { encoder.close(); } catch (_) {}
+                return false;
+            }
+            ctx.encoder = encoder;
+        }
         ctx.encoderReady = true;
 
         // Okamžite zakódovať prvú zachytenú snímku (ak už dorazila počas prípravy)
@@ -69412,7 +70720,7 @@
                 return;
             }
             const isMotionActive = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning);
-            const stallGateMs = isMotionActive ? Math.max(110, frameDurMs * 5.5) : (frameDurMs * 1.65);
+            const stallGateMs = isMotionActive ? Math.max(isHighFps ? 75 : 110, frameDurMs * 5.5) : (frameDurMs * 1.65);
             if ((nowPerf - ctx.lastEncodedPerfMs) < stallGateMs) return;
             const elapsedUs = (nowPerf - ctx.startPerfMs) * 1000;
             let fills = 0;
@@ -69420,7 +70728,10 @@
                 if (!encodeFrameIntoSlot(srcFallback, false)) break;
                 fills++;
             }
-        }, Math.max(16, Math.round(frameDurMs)));
+            if (fills > 0 && isMotionActive) {
+                recordHitchSample('pacer', nowPerf - ctx.lastEncodedPerfMs, fills);
+            }
+        }, Math.max(8, Math.round(frameDurMs)));
 
         return true;
     }
@@ -69490,9 +70801,82 @@
         return false;
     }
 
-    function computeCinemaTargetDimensions(resolutionKey, srcW, srcH) {
-        const safeW = Math.max(2, Math.round(srcW || 1920));
-        const safeH = Math.max(2, Math.round(srcH || 1080));
+    function getEstimatedCinemaNativeDimensions(portraitMode = isPcPortrait9x16Active()) {
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        const monW = Math.max(2, Math.round((window.screen && window.screen.width ? window.screen.width : window.innerWidth) * dpr) & ~1);
+        const monH = Math.max(2, Math.round((window.screen && window.screen.height ? window.screen.height : window.innerHeight) * dpr) & ~1);
+        if (!portraitMode) {
+            return { width: monW, height: monH, monW, monH };
+        }
+        let pH = monH;
+        let pW = Math.round(pH * (9 / 16));
+        if (pW > monW) {
+            pW = monW;
+            pH = Math.round(pW * (16 / 9));
+        }
+        return {
+            width: Math.max(2, pW & ~1),
+            height: Math.max(2, pH & ~1),
+            monW,
+            monH
+        };
+    }
+
+    function computeCinemaTargetDimensions(resolutionKey, srcW, srcH, isPortrait9x16 = isPcPortrait9x16Active()) {
+        const safeW = Math.max(2, Math.round(srcW || (isPortrait9x16 ? 1080 : 1920)));
+        const safeH = Math.max(2, Math.round(srcH || (isPortrait9x16 ? 1920 : 1080)));
+
+        if (isPortrait9x16) {
+            // Ak vstupný frame nie je orezaný na 9:16 (napr. Firefox bez CropTarget), určíme čistý stredný 9:16 výrez
+            let effSrcW = safeW;
+            let effSrcH = safeH;
+            let needsCenterCrop = false;
+            const srcRatio = safeW / Math.max(1, safeH);
+            if (srcRatio > (9 / 16) + 0.04) {
+                effSrcH = safeH;
+                effSrcW = Math.max(2, Math.round(safeH * (9 / 16)) & ~1);
+                needsCenterCrop = true;
+            } else if (srcRatio < (9 / 16) - 0.04) {
+                effSrcW = safeW;
+                effSrcH = Math.max(2, Math.round(safeW * (16 / 9)) & ~1);
+                needsCenterCrop = true;
+            }
+            if (resolutionKey === '720p') {
+                return {
+                    width: 720,
+                    height: 1280,
+                    label: 'HD 9:16',
+                    capped: effSrcH > 1280,
+                    upscaled: effSrcH < 1280,
+                    needsCenterCrop,
+                    nativeSrcW: Math.max(2, effSrcW & ~1),
+                    nativeSrcH: Math.max(2, effSrcH & ~1)
+                };
+            }
+            if (resolutionKey === '1080p') {
+                return {
+                    width: 1080,
+                    height: 1920,
+                    label: 'Full HD 9:16',
+                    capped: effSrcH > 1920,
+                    upscaled: effSrcH < 1920,
+                    needsCenterCrop,
+                    nativeSrcW: Math.max(2, effSrcW & ~1),
+                    nativeSrcH: Math.max(2, effSrcH & ~1)
+                };
+            }
+            return {
+                width: Math.max(2, effSrcW & ~1),
+                height: Math.max(2, effSrcH & ~1),
+                label: '9:16 natívne',
+                capped: false,
+                upscaled: false,
+                needsCenterCrop,
+                nativeSrcW: Math.max(2, effSrcW & ~1),
+                nativeSrcH: Math.max(2, effSrcH & ~1)
+            };
+        }
+
         const capH = (resolutionKey === '720p') ? 720 : ((resolutionKey === '1080p') ? 1080 : 0);
         const label = (resolutionKey === '720p')
             ? 'HD 720p'
@@ -69500,14 +70884,92 @@
         if (capH > 0 && safeH > capH) {
             const scaledW = Math.max(2, Math.round(safeW * (capH / safeH)) & ~1);
             const scaledH = Math.max(2, capH & ~1);
-            return { width: scaledW, height: scaledH, label, capped: true };
+            return { width: scaledW, height: scaledH, label, capped: true, upscaled: false, needsCenterCrop: false };
         }
         return {
             width: Math.max(2, safeW & ~1),
             height: Math.max(2, safeH & ~1),
             label,
-            capped: false
+            capped: false,
+            upscaled: false,
+            needsCenterCrop: false
         };
+    }
+
+    // Čistý 9:16 stredový orez + škálovanie pre MediaRecorder (WebM / Firefox bez CropTarget)
+    async function createCinemaPortraitCanvasRelay(rawStream, targetW, targetH, fps) {
+        const w = Math.max(2, targetW & ~1);
+        const h = Math.max(2, targetH & ~1);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const c2d = canvas.getContext('2d', { alpha: false });
+        if (!c2d || typeof canvas.captureStream !== 'function') return null;
+        c2d.imageSmoothingEnabled = true;
+        c2d.imageSmoothingQuality = 'high';
+
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.srcObject = rawStream;
+        video.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:2px;height:2px;opacity:0;pointer-events:none;';
+        document.body.appendChild(video);
+        try { await video.play(); } catch (_) {}
+
+        let stopped = false;
+        let rafId = null;
+        let rvfcId = null;
+
+        const drawFrame = () => {
+            if (stopped) return;
+            const fw = video.videoWidth || 0;
+            const fh = video.videoHeight || 0;
+            if (fw > 0 && fh > 0) {
+                let sx = 0, sy = 0, sw = fw, sh = fh;
+                const ratio = fw / Math.max(1, fh);
+                if (ratio > (9 / 16) + 0.04) {
+                    sw = Math.min(fw, Math.max(2, Math.round(fh * (9 / 16))));
+                    sh = fh;
+                    sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                } else if (ratio < (9 / 16) - 0.04) {
+                    sw = fw;
+                    sh = Math.min(fh, Math.max(2, Math.round(fw * (16 / 9))));
+                    sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                }
+                try {
+                    c2d.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
+                } catch (_) {}
+            }
+        };
+
+        const pump = () => {
+            if (stopped) return;
+            drawFrame();
+            if (typeof video.requestVideoFrameCallback === 'function') {
+                rvfcId = video.requestVideoFrameCallback(pump);
+            } else {
+                rafId = requestAnimationFrame(pump);
+            }
+        };
+        pump();
+
+        const outStream = canvas.captureStream(fps || 60);
+        const cleanup = () => {
+            if (stopped) return;
+            stopped = true;
+            if (rvfcId !== null && typeof video.cancelVideoFrameCallback === 'function') {
+                try { video.cancelVideoFrameCallback(rvfcId); } catch (_) {}
+                rvfcId = null;
+            }
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            try { outStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            try { video.pause(); video.srcObject = null; video.remove(); } catch (_) {}
+        };
+        return { stream: outStream, width: w, height: h, cleanup };
     }
 
     function detectCinemaRecordSupport() {
@@ -69588,7 +71050,7 @@
             }
             const p = JSON.parse(raw);
             if (resEl && (p.resolution === 'native' || p.resolution === '1080p' || p.resolution === '720p')) resEl.value = p.resolution;
-            if (fpsEl && (p.fps === '50' || p.fps === '60')) fpsEl.value = p.fps;
+            if (fpsEl && (p.fps === '50' || p.fps === '60' || p.fps === '100' || p.fps === '120')) fpsEl.value = p.fps;
             if (brEl && (p.bitrate === '15' || p.bitrate === '30' || p.bitrate === '60' || p.bitrate === '100')) brEl.value = p.bitrate;
             if (fmtEl && (p.format === 'mp4' || p.format === 'webm')) fmtEl.value = p.format;
         } catch (_) {}
@@ -69612,13 +71074,14 @@
     function getSuggestedCinemaVideoFilename(ext) {
         const cleanExt = (ext === 'webm') ? 'webm' : 'mp4';
         const dimTag = (typeof is3DModeActive === 'function' && is3DModeActive()) ? '3D' : '2D';
+        const aspectTag = isPcPortrait9x16Active() ? '_9x16' : '';
         let base = 'CartoLinka';
         if (typeof sanitizeExportFileName === 'function') {
             base = sanitizeExportFileName(lastLoadedTrackFileName || '', 'CartoLinka');
         } else if (lastLoadedTrackFileName) {
             base = String(lastLoadedTrackFileName).replace(/\.[^.]+$/, '').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim() || 'CartoLinka';
         }
-        return `${base}_${dimTag}.${cleanExt}`;
+        return `${base}_${dimTag}${aspectTag}.${cleanExt}`;
     }
 
     function getSelectedCinemaRecordProfile() {
@@ -69629,7 +71092,8 @@
         const fmtEl = document.getElementById('cinema-rec-format');
         const rawRes = resEl ? resEl.value : 'native';
         const resolution = (rawRes === '720p' || rawRes === '1080p') ? rawRes : 'native';
-        const fps = parseInt(fpsEl ? fpsEl.value : '60', 10) === 50 ? 50 : 60;
+        const parsedFps = parseInt(fpsEl ? fpsEl.value : '60', 10);
+        const fps = [50, 60, 100, 120].includes(parsedFps) ? parsedFps : 60;
         const parsedBr = parseInt(brEl ? brEl.value : '60', 10);
         const bitrateMbps = [15, 30, 60, 100].includes(parsedBr) ? parsedBr : 60;
         let fmt = fmtEl ? fmtEl.value : 'mp4';
@@ -69737,6 +71201,10 @@
             hzBox.classList.remove('is-ok');
             if (fps === 50) {
                 hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz (nie je násobok 50 fps) — pre najplynulejší záznam prepnite Windows na 50 Hz alebo 100 Hz (príp. zvoľte 60 fps na 60/120 Hz) a stlačte F5.`;
+            } else if (fps === 100) {
+                hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz — pre plynulý 100 fps HFR záznam prepnite Windows na 100 Hz (alebo 200 Hz) a stlačte F5.`;
+            } else if (fps === 120) {
+                hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz — pre plynulý 120 fps HFR záznam prepnite Windows na 120 Hz (alebo 240 Hz) a stlačte F5.`;
             } else {
                 hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz (nie je násobok 60 fps) — pre najplynulejší záznam bez mikro-trhania prepnite Windows na 60 Hz alebo 120 Hz a stlačte F5.`;
             }
@@ -69783,14 +71251,29 @@
             if (fmtEl.value === 'webm' && !sup.canWebm && sup.canMp4) fmtEl.value = 'mp4';
         }
 
+        const portraitMode = isPcPortrait9x16Active();
+        const natInfo = getEstimatedCinemaNativeDimensions(portraitMode);
+        const resEl = document.getElementById('cinema-rec-resolution');
+        if (resEl) {
+            const optNat = resEl.querySelector('option[value="native"]');
+            const opt1080 = resEl.querySelector('option[value="1080p"]');
+            const opt720 = resEl.querySelector('option[value="720p"]');
+            if (portraitMode) {
+                if (optNat) optNat.textContent = `Natívne 9:16 (${natInfo.width}×${natInfo.height})`;
+                if (opt1080) opt1080.textContent = 'Full HD na výšku (1080×1920)';
+                if (opt720) opt720.textContent = 'HD na výšku (720×1280)';
+            } else {
+                if (optNat) optNat.textContent = 'Natívne (obrazovka)';
+                if (opt1080) opt1080.textContent = 'Full HD (1920×1080)';
+                if (opt720) opt720.textContent = 'HD (1280×720)';
+            }
+        }
         const profile = getSelectedCinemaRecordProfile();
-        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-        const natW = Math.round((window.screen && window.screen.width ? window.screen.width : window.innerWidth) * dpr);
-        const natH = Math.round((window.screen && window.screen.height ? window.screen.height : window.innerHeight) * dpr);
-        const targetDim = computeCinemaTargetDimensions(profile.resolution, natW, natH);
+        const targetDim = computeCinemaTargetDimensions(profile.resolution, natInfo.width, natInfo.height, portraitMode);
         if (resPill) {
             const hzTag = cinemaRecState.detectedMonitorHz ? ` · ${cinemaRecState.detectedMonitorHz} Hz` : '';
-            resPill.textContent = `${targetDim.width}×${targetDim.height} · ${targetDim.label}${hzTag}`;
+            const aspectPrefix = portraitMode ? '9:16 · ' : '';
+            resPill.textContent = `${aspectPrefix}${targetDim.width}×${targetDim.height} · ${targetDim.label}${hzTag}`;
         }
         syncCinemaMonitorHzUI(profile.fps);
 
@@ -69837,9 +71320,18 @@
             btnRec.classList.toggle('is-ready-arm', hasPending);
         }
 
-        const resSubLabel = (profile.resolution === '720p')
-            ? 'HD 720p'
-            : ((profile.resolution === '1080p') ? 'Full HD 1080p' : '16:9 natívne');
+        const resSubLabel = portraitMode
+            ? ((profile.resolution === '720p')
+                ? '9:16 · 720×1280'
+                : ((profile.resolution === '1080p') ? '9:16 · 1080×1920' : `9:16 · ${natInfo.width}×${natInfo.height}`))
+            : ((profile.resolution === '720p')
+                ? 'HD 720p'
+                : ((profile.resolution === '1080p') ? 'Full HD 1080p' : '16:9 natívne'));
+        if (btnRec) {
+            btnRec.title = portraitMode
+                ? `Nahrá vertikálne 9:16 video (${targetDim.width}×${targetDim.height}) priamo do vybraného priečinka`
+                : 'Nahrá 16:9 video v zvolenom rozlíšení priamo do vybraného priečinka';
+        }
 
         if (cinemaRecState.lastErrorNotice) {
             if (recIcon) recIcon.textContent = hasPending ? '🔴' : '⏺️';
@@ -69886,7 +71378,10 @@
                     const saveModeTxt = sup.hasFilePicker
                         ? 'priamy stream do vybraného priečinka'
                         : 'stiahnutie do Downloads (pre priamy výber priečinka použite Chrome/Edge)';
-                    statusText.textContent = `🎬 ${targetDim.width}×${targetDim.height} · ${profile.codecLabel} · ${profile.fps} fps · ${profile.bitrateMbps} Mbps · ${saveModeTxt}`;
+                    const portraitUpscaleNote = (portraitMode && targetDim.upscaled)
+                        ? ` · monitor natívne ${natInfo.width}×${natInfo.height} (HQ upscale)`
+                        : '';
+                    statusText.textContent = `🎬 ${targetDim.width}×${targetDim.height} · ${profile.codecLabel} · ${profile.fps} fps · ${profile.bitrateMbps} Mbps${portraitUpscaleNote} · ${saveModeTxt}`;
                 }
             }
         }
@@ -69995,9 +71490,15 @@
         if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
             restore3DRouteOpacity();
         }
+        if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+            syncPcCanvasAspectLayout(true);
+        }
         setTimeout(() => {
             if (!IS_MOBILE_BROWSER && typeof syncPanelThemeLayout === 'function') {
                 syncPanelThemeLayout();
+            }
+            if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+                syncPcCanvasAspectLayout(true);
             }
             map.invalidateSize();
             resizeRouteCanvas();
@@ -70037,6 +71538,8 @@
         const fps = cinemaRecState.fps || 60;
         const wasFallbackClean = Boolean(cinemaRecState.fallbackCleanMode);
         const startedAtMs = cinemaRecState.startedAtMs;
+        const savedRecW = cinemaRecState.recordedWidth || 0;
+        const savedRecH = cinemaRecState.recordedHeight || 0;
 
         // 1. Zastaviť enkóder a dopísať všetky zostávajúce snímky
         if (engine === 'webcodecs_mp4' && wcCtx) {
@@ -70049,6 +71552,14 @@
                 cancelAnimationFrame(wcCtx.pacerRaf);
                 wcCtx.pacerRaf = null;
             }
+            if (wcCtx.rafMonitorId) {
+                cancelAnimationFrame(wcCtx.rafMonitorId);
+                wcCtx.rafMonitorId = null;
+            }
+            if (wcCtx.damageKeepAliveEls) {
+                wcCtx.damageKeepAliveEls.forEach(el => { try { el.remove(); } catch (_) {} });
+                wcCtx.damageKeepAliveEls = null;
+            }
             if (wcCtx.latestFrame) {
                 try { wcCtx.latestFrame.close(); } catch (_) {}
                 wcCtx.latestFrame = null;
@@ -70060,6 +71571,28 @@
             if (wcCtx.hiddenVideo) {
                 try { wcCtx.hiddenVideo.pause(); wcCtx.hiddenVideo.srcObject = null; wcCtx.hiddenVideo.remove(); } catch (_) {}
                 wcCtx.hiddenVideo = null;
+            }
+            if (wcCtx.worker) {
+                await new Promise(resolve => {
+                    let done = false;
+                    const finishW = () => {
+                        if (done) return;
+                        done = true;
+                        resolve();
+                    };
+                    wcCtx.resolveWorkerFlush = finishW;
+                    setTimeout(finishW, 4000);
+                    try {
+                        wcCtx.worker.postMessage({ type: 'flush' });
+                    } catch (_) {
+                        finishW();
+                    }
+                });
+                try { wcCtx.worker.terminate(); } catch (_) {}
+                if (wcCtx.workerUrl) { try { URL.revokeObjectURL(wcCtx.workerUrl); } catch (_) {} }
+                wcCtx.worker = null;
+                wcCtx.workerUrl = null;
+                wcCtx.resolveWorkerFlush = null;
             }
             if (wcCtx.encoder && wcCtx.encoder.state === 'configured') {
                 try { await wcCtx.encoder.flush(); } catch (flErr) { console.warn('VideoEncoder flush:', flErr); }
@@ -70091,7 +71624,11 @@
             });
         }
 
-        // 2. Ukončiť snímanie karty (zmizne indikátor zdieľania prehliadača)
+        // 2. Ukončiť snímanie karty aj prípadný 9:16 canvas relay (zmizne indikátor zdieľania prehliadača)
+        if (typeof cinemaRecState.relayCleanup === 'function') {
+            try { cinemaRecState.relayCleanup(); } catch (_) {}
+            cinemaRecState.relayCleanup = null;
+        }
         if (stream) {
             try {
                 stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
@@ -70217,6 +71754,8 @@
                 savedOk,
                 reason,
                 codec: wcCtx.codec,
+                worker: Boolean(wcCtx.workerReady),
+                blit: wcCtx.workerBlitPath || (wcCtx.workerReady ? 'worker' : 'main'),
                 res: `${wcCtx.width}x${wcCtx.height}`,
                 fps,
                 cadenceDiv: wcCtx.cadenceDiv || 1,
@@ -70225,6 +71764,14 @@
                 totalFrames: wcTotalFrames,
                 nativeFrames: wcNativeFrames,
                 motionDups: wcMotionDups,
+                capDups: wcCtx.capMotionDups || 0,
+                pacerDups: wcCtx.pacerMotionDups || 0,
+                rafMaxMs: Number((wcCtx.rafMaxMs || 0).toFixed(1)),
+                rafStalls: wcCtx.rafStalls || 0,
+                droppedEarly: wcCtx.droppedEarlyFrames || 0,
+                minDtMs: Number.isFinite(wcCtx.minNativeDtMs) ? Number(wcCtx.minNativeDtMs.toFixed(2)) : 0,
+                maxDtMs: Number((wcCtx.maxNativeDtMs || 0).toFixed(2)),
+                hitchTop: (wcCtx.hitchEvents && wcCtx.hitchEvents.length) ? wcCtx.hitchEvents.join(' | ') : 'none',
                 droppedQueue: wcCtx.droppedQueueFrames || 0,
                 pumpErrors: wcCtx.pumpErrors || 0,
                 writeErrors: wcCtx.writeErrors || 0,
@@ -70246,6 +71793,10 @@
         cinemaRecState.stream = null;
         cinemaRecState.videoTrack = null;
         cinemaRecState.recorder = null;
+        cinemaRecState.relayCleanup = null;
+        cinemaRecState.isPortrait9x16 = false;
+        cinemaRecState.recordedWidth = 0;
+        cinemaRecState.recordedHeight = 0;
         cinemaRecState.webCodecsCtx = null;
         cinemaRecState.fileHandle = null;
         cinemaRecState.writable = null;
@@ -70289,7 +71840,9 @@
                 const truncTag = wcTruncated ? ` ⚠️ (${elapsedSec}s/${realElapsedSec}s)` : '';
                 const resSavedTag = (wcCtx && wcCtx.width && wcCtx.height)
                     ? ` · ${wcCtx.width}×${wcCtx.height}`
-                    : (cinemaRecState.resolution === '720p' ? ' · 720p' : (cinemaRecState.resolution === '1080p' ? ' · 1080p' : ''));
+                    : ((savedRecW > 0 && savedRecH > 0)
+                        ? ` · ${savedRecW}×${savedRecH}`
+                        : (cinemaRecState.resolution === '720p' ? ' · 720p' : (cinemaRecState.resolution === '1080p' ? ' · 1080p' : '')));
                 showClinkToast(`✅ Video uložené: ${fileName} (${mbTxt} MB${resSavedTag} · ${elapsedSec} s · ${fps} fps${cfrTag}${smoothTag})${reasonTag}${truncTag}`, wcTruncated ? 8500 : 6400);
             } else if (!wasRecording) {
                 showClinkToast('⏹️ Nahrávanie bolo zrušené pred štartom animácie.', 3200);
@@ -70301,7 +71854,7 @@
 
     async function launchCinemaPreviewMode() {
         if (rawPoints.length === 0) return;
-        const elem = document.getElementById('map-container');
+        const elem = getCinemaFullscreenTargetElement();
         const controls = document.getElementById('controls');
         try {
             let requestResult = null;
@@ -70392,21 +71945,39 @@
 
         cinemaRecState.lastErrorNotice = '';
 
-        // KROK 2: Povolenie snímania aktuálnej karty v zvolenom rozlíšení (Natívne / 1080p / 720p, bez kurzora)
-        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-        const natW = Math.round((window.screen && window.screen.width ? window.screen.width : window.innerWidth) * dpr);
-        const natH = Math.round((window.screen && window.screen.height ? window.screen.height : window.innerHeight) * dpr);
-        const targetDim = computeCinemaTargetDimensions(profile.resolution, natW, natH);
+        // KROK 2: Povolenie snímania aktuálnej karty v zvolenom rozlíšení (Natívne / 1080p / 720p, 16:9 aj 9:16, bez kurzora)
+        const portraitMode = isPcPortrait9x16Active();
+        const natInfo = getEstimatedCinemaNativeDimensions(portraitMode);
+        const targetDim = computeCinemaTargetDimensions(profile.resolution, natInfo.width, natInfo.height, portraitMode);
         const idealW = targetDim.width;
         const idealH = targetDim.height;
-        const captureIdealFps = (profile.fps === 50) ? 58 : 68; // Rezerva nad cieľovými fps proti Chromium min_capture_period jitteru (a pod polovicou 100/120 Hz)
-        const videoConstraints = {
-            frameRate: { ideal: captureIdealFps },
-            width: (profile.resolution === 'native') ? { ideal: idealW } : { ideal: idealW, max: idealW },
-            height: (profile.resolution === 'native') ? { ideal: idealH } : { ideal: idealH, max: idealH },
-            cursor: 'never',
-            displaySurface: 'browser'
-        };
+        // Čistá VSync kadencia snímania (v2.631E):
+        // Pri 2× násobku monitora (100 Hz -> 50 fps, 120 Hz -> 60 fps) žiadame plnú frekvenciu monitora (100/120 fps),
+        // aby Chromium nikdy nevkladal nepravidelné polovičné fázy (ako pri 58/68 fps) a čistý 2:1 výber spravila naša CFR brána.
+        const monHz = cinemaRecState.detectedMonitorHz;
+        let captureIdealFps = Math.min(120, Math.round(profile.fps * 1.03));
+        if (monHz && monHz >= profile.fps * 1.9 && monHz <= 125) {
+            const mult = Math.round(monHz / profile.fps);
+            if (mult >= 2 && Math.abs((monHz / profile.fps) - mult) <= 0.035) {
+                captureIdealFps = Math.min(120, Math.round(monHz));
+            }
+        }
+        // V 9:16 režime žiadame z celej karty plné natívne rozlíšenie monitora (bez max limitu pred cropTo), aby orez 9:16 mal maximum ostrých pixelov
+        const videoConstraints = portraitMode
+            ? {
+                frameRate: { ideal: captureIdealFps },
+                width: { ideal: natInfo.monW },
+                height: { ideal: natInfo.monH },
+                cursor: 'never',
+                displaySurface: 'browser'
+            }
+            : {
+                frameRate: { ideal: captureIdealFps },
+                width: (profile.resolution === 'native') ? { ideal: idealW } : { ideal: idealW, max: idealW },
+                height: (profile.resolution === 'native') ? { ideal: idealH } : { ideal: idealH, max: idealH },
+                cursor: 'never',
+                displaySurface: 'browser'
+            };
         const displayMediaOpts = {
             video: videoConstraints,
             audio: false,
@@ -70461,12 +72032,15 @@
             return;
         }
 
-        // KROK 2c: Presný orez snímania výhradne na element mapy (#map-container) bez lišty prehliadača
-        const elem = document.getElementById('map-container');
+        // KROK 2c: Plnoplošný orez na fullscreen kontajner (16:9 -> #map-container, 9:16 -> #cp-cinema-fs-shell).
+        // V 9:16 sa zámerne vyhýbame pod-oblastnému cropTo(#map-container), ktorý v Chromiu vyvolával výpadky snímok (motionDups);
+        // presný stredný 9:16 výrez robí priamo náš WebGL2 GPU Worker bez straty jedinej snímky.
+        const elem = getCinemaFullscreenTargetElement();
+        const cropElem = elem || document.getElementById('map-container');
         let cropApplied = false;
-        if (elem && profile.sup.hasCropTarget && typeof videoTrack.cropTo === 'function') {
+        if (cropElem && profile.sup.hasCropTarget && typeof videoTrack.cropTo === 'function') {
             try {
-                const cropTarget = await CropTarget.fromElement(elem);
+                const cropTarget = await CropTarget.fromElement(cropElem);
                 await videoTrack.cropTo(cropTarget);
                 cropApplied = true;
             } catch (cropErr) {
@@ -70474,8 +72048,8 @@
             }
         }
 
-        // Ak prehliadač ignoroval max rozlíšenie v getDisplayMedia (napr. 720p/1080p), skúsime ho jemne uplatniť na track
-        if (profile.resolution !== 'native' && typeof videoTrack.applyConstraints === 'function') {
+        // Ak prehliadač ignoroval max rozlíšenie v getDisplayMedia (len pre 16:9; v 9:16 potrebujeme plnú výšku monitora pred WebGL2 výrezom)
+        if (profile.resolution !== 'native' && !portraitMode && typeof videoTrack.applyConstraints === 'function') {
             const stAfter = (typeof videoTrack.getSettings === 'function') ? videoTrack.getSettings() : {};
             if (stAfter.height && stAfter.height > idealH + 8) {
                 try {
@@ -70557,16 +72131,31 @@
         }
 
         let recorder = null;
+        let mrRelay = null;
         if (!useWebCodecsEngine) {
+            let mrInputStream = stream;
+            const needsPortraitRelay = Boolean(portraitMode);
+            if (needsPortraitRelay) {
+                try {
+                    mrRelay = await createCinemaPortraitCanvasRelay(stream, idealW, idealH, profile.fps);
+                    if (mrRelay && mrRelay.stream) {
+                        mrInputStream = mrRelay.stream;
+                    }
+                } catch (relErr) {
+                    console.warn('9:16 canvas relay fallback:', relErr);
+                    mrRelay = null;
+                }
+            }
             const recOpts = { videoBitsPerSecond: profile.bitrateMbps * 1000000 };
             if (profile.mimeType) recOpts.mimeType = profile.mimeType;
             try {
-                recorder = new MediaRecorder(stream, recOpts);
+                recorder = new MediaRecorder(mrInputStream, recOpts);
             } catch (mrErr) {
                 try {
-                    recorder = profile.mimeType ? new MediaRecorder(stream, { mimeType: profile.mimeType }) : new MediaRecorder(stream);
+                    recorder = profile.mimeType ? new MediaRecorder(mrInputStream, { mimeType: profile.mimeType }) : new MediaRecorder(mrInputStream);
                 } catch (mrErr2) {
                     console.error('MediaRecorder sa nepodarilo spustiť:', mrErr2);
+                    if (mrRelay && typeof mrRelay.cleanup === 'function') { try { mrRelay.cleanup(); } catch (_) {} }
                     if (writable) { try { await writable.abort(); } catch (_) {} }
                     try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
                     await exitFsOnAbort();
@@ -70588,9 +72177,14 @@
         cinemaRecState.stream = stream;
         cinemaRecState.videoTrack = videoTrack;
         cinemaRecState.recorder = recorder;
+        cinemaRecState.relayCleanup = (mrRelay && typeof mrRelay.cleanup === 'function') ? mrRelay.cleanup : null;
+        cinemaRecState.isPortrait9x16 = portraitMode;
+        cinemaRecState.recordedWidth = mrRelay ? mrRelay.width : idealW;
+        cinemaRecState.recordedHeight = mrRelay ? mrRelay.height : idealH;
         cinemaRecState.webCodecsCtx = useWebCodecsEngine ? {
             started: false,
             stopped: false,
+            isPortrait9x16: portraitMode,
             resolution: profile.resolution,
             fps: profile.fps,
             bitrateMbps: profile.bitrateMbps,
@@ -70869,6 +72463,10 @@
             if (totalKm > 220) zoom = 13;
             else if (totalKm > 120) zoom = 14;
             else zoom = 15;
+        }
+        // Kompenzácia užšieho horizontálneho zorného poľa v PC 9:16 (aby zákruty a scenéria neboli tesne pri okrajoch)
+        if (isPcPortrait9x16Active()) {
+            zoom = Math.max(11, zoom - 1);
         }
 
         // Dohľadnosť 3D terénu podľa dĺžky trasy (v Lete vždy Neobmedzený 0 kvôli horizontu a vysokým letom)
@@ -71237,7 +72835,7 @@
 
         // KROK 0 (SYNCHRÓNNE v kliknutí pre zachovanie user gesture prehliadača):
         // Okamžité požiadanie o Fullscreen pre Cinema mode!
-        const elem = document.getElementById('map-container');
+        const elem = getCinemaFullscreenTargetElement();
         const controls = document.getElementById('controls');
         let fsRequestResult = null;
         try {
@@ -71653,9 +73251,15 @@
             if (!isAnimating && typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
                 restore3DRouteOpacity();
             }
+            if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+                syncPcCanvasAspectLayout(true);
+            }
             setTimeout(() => {
                 if (!IS_MOBILE_BROWSER && typeof syncPanelThemeLayout === 'function') {
                     syncPanelThemeLayout();
+                }
+                if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+                    syncPcCanvasAspectLayout(true);
                 }
                 map.invalidateSize();
                 resizeRouteCanvas();
@@ -71701,8 +73305,14 @@
                 }
             }, 150);
         } else {
-            // Pri vstupe do fullscreen zaznamenáme presný rozmer fullscreen okna a zosynchronizujeme fotky
+            // Pri vstupe do fullscreen zaznamenáme presný rozmer fullscreen okna a zosynchronizujeme 9:16 plátno aj fotky
+            if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+                syncPcCanvasAspectLayout(true);
+            }
             setTimeout(() => {
+                if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+                    syncPcCanvasAspectLayout(true);
+                }
                 if (IS_MOBILE_BROWSER && typeof syncMobilePortraitHudAttributionClearance === 'function') {
                     syncMobilePortraitHudAttributionClearance();
                 }
@@ -72370,7 +73980,7 @@
             if (typeof resetCustomCamWaypointsOnlyForNewTrack === 'function') {
                 resetCustomCamWaypointsOnlyForNewTrack();
             }
-            if (!IS_MOBILE_BROWSER && typeof resetClimbsAfterCacheClear === 'function') {
+            if (typeof resetClimbsAfterCacheClear === 'function') {
                 resetClimbsAfterCacheClear();
             }
             if (typeof resetTempoZonesAfterCacheClear === 'function') {
@@ -72662,7 +74272,7 @@
             if (typeof resetCustomCamWaypointsOnlyForNewTrack === 'function') {
                 resetCustomCamWaypointsOnlyForNewTrack();
             }
-            if (!IS_MOBILE_BROWSER && typeof resetClimbsAfterCacheClear === 'function') {
+            if (typeof resetClimbsAfterCacheClear === 'function') {
                 resetClimbsAfterCacheClear();
             }
             if (typeof resetTempoZonesAfterCacheClear === 'function') {
@@ -73112,6 +74722,7 @@
 
     const DEFAULT_USER_SETTINGS = {
         panelStyle: 'ice',
+        pcCanvasAspect: '16:9',
         panelColorIce: '#f4f7fb',
         panelColorNormal: '#222222',
         panelColorRetro: '#39ff14',
@@ -73234,6 +74845,7 @@
         try {
             const settings = {
                 panelStyle: currentPanelStyle,
+                pcCanvasAspect: IS_MOBILE_BROWSER ? '16:9' : pcCanvasAspect,
                 panelColorIce: panelThemeColors.ice,
                 panelColorNormal: panelThemeColors.normal,
                 panelColorRetro: panelThemeColors.retro,
@@ -73381,6 +74993,9 @@
                 const migratedStyle = (s.panelStyle === 'glass') ? 'ice' : s.panelStyle;
                 currentPanelStyle = IS_MOBILE_BROWSER ? 'normal' : migratedStyle;
                 syncPanelThemeLayout();
+            }
+            if (!IS_MOBILE_BROWSER && (s.pcCanvasAspect === '16:9' || s.pcCanvasAspect === '9:16')) {
+                setPcCanvasAspect(s.pcCanvasAspect, { silentSave: true, markDirty: false, skipPreviewRefresh: true });
             }
 
             // 2. Hodnoty pri orezaní
@@ -77518,10 +79133,11 @@
                 const uy = rz * fx - rx * fz;
                 const uz = rx * fy - ry * fx;
 
-                // Pomer strán 16:9 s citlivou dĺžkou kužeľa (nikdy nepresiahne cieľ na trase)
+                // Pomer strán 16:9 alebo 9:16 s citlivou dĺžkou kužeľa (nikdy nepresiahne cieľ na trase)
                 const coneLen = Math.min(dist3D * 0.72, Math.max(38 * exag, Math.min(dist3D * 0.28, 210 * exag)));
-                const halfH = coneLen * 0.23;
-                const halfW = halfH * (16.0 / 9.0);
+                const isConePortrait = isPcPortrait9x16Active();
+                const halfH = coneLen * (isConePortrait ? 0.30 : 0.23);
+                const halfW = halfH * (isConePortrait ? (9.0 / 16.0) : (16.0 / 9.0));
 
                 const toGeo3D = (eOff, nOff, uOff) => ({
                     lat: Math.max(-85, Math.min(85, apexLat + nOff / mPerLat)),
@@ -84087,7 +85703,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function recomputeAllClimbStats() {
-        if (IS_MOBILE_BROWSER) return;
+        if (!Array.isArray(climbItems) || climbItems.length === 0) return;
         for (let i = 0; i < climbItems.length; i++) {
             const c = climbItems[i];
             const st = computeClimbStatsFromTrack(c);
@@ -84098,7 +85714,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function serializeClimbTrackData() {
-        if (IS_MOBILE_BROWSER) return null;
+        if (IS_MOBILE_BROWSER && (!Array.isArray(climbItems) || climbItems.length === 0)) return null;
         return climbItems.map(c => ({
             startKm: Math.round((Number(c.startKm) || 0) * 10000) / 10000,
             endKm: Math.round((Number(c.endKm) || 0) * 10000) / 10000,
@@ -84153,8 +85769,36 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function initClimbsForLoadedTrack(storageKey, clinkClimbsArr = null, isFromClink = false) {
-        if (IS_MOBILE_BROWSER) return;
         hideClimbCardImmediate(true);
+        if (IS_MOBILE_BROWSER) {
+            // Na mobile je Climber čisto read-only prehrávač z .clink projektu (žiaden editor, žiadna auto-detekcia GPX/FIT)
+            if (isFromClink && Array.isArray(clinkClimbsArr) && clinkClimbsArr.length > 0) {
+                climbItems = clinkClimbsArr.map(item => ({
+                    id: climbNextId++,
+                    startKm: Number(item.startKm) || 0,
+                    endKm: Number(item.endKm) || 0,
+                    origStartKm: (typeof item.origStartKm === 'number' && Number.isFinite(item.origStartKm)) ? item.origStartKm : null,
+                    origEndKm: (typeof item.origEndKm === 'number' && Number.isFinite(item.origEndKm)) ? item.origEndKm : null,
+                    name: sanitizeClimbName(item.name, 'Stúpanie'),
+                    category: CLIMB_CATEGORIES.has(item.category) ? item.category : 'auto',
+                    enabled: item.enabled !== false,
+                    isAuto: Boolean(item.isAuto),
+                    locked: Boolean(item.locked),
+                    resolvedCat: '4',
+                    _stats: null
+                }));
+                recomputeAllClimbStats();
+                for (let i = 0; i < climbItems.length; i++) {
+                    const c = climbItems[i];
+                    if (!c) continue;
+                    const nextName = localizeGenericClimbName(c.name, Boolean(c._stats && c._stats.isDescent));
+                    if (nextName !== c.name) c.name = nextName;
+                }
+            } else {
+                climbItems = [];
+            }
+            return;
+        }
         currentClimbStorageKey = storageKey || 'gpx_v2_climbs_default';
         if (Array.isArray(clinkClimbsArr)) {
             climbItems = clinkClimbsArr.map(item => ({
@@ -84201,7 +85845,27 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function updateClimbsOnTrim(preserveSavedItems = false) {
-        if (IS_MOBILE_BROWSER) return;
+        if (IS_MOBILE_BROWSER) {
+            if (!Array.isArray(climbItems) || climbItems.length === 0) return;
+            if (!rawPoints || rawPoints.length < 2) {
+                climbItems = [];
+                hideClimbCardImmediate(true);
+                return;
+            }
+            if (!preserveSavedItems) {
+                for (let i = 0; i < climbItems.length; i++) {
+                    const c = climbItems[i];
+                    if (typeof c.origStartKm === 'number' && typeof c.origEndKm === 'number') {
+                        const relS = Math.max(0, c.origStartKm - trimOffsetDist);
+                        const relE = Math.max(0, c.origEndKm - trimOffsetDist);
+                        c.startKm = Math.round(getDisplayDist(relS) * 100) / 100;
+                        c.endKm = Math.round(getDisplayDist(relE) * 100) / 100;
+                    }
+                }
+            }
+            recomputeAllClimbStats();
+            return;
+        }
         if (!rawPoints || rawPoints.length < 2) {
             climbItems = [];
             renderClimbList();
@@ -84230,7 +85894,11 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function resetClimbsAfterCacheClear() {
-        if (IS_MOBILE_BROWSER) return;
+        if (IS_MOBILE_BROWSER) {
+            hideClimbCardImmediate(true);
+            climbItems = [];
+            return;
+        }
         hideClimbCardImmediate(true);
         if (typeof setClimbMapEditMode === 'function') setClimbMapEditMode(false, false);
         if (rawPoints && rawPoints.length >= 2) {
@@ -84317,7 +85985,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function markClimbCardLayoutDirty(applyNow = false) {
-        if (IS_MOBILE_BROWSER || !climbCardHudEl) return;
+        if (!climbCardHudEl) return;
         climbLayoutDirty = true;
         if (applyNow && climbCardHudEl.classList.contains('climb-card-visible')) {
             syncClimbCardPositionLayout(previewClimbId !== null);
@@ -84480,8 +86148,146 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function syncClimbCardPositionLayout(isPreview = false, animateShift = true) {
-        if (IS_MOBILE_BROWSER || !climbCardHudEl) return false;
+        if (!climbCardHudEl) return false;
         const mapC = document.getElementById('map-container');
+
+        // Mobilné read-only umiestnenie Climbera z .clink projektu (na výšku aj na šírku, nulové kolízie s HUD)
+        if (IS_MOBILE_BROWSER) {
+            const mrM = mapC ? mapC.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+            const isMobPortrait = isMobilePortraitViewport();
+            climbCardHudEl.classList.add('climb-compact');
+            climbLayoutCompactActive = true;
+            const baseUnscaledW = 540;
+            climbCardHudEl.style.width = `${baseUnscaledW}px`;
+
+            const mapyElM = document.getElementById('mapy-attribution');
+            const botAttrElM = document.getElementById('map-bottom-attribution');
+            const comboElM = document.getElementById('combo-legend-hud');
+            const isVisM = (el) => Boolean(el && el.style.display !== 'none' && !el.classList.contains('hud-fade-out') && el.offsetHeight > 2 && getComputedStyle(el).display !== 'none');
+
+            if (isMobPortrait) {
+                climbCardHudEl.classList.remove('climb-pos-top-left');
+                const targetVisW = Math.max(220, Math.min(Math.round(mrM.width * 0.92), 348));
+                const mobScale = Math.max(0.40, Math.min(0.68, targetVisW / baseUnscaledW));
+                climbCardHudEl.style.setProperty('--climb-mob-scale', mobScale.toFixed(4));
+
+                let topPxM = 12;
+                if (isVisM(comboElM)) {
+                    const cr = comboElM.getBoundingClientRect();
+                    topPxM = Math.max(topPxM, Math.round((cr.bottom - mrM.top) + 8));
+                }
+                if (isVisM(mapyElM) && mapyElM.classList.contains('mob-attr-top-left')) {
+                    const mpr = mapyElM.getBoundingClientRect();
+                    topPxM = Math.max(topPxM, Math.round((mpr.bottom - mrM.top) + 8));
+                }
+                if (isVisM(botAttrElM) && botAttrElM.classList.contains('mob-attr-top-left')) {
+                    const bar = botAttrElM.getBoundingClientRect();
+                    topPxM = Math.max(topPxM, Math.round((bar.bottom - mrM.top) + 8));
+                }
+                if (poiHudEl) {
+                    const poiWins = poiHudEl.querySelectorAll('.poi-hud-window.poi-hud-visible');
+                    for (let i = 0; i < poiWins.length; i++) {
+                        const pr = poiWins[i].getBoundingClientRect();
+                        if (pr && pr.height > 4) {
+                            topPxM = Math.max(topPxM, Math.round((pr.bottom - mrM.top) + 8));
+                        }
+                    }
+                }
+                const estHM = 340 * mobScale;
+                const hudElM = document.getElementById('hud');
+                let bottomLimM = mrM.height - 20;
+                if (isVisM(hudElM)) {
+                    const hr = hudElM.getBoundingClientRect();
+                    bottomLimM = Math.min(bottomLimM, Math.round((hr.top - mrM.top) - 10));
+                }
+                if (topPxM + estHM > bottomLimM) {
+                    const fitScale = Math.max(0.36, Math.min(mobScale, (bottomLimM - topPxM) / 345));
+                    climbCardHudEl.style.setProperty('--climb-mob-scale', fitScale.toFixed(4));
+                }
+                climbCardHudEl.style.top = `${Math.max(10, topPxM)}px`;
+                climbCardHudEl.style.bottom = 'auto';
+            } else {
+                // Mobil na šírku (landscape): kompaktná karta vľavo (hore alebo dole bez prekrytia MINI HUD / atribútov)
+                const miniElM = document.getElementById('mini-hud');
+                const miniVisM = Boolean(hudEnabled && hudMode === 'mini' && isVisM(miniElM));
+                const useTopLeftM = Boolean(climbCardPos === 'top-left' || miniVisM);
+                climbCardHudEl.classList.toggle('climb-pos-top-left', useTopLeftM);
+
+                const maxWByWidth = Math.min(Math.round(mrM.width * 0.44), 320);
+                const maxHAllow = Math.max(115, Math.round(mrM.height * 0.48));
+                const mobScale = Math.max(0.34, Math.min(0.56, maxWByWidth / baseUnscaledW, maxHAllow / 345));
+                climbCardHudEl.style.setProperty('--climb-mob-scale', mobScale.toFixed(4));
+
+                if (useTopLeftM) {
+                    let topPxM = 10;
+                    if (isVisM(comboElM)) {
+                        const cr = comboElM.getBoundingClientRect();
+                        topPxM = Math.max(topPxM, Math.round((cr.bottom - mrM.top) + 6));
+                    }
+                    if (isVisM(mapyElM) && mapyElM.classList.contains('mob-attr-top-left')) {
+                        const mpr = mapyElM.getBoundingClientRect();
+                        topPxM = Math.max(topPxM, Math.round((mpr.bottom - mrM.top) + 6));
+                    }
+                    if (isVisM(botAttrElM) && botAttrElM.classList.contains('mob-attr-top-left')) {
+                        const bar = botAttrElM.getBoundingClientRect();
+                        topPxM = Math.max(topPxM, Math.round((bar.bottom - mrM.top) + 6));
+                    }
+                    climbCardHudEl.style.top = `${topPxM}px`;
+                    climbCardHudEl.style.bottom = 'auto';
+                } else {
+                    let botPxM = 12;
+                    if (isVisM(mapyElM) && !mapyElM.classList.contains('mob-attr-top-left')) {
+                        const mpr = mapyElM.getBoundingClientRect();
+                        botPxM = Math.max(botPxM, Math.round((mrM.bottom - mpr.top) + 8));
+                    }
+                    if (isVisM(botAttrElM) && !botAttrElM.classList.contains('mob-attr-top-left')) {
+                        const bar = botAttrElM.getBoundingClientRect();
+                        botPxM = Math.max(botPxM, Math.round((mrM.bottom - bar.top) + 8));
+                    }
+                    climbCardHudEl.style.top = 'auto';
+                    climbCardHudEl.style.bottom = `${botPxM}px`;
+                }
+            }
+            climbLayoutDirty = false;
+            return false;
+        }
+
+        // Vyhradené vertikálne umiestnenie Climbera v PC 9:16: centrovaný v hornej tretine pod POI / hlavičkou, nikdy neposúva MINI HUD
+        if (isPcPortrait9x16Active()) {
+            const mr9 = mapC ? mapC.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+            if (miniHudClimbShiftActive) {
+                resetMiniHudClimbShift(false);
+            }
+            climbCardHudEl.classList.remove('climb-pos-top-left');
+            climbCardHudEl.classList.add('climb-compact');
+            climbLayoutCompactActive = true;
+
+            const targetVisW = Math.max(240, Math.min(Math.round(mr9.width * 0.92), 340));
+            const baseUnscaledW = 540;
+            const p916Scale = Math.max(0.44, Math.min(0.72, targetVisW / baseUnscaledW));
+            climbCardHudEl.style.width = `${baseUnscaledW}px`;
+            climbCardHudEl.style.setProperty('--climb-p916-scale', p916Scale.toFixed(4));
+
+            let topPx9 = parseFiniteFloat(getComputedStyle(document.documentElement).getPropertyValue('--pc-p916-poi-top'), 16);
+            if (poiHudEl) {
+                const poiWins = poiHudEl.querySelectorAll('.poi-hud-window.poi-hud-visible');
+                for (let i = 0; i < poiWins.length; i++) {
+                    const pr = poiWins[i].getBoundingClientRect();
+                    if (pr && pr.height > 4) {
+                        topPx9 = Math.max(topPx9, Math.round((pr.bottom - mr9.top) + 10));
+                    }
+                }
+            }
+            const estH9 = 340 * p916Scale;
+            const maxTop9 = Math.max(24, Math.round(mr9.height * 0.42 - estH9 * 0.5));
+            topPx9 = Math.min(Math.max(16, topPx9), Math.max(topPx9, maxTop9));
+
+            climbCardHudEl.style.top = `${topPx9}px`;
+            climbCardHudEl.style.bottom = 'auto';
+            climbLayoutDirty = false;
+            return false;
+        }
+        climbCardHudEl.style.removeProperty('--climb-p916-scale');
         const mr = mapC ? mapC.getBoundingClientRect() : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight, width: window.innerWidth, height: window.innerHeight };
         const scaleVal = Math.max(0.45, (parseFloat(document.getElementById('hud-scale')?.value) || 70) / 100);
         let isTopLeft = (climbCardPos === 'top-left');
@@ -84688,7 +86494,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function drawClimbCardCanvas(climbObj, progress01) {
-        if (IS_MOBILE_BROWSER || !climbCardCanvasEl || !climbObj) return;
+        if (!climbCardCanvasEl || !climbObj) return;
         const st = climbObj._stats && climbObj._stats.valid ? climbObj._stats : computeClimbStatsFromTrack(climbObj);
         if (!st || !st.valid) return;
 
@@ -84894,7 +86700,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function renderClimbCardState(climbObj, curDispKm, curAltM, curSlopePct, isPreview = false, overrideDotProg01 = null, isScrub = false) {
-        if (IS_MOBILE_BROWSER || !climbCardHudEl || !climbObj) return;
+        if (!climbCardHudEl || !climbObj) return;
         const st = (climbObj._stats && climbObj._stats.valid) ? climbObj._stats : computeClimbStatsFromTrack(climbObj);
         if (!st || !st.valid) return;
         climbObj._stats = st;
@@ -85047,7 +86853,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function hideClimbCardImmediate(clearPreview = true) {
-        if (IS_MOBILE_BROWSER || !climbCardHudEl) return;
+        if (!climbCardHudEl) return;
         const wasPreviewOnly = Boolean(clearPreview && previewClimbId !== null && !isAnimating);
         activeClimbDisplayId = null;
         lastClimbCardRenderedKey = '';
@@ -85076,7 +86882,7 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function fadeOutClimbCardEffect() {
-        if (IS_MOBILE_BROWSER || !climbCardHudEl) return;
+        if (!climbCardHudEl) return;
         cancelMiniHudClimbReturnTimer();
         if (climbCardHudEl.classList.contains('climb-card-visible')) {
             climbCardHudEl.classList.add('climb-card-fade-out');
@@ -85087,7 +86893,11 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function updateClimbCardForDistance(curDispKm, curAltM, curSlopePct, postHoldKm = 0.15, isScrub = false) {
-        if (IS_MOBILE_BROWSER || !climbCardHudEl) return;
+        if (!climbCardHudEl) return;
+        if (IS_MOBILE_BROWSER && !isAnimating) {
+            if (activeClimbDisplayId !== null) hideClimbCardImmediate(true);
+            return;
+        }
         if (!climbCardEnabled || !climbItems || climbItems.length === 0) {
             if (activeClimbDisplayId !== null || miniHudClimbShiftActive || miniHudClimbReturnTimer) {
                 hideClimbCardImmediate(false);
@@ -89929,9 +91739,9 @@ Klik = presunúť POI na presné súradnice fotky`;
         applyPortalElevationFlatteningToRawPoints();
         if (rawPoints && rawPoints.length >= 2) {
             renderTrimmedRoutePreview(false);
-            if (!IS_MOBILE_BROWSER && typeof recomputeAllClimbStats === 'function') {
+            if (typeof recomputeAllClimbStats === 'function') {
                 recomputeAllClimbStats();
-                if (typeof renderClimbList === 'function') renderClimbList();
+                if (!IS_MOBILE_BROWSER && typeof renderClimbList === 'function') renderClimbList();
             }
         }
         if (!IS_MOBILE_BROWSER) {
@@ -93714,7 +95524,7 @@ Potiahnite po trase pre posunutie`;
         if (cgTrimMob && btnMapTrimModeEl) {
             btnMapTrimModeEl.textContent = '✂️ Orezať v mape';
         }
-        ['timeline-scrubber-bar', 'btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-map-trim-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor', 'btn-climb-editor', 'climb-editor-popover', 'climb-card-hud', 'poi-pc-tabs', 'poi-pc-climb-slot', 'btn-collapse-poi-editor', 'btn-collapse-climb-editor', 'btn-ccam-collapse', 'btn-tempo-editor', 'btn-map-tempo-topdown', 'tempo-editor-popover', 'tempo-pill-menu-popover', 'tempo-map-overlay', 'btn-collapse-tempo-editor', 'btn-map-climb-topdown', 'climb-map-overlay', 'btn-climb-map-edit', 'combo-map-overlay', 'btn-map-combo-topdown', 'btn-combo-map-quick', 'combo-manual-pc-box', 'btn-portal-editor', 'btn-map-portal-topdown', 'portal-editor-popover', 'portal-map-overlay', 'btn-collapse-portal-editor'].forEach(rmId => {
+        ['timeline-scrubber-bar', 'btn-map-poi-mode', 'btn-map-poi-topdown', 'btn-map-trim-topdown', 'btn-poi-add-on-map', 'poi-map-overlay', 'poi-map-inline-editor', 'btn-climb-editor', 'climb-editor-popover', 'poi-pc-tabs', 'poi-pc-climb-slot', 'btn-collapse-poi-editor', 'btn-collapse-climb-editor', 'btn-ccam-collapse', 'btn-tempo-editor', 'btn-map-tempo-topdown', 'tempo-editor-popover', 'tempo-pill-menu-popover', 'tempo-map-overlay', 'btn-collapse-tempo-editor', 'btn-map-climb-topdown', 'climb-map-overlay', 'btn-climb-map-edit', 'combo-map-overlay', 'btn-map-combo-topdown', 'btn-combo-map-quick', 'combo-manual-pc-box', 'btn-portal-editor', 'btn-map-portal-topdown', 'portal-editor-popover', 'portal-map-overlay', 'btn-collapse-portal-editor'].forEach(rmId => {
             const rmEl = document.getElementById(rmId);
             if (rmEl) rmEl.remove();
         });
@@ -94714,6 +96524,7 @@ Potiahnite po trase pre posunutie`;
             if (typeof syncMobilePortraitPoiHudTopOffset === 'function') syncMobilePortraitPoiHudTopOffset();
             if (typeof updatePoiPhotoPosition === 'function') updatePoiPhotoPosition();
             if (typeof syncMobilePortraitSummaryAttributionClearance === 'function') syncMobilePortraitSummaryAttributionClearance();
+            if (typeof markClimbCardLayoutDirty === 'function') markClimbCardLayoutDirty(true);
         };
         window.addEventListener('orientationchange', () => {
             setTimeout(syncMobileViewportResize, 150);
@@ -95088,6 +96899,32 @@ Potiahnite po trase pre posunutie`;
         dimSwitch.appendChild(btn2DOpt);
         dimSwitch.appendChild(btn3DOpt);
         topCenter.appendChild(dimSwitch);
+
+        // Stred (PC): pilulkový prepínač formátu plátna 16:9 | 9:16 (WYSIWYG Shorts / Reels / TikTok)
+        const aspectSwitch = document.createElement('div');
+        aspectSwitch.id = 'cp-aspect-switch';
+        aspectSwitch.className = 'cp-dim-switch';
+        aspectSwitch.setAttribute('role', 'group');
+        aspectSwitch.setAttribute('aria-label', 'Prepínač formátu plátna 16:9 a 9:16');
+        const btnAsp16 = document.createElement('button');
+        btnAsp16.type = 'button';
+        btnAsp16.id = 'cp-aspect-16x9';
+        btnAsp16.className = 'cp-dim-opt' + (!isPcPortrait9x16Active() ? ' active' : '');
+        btnAsp16.textContent = '16:9';
+        btnAsp16.title = 'Širokouhlý formát 16:9 (YouTube / TV)';
+        btnAsp16.setAttribute('aria-pressed', !isPcPortrait9x16Active() ? 'true' : 'false');
+        const btnAsp9 = document.createElement('button');
+        btnAsp9.type = 'button';
+        btnAsp9.id = 'cp-aspect-9x16';
+        btnAsp9.className = 'cp-dim-opt' + (isPcPortrait9x16Active() ? ' active' : '');
+        btnAsp9.textContent = '9:16';
+        btnAsp9.title = 'Vertikálny formát 9:16 na výšku (YouTube Shorts / Reels / TikTok)';
+        btnAsp9.setAttribute('aria-pressed', isPcPortrait9x16Active() ? 'true' : 'false');
+        btnAsp16.addEventListener('click', () => setPcCanvasAspect('16:9'));
+        btnAsp9.addEventListener('click', () => setPcCanvasAspect('9:16'));
+        aspectSwitch.appendChild(btnAsp16);
+        aspectSwitch.appendChild(btnAsp9);
+        topCenter.appendChild(aspectSwitch);
         if (btnView3DEl) {
             btnView3DEl.classList.add('cp-hidden-proxy');
             topCenter.appendChild(btnView3DEl);
@@ -95726,10 +97563,30 @@ Potiahnite po trase pre posunutie`;
         });
         syncBikepackingUI();
 
-        // 4. Stage napravo: Mapa + ukotvená spodná NLE časová os
+        // 4. Stage napravo: Obal mapy (#cp-cinema-fs-shell -> #map-container) + ukotvená spodná NLE časová os
         const stage = document.createElement('div');
         stage.id = 'cp-stage';
-        stage.appendChild(mapContEl);
+        const fsShell = document.createElement('div');
+        fsShell.id = 'cp-cinema-fs-shell';
+        fsShell.appendChild(mapContEl);
+        stage.appendChild(fsShell);
+
+        if (typeof ResizeObserver === 'function') {
+            const pcAspectRo = new ResizeObserver(() => {
+                if (!isPcPortrait9x16Active()) return;
+                if (pcPortraitResizeRafId) cancelAnimationFrame(pcPortraitResizeRafId);
+                pcPortraitResizeRafId = requestAnimationFrame(() => {
+                    pcPortraitResizeRafId = 0;
+                    syncPcCanvasAspectLayout(false);
+                });
+            });
+            pcAspectRo.observe(fsShell);
+        }
+        window.addEventListener('resize', () => {
+            if (isPcPortrait9x16Active()) {
+                syncPcCanvasAspectLayout(false);
+            }
+        });
 
         const tlDock = document.createElement('div');
         tlDock.id = 'cp-timeline-dock';
@@ -95822,10 +97679,11 @@ Potiahnite po trase pre posunutie`;
             }
         });
 
-        // Počiatočná synchronizácia tém, 2D/3D stavu a rozmerov mapy
+        // Počiatočná synchronizácia tém, 2D/3D stavu, 16:9/9:16 plátna a rozmerov mapy
         if (typeof syncPanelThemeLayout === 'function') syncPanelThemeLayout();
         if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
         if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(false);
+        if (typeof syncPcCanvasAspectLayout === 'function') syncPcCanvasAspectLayout(true);
         triggerPcStudioMapResize();
     }
 
@@ -96352,7 +98210,7 @@ Potiahnite po trase pre posunutie`;
         window.retranslateAutoSummaryItemsForCurrentLang = retranslateAutoSummaryItemsForCurrentLang;
 
         function retranslateGenericClimbsForCurrentLang(refreshUI = true) {
-            if (IS_MOBILE_BROWSER || !Array.isArray(climbItems) || climbItems.length === 0) return;
+            if (!Array.isArray(climbItems) || climbItems.length === 0) return;
             let changed = false;
             for (let i = 0; i < climbItems.length; i++) {
                 const c = climbItems[i];
@@ -96930,7 +98788,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.630';
+        const CHANGELOG_VERSION = 'v2.631';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -96941,12 +98799,20 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
                 items: [
-                    '<strong>Hromadné a predvolené nastavenia fotografií POI (PC &amp; Mobil):</strong> kliknutím na počítadlo <strong><code>📷 X/20 ⚙️</code></strong> v hlavičke <em>POI Editora</em> alebo priamo v okne nastavenia fotky môžete zvolenú veľkosť a 4-zónovú polohu jedným kliknutím <strong>📋 Použiť na všetky</strong> fotky v projekte alebo uložiť ako <strong>⭐ Predvolené</strong> pre všetky novo pridané fotografie (vrátane <code>.clink</code> prenosu).',
-                    '<strong>⚡ Hromadné úpravy POI &amp; čistá fotografia bez štítku (PC &amp; Mobil):</strong> nové okno <strong><code>⚡ Hromadne</code></strong> v <em>POI Editore</em> umožňuje hromadne meniť čas zobrazenia (s filtrom <em>Všetky / S fotkou / Bez fotky</em>), farbu 3D tabule, 2. riadok pod názvom (so zachovaním vlastných textov a prestávok), rýchlo zapínať/vypínať a zamykať všetky body aj ukladať vlastné predvoľby pre nové POI. Ponechaním prázdneho názvu pri POI s fotkou sa pri prejazde zobrazí <strong>čistá samotná fotografia</strong> bez 2D banera aj bez 3D tabule.',
-                    '<strong>Mobilný zameriavač POI v mape (<code>🎯 POI v mape</code>):</strong> na smartfónoch a tabletoch pribudlo priame pridávanie aj presúvanie POI na mape posúvaním mapy pod stredový krížik — s automatickým magnetom k trase (zelený krížik), podporou mimo-trasových POI s prerušovaným lasom (oranžový krížik), sériovým pridávaním viacerých bodov, 3D pohľadom zhora <code>🧭 0°</code> a tlačidlom <code>🎯</code> na karte existujúceho bodu.',
-                    '<strong>3D Závoj pod mostami, prepínač Pilierov &amp; 60 fps GPU cache (🚇 Portal):</strong> nová lišta <strong><code>🌉 Mosty 3D</code></strong> v okne <em>Portal</em> pridáva prepínač bielych pilierov (<strong><code>🏛️ Piliere: ZAP/VYP</code></strong>) a polopriehľadný <strong><code>🪟 Závoj: VYP/ZAP</code></strong> (krytie <code>10–60 %</code>, farba čiary vrátane gradientov a Komba alebo vlastná farba len pre závoj, s prenosom cez <code>.clink</code> aj na mobil). Celý 3D rendering portálov bol prebudovaný na statickú GPU cache (<code>0</code> DEM dopytov počas animácie) pre plynulých 60 fps.'
+                    '<strong>PC WYSIWYG režim <code>16:9 | 9:16</code> (Shorts / Reels / TikTok):</strong> priame prepnutie plátna na výšku s automatickým bezkolíznym rozložením HUD, profilu, POI, Climbera aj záverečného súhrnu a priamym vertikálnym záznamom v <code>CINEMA → Record</code> (<em>Natívne / 720×1280 / 1080×1920</em>).',
+                    '<strong>Plynulý WebGL2 Worker záznam &amp; oprava <code>9:16</code> zásekov:</strong> celé orezávanie a škálovanie beží mimo hlavného 3D vlákna cez samostatný <strong>Web Worker s WebGL2 GPU blit</strong>, plnoplošné snímanie a <code>damage_rect</code> keep-alive (eliminácia 250 ms pauz Chromia) a presnú VSync CFR bránu.',
+                    '<strong>Vysoké snímkovanie <code>100 fps (HFR)</code> a <code>120 fps (HFR)</code>:</strong> podpora H.264 Level 5.2 (<code>avc1.640034</code>) a automatická kontrola zhody so <code>100 / 120 Hz</code> monitormi (najplynulejší 1:1 výsledok pri natívnom rozlíšení a ~30 Mbps).',
+                    '<strong>Read-only ⛰️ Climber na mobile z <code>.clink</code> projektov:</strong> pri prehrávaní PC projektov so stúpaniami sa karta Climber automaticky a čisto zobrazuje aj na smartfónoch (na výšku v hornej tretine, na šírku vľavo bez kolízií s HUD).'
                 ],
                 previous: [
+                    {
+                        version: 'v2.630',
+                        subtitle: 'Hromadné úpravy POI/fotiek, mobilný zameriavač & 3D Závoj mostov',
+                        items: [
+                            '<strong>Hromadné úpravy POI &amp; fotiek (PC &amp; Mobil):</strong> nové okno <code>⚡ Hromadne</code>, čistá fotka bez štítku a hromadné / predvolené nastavenia 4-zónových fotiek.',
+                            '<strong>Mobilný zameriavač <code>🎯 POI v mape</code> &amp; 3D Závoj pod mostami:</strong> presné pridávanie a presúvanie POI krížikom na mobile, prepínač <code>Piliere</code> / <code>Závoj</code> v module <em>Portal</em> a 60 fps statická GPU cache.'
+                        ]
+                    },
                     {
                         version: 'v2.629',
                         subtitle: '🪂 Let kamera & AI Play, 2-riadkový MINI HUD & Etapy',
@@ -96961,14 +98827,6 @@ Potiahnite po trase pre posunutie`;
                         items: [
                             '<strong>Nová aktivita 🪂 Let a natívny import <code>.igc</code>:</strong> načítanie paraglidingových a leteckých záznamov, 3D let vo fyzickej výške, <strong>3D Závoj</strong>, pozemný tieň, výškové lúče a smerová ikona hlavičky.',
                             '<strong>Letecký HUD &amp; 3D Dron do 12 000 m:</strong> metriky <code>VÁRIO (m/s)</code> a <code>AGL (m)</code>, farbenie podľa Vária, letecké Auto-POI/Súhrn a 1:1 prenos do <code>.clink</code>.'
-                        ]
-                    },
-                    {
-                        version: 'v2.627',
-                        subtitle: 'Portal (Tunely & Mosty) a 4. riadok HUD',
-                        items: [
-                            '<strong>Nový 4. riadok HUD (<code>3×4</code>) – <code>KAD</code>, <code>VÝŠKA</code> a <code>VAM</code>:</strong> 12 rovnako veľkých dlaždíc s Drag &amp; Drop radením, vyhladená kadencia (<code>RPM</code> / <code>SPM</code>), aktuálna nadmorská výška (<code>mnm</code>) a 30-sekundový kĺzavý priemer <code>VAM (m/h)</code> s auto-fit šírkou MINI HUD.',
-                            '<strong>Nový modul 🚇 Portal – Tunely a Mosty:</strong> označovanie tunelov (skrytá alebo prerušovaná čiara pod kopcom) a mostov/viaduktov (vzdušná 3D čiara s bielymi piliermi), 2-klikové vkladanie <code>OD → DO</code> a tvarovanie krivky uzlíkmi <code>+</code>.'
                         ]
                     }
                 ]
