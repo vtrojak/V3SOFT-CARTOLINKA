@@ -22429,7 +22429,7 @@
                     <option value="follow" selected>Sledovať čiaru</option>
                     <option value="static">Celá trasa</option>
                     <option value="custom">Vlastná dráha</option>
-                    <option value="tripod">📍 Pevný bod (Statív)</option>
+                    <option value="tripod">Pevný bod (Statív)</option>
                 </select>
             </div>
             <div class="control-group" id="zoom-group">
@@ -25718,6 +25718,9 @@
 
         if (pack.exact && Object.prototype.hasOwnProperty.call(pack.exact, core)) {
             return lead + pack.exact[core] + trail;
+        }
+        if (core === 'Pevný bod (Statív)' && pack.exact && Object.prototype.hasOwnProperty.call(pack.exact, '📍 Pevný bod (Statív)')) {
+            return lead + String(pack.exact['📍 Pevný bod (Statív)']).replace(/^📍\s*/, '') + trail;
         }
         if (Array.isArray(pack.patterns)) {
             for (let i = 0; i < pack.patterns.length; i++) {
@@ -46606,8 +46609,21 @@
         if (IS_MOBILE_BROWSER && ((e.target.value === 'custom' && !hasValidPath) || e.target.value === 'tripod')) {
             e.target.value = 'follow';
         }
-        if (!IS_MOBILE_BROWSER && e.target.value === 'tripod' && typeof analyzeTripodRouteEnvelope === 'function') {
-            analyzeTripodRouteEnvelope();
+        if (!IS_MOBILE_BROWSER && e.target.value === 'tripod') {
+            if (typeof ensureTripodStateObj === 'function') {
+                const tpSel = ensureTripodStateObj();
+                tpSel.editorOpen = true;
+            }
+            if (typeof customCamState !== 'undefined' && customCamState) {
+                customCamState.showOverlay = true;
+                customCamState.isEditing = true;
+            }
+            if (typeof clearEndStateIfEditingCustomCam === 'function') {
+                clearEndStateIfEditingCustomCam();
+            }
+            if (typeof analyzeTripodRouteEnvelope === 'function') {
+                analyzeTripodRouteEnvelope();
+            }
         }
         syncZoomControlForCameraMode();
         if (!IS_MOBILE_BROWSER && typeof syncTripodUI === 'function') {
@@ -84591,6 +84607,13 @@
         // Zdieľané handlery pre 📍 Pevný bod (Statív) – menu Kamera aj plávajúci panel Vlastná dráha
         if (btnTripodSwitch3DEl) {
             btnTripodSwitch3DEl.addEventListener('click', () => {
+                if (typeof ensureTripodStateObj === 'function') {
+                    ensureTripodStateObj().editorOpen = true;
+                }
+                if (typeof customCamState !== 'undefined' && customCamState) {
+                    customCamState.showOverlay = true;
+                    customCamState.isEditing = true;
+                }
                 if (typeof setViewDimMode === 'function') setViewDimMode('3d');
             });
         }
