@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.632</title>
+    <title>V3SOFT CartoLinka v2.633</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -921,9 +921,9 @@
                         0 3px 5px rgba(0, 0, 0, 0.5),
                         0 0 10px rgba(0, 150, 136, 0.45);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-            width: 84px;
-            min-width: 84px;
-            max-width: 84px;
+            width: auto;
+            min-width: 108px;
+            max-width: 140px;
             box-sizing: border-box;
             height: 28px;
             padding: 0 6px;
@@ -971,8 +971,29 @@
             fill: currentColor;
             display: block;
         }
+        .act-inline-svg {
+            width: 13px;
+            height: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .act-inline-svg svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+            display: block;
+        }
+        #activity-indicator-label,
+        .act-opt-name {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
         #activity-menu-panel {
-            width: 215px;
+            width: 248px;
             padding: 10px;
             gap: 8px;
         }
@@ -21597,7 +21618,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.632</span>
+                <span class="app-version-num">v2.633</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -21674,9 +21695,9 @@
 
             <div class="control-group poi-dropdown-wrapper group-disabled" id="activity-type-group">
                 <label>Aktivita</label>
-                <button id="btn-activity-indicator" type="button" aria-expanded="false" aria-controls="activity-menu-panel" aria-haspopup="dialog" title="Indikátor aktivity (automatická detekcia zo súboru). Kliknutím môžete ručne nastaviť aktivitu (Turistika / Beh / MTB / Road / Moto)." disabled>
+                <button id="btn-activity-indicator" type="button" aria-expanded="false" aria-controls="activity-menu-panel" aria-haspopup="dialog" title="Indikátor aktivity (automatická detekcia zo súboru). Kliknutím môžete ručne nastaviť aktivitu (Turistika / Beh / MTB &amp; Bežky / Road / Moto / Skialp / Bikepark &amp; Lyžovanie / Let)." disabled>
                     <span class="act-ind-svg" id="activity-indicator-icon"><svg viewBox="0 0 24 24"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg></span>
-                    <span id="activity-indicator-label">MTB</span>
+                    <span id="activity-indicator-label">MTB / <span class="act-inline-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z"/></svg></span></span>
                 </button>
                 <div id="activity-menu-panel" class="poi-editor-popover" role="dialog" aria-modal="false" aria-label="Výber typu aktivity">
                     <div class="poi-editor-header">
@@ -21695,9 +21716,9 @@
                             <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span><span>Beh</span></span>
                             <span class="activity-opt-badge">Bežec</span>
                         </button>
-                        <button type="button" class="activity-opt-btn selected" data-act="mtb" title="Horská cyklistika (MTB): zapne rýchlosť (km/h) a výkon (W), skryje tempo a nastaví predvolené pásma pre horský bicykel">
-                            <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg></span><span>MTB</span></span>
-                            <span class="activity-opt-badge">Kopec</span>
+                        <button type="button" class="activity-opt-btn selected" data-act="mtb" title="Horská cyklistika a bežky (MTB / Bežky): zapne rýchlosť (km/h) a výkon (W), nastaví predvolené pásma pre horský bicykel aj bežkovanie">
+                            <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg></span><span class="act-opt-name">MTB / <span class="act-inline-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z"/></svg></span></span></span>
+                            <span class="activity-opt-badge">Hory / Bežky</span>
                         </button>
                         <button type="button" class="activity-opt-btn" data-act="road" title="Cestná cyklistika (Road): zapne rýchlosť (km/h) a výkon (W), skryje tempo a nastaví vyššie rýchlostné pásma pre cestný bicykel">
                             <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path d="M18.4 4H13v3h-2V4H5.6L2 20h9v-4h2v4h9L18.4 4zM11 13v-4h2v4h-2z"/></svg></span><span>Road</span></span>
@@ -21706,6 +21727,14 @@
                         <button type="button" class="activity-opt-btn" data-act="moto" title="Motorizmus (Moto / Auto): zapne rýchlosť (km/h), skryje tempo a nastaví predvolené pásma pre moto / auto">
                             <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></span><span>Moto</span></span>
                             <span class="activity-opt-badge">Auto</span>
+                        </button>
+                        <button type="button" class="activity-opt-btn" data-act="skialp" title="Skialpinizmus (Skialp): horský výstupovo-zjazdový režim s farbením podľa sklonu, nadmorskou výškou, VAM a podporou Mapy.com Zimná v AI Play">
+                            <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><circle cx="13.8" cy="3.3" r="1.95"/><path d="M8.9 5.3l-1.3-.4c-.9-.3-1.85.2-2.15 1.1L4.4 9.3c-.3.9.2 1.85 1.1 2.15l1.3.4L8.9 5.3z"/><path d="M18.8 8.0h-1.45v1.6c-1.4-.25-2.6-1.0-3.4-2.2l-.6-.95c-.45-.7-1.35-.95-2.1-.6-.45.2-.8.6-.95 1.05L8.3 11.5l-3.85 4.0c-.45.45-.4 1.2.1 1.6l2.85 2.15 1.55-.6-2.35-1.75 3.35-3.45 2.55 1.45-.7 2.85 2.1-.8.95-3.4c.15-.6-.1-1.25-.65-1.55l-2.95-1.65 1.05-2.3c1.05 1.15 2.45 1.9 4.2 2.15l.9.15v5.2l1.45-.55V8.0z"/><path d="M1.3 21.8l19.0-7.2c.75-.3 1.3-.85 1.65-1.6l1.3.65c-.55 1.15-1.5 1.95-2.65 2.4L1.9 23.2l-.6-1.4z"/></svg></span><span>Skialp</span></span>
+                            <span class="activity-opt-badge">Hory</span>
+                        </button>
+                        <button type="button" class="activity-opt-btn" data-act="alpske" title="Bikepark a zjazdové lyžovanie / snowboard (lanovka + zjazd): farbenie podľa rýchlosti, nadmorská výška, oddelené štatistiky zjazdov v Súhrne, kratší Chvost kométy a automatický zimný/satelitný podklad v AI Play">
+                            <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6.8L22 2.4v2L13 6.4V9h4c1.66 0 3 1.34 3 3v6c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3v-6c0-1.66 1.34-3 3-3h4V6.84L2 8.8v-2zM6.5 11.2v4.6h4.6v-4.6H6.5zm6.4 0v4.6h4.6v-4.6h-4.6z"/></svg></span><span class="act-opt-name">Bikepark / <span class="act-inline-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z"/></svg></span></span></span>
+                            <span class="activity-opt-badge">Zjazd / Ski</span>
                         </button>
                         <button type="button" class="activity-opt-btn" data-act="air" title="Let (Paragliding / Vetroň / Lietadlo – len PC, prehrávanie na mobile cez .clink): prepne do 3D letového režimu a nastaví letecký HUD (km, km/h, nadmorská výška, čas)">
                             <span class="activity-opt-left"><span class="act-ind-svg"><svg viewBox="0 0 24 24"><path d="M12 3C6.8 3 2.5 5.7 2 9.2c2.1-.9 4.5-1.2 6.8-.9L11 16.5V19h-1.5v2h5v-2H13v-2.5l2.2-8.2c2.3-.3 4.7 0 6.8.9C21.5 5.7 17.2 3 12 3zm0 2c2.8 0 5.3 1.1 6.7 2.6-1.4-.3-2.9-.3-4.3 0L12 14.3 9.6 7.6c-1.4-.3-2.9-.3-4.3 0C6.7 6.1 9.2 5 12 5z"/></svg></span><span>Let</span></span>
@@ -23511,7 +23540,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.632</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.633</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -23556,7 +23585,7 @@
                 <!-- 1. Rýchly štart & 4 zóny -->
                 <div class="help-section" id="hp-start">
                     <div class="help-sec-hdr">
-                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.632)</h3>
+                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.633)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
@@ -23634,7 +23663,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>ℹ️ INFO</strong> <span class="help-badge-both">PC/M</span></td>
-                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.632</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
+                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.633</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>❓ HELP</strong> <span class="help-badge-both">PC/M</span></td>
@@ -23642,7 +23671,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>▶ AI</strong> <span class="help-badge-both">PC/M</span></td>
-                                    <td><strong>AutoPlay AI Režisér:</strong> Jedným kliknutím zanalyzuje trasu, uloží pôvodný stav do <strong>↩ Späť</strong> (<code>Ctrl+Z</code>), prepne do <strong>3D</strong> a nastaví kompletnú filmovú scénu: otestuje a vyberie najlepší satelitný podklad (<em>Mapy.com Letecká → Esri → Google</em>), zvolí farbenie (kopcovitá → <em>Sklon</em>, rovinatá → <em>Rýchlosť/Tempo</em>, základná farba vždy biela <code>#ffffff</code>), hrúbku <code>7 px</code>, hlavičku <code>25 %</code>, vyhladenie <em>Jemné</em>, neón <code>30 %</code>, inteligentnú stopu (pri prekryvoch <em>Prepísať</em> alebo <em>Kometí chvost</em> 5–15 km), dĺžku <code>27 – 300 s</code> (zoom <code>15/14/13</code> podľa dĺžky trasy), <em>Náklon</em> <code>54° – 62°</code>, <em>Reliéf</em> <code>1,3×</code>, <em>Tieňovanie svahov</em> <code>0 %</code>, dohľadnosť (<code>50 / 80 km / Neobmedzený</code>), <em>Reakciu na sklon</em>, <em>Filmový nálet 6 s</em>, <em>Zóny tempa</em>, <em>Míľnik</em> (<code>0,1 / 1,0 / +1,0 km</code> na každých 100 km bez bliknutia), do <code>7</code> POI s 3D PIN, spojený <em>MINI HUD + Profil</em> (od 3 údajov), 1 kartu <em>Climber</em> (na PC), čistý záver (+<code>0,2</code>) a <em>🦅 Jastraba</em> (ak najvyšší bod ≥ <code>850 m n. m.</code>, prevýšenie ≥ <code>450 m</code> a terén je bezpečný). Pre <strong>🪂 Let</strong> má vlastný profil (<code>1.0×</code> terén, <em>Vário</em>, zoom <code>14/13/12</code>, náklon <code>48°–52°</code>, dĺžka do <code>240 s</code>, bez Climbera/Tempa/Jastraba). Po stlačení <code>Esc</code> ostanú nastavenia aktívne pre úpravy alebo priamy záznam cez <em>Record</em>.</td>
+                                    <td><strong>AutoPlay AI Režisér:</strong> Jedným kliknutím zanalyzuje trasu, uloží pôvodný stav do <strong>↩ Späť</strong> (<code>Ctrl+Z</code>), prepne do <strong>3D</strong> a nastaví kompletnú filmovú scénu: otestuje a vyberie najlepší podklad (<em>Mapy.com Letecká → Esri → Google</em>; pri <strong>Skialpe</strong>, zimných trasách v <strong>Bikepark / ❄️</strong> a rozpoznaných <strong>bežkách</strong> s API kľúčom uprednostní <strong>Mapy.com Zimná</strong> so stmavením <code>25 %</code> a plynulou kamerou <strong>Za smerom jazdy</strong>, zatiaľ čo letnému <em>Bikeparku</em> nechá satelit), zvolí farbenie (<em>Bikepark / ❄️</em> → <em>Rýchlosť</em> + biele prerušované lanovky + kratší <em>Kometí chvost</em> + zjazdový <em>Climber</em>, kopcovitá / <em>Skialp</em> → <em>Sklon</em>, rovinatá → <em>Rýchlosť/Tempo</em>, základná farba vždy biela <code>#ffffff</code>), hrúbku <code>7 px</code>, hlavičku <code>25 %</code>, vyhladenie <em>Jemné</em>, neón <code>30 %</code>, inteligentnú stopu (pri prekryvoch <em>Prepísať</em> alebo <em>Kometí chvost</em> 5–15 km), dĺžku <code>27 – 300 s</code> (zoom <code>15/14/13</code> podľa dĺžky trasy), <em>Náklon</em> <code>54° – 62°</code>, <em>Reliéf</em> <code>1,3×</code>, <em>Tieňovanie svahov</em> <code>0 %</code>, dohľadnosť (<code>50 / 80 km / Neobmedzený</code>), <em>Reakciu na sklon</em>, <em>Filmový nálet 6 s</em>, <em>Zóny tempa</em>, <em>Míľnik</em> (<code>0,1 / 1,0 / +1,0 km</code> na každých 100 km bez bliknutia), do <code>7</code> POI s 3D PIN, spojený <em>MINI HUD + Profil</em> (od 3 údajov), 1 kartu <em>Climber</em> (na PC), čistý záver (+<code>0,2</code>) a <em>🦅 Jastraba</em> (ak najvyšší bod ≥ <code>850 m n. m.</code>, prevýšenie ≥ <code>450 m</code> a terén je bezpečný). Pre <strong>🪂 Let</strong> má vlastný profil (<code>1.0×</code> terén, <em>Vário</em>, zoom <code>14/13/12</code>, náklon <code>48°–52°</code>, dĺžka do <code>240 s</code>, bez Climbera/Tempa/Jastraba). Po stlačení <code>Esc</code> ostanú nastavenia aktívne pre úpravy alebo priamy záznam cez <em>Record</em>.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>PLAY / STOP</strong> <span class="help-badge-both">PC/M</span></td>
@@ -23751,7 +23780,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Karta „Aktivita &amp; Farbenie“:</span>
-                        <br>• <strong>Aktivita (6 režimov + automatická detekcia):</strong> Po nahratí súboru sa sama rozpozná (<em>Turistika, Beh, MTB, Road, Moto</em> a na PC aj <strong>🪂 Let</strong> pri <code>.igc</code> alebo leteckom zázname). Kliknutím na tlačidlo aktivity ju môžete prepnúť ručne alebo obnoviť cez <strong>↺ Auto</strong>. Podľa aktivity sa upravia predvolené pásma aj metriky v HUD (pešie aktivity uprednostnia <em>Tempo</em>, kolesové <em>Rýchlosť/Výkon</em>). Pri orezaní trasy sa aktivita nemení.
+                        <br>• <strong>Aktivita (8 režimov + automatická detekcia):</strong> Po nahratí súboru sa sama rozpozná (<em>Turistika, Beh, MTB / ❄️ (vrátane bežiek), Road, Moto, Skialp, Bikepark / ❄️ (zjazdové lyžovanie aj bikepark s lanovkou)</em> a na PC aj <strong>🪂 Let</strong> pri <code>.igc</code> alebo leteckom zázname). Rozpoznanie kombinuje binárne kódy z <code>.fit</code>, tagy z <code>.gpx/.tcx</code>, názov a dátum kurzu (aj bez časov v bodoch) aj fyzikálnu a sezónnu analýzu stopy (priama lanovka + zjazd pre <em>Bikepark / ❄️</em> s automatickou <strong>bielou prerušovanou čiarou lanoviek</strong> v 2D aj 3D a <strong>zjazdovým Climberom</strong>; technický aj rýchly <em>Skialp</em> s ochranou proti zámene s kombináciou turistika + beh). Kliknutím na tlačidlo aktivity ju môžete prepnúť ručne alebo obnoviť cez <strong>↺ Auto</strong>. Podľa aktivity sa upravia predvolené pásma, limity rýchlosti aj metriky v HUD. Pri orezaní trasy sa aktivita nemení.
                         <br>• <strong>Farbenie (9 režimov):</strong>
                         <br>&nbsp;&nbsp;– <em>Jednofarebná:</em> Pevná farba celej trasy z poľa <strong>Farba</strong>.
                         <br>&nbsp;&nbsp;– <em>Sklon (%) / Rýchlosť (km/h) / Tempo (min/km) / Tep (hr/min) / Výkon (W) / Teplota (°C):</em> Trojica farieb <strong>Min / Mid / Max</strong> + tlačidlo <strong>⇄</strong> na jednoklikové prehodenie <em>Min ↔ Max</em>. Pri <em>Sklone</em> je <em>Mid</em> rovina (<code>-3 až +3 %</code> pešo, <code>-1 až +1 %</code> bike/moto). Pri <em>Rýchlosti</em> ide paleta predvolene <em>červená → žltá → zelená</em>, pri <em>Tempe</em> je <em>Min</em> (zelená) rýchlejšie tempo a pri <em>Teplote</em> je <em>azúrová → žltá → červená</em> (rešpektuje <em>Korekciu teploty</em>). <em>Tep, Výkon</em> a <em>Teplota</em> sa odomknú len ak súbor obsahuje dáta.
@@ -23904,7 +23933,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">📋 SÚHRN (N) – Záverečný súhrn jazdy <span class="help-badge-both">PC/M</span>:</span>
-                        Automaticky vypočíta až <strong>14 štatistík</strong> (vrátane normalizácie <em>kr/min</em> a rozpadu <em>Chôdza / Beh</em> pri peších aktivitách). V okne upravíte: <strong>ZAP/VYP</strong> pri riadkoch, text (formát <code>Názov: Hodnota</code>), ikonu, čas náhľadu, poradie šípkami <strong>▲ / ▼</strong>, vlastný riadok cez <strong>+ Pridať</strong>, živý náhľad cez <strong>👁️</strong> a prepínač <strong>🗺️ Profil &amp; Silueta</strong> (pridá druhé, 2× širšie okno s výškovým profilom a pôdorysom trasy).
+                        Automaticky vypočíta až <strong>14+ štatistík</strong> (vrátane normalizácie <em>kr/min</em>, rozpadu <em>Chôdza / Beh</em> pri peších aktivitách a zjazdových údajov <em>Počet zjazdov, Čistý zjazd, Naklesané metre</em> pri <em>Bikepark / ❄️</em> a <em>Skialpe</em>). V okne upravíte: <strong>ZAP/VYP</strong> pri riadkoch, text (formát <code>Názov: Hodnota</code>), ikonu, čas náhľadu, poradie šípkami <strong>▲ / ▼</strong>, vlastný riadok cez <strong>+ Pridať</strong>, živý náhľad cez <strong>👁️</strong> a prepínač <strong>🗺️ Profil &amp; Silueta</strong> (pridá druhé, 2× širšie okno s výškovým profilom a pôdorysom trasy).
                     </div>
                 </div>
 
@@ -24009,11 +24038,11 @@
                 <!-- 12. Mobilná verzia -->
                 <div class="help-section" id="hp-mobile">
                     <div class="help-sec-hdr">
-                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.632M)</h3>
+                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.633M)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.632M</em>):
+                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.633M</em>):
                         <br>• <strong>Horná lišta:</strong> Logo <em>CartoLinka</em>, <strong>📂 Otvoriť</strong>, <strong>↩ Späť</strong>, <strong>💾 Uložiť</strong> (zelený indikátor zmien), jazyk a <strong>⚙️</strong> (<em>Tmavý / ❄️ Denný režim ICE, prepínač rozhrania Auto | Mobil | PC, INFO, HELP, RESET</em> — na výkonných tabletoch ako iPad Pro tak môžete po potvrdení varovania prepnúť aj do plného PC rozhrania a kedykoľvek sa vrátiť späť).
                         <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> Prepínač <strong>2D | 3D</strong>, <strong>▶ AI</strong>, <strong>▶ PLAY / ■ STOP</strong>, červená ikona kamery <strong>🎥</strong> a 5 záložiek (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                         <br>• <strong>Výsuvný Bottom Sheet:</strong> Nad hárkom ostáva 100 % živá mapa (zatvoríte cez ✕, kliknutím na záložku alebo stiahnutím tiahla nadol; pri <em>PLAY</em> a <em>🎥</em> sa zbalí sám). Na šírku (landscape) sa dock zlúči a panel ukotví vľavo (340 px). Posuvníky majú krokovacie tlačidlá <strong>− / +</strong>.
@@ -24107,7 +24136,7 @@
                     </div>
                     <ol class="help-hobby-steps">
                         <li><strong>Nahrajte trasu (alebo skúste DEMO):</strong> Kliknite vľavo hore na <strong>📂 Otvoriť</strong> a vyberte súbor (odporúčame <strong><code>.fit</code></strong>; funguje aj <code>.gpx</code>, <code>.tcx</code>, letecké <code>.igc</code> a projekty <code>.clink</code>). Pre rýchlu ukážku kliknite hore na <strong>🏔️ DEMO</strong>.</li>
-                        <li><strong>Jedným klikom cez ▶ AI alebo ručne:</strong> Stlačte <strong>▶ AI</strong> (vpravo hore na PC, dole na mobile) — aplikácia sama prepne do <strong>3D</strong>, vyberie satelitnú mapu, farby, tempo, POI, profil aj záver (tlačidlom <strong>↩ Späť</strong> všetko vrátite). Pre ručné úpravy choďte po sekciách <strong>🗺️ Mapa → ✨ Čiara → 🎥 Kamera → 📊 HUD → 📍 Obsah</strong> (klávesy <code>1–7</code>).</li>
+                        <li><strong>Jedným klikom cez ▶ AI alebo ručne:</strong> Stlačte <strong>▶ AI</strong> (vpravo hore na PC, dole na mobile) — aplikácia sama prepne do <strong>3D</strong>, vyberie satelitnú mapu (pri zimných aktivitách s kľúčom <em>Mapy.com Zimná</em>), farby, tempo, POI, profil aj záver (tlačidlom <strong>↩ Späť</strong> všetko vrátite). Pre ručné úpravy choďte po sekciách <strong>🗺️ Mapa → ✨ Čiara → 🎥 Kamera → 📊 HUD → 📍 Obsah</strong> (klávesy <code>1–7</code>).</li>
                         <li><strong>Pozrite si animáciu:</strong> Kliknite na <strong>PLAY</strong> (<strong>■ STOP</strong> ju kedykoľvek zastaví) alebo potiahnite bežec na spodnej časovej osi.</li>
                         <li><strong>Nahrajte video alebo prepnite na celú obrazovku:</strong> Na PC si vyberte formát <strong><code>16:9 | 9:16</code></strong> (klasické video alebo Shorts/Reels/TikTok), potom kliknite na <strong>🎥 CINEMA</strong> → <strong>🖥️ Preview</strong> (OBS / náhľad) alebo <strong>⏺️ Record</strong> (priamy záznam <em>Natívne / 1080p / 720p HD</em>, <em>50/60/100/120 fps</em>; odporúčame <strong>Chrome/Edge</strong>, vo Firefoxe <em>WebM + F11</em>; <code>Esc</code> bezpečne uloží). Na mobile skryje ovládanie červená ikona <strong>🎥</strong>.</li>
                     </ol>
@@ -24159,7 +24188,7 @@
                         <a href="#help-hobby-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        • <strong>Aktivita &amp; Farbenie:</strong> Aktivita sa rozpozná sama (klikom zmeníte). Čiara môže byť <strong>Jednofarebná</strong>, farebná podľa <strong>Sklonu, Rýchlosti, Tempa, Tepu, Výkonu, Teploty, Vária</strong> (v režime Let) — farby prehodíte cez <strong>⇄</strong> a rozsahy upravíte v <strong>⚙️ Config</strong> (<em>AUTO / FIX</em>) — alebo v režime <strong>Kombo</strong> (viac aktivít na jednej trase s <em>Legendou</em> a na PC úpravou <em>✏️ Úseky</em>).
+                        • <strong>Aktivita &amp; Farbenie:</strong> 8 režimov (vrátane <strong>MTB / ❄️ (bežky)</strong>, <strong>Skialp</strong> a <strong>Bikepark / ❄️ (zjazd/lyže)</strong>) sa rozpozná automaticky (klikom zmeníte). Čiara môže byť <strong>Jednofarebná</strong>, farebná podľa <strong>Sklonu, Rýchlosti, Tempa, Tepu, Výkonu, Teploty, Vária</strong> (v režime Let) — farby prehodíte cez <strong>⇄</strong> a rozsahy upravíte v <strong>⚙️ Config</strong> (<em>AUTO / FIX</em>) — alebo v režime <strong>Kombo</strong> (viac aktivít na jednej trase s <em>Legendou</em> a na PC úpravou <em>✏️ Úseky</em>).
                         <br>• <strong>Hrúbka, Hlavička, Vyhladenie, Neón &amp; 3D Radar:</strong> Doladíte šírku stopy, veľkosť bodky vpredu, zjemnenie krivky, žiaru aj radar v 3D.
                         <br>• <strong>Stopa &amp; Kométa:</strong> <em>Celá trasa</em>, <em>Dvojkoľajka</em> (vedľa seba tam/späť), <em>Prepísať</em> alebo <em>Kometí chvost</em> (1 – 50 km).
                     </div>
@@ -24221,7 +24250,7 @@
                     </div>
                     <div class="help-item">
                         <strong>Časová os (PC):</strong> Potiahnite bežec na spodnej lište s profilom pre rýchly skok na ľubovoľnú sekundu. <code>Medzerník</code> = pauza, <code>← / →</code> = krok, <code>R</code> / <strong>〰️ Celá</strong> = zobraziť celú trasu bez posunu mapy, <code>Esc</code> = zavrieť okno / ukončiť záznam.
-                        <br><strong>Mobil (v2.632M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
+                        <br><strong>Mobil (v2.633M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
@@ -24257,7 +24286,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.632</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.633</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -24289,13 +24318,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.632</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.633</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.632</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.633</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -24745,7 +24774,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.632';
+    const CARTOLINKA_I18N_BUILD = '2.633';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -24919,6 +24948,9 @@
         'summary.defaultStat': 'Štatistika jazdy',
         'summary.dist': 'Prejdená vzdialenosť',
         'summary.ele': 'Nastúpané metre',
+        'summary.descent': 'Naklesané metre',
+        'summary.skiRuns': 'Počet zjazdov',
+        'summary.skiDist': 'Čistý zjazd',
         'summary.totalTime': 'Celkový čas jazdy',
         'summary.movingTime': 'Čistý čas jazdy',
         'summary.avgSpeed': 'Priemerná rýchlosť',
@@ -27393,6 +27425,24 @@
             hrMinSat: '110', hrMidLow: '130', hrMidHigh: '150', hrMaxSat: '170',
             pwrMinSat: '100', pwrMidLow: '160', pwrMidHigh: '220', pwrMaxSat: '300',
             tempMinSat: '5', tempMidLow: '15', tempMidHigh: '22', tempMaxSat: '30',
+            varioMinSat: '-2.0', varioMidLow: '-0.5', varioMidHigh: '0.3', varioMaxSat: '2.5'
+        },
+        skialp: {
+            slopeMinSat: '-22', slopeMidLow: '-3', slopeMidHigh: '3', slopeMaxSat: '22',
+            speedMinSat: '4', speedMidLow: '12', speedMidHigh: '24', speedMaxSat: '45',
+            paceMinSat: '6', paceMidLow: '12', paceMidHigh: '18', paceMaxSat: '28',
+            hrMinSat: '115', hrMidLow: '138', hrMidHigh: '158', hrMaxSat: '178',
+            pwrMinSat: '100', pwrMidLow: '160', pwrMidHigh: '220', pwrMaxSat: '300',
+            tempMinSat: '-15', tempMidLow: '-5', tempMidHigh: '0', tempMaxSat: '8',
+            varioMinSat: '-2.0', varioMidLow: '-0.5', varioMidHigh: '0.3', varioMaxSat: '2.5'
+        },
+        alpske: {
+            slopeMinSat: '-30', slopeMidLow: '-4', slopeMidHigh: '4', slopeMaxSat: '30',
+            speedMinSat: '15', speedMidLow: '32', speedMidHigh: '50', speedMaxSat: '75',
+            paceMinSat: '1', paceMidLow: '1:45', paceMidHigh: '2:30', paceMaxSat: '4',
+            hrMinSat: '95', hrMidLow: '120', hrMidHigh: '145', hrMaxSat: '170',
+            pwrMinSat: '100', pwrMidLow: '160', pwrMidHigh: '220', pwrMaxSat: '300',
+            tempMinSat: '-18', tempMidLow: '-8', tempMidHigh: '-2', tempMaxSat: '6',
             varioMinSat: '-2.0', varioMidLow: '-0.5', varioMidHigh: '0.3', varioMaxSat: '2.5'
         },
         air: {
@@ -29902,6 +29952,7 @@
                         let d0 = (i < fixedEnd) ? activePoints[i].cumDist : headDist;
                         let d1 = (i + 1 < fixedEnd) ? activePoints[i + 1].cumDist : headDist;
                         if (d1 <= tailStartDist) continue;
+                        if (typeof isRelDistInsideHiddenPortal === 'function' && isRelDistInsideHiddenPortal(0.5 * (d0 + d1))) continue;
 
                         const s0 = (i < fixedEnd) ? getActiveMetricPointVal(activePoints[i]) : headMetricVal;
                         const s1 = (i + 1 < fixedEnd) ? getActiveMetricPointVal(activePoints[i + 1]) : headMetricVal;
@@ -33816,6 +33867,8 @@
         if (act === 'road') return { maxGradePct: 28, maxVamMs: 2.2, minMoveKmh: 0.8 };
         if (act === 'moto') return { maxGradePct: 30, maxVamMs: 6.0, minMoveKmh: 1.5 };
         if (act === 'mtb') return { maxGradePct: 38, maxVamMs: 2.2, minMoveKmh: 0.8 };
+        if (act === 'skialp') return { maxGradePct: 55, maxVamMs: 2.6, minMoveKmh: 0.5 };
+        if (act === 'alpske') return { maxGradePct: 65, maxVamMs: 6.5, minMoveKmh: 0.8 };
         return { maxGradePct: 48, maxVamMs: 2.2, minMoveKmh: 0.5 };
     }
 
@@ -33825,6 +33878,8 @@
         if (act === 'beh') return 32;
         if (act === 'mtb') return 85;
         if (act === 'road') return 105;
+        if (act === 'skialp') return 95;
+        if (act === 'alpske') return 135;
         if (act === 'moto') return 220;
         return 120;
     }
@@ -38740,20 +38795,32 @@
         mtb:       '<svg viewBox="0 0 24 24"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg>',
         road:      '<svg viewBox="0 0 24 24"><path d="M18.4 4H13v3h-2V4H5.6L2 20h9v-4h2v4h9L18.4 4zM11 13v-4h2v4h-2z"/></svg>',
         moto:      '<svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>',
+        skialp:    '<svg viewBox="0 0 24 24"><circle cx="13.8" cy="3.3" r="1.95"/><path d="M8.9 5.3l-1.3-.4c-.9-.3-1.85.2-2.15 1.1L4.4 9.3c-.3.9.2 1.85 1.1 2.15l1.3.4L8.9 5.3z"/><path d="M18.8 8.0h-1.45v1.6c-1.4-.25-2.6-1.0-3.4-2.2l-.6-.95c-.45-.7-1.35-.95-2.1-.6-.45.2-.8.6-.95 1.05L8.3 11.5l-3.85 4.0c-.45.45-.4 1.2.1 1.6l2.85 2.15 1.55-.6-2.35-1.75 3.35-3.45 2.55 1.45-.7 2.85 2.1-.8.95-3.4c.15-.6-.1-1.25-.65-1.55l-2.95-1.65 1.05-2.3c1.05 1.15 2.45 1.9 4.2 2.15l.9.15v5.2l1.45-.55V8.0z"/><path d="M1.3 21.8l19.0-7.2c.75-.3 1.3-.85 1.65-1.6l1.3.65c-.55 1.15-1.5 1.95-2.65 2.4L1.9 23.2l-.6-1.4z"/></svg>',
+        alpske:    '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6.8L22 2.4v2L13 6.4V9h4c1.66 0 3 1.34 3 3v6c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3v-6c0-1.66 1.34-3 3-3h4V6.84L2 8.8v-2zM6.5 11.2v4.6h4.6v-4.6H6.5zm6.4 0v4.6h4.6v-4.6h-4.6z"/></svg>',
         air:       '<svg viewBox="0 0 24 24"><path d="M12 3C6.8 3 2.5 5.7 2 9.2c2.1-.9 4.5-1.2 6.8-.9L11 16.5V19h-1.5v2h5v-2H13v-2.5l2.2-8.2c2.3-.3 4.7 0 6.8.9C21.5 5.7 17.2 3 12 3zm0 2c2.8 0 5.3 1.1 6.7 2.6-1.4-.3-2.9-.3-4.3 0L12 14.3 9.6 7.6c-1.4-.3-2.9-.3-4.3 0C6.7 6.1 9.2 5 12 5z"/></svg>'
     };
 
+    const ACTIVITY_SNOWFLAKE_INLINE_HTML = '<span class="act-inline-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z"/></svg></span>';
+
     const ACTIVITY_META = {
-        turistika: { label: 'Turistika', badge: 'Turista', isShoe: true,  isAir: false, svg: ACTIVITY_ICONS_SVG.turistika },
-        beh:       { label: 'Beh',       badge: 'Bežec',   isShoe: true,  isAir: false, svg: ACTIVITY_ICONS_SVG.beh },
-        mtb:       { label: 'MTB',       badge: 'Kopec',   isShoe: false, isAir: false, svg: ACTIVITY_ICONS_SVG.mtb },
-        road:      { label: 'Road',      badge: 'Cesta',   isShoe: false, isAir: false, svg: ACTIVITY_ICONS_SVG.road },
-        moto:      { label: 'Moto',      badge: 'Auto',    isShoe: false, isAir: false, svg: ACTIVITY_ICONS_SVG.moto },
-        air:       { label: 'Let',       badge: 'Vzduch',  isShoe: false, isAir: true,  svg: ACTIVITY_ICONS_SVG.air }
+        turistika: { label: 'Turistika',     labelHtml: 'Turistika',                                      badge: 'Turista',       isShoe: true,  isAir: false, isSki: false, svg: ACTIVITY_ICONS_SVG.turistika },
+        beh:       { label: 'Beh',           labelHtml: 'Beh',                                            badge: 'Bežec',         isShoe: true,  isAir: false, isSki: false, svg: ACTIVITY_ICONS_SVG.beh },
+        mtb:       { label: 'MTB / Bežky',   labelHtml: 'MTB / ' + ACTIVITY_SNOWFLAKE_INLINE_HTML,        badge: 'Hory / Bežky', isShoe: false, isAir: false, isSki: false, svg: ACTIVITY_ICONS_SVG.mtb },
+        road:      { label: 'Road',          labelHtml: 'Road',                                           badge: 'Cesta',         isShoe: false, isAir: false, isSki: false, svg: ACTIVITY_ICONS_SVG.road },
+        moto:      { label: 'Moto',          labelHtml: 'Moto',                                           badge: 'Auto',          isShoe: false, isAir: false, isSki: false, svg: ACTIVITY_ICONS_SVG.moto },
+        skialp:    { label: 'Skialp',        labelHtml: 'Skialp',                                         badge: 'Hory',          isShoe: false, isAir: false, isSki: true,  svg: ACTIVITY_ICONS_SVG.skialp },
+        alpske:    { label: 'Bikepark / Ski', labelHtml: 'Bikepark / ' + ACTIVITY_SNOWFLAKE_INLINE_HTML,  badge: 'Zjazd / Ski',   isShoe: false, isAir: false, isSki: true,  svg: ACTIVITY_ICONS_SVG.alpske },
+        air:       { label: 'Let',           labelHtml: 'Let',                                            badge: 'Vzduch',        isShoe: false, isAir: true,  isSki: false, svg: ACTIVITY_ICONS_SVG.air }
     };
+
+    let lastLoadedTrackIsNordicSki = false;
+    let lastLoadedTrackIsWinter = false;
 
     function isAirActivity(act = currentTrackActivity) {
         return act === 'air';
+    }
+    function isSkiActivity(act = currentTrackActivity) {
+        return act === 'skialp' || act === 'alpske';
     }
     let airDemScanTrackKey = '';
     let airDemScanDemGen = -1;
@@ -39007,7 +39074,7 @@
             activityIndicatorIconEl.innerHTML = meta.svg || ACTIVITY_ICONS_SVG.mtb;
         }
         if (activityIndicatorLabelEl) {
-            activityIndicatorLabelEl.innerText = meta.label;
+            activityIndicatorLabelEl.innerHTML = meta.labelHtml || meta.label;
         }
         if (btnActivityIndicatorEl) {
             const modeTxt = currentActivityIsManual ? 'ručne nastavená' : 'automaticky rozpoznaná';
@@ -39026,10 +39093,13 @@
         }
         const isFootActivity = (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
         const isMotoActivity = (currentTrackActivity === 'moto');
+        const isSkialpAct    = (currentTrackActivity === 'skialp');
+        const isAlpineAct    = (currentTrackActivity === 'alpske');
+        const isSkiAct       = (isSkialpAct || isAlpineAct);
         const isAirAct       = (currentTrackActivity === 'air');
         document.body.classList.toggle('activity-is-air', isAirAct);
         const hasLoadedTrack = (originalRawPoints && originalRawPoints.length > 1);
-        const allowPower = !isFootActivity && !isAirAct && (!hasLoadedTrack || hasPwrData);
+        const allowPower = !isFootActivity && !isSkiAct && !isAirAct && (!hasLoadedTrack || hasPwrData);
         const allowSpeed = !isFootActivity;
         const allowPace  = !isAirAct;
         const allowSlope = !isAirAct;
@@ -39038,8 +39108,8 @@
         const allowAgl   = isAirAct;
         const allowHr    = (!hasLoadedTrack || hasHrData);
         const allowTemp  = (!hasLoadedTrack || hasTempData);
-        const allowCad   = !isMotoActivity && !isAirAct && (!hasLoadedTrack || hasCadData);
-        const allowVam   = !isFootActivity && !isMotoActivity && !isAirAct && (!hasLoadedTrack || hasTimeData);
+        const allowCad   = !isMotoActivity && !isAlpineAct && !isAirAct && (!hasLoadedTrack || hasCadData);
+        const allowVam   = !isFootActivity && !isMotoActivity && !isAlpineAct && !isAirAct && (!hasLoadedTrack || hasTimeData);
 
         // 1. Farbenie (#line-color-mode) a sekcie v okne ⚙️ Config (#grad-config-panel)
         const modeSelect = document.getElementById('line-color-mode');
@@ -39085,6 +39155,10 @@
                     modeSelect.value = 'solid';
                 } else if (!allowTemp && modeSelect.value === 'temp') {
                     modeSelect.value = 'solid';
+                } else if (isSkialpAct && applyDefaults && (modeSelect.value === 'pace' || modeSelect.value === 'power')) {
+                    modeSelect.value = 'slope';
+                } else if (isAlpineAct && applyDefaults && (modeSelect.value === 'pace' || modeSelect.value === 'power')) {
+                    modeSelect.value = 'speed';
                 } else if (!isFootActivity && applyDefaults && modeSelect.value === 'pace') {
                     modeSelect.value = 'speed';
                 }
@@ -39155,6 +39229,23 @@
                 showPace = true;
                 const mileInputEl = document.getElementById('milestone-km');
                 if (mileInputEl) mileInputEl.value = '0.1';
+            }
+        } else if (isSkiAct) {
+            showPwr = false;
+            showVario = false;
+            showAgl = false;
+            if (isAlpineAct) {
+                showCad = false;
+                showVam = false;
+            }
+            if (applyDefaults) {
+                showDist = true;
+                showEle = true;
+                showSpeed = true;
+                showPace = false;
+                showAlt = true;
+                const mileInputEl = document.getElementById('milestone-km');
+                if (mileInputEl) mileInputEl.value = isSkialpAct ? '0.5' : '1.0';
             }
         } else {
             showVario = false;
@@ -39408,6 +39499,175 @@
 
     // Automatická detekcia aktivity zo súboru (XML metadáta + senzory + 95. percentil, priemerná rýchlosť,
     // Bod 3: mikro-kolísanie rýchlosti / vibračný podpis z GPS-času a Faktor A: fyzikálny model sklon vs. rýchlosť z originalRawPoints)
+    function extractXmlMetadataTimeMs(xmlDoc) {
+        if (!xmlDoc) return null;
+        try {
+            const metaNodes = xmlDoc.getElementsByTagName('metadata');
+            for (let i = 0; i < metaNodes.length; i++) {
+                const tNodes = metaNodes[i].getElementsByTagName('time');
+                for (let j = 0; j < tNodes.length; j++) {
+                    const raw = (tNodes[j].textContent || '').trim();
+                    if (!raw) continue;
+                    const ms = Date.parse(raw);
+                    if (Number.isFinite(ms)) return ms;
+                }
+            }
+            const idNodes = xmlDoc.getElementsByTagName('Id');
+            for (let i = 0; i < Math.min(idNodes.length, 3); i++) {
+                const raw = (idNodes[i].textContent || '').trim();
+                const ms = Date.parse(raw);
+                if (Number.isFinite(ms)) return ms;
+            }
+        } catch (_) {}
+        return null;
+    }
+
+    function detectActivityFromTrackName(xmlDoc) {
+        if (!xmlDoc) return null;
+        let rawNames = '';
+        try {
+            const metaNodes = xmlDoc.getElementsByTagName('metadata');
+            for (let i = 0; i < metaNodes.length; i++) {
+                const nNodes = metaNodes[i].getElementsByTagName('name');
+                for (let j = 0; j < Math.min(nNodes.length, 3); j++) {
+                    if (nNodes[j].textContent) rawNames += ' ' + nNodes[j].textContent;
+                }
+            }
+            const trkNodes = xmlDoc.getElementsByTagName('trk');
+            for (let i = 0; i < Math.min(trkNodes.length, 3); i++) {
+                for (let ch = trkNodes[i].firstChild; ch; ch = ch.nextSibling) {
+                    if (ch.nodeType === 1 && ch.localName === 'name' && ch.textContent) {
+                        rawNames += ' ' + ch.textContent;
+                    }
+                }
+            }
+        } catch (_) {}
+        if (!rawNames.trim()) return null;
+        const norm = rawNames.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        if (/\b(skialp\w*|skitour\w*|ski[\s_-]?tour\w*|skimo|splitboard\w*|backcountry)\b/.test(norm)) {
+            return { act: 'skialp', isWinter: true, isNordic: false };
+        }
+        if (/\b(bezky|bezkovan\w*|bezkarsk\w*|xc[\s_-]?ski\w*|nordic[\s_-]?ski\w*|cross[\s_-]?country[\s_-]?ski\w*)\b/.test(norm)) {
+            return { act: 'mtb', isWinter: true, isNordic: true };
+        }
+        if (/\b(bikepark\w*|bike[\s_-]?park\w*|downhill[\s_-]?(mtb|bik\w*)|dh[\s_-]?(trail|park|mtb))\b/.test(norm)) {
+            return { act: 'alpske', isWinter: false, isNordic: false };
+        }
+        if (/\b(lyzovan\w*|lyze|zjazdovk\w*|snowboard\w*|alpine[\s_-]?ski\w*|ski[\s_-]?resort|skiing)\b/.test(norm)) {
+            return { act: 'alpske', isWinter: true, isNordic: false };
+        }
+        return null;
+    }
+
+    function inferWinterSeasonFromPoints(origPoints, avgTempC = null, xmlDoc = null) {
+        if (!origPoints || origPoints.length < 2) return false;
+        if (avgTempC !== null && Number.isFinite(avgTempC)) {
+            if (avgTempC <= 3.5) return true;
+            if (avgTempC >= 9.5) return false;
+        }
+        let latSum = 0, latCnt = 0;
+        let maxEle = -Infinity;
+        let refTimeMs = null;
+        const step = Math.max(1, Math.floor(origPoints.length / 80));
+        for (let i = 0; i < origPoints.length; i += step) {
+            const p = origPoints[i];
+            if (Number.isFinite(p.lat)) { latSum += p.lat; latCnt++; }
+            if (p.ele !== null && Number.isFinite(p.ele) && p.ele > maxEle) maxEle = p.ele;
+            if (refTimeMs === null && p.timeMs && Number.isFinite(p.timeMs)) refTimeMs = p.timeMs;
+        }
+        if (refTimeMs === null) {
+            for (let i = 0; i < origPoints.length; i++) {
+                if (origPoints[i].timeMs && Number.isFinite(origPoints[i].timeMs)) {
+                    refTimeMs = origPoints[i].timeMs;
+                    break;
+                }
+            }
+        }
+        if (refTimeMs === null && xmlDoc) {
+            refTimeMs = extractXmlMetadataTimeMs(xmlDoc);
+        }
+        const avgLat = latCnt > 0 ? (latSum / latCnt) : 48.5;
+        if (refTimeMs === null) return false;
+        const month = new Date(refTimeMs).getUTCMonth(); // 0=Jan .. 11=Dec
+        if (avgLat >= 15) {
+            if (month === 11 || month === 0 || month === 1 || month === 2) return true;
+            if (month === 10 || month === 3) return Boolean((Number.isFinite(maxEle) && maxEle >= 1100) || (avgTempC !== null && avgTempC <= 6.0));
+            return Boolean(Number.isFinite(maxEle) && maxEle >= 2600 && avgTempC !== null && avgTempC <= 4.0);
+        }
+        if (avgLat <= -15) {
+            if (month === 5 || month === 6 || month === 7 || month === 8) return true;
+            if (month === 4 || month === 9) return Boolean((Number.isFinite(maxEle) && maxEle >= 1100) || (avgTempC !== null && avgTempC <= 6.0));
+            return Boolean(Number.isFinite(maxEle) && maxEle >= 2600 && avgTempC !== null && avgTempC <= 4.0);
+        }
+        return Boolean(Number.isFinite(maxEle) && maxEle >= 3500 && avgTempC !== null && avgTempC <= 3.5);
+    }
+
+    function syncTrackWinterSeasonFlags(xmlDoc, origPoints) {
+        lastLoadedTrackIsNordicSki = false;
+        lastLoadedTrackIsWinter = false;
+        if (!origPoints || origPoints.length < 2) return;
+        let metaSportStr = '';
+        if (xmlDoc) {
+            const actNodes = xmlDoc.getElementsByTagName('Activity');
+            for (let i = 0; i < actNodes.length; i++) {
+                const sp = actNodes[i].getAttribute('Sport');
+                if (sp) metaSportStr += ' ' + sp.toLowerCase();
+            }
+            const typeNodes = xmlDoc.getElementsByTagName('type');
+            for (let i = 0; i < Math.min(typeNodes.length, 5); i++) {
+                if (typeNodes[i].textContent) metaSportStr += ' ' + typeNodes[i].textContent.trim().toLowerCase();
+            }
+        }
+        const isNordic = (
+            metaSportStr.includes('cross_country') || metaSportStr.includes('crosscountry') ||
+            metaSportStr.includes('nordic') || metaSportStr.includes('xc_ski') ||
+            metaSportStr.includes('skate_ski') || metaSportStr.includes('classic_ski') ||
+            metaSportStr.includes('bezky') || metaSportStr.includes('běžky')
+        );
+        if (isNordic) {
+            lastLoadedTrackIsNordicSki = true;
+            lastLoadedTrackIsWinter = true;
+            return;
+        }
+        const isExplicitSki = (
+            metaSportStr.includes('skialp') || metaSportStr.includes('backcountry') ||
+            metaSportStr.includes('ski_tour') || metaSportStr.includes('skitour') ||
+            metaSportStr.includes('skimo') || metaSportStr.includes('splitboard') ||
+            metaSportStr.includes('alpine') || metaSportStr.includes('downhill_ski') ||
+            metaSportStr.includes('resort_ski') || metaSportStr.includes('snowboard') ||
+            metaSportStr.includes('lyzovan') || metaSportStr.includes('lyžovan') ||
+            (metaSportStr.includes('ski') && !metaSportStr.includes('water') && !metaSportStr.includes('jet') && !metaSportStr.includes('roller'))
+        );
+        if (isExplicitSki) {
+            lastLoadedTrackIsWinter = true;
+            return;
+        }
+        const isExplicitBike = (
+            metaSportStr.includes('bikepark') || metaSportStr.includes('bike_park') ||
+            metaSportStr.includes('downhill_bik') || metaSportStr.includes('downhill_mtb') ||
+            metaSportStr.includes('bik') || metaSportStr.includes('cycl') || metaSportStr.includes('mtb')
+        );
+        if (isExplicitBike) {
+            lastLoadedTrackIsWinter = false;
+            return;
+        }
+        let tSum = 0, tCnt = 0;
+        if (hasTempData) {
+            for (let i = 0; i < origPoints.length; i++) {
+                const tv = origPoints[i].temp;
+                if (tv !== null && Number.isFinite(tv) && tv >= -45 && tv <= 55) { tSum += tv; tCnt++; }
+            }
+        }
+        const nameHint = detectActivityFromTrackName(xmlDoc);
+        if (nameHint) {
+            lastLoadedTrackIsNordicSki = Boolean(nameHint.isNordic);
+            lastLoadedTrackIsWinter = Boolean(nameHint.isWinter);
+            return;
+        }
+        const avgT = tCnt >= 10 ? (tSum / tCnt) : null;
+        lastLoadedTrackIsWinter = inferWinterSeasonFromPoints(origPoints, avgT, xmlDoc);
+    }
+
     function detectTrackActivityFromData(xmlDoc, origPoints) {
         if (!origPoints || origPoints.length < 2) return 'mtb';
 
@@ -39444,7 +39704,9 @@
         let cadSum = 0;
         let cadCount = 0;
 
-        // Premenné pre Kombo Bod 3 (vibračný podpis / plynulosť jazdy) + Faktor A (Sklon vs. Rýchlosť)
+        // Premenné pre Kombo Bod 3 (vibračný podpis / plynulosť jazdy) + Faktor A (Sklon vs. Rýchlosť) + Podpis lanovky / Skialpu
+        lastLoadedTrackIsNordicSki = false;
+        lastLoadedTrackIsWinter = false;
         let flatRoadDistKm = 0;
         let flatRoadTimeHours = 0;
         let climbSegCount = 0;
@@ -39453,6 +39715,40 @@
         let stepAccelWeightSum = 0;
         let prevStepSpd = null;
         let prevStepGrade = 0;
+
+        let skiLiftDistKm = 0;
+        let skiLiftSpdSum = 0;
+        let skiLiftSpdCnt = 0;
+        let skiStraightLiftDistKm = 0;
+        let curLiftRunStartPt = null;
+        let curLiftRunLastPt = null;
+        let curLiftRunDistKm = 0;
+        let curLiftRunEleStart = 0;
+        let curLiftRunEleEnd = 0;
+        let skiUpTotalDistKm = 0;
+        let skiUpCadActiveSteps = 0;
+        let skiUpTotalSteps = 0;
+        let skiSteepUpDistKm = 0;
+        let skiSteepUpSpds = [];
+        let skiFastDownDistKm = 0;
+        let skiTechDownDistKm = 0;
+        let skiSteepDownSpds = [];
+        let skiDownCadSum = 0, skiDownCadCnt = 0;
+        let skiHrUpSum = 0, skiHrUpCnt = 0;
+        let skiHrDownSum = 0, skiHrDownCnt = 0;
+        let skiTempSum = 0, skiTempCnt = 0;
+
+        const flushChairliftRun = () => {
+            if (curLiftRunStartPt && curLiftRunLastPt && curLiftRunDistKm >= 0.25 && (curLiftRunEleEnd - curLiftRunEleStart) >= 45) {
+                const directKm = getDistance(curLiftRunStartPt.lat, curLiftRunStartPt.lon, curLiftRunLastPt.lat, curLiftRunLastPt.lon);
+                if (directKm >= 0.20 && (curLiftRunDistKm / directKm) <= 1.09) {
+                    skiStraightLiftDistKm += curLiftRunDistKm;
+                }
+            }
+            curLiftRunStartPt = null;
+            curLiftRunLastPt = null;
+            curLiftRunDistKm = 0;
+        };
 
         if (hasTimeData) {
             let backIdx = 0;
@@ -39502,6 +39798,56 @@
                                     flatRoadTimeHours += dtH;
                                 }
 
+                                // Zimný podpis: lanovka (rovnomerný výstup do prudkého kopca 8–25 km/h), strmý skialp výstup a rýchly zjazd
+                                if (hasTempData && p1.temp !== null && Number.isFinite(p1.temp) && p1.temp >= -45 && p1.temp <= 55) {
+                                    skiTempSum += p1.temp;
+                                    skiTempCnt++;
+                                }
+                                let stepIsChairlift = false;
+                                if (localGradePct >= 9.0) {
+                                    skiUpTotalDistKm += dKm;
+                                    skiUpTotalSteps++;
+                                    const stepHasBikeCad = Boolean(hasCadData && p1.cad !== null && !isNaN(p1.cad) && p1.cad > 25);
+                                    if (stepHasBikeCad) skiUpCadActiveSteps++;
+                                    if (localGradePct >= 10.0) {
+                                        if (localGradePct >= 13.0) skiSteepUpDistKm += dKm;
+                                        if (stepSpd >= 1.2 && stepSpd <= 35.0) skiSteepUpSpds.push(stepSpd);
+                                        const isSteadyStep = (prevStepSpd === null) || (Math.abs(stepSpd - prevStepSpd) / Math.max(0.5, dtSec) <= 1.8);
+                                        if (stepSpd >= 8.5 && stepSpd <= 25.0 && isSteadyStep && !stepHasBikeCad) {
+                                            skiLiftDistKm += dKm;
+                                            skiLiftSpdSum += stepSpd;
+                                            skiLiftSpdCnt++;
+                                            if (localGradePct >= 11.0) {
+                                                stepIsChairlift = true;
+                                                if (!curLiftRunStartPt) {
+                                                    curLiftRunStartPt = p0;
+                                                    curLiftRunEleStart = p0.ele || 0;
+                                                    curLiftRunDistKm = 0;
+                                                }
+                                                curLiftRunLastPt = p1;
+                                                curLiftRunEleEnd = p1.ele || 0;
+                                                curLiftRunDistKm += dKm;
+                                            }
+                                        }
+                                    }
+                                    if (hasHrData && p1.hr !== null && p1.hr > 40 && p1.hr < 220) {
+                                        skiHrUpSum += p1.hr;
+                                        skiHrUpCnt++;
+                                    }
+                                } else if (localGradePct <= -8.5) {
+                                    if (stepSpd >= 4.0 && stepSpd <= 150.0) skiSteepDownSpds.push(stepSpd);
+                                    if (stepSpd >= 15.0) skiTechDownDistKm += dKm;
+                                    if (localGradePct <= -9.5 && stepSpd >= 22.0) skiFastDownDistKm += dKm;
+                                    if (hasCadData && p1.cad !== null && !isNaN(p1.cad) && p1.cad > 10) {
+                                        skiDownCadSum += p1.cad;
+                                        skiDownCadCnt++;
+                                    }
+                                    if (hasHrData && p1.hr !== null && p1.hr > 40 && p1.hr < 220) {
+                                        skiHrDownSum += p1.hr;
+                                        skiHrDownCnt++;
+                                    }
+                                }
+
                                 // Bod 3: Meranie mikro-rázov a kolísania okamžitej rýchlosti medzi krokmi (vibračný/terénny podpis)
                                 // Na asfalte sa rýchlosť mení plynulo, kým v teréne (korene, kamene, ostré zákruty) rýchlosť neustále skáče
                                 if (prevStepSpd !== null && dtSec >= 0.5 && dtSec <= 8.0 && Math.abs(localGradePct - prevStepGrade) <= 3.0 && stepSpd >= 6.0) {
@@ -39511,12 +39857,15 @@
                                     stepAccelDiffSum += relJitter * dKm;
                                     stepAccelWeightSum += dKm;
                                 }
+                                if (!stepIsChairlift) flushChairliftRun();
                                 prevStepSpd = stepSpd;
                                 prevStepGrade = localGradePct;
                             } else {
+                                flushChairliftRun();
                                 prevStepSpd = null;
                             }
                         } else {
+                            flushChairliftRun();
                             prevStepSpd = null;
                         }
                     }
@@ -39585,7 +39934,56 @@
             return 'air';
         }
 
-        // A) Explicitné XML tagy pre chôdzu / turistiku / beh
+        flushChairliftRun();
+        const avgSkiTempC = skiTempCnt >= 12 ? (skiTempSum / skiTempCnt) : null;
+        const inferredWinterSeason = inferWinterSeasonFromPoints(origPoints, avgSkiTempC, xmlDoc);
+        const isColdTemp = (avgSkiTempC !== null && avgSkiTempC <= 4.0);
+        const isWarmTemp = (avgSkiTempC !== null && avgSkiTempC >= 9.5);
+        lastLoadedTrackIsWinter = inferredWinterSeason;
+
+        // A1) Explicitné zimné a bikeparkové XML/FIT tagy
+        const isExplicitSkialpMeta = (
+            metaSportStr.includes('skialp') || metaSportStr.includes('backcountry') ||
+            metaSportStr.includes('ski_tour') || metaSportStr.includes('skitour') ||
+            metaSportStr.includes('skimo') || metaSportStr.includes('splitboard') ||
+            metaSportStr.includes('ski_mountaineer')
+        );
+        if (isExplicitSkialpMeta) {
+            lastLoadedTrackIsWinter = true;
+            return 'skialp';
+        }
+        const isExplicitNordicMeta = (
+            metaSportStr.includes('cross_country') || metaSportStr.includes('crosscountry') ||
+            metaSportStr.includes('nordic') || metaSportStr.includes('xc_ski') ||
+            metaSportStr.includes('skate_ski') || metaSportStr.includes('classic_ski') ||
+            metaSportStr.includes('bezky') || metaSportStr.includes('běžky')
+        );
+        if (isExplicitNordicMeta) {
+            lastLoadedTrackIsNordicSki = true;
+            lastLoadedTrackIsWinter = true;
+            return 'mtb';
+        }
+        const isExplicitBikeparkMeta = (
+            metaSportStr.includes('bikepark') || metaSportStr.includes('bike_park') ||
+            metaSportStr.includes('downhill_bik') || metaSportStr.includes('downhill_mtb') ||
+            metaSportStr.includes('dh_mtb')
+        );
+        if (isExplicitBikeparkMeta) {
+            lastLoadedTrackIsWinter = false;
+            return 'alpske';
+        }
+        const isExplicitAlpineMeta = (
+            metaSportStr.includes('alpine') || metaSportStr.includes('downhill_ski') ||
+            metaSportStr.includes('resort_ski') || metaSportStr.includes('snowboard') ||
+            metaSportStr.includes('lyzovan') || metaSportStr.includes('lyžovan') ||
+            (metaSportStr.includes('ski') && !metaSportStr.includes('water') && !metaSportStr.includes('jet') && !metaSportStr.includes('roller'))
+        );
+        if (isExplicitAlpineMeta) {
+            lastLoadedTrackIsWinter = true;
+            return 'alpske';
+        }
+
+        // A) Explicitné XML tagy pre chôdzu / turistiku / beh / moto / cestu
         if (metaSportStr.includes('walk') || metaSportStr.includes('hik') || metaSportStr.includes('trek') || metaSportStr.includes('mountaineer')) {
             return 'turistika';
         }
@@ -39596,13 +39994,25 @@
             return 'moto';
         }
         if (metaSportStr.includes('road_biking') || metaSportStr.includes('road_cycling')) {
+            lastLoadedTrackIsWinter = false;
             return 'road';
         }
-        if (metaSportStr.includes('mountain_biking') || metaSportStr.includes('mtb') || metaSportStr.includes('gravel')) {
-            return 'mtb';
+
+        const isExplicitMtbTag = (metaSportStr.includes('mountain_biking') || metaSportStr.includes('mtb') || metaSportStr.includes('gravel'));
+        const isExplicitCyclingMeta = isExplicitMtbTag || metaSportStr.includes('bik') || metaSportStr.includes('cycl') || creatorStr.includes('edge');
+        if (isExplicitCyclingMeta) {
+            lastLoadedTrackIsWinter = false;
         }
 
-        const isExplicitCyclingMeta = metaSportStr.includes('bik') || metaSportStr.includes('cycl') || creatorStr.includes('edge');
+        // Záložná vrstva: názov trasy (<trk><name> / <metadata><name>), ak súbor neobsahuje explicitný <type> tag (napr. kurzy bez času)
+        if (!metaSportStr.trim()) {
+            const nameHint = detectActivityFromTrackName(xmlDoc);
+            if (nameHint) {
+                lastLoadedTrackIsNordicSki = Boolean(nameHint.isNordic);
+                lastLoadedTrackIsWinter = Boolean(nameHint.isWinter);
+                return nameHint.act;
+            }
+        }
 
         // B) Detekcia podľa rýchlosti a senzorov, ak nie je jednoznačný podtyp
         if (!hasTimeData || windowSpeeds.length === 0) {
@@ -39613,6 +40023,75 @@
         // Let (lietadlo / vrtuľník / rýchly vetroň): súvislá letecká rýchlosť bez wattmetra (na PC)
         if (!IS_MOBILE_BROWSER && !hasPwrData && !isExplicitCyclingMeta && (v95 >= 175.0 || (vAvg >= 150.0 && vMax >= 185.0))) {
             return 'air';
+        }
+
+        // Fyzikálna heuristika pre lanovku (Bikepark / Lyžovanie) a Skialp (pred Moto, lebo zjazdár dosahuje 65+ km/h!)
+        if (!hasPwrData && totalEleGain >= 250 && totalDistKm >= 1.8) {
+            skiSteepUpSpds.sort((a, b) => a - b);
+            skiSteepDownSpds.sort((a, b) => a - b);
+            const medSteepUp = skiSteepUpSpds.length >= 12 ? skiSteepUpSpds[Math.floor(skiSteepUpSpds.length * 0.5)] : 0;
+            const p90SteepDown = skiSteepDownSpds.length >= 12 ? skiSteepDownSpds[Math.min(skiSteepDownSpds.length - 1, Math.floor(skiSteepDownSpds.length * 0.90))] : 0;
+            const avgLiftSpd = skiLiftSpdCnt >= 10 ? (skiLiftSpdSum / skiLiftSpdCnt) : 0;
+            const hrUpAvg = skiHrUpCnt >= 12 ? (skiHrUpSum / skiHrUpCnt) : 0;
+            const hrDownAvg = skiHrDownCnt >= 12 ? (skiHrDownSum / skiHrDownCnt) : 0;
+            const invertedLiftHr = Boolean(hrUpAvg > 0 && hrDownAvg > 0 && (hrDownAvg - hrUpAvg) >= 7.0);
+            const vFlatCheck = (flatRoadTimeHours > 0.02 && flatRoadDistKm >= 0.4) ? (flatRoadDistKm / flatRoadTimeHours) : 0;
+            const liftShareOfUp = skiUpTotalDistKm > 0.3 ? (skiLiftDistKm / skiUpTotalDistKm) : 0;
+            const upCadRatio = skiUpTotalSteps >= 12 ? (skiUpCadActiveSteps / skiUpTotalSteps) : 0;
+
+            // 1. Bikepark / Lyžovanie (lanovkový podpis): priama strmá lanovka + rýchle zjazdy
+            // Pre explicitný MTB/Bike záznam vyžadujeme prísnu priamu lanovku bez šliapania (vylúči e-MTB po zvážnici!)
+            if (isExplicitCyclingMeta) {
+                if (
+                    skiStraightLiftDistKm >= 0.75 && liftShareOfUp >= 0.35 &&
+                    upCadRatio < 0.20 &&
+                    skiFastDownDistKm >= 0.9 && p90SteepDown >= 28.0 && v95 >= 32.0 &&
+                    avgLiftSpd >= 9.5 && avgLiftSpd <= 24.0 && elevPerKm >= 55 && vFlatCheck < 52.0
+                ) {
+                    lastLoadedTrackIsWinter = false;
+                    return 'alpske';
+                }
+            } else if (
+                (skiStraightLiftDistKm >= 0.45 || (skiLiftDistKm >= 0.7 && liftShareOfUp >= 0.25)) &&
+                skiFastDownDistKm >= 0.8 && p90SteepDown >= 28.0 && v95 >= 32.0 &&
+                vFlatCheck < 52.0 &&
+                ((avgLiftSpd >= 10.0 && avgLiftSpd <= 24.0 && elevPerKm >= 50) || invertedLiftHr || (isColdTemp && avgLiftSpd >= 8.5))
+            ) {
+                lastLoadedTrackIsWinter = inferredWinterSeason;
+                return 'alpske';
+            }
+
+            // 2. Skialp (asymetria výstup/zjazd s prísnou ochranou proti kombinácii Turistika hore + Beh dole)
+            const downToUpRatio = medSteepUp > 0.5 ? (p90SteepDown / medSteepUp) : 0;
+            const avgDownCad = skiDownCadCnt >= 10 ? (skiDownCadSum / skiDownCadCnt) : 0;
+            const hasRunOrBikeCadDown = Boolean(avgDownCad >= 65.0 || (hasCadData && upCadRatio >= 0.35));
+            const runsFlatsLikeTrailRunner = Boolean(flatRoadDistKm >= 0.40 && vFlatCheck >= 10.5);
+            if (
+                !isExplicitCyclingMeta && !hasRunOrBikeCadDown && !isWarmTemp && !runsFlatsLikeTrailRunner &&
+                medSteepUp >= 1.6 && medSteepUp <= 4.8
+            ) {
+                const isFastSkialp = (
+                    totalEleGain >= 300 && elevPerKm >= 38 &&
+                    p90SteepDown >= 22.0 && skiFastDownDistKm >= 0.65 &&
+                    downToUpRatio >= 5.0 &&
+                    (inferredWinterSeason || isColdTemp || (skiSteepUpDistKm >= 1.2 && elevPerKm >= 55 && p90SteepDown >= 26.0))
+                );
+                const isTechWinterSkialp = (
+                    (inferredWinterSeason || isColdTemp) &&
+                    totalEleGain >= 250 && elevPerKm >= 40 &&
+                    p90SteepDown >= 16.5 && v95 >= 19.0 &&
+                    skiTechDownDistKm >= 0.40 &&
+                    downToUpRatio >= 4.0
+                );
+                if (isFastSkialp || isTechWinterSkialp) {
+                    lastLoadedTrackIsWinter = true;
+                    return 'skialp';
+                }
+            }
+        }
+
+        if (isExplicitMtbTag) {
+            return 'mtb';
         }
 
         // Moto: veľmi vysoká priemerná aj 95-percentilová rýchlosť bez cyklistického wattmetra
@@ -39694,10 +40173,32 @@
         });
     }
 
+    function syncGravityVisualsAndClimbsAfterActivitySwitch(prevAct) {
+        const crossedGravity = (prevAct === 'alpske') !== (currentTrackActivity === 'alpske');
+        if (typeof invalidateGravityLiftCache === 'function') invalidateGravityLiftCache();
+        if (typeof invalidatePortal3DGeomCache === 'function') invalidatePortal3DGeomCache();
+        if (crossedGravity && !IS_MOBILE_BROWSER && rawPoints && rawPoints.length > 1 && typeof detectTrackClimbs === 'function') {
+            const hasManualOrLockedClimbs = Array.isArray(climbItems) && climbItems.some(c => c && (!c.isAuto || c.locked));
+            if (!hasManualOrLockedClimbs) {
+                climbItems = isAirActivity() ? [] : detectTrackClimbs(rawPoints);
+                if (typeof saveClimbsToStorage === 'function') saveClimbsToStorage();
+                if (typeof renderClimbList === 'function') renderClimbList();
+                if (typeof syncClimbEditorUI === 'function') syncClimbEditorUI();
+                if (typeof syncClimbMapOverlayUI === 'function') syncClimbMapOverlayUI();
+                if (typeof rebuildTimelineMarkers === 'function') rebuildTimelineMarkers();
+            }
+        }
+        if (crossedGravity && rawPoints && rawPoints.length > 1 && typeof syncPortalLiveRoutePreview === 'function') {
+            const totKm = rawPoints[rawPoints.length - 1].cumDist || 0;
+            syncPortalLiveRoutePreview(0, totKm);
+        }
+    }
+
     activityOptButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const chosen = btn.getAttribute('data-act');
             if (chosen && ACTIVITY_META[chosen]) {
+                const prevAct = currentTrackActivity;
                 currentTrackActivity = chosen;
                 currentActivityIsManual = true;
                 updateActivityIndicatorUI();
@@ -39706,6 +40207,7 @@
                 if (originalRawPoints && originalRawPoints.length > 1 && typeof applyAutoGradConfigForTrack === 'function') {
                     applyAutoGradConfigForTrack(null, true);
                 }
+                syncGravityVisualsAndClimbsAfterActivitySwitch(prevAct);
                 if (isAirActivity()) {
                     applyAirAutoSetupOnPc(false, true);
                 } else {
@@ -39725,6 +40227,7 @@
     if (btnAutoActivityEl) {
         btnAutoActivityEl.addEventListener('click', () => {
             if (originalRawPoints && originalRawPoints.length > 1) {
+                const prevAct = currentTrackActivity;
                 currentTrackActivity = detectTrackActivityFromData(lastLoadedXmlDoc, originalRawPoints);
                 currentActivityIsManual = false;
                 updateActivityIndicatorUI();
@@ -39733,8 +40236,15 @@
                 if (typeof applyAutoGradConfigForTrack === 'function') {
                     applyAutoGradConfigForTrack(null, true);
                 }
+                syncGravityVisualsAndClimbsAfterActivitySwitch(prevAct);
                 if (isAirActivity()) {
                     applyAirAutoSetupOnPc(true);
+                } else {
+                    if (typeof syncPcStudioActivityIsolationUI === 'function') syncPcStudioActivityIsolationUI();
+                    if (typeof renderTrimmedRoutePreview === 'function' && rawPoints && rawPoints.length > 1) {
+                        renderTrimmedRoutePreview(false);
+                    }
+                    if (typeof triggerAir3DVisualRefresh === 'function') triggerAir3DVisualRefresh();
                 }
             }
         });
@@ -42573,6 +43083,9 @@
         const summaryTriggerKm = Math.round(totalDistKm * 100) / 100;
 
         const isAirSum = (typeof isAirActivity === 'function' && isAirActivity());
+        const isAlpineSum = (typeof currentTrackActivity !== 'undefined' && currentTrackActivity === 'alpske');
+        const isSkialpSum = (typeof currentTrackActivity !== 'undefined' && currentTrackActivity === 'skialp');
+        const isSkiSum = (isAlpineSum || isSkialpSum);
 
         // 1. Prejdená vzdialenosť / Dĺžka letu
         result.push({
@@ -42599,6 +43112,126 @@
             autoType: 'sum_elevation',
             triggered: false
         });
+
+        // 2a. Zimné štatistiky (Lyžovanie / Skialp): Naklesané metre + pri Lyžovaní počet zjazdov a čisté lyžovanie
+        if (isSkiSum) {
+            let totalDescentM = 0;
+            let lastEleDesc = null;
+            for (let i = 0; i < points.length; i++) {
+                const eVal = points[i].ele;
+                if (eVal === null || !Number.isFinite(eVal)) continue;
+                if (lastEleDesc === null) {
+                    lastEleDesc = eVal;
+                } else {
+                    const diff = eVal - lastEleDesc;
+                    if (Math.abs(diff) >= 1.5) {
+                        if (diff < 0) totalDescentM += (-diff);
+                        lastEleDesc = eVal;
+                    }
+                }
+            }
+
+            if (isAlpineSum) {
+                // Segmentácia zjazdov (súvislé klesanie >= 60 m výškovo a >= 0.25 km vzdialenosti)
+                const smEleSki = getSmoothedTrackEleArray(points);
+                let skiRunCount = 0;
+                let skiCleanDistKm = 0;
+                let inRun = false;
+                let runStartDist = 0;
+                let runStartEle = 0;
+                let runMinEle = 0;
+                let runMinDist = 0;
+                let runReclimbM = 0;
+                let prevE = smEleSki[0];
+                let prevD = isTrimmedPts ? points[0].cumDist : (points[0].origCumDist || 0);
+
+                const closeRunIfValid = () => {
+                    if (!inRun) return;
+                    const dropM = runStartEle - runMinEle;
+                    const rDist = runMinDist - runStartDist;
+                    if (dropM >= 60 && rDist >= 0.25) {
+                        skiRunCount++;
+                        skiCleanDistKm += rDist;
+                    }
+                    inRun = false;
+                };
+
+                for (let i = 1; i < points.length; i++) {
+                    const curD = isTrimmedPts ? points[i].cumDist : (points[i].origCumDist || 0);
+                    const curE = smEleSki[i];
+                    if (points[i].bpStageBreakBefore || points[i].bpArcBefore) {
+                        closeRunIfValid();
+                        prevE = curE;
+                        prevD = curD;
+                        continue;
+                    }
+                    const dE = curE - prevE;
+                    if (!inRun) {
+                        if (dE < -0.25) {
+                            inRun = true;
+                            runStartDist = prevD;
+                            runStartEle = prevE;
+                            runMinEle = curE;
+                            runMinDist = curD;
+                            runReclimbM = 0;
+                        }
+                    } else {
+                        if (curE < runMinEle) {
+                            runMinEle = curE;
+                            runMinDist = curD;
+                            runReclimbM = 0;
+                        } else {
+                            runReclimbM = curE - runMinEle;
+                            if (runReclimbM >= 35) {
+                                closeRunIfValid();
+                            }
+                        }
+                    }
+                    prevE = curE;
+                    prevD = curD;
+                }
+                closeRunIfValid();
+
+                if (skiRunCount > 0) {
+                    result.push({
+                        id: summaryNextId++,
+                        km: summaryTriggerKm,
+                        name: `${t('summary.skiRuns')}: ${skiRunCount}`,
+                        icon: 'flag',
+                        duration: 5.0,
+                        enabled: true,
+                        isAuto: true,
+                        autoType: 'sum_ski_runs',
+                        triggered: false
+                    });
+                    result.push({
+                        id: summaryNextId++,
+                        km: summaryTriggerKm,
+                        name: `${t('summary.skiDist')}: ${skiCleanDistKm.toFixed(2)} km`,
+                        icon: 'distance',
+                        duration: 5.0,
+                        enabled: true,
+                        isAuto: true,
+                        autoType: 'sum_ski_dist',
+                        triggered: false
+                    });
+                }
+            }
+
+            if (totalDescentM >= 20) {
+                result.push({
+                    id: summaryNextId++,
+                    km: summaryTriggerKm,
+                    name: `${t('summary.descent')}: ${Math.round(totalDescentM)} m`,
+                    icon: 'mountain',
+                    duration: 5.0,
+                    enabled: true,
+                    isAuto: true,
+                    autoType: 'sum_ski_descent',
+                    triggered: false
+                });
+            }
+        }
 
         // 2b–2d. Letecké štatistiky pre aktivitu Let: Max. výška, Max. stúpanie (Vário), Max. klesanie (Vário)
         if (isAirSum) {
@@ -42722,7 +43355,9 @@
                     const distKm = dF - dB;
                     if (dtHours > 1e-5 && distKm >= 0.02) {
                         const spd = distKm / dtHours;
-                        const sumMaxSpdCap = (typeof isAirActivity === 'function' && isAirActivity()) ? 1050 : 130;
+                        const sumMaxSpdCap = (typeof isAirActivity === 'function' && isAirActivity())
+                            ? 1050
+                            : (typeof getMaxSpeedActivityLimit === 'function' ? Math.max(130, getMaxSpeedActivityLimit()) : 135);
                         if (spd > maxSpeedKmh && spd <= sumMaxSpdCap) {
                             maxSpeedKmh = spd;
                         }
@@ -43062,7 +43697,7 @@
 
         // 9. Priemerný výkon (počas pohybu a mimo nulových hodnôt)
         const hasValidPwr = Boolean(hasPwrData && avgMovingPwr !== null);
-        const allowPwrInSum = Boolean(!isFootActivitySum && hasValidPwr);
+        const allowPwrInSum = Boolean(!isFootActivitySum && !isSkiSum && hasValidPwr);
         result.push({
             id: summaryNextId++,
             km: summaryTriggerKm,
@@ -43076,7 +43711,7 @@
         });
 
         // 10. Priemerná kadencia (počas pohybu a nenulové hodnoty; pri chodeckých aktivitách v kr/min)
-        const hasValidCad = Boolean(hasCadData && avgMovingCad !== null);
+        const hasValidCad = Boolean(!isAlpineSum && hasCadData && avgMovingCad !== null);
         const cadUnitStr = isFootActivitySum ? t('summary.cadUnitFoot') : t('summary.cadUnitWheel');
         result.push({
             id: summaryNextId++,
@@ -43091,7 +43726,7 @@
         });
 
         // 11. Celkový počet otáčok / krokov (podľa rozpoznanej aktivity)
-        const hasValidRev = Boolean(hasCadData && totalRevRounded !== null);
+        const hasValidRev = Boolean(!isAlpineSum && hasCadData && totalRevRounded !== null);
         const revLabelPrefix = isFootActivitySum ? t('summary.totalSteps') : t('summary.totalRevs');
         result.push({
             id: summaryNextId++,
@@ -44856,6 +45491,7 @@
         const pts = (ptsInput && ptsInput.length >= 2) ? ptsInput : ((rawPoints && rawPoints.length >= 2) ? rawPoints : originalRawPoints);
         const act = (typeof currentTrackActivity !== 'undefined' && FACTORY_GRAD_DEFAULTS[currentTrackActivity]) ? currentTrackActivity : 'mtb';
         const isFoot = (act === 'turistika' || act === 'beh');
+        const isSki = (act === 'skialp' || act === 'alpske');
         const isMoto = (act === 'moto');
         if (!pts || pts.length < 2) return null;
 
@@ -44867,9 +45503,9 @@
 
         // 1. Sklon (%): fixné MID, MIN/MAX = 50 % z 50 m extrémov (P2 / P98)
         if (rowType === 'slope') {
-            const midLow = isFoot ? -3.0 : -1.0;
-            const midHigh = isFoot ? 3.0 : 1.0;
-            const minGap = isFoot ? 3.0 : 2.0;
+            const midLow = (act === 'alpske') ? -4.0 : ((isFoot || act === 'skialp') ? -3.0 : -1.0);
+            const midHigh = (act === 'alpske') ? 4.0 : ((isFoot || act === 'skialp') ? 3.0 : 1.0);
+            const minGap = (isFoot || isSki) ? 3.0 : 2.0;
             const slopes50 = [];
             if (totalDistKm >= winKm) {
                 const smEle = getSmoothedTrackEleArray(pts);
@@ -48947,7 +49583,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.632M' : 'v2.632',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.633M' : 'v2.633',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -49887,9 +50523,12 @@
                         });
                     }
                     currentActivityStorageKey = 'gpx_v2_activity_' + trackStorageId;
-                    currentTrackActivity = (tr.activity && ACTIVITY_META[tr.activity])
-                        ? tr.activity
-                        : detectTrackActivityFromData(xml, originalRawPoints);
+                    if (tr.activity && ACTIVITY_META[tr.activity]) {
+                        currentTrackActivity = tr.activity;
+                        syncTrackWinterSeasonFlags(xml, originalRawPoints);
+                    } else {
+                        currentTrackActivity = detectTrackActivityFromData(xml, originalRawPoints);
+                    }
                     currentActivityIsManual = Boolean(tr.activityIsManual);
                     updateActivityIndicatorUI();
                     saveActivityToStorage();
@@ -50091,6 +50730,8 @@
                     currentActivityIsManual = false;
                     updateActivityIndicatorUI();
                     saveActivityToStorage();
+                } else {
+                    syncTrackWinterSeasonFlags(xml, originalRawPoints);
                 }
 
                 // Načítanie uložených POI pre tento konkrétny GPX / TCX súbor + automatická analýza najvyššieho bodu a max. rýchlosti
@@ -50571,9 +51212,15 @@
 
     function mapFitSportToTypeName(sportId, subSportId) {
         if (sportId === 2) {
+            if (subSportId === 9) return 'downhill_biking';
             if (subSportId === 8 || subSportId === 12 || subSportId === 46) return 'mountain_biking';
             if (subSportId === 7 || subSportId === 6) return 'road_biking';
             return 'cycling';
+        }
+        if (sportId === 12) return 'cross_country_skiing';
+        if (sportId === 13 || sportId === 14) {
+            if (subSportId === 37) return 'skialp';
+            return 'alpine_skiing';
         }
         if (sportId === 1) return 'running';
         if (sportId === 11 || sportId === 17 || sportId === 16) return 'hiking';
@@ -50939,6 +51586,9 @@
         if (actCode === 'turistika') return 'hiking';
         if (actCode === 'beh') return 'running';
         if (actCode === 'moto') return 'motorcycling';
+        if (actCode === 'skialp') return 'skialp';
+        if (actCode === 'alpske') return 'alpine_skiing';
+        if (actCode === 'air') return 'flying';
         return '';
     }
 
@@ -60843,7 +61493,8 @@
 
 
                     // 2d. Priechod: Portal 3D – statická GPU cache (0 DEM dopytov a 0 uploadov na GPU počas animácie!)
-                    const hasActivePortals3D = Boolean(portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0 && gl3dOpacity > 0.004 && this._lineProg && map3dHasRouteLoaded);
+                    const hasGravityLifts3D = Boolean(typeof currentTrackActivity === 'string' && currentTrackActivity === 'alpske' && typeof getGravityLiftSegmentsCached === 'function' && getGravityLiftSegmentsCached().length > 0);
+                    const hasActivePortals3D = Boolean(((portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0) || hasGravityLifts3D) && gl3dOpacity > 0.004 && this._lineProg && map3dHasRouteLoaded);
                     if (hasActivePortals3D && typeof getPortal3DStaticGeometry === 'function') {
                         const revealHiddenTunnels3D = Boolean(is3DOutroRunning || gl3dOutroForceFullRoute || (finalSummaryHudEl && finalSummaryHudEl.classList.contains('final-summary-visible')));
                         const showFullPortals3D = Boolean(isPreviewMode || gl3dOutroForceFullRoute);
@@ -61140,14 +61791,11 @@
                                     }
                                 }
 
-                                // 2d-2. Tlmené prerušované tunely (statický VBO, 0 uploadov na snímku)
+                                // 2d-2. Prerušované tunely a biele prerušované lanovky pre Bikepark / ❄ (statický VBO, 0 uploadov na snímku)
                                 if (hasVisDashed) {
                                     glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._portalDashedVbo);
-                                    glCtx.uniform1f(L.u_lineWidth, Math.max(2.0, effLineWeight * 0.62) * dpr);
                                     glCtx.uniform1f(L.u_liftMercZ, liftMercZ);
                                     glCtx.uniform1f(L.u_depthBias, hasTerrain ? Math.min(0.015, depthBias * 0.90) : 0.0);
-                                    glCtx.uniform3f(L.u_lineColor, 0.90, 0.94, 1.0);
-                                    glCtx.uniform1f(L.u_opacity, gl3dOpacity * (revealHiddenTunnels3D ? 0.68 : 0.46));
                                     glCtx.enableVertexAttribArray(L.a_p0);
                                     glCtx.enableVertexAttribArray(L.a_e0);
                                     glCtx.enableVertexAttribArray(L.a_p1);
@@ -61168,18 +61816,45 @@
                                         if (!ds || ds.segCount < 1) continue;
                                         if (ds.isHiddenStyle && !revealHiddenTunnels3D) continue;
                                         if (!showFullPortals3D && gl3dHeadDistKm <= ds.relS + 0.002) continue;
+                                        if (ds.isLiftStyle && isCometMode && !showFullPortals3D && ds.relE <= tailLimitKm3D) continue;
+                                        const spanKmD = Math.max(1e-6, ds.relE - ds.relS);
                                         const limKm = showFullPortals3D ? ds.relE : Math.min(ds.relE, gl3dHeadDistKm);
-                                        const drawFrac = showFullPortals3D ? 1.0 : Math.max(0.0, Math.min(1.0, (limKm - ds.relS) / Math.max(1e-6, ds.relE - ds.relS)));
-                                        glCtx.vertexAttribPointer(L.a_p0, 4, glCtx.FLOAT, false, 32, ds.byteOffset);
-                                        glCtx.vertexAttribPointer(L.a_e0, 4, glCtx.FLOAT, false, 32, ds.byteOffset + 16);
-                                        glCtx.vertexAttribPointer(L.a_p1, 4, glCtx.FLOAT, false, 32, ds.byteOffset + 32);
-                                        glCtx.vertexAttribPointer(L.a_e1, 4, glCtx.FLOAT, false, 32, ds.byteOffset + 48);
+                                        const drawFrac = showFullPortals3D ? 1.0 : Math.max(0.0, Math.min(1.0, (limKm - ds.relS) / spanKmD));
+                                        let firstSeg = 0;
+                                        if (ds.isLiftStyle && isCometMode && !showFullPortals3D && tailLimitKm3D > ds.relS) {
+                                            const uStart = Math.max(0.0, Math.min(1.0, (tailLimitKm3D - ds.relS) / spanKmD));
+                                            firstSeg = Math.min(ds.segCount - 1, Math.floor(uStart * ds.segCount));
+                                        }
+                                        const drawSegs = ds.segCount - firstSeg;
+                                        if (drawSegs < 1) continue;
+                                        const segByteOff = ds.byteOffset + firstSeg * 32;
+
+                                        glCtx.vertexAttribPointer(L.a_p0, 4, glCtx.FLOAT, false, 32, segByteOff);
+                                        glCtx.vertexAttribPointer(L.a_e0, 4, glCtx.FLOAT, false, 32, segByteOff + 16);
+                                        glCtx.vertexAttribPointer(L.a_p1, 4, glCtx.FLOAT, false, 32, segByteOff + 32);
+                                        glCtx.vertexAttribPointer(L.a_e1, 4, glCtx.FLOAT, false, 32, segByteOff + 48);
                                         glCtx.uniform1f(L.u_headDist, drawFrac);
                                         if (L.u_dashCycles) glCtx.uniform1f(L.u_dashCycles, ds.dashCycles);
-                                        if (this._isWebGL2) {
-                                            glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, ds.segCount);
+
+                                        if (ds.isLiftStyle) {
+                                            const liftW = Math.max(2.2, effLineWeight * 0.70) * dpr;
+                                            glCtx.uniform1f(L.u_lineWidth, liftW + 2.2 * dpr);
+                                            glCtx.uniform3f(L.u_lineColor, 0.05, 0.07, 0.10);
+                                            glCtx.uniform1f(L.u_opacity, gl3dOpacity * 0.52);
+                                            if (this._isWebGL2) glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, drawSegs);
+                                            else this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, drawSegs);
+
+                                            glCtx.uniform1f(L.u_lineWidth, liftW);
+                                            glCtx.uniform3f(L.u_lineColor, 1.0, 1.0, 1.0);
+                                            glCtx.uniform1f(L.u_opacity, gl3dOpacity * 0.94);
+                                            if (this._isWebGL2) glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, drawSegs);
+                                            else this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, drawSegs);
                                         } else {
-                                            this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, ds.segCount);
+                                            glCtx.uniform1f(L.u_lineWidth, Math.max(2.0, effLineWeight * 0.62) * dpr);
+                                            glCtx.uniform3f(L.u_lineColor, 0.90, 0.94, 1.0);
+                                            glCtx.uniform1f(L.u_opacity, gl3dOpacity * (revealHiddenTunnels3D ? 0.68 : 0.46));
+                                            if (this._isWebGL2) glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, drawSegs);
+                                            else this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, drawSegs);
                                         }
                                     }
                                     if (L.u_dashCycles) glCtx.uniform1f(L.u_dashCycles, 0.0);
@@ -72885,13 +73560,20 @@
         });
     }
 
-    async function chooseBestAutoPlaySatelliteBasemap() {
+    async function chooseBestAutoPlaySatelliteBasemap(preferWinter = false) {
         const mapyKey = (document.getElementById('mapy-api-key')?.value || '').trim();
         if (mapyKey) {
+            if (preferWinter) {
+                const mapyWinterUrl = `https://api.mapy.com/v1/maptiles/winter/256/10/556/351?apikey=${encodeURIComponent(mapyKey)}`;
+                const mapyWinterOk = await probeTileUrlAvailability(mapyWinterUrl, 'mapy_winter:' + mapyKey, 2600);
+                if (mapyWinterOk) {
+                    return { style: 'mapy_winter', label: 'Mapy.com Zimná', isWinterTopo: true };
+                }
+            }
             const mapyUrl = `https://api.mapy.com/v1/maptiles/aerial/256/10/556/351?apikey=${encodeURIComponent(mapyKey)}`;
             const mapyOk = await probeTileUrlAvailability(mapyUrl, 'mapy_aerial:' + mapyKey, 2600);
             if (mapyOk) {
-                return { style: 'mapy_aerial', label: 'Mapy.com Letecká' };
+                return { style: 'mapy_aerial', label: 'Mapy.com Letecká', isWinterTopo: false };
             }
         }
         const esriKey = (document.getElementById('esri-api-key')?.value || '').trim();
@@ -72952,6 +73634,9 @@
             (firstTime !== null && lastTime !== null && (lastTime - firstTime) > 15000)
         );
         const isFoot = (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
+        const isSkialp = (currentTrackActivity === 'skialp');
+        const isAlpine = (currentTrackActivity === 'alpske');
+        const isSki = (isSkialp || isAlpine);
         const isAir = Boolean((typeof isAirActivity === 'function' && isAirActivity()) || currentTrackActivity === 'air');
 
         // Inteligentná cieľová dĺžka videa (s) podľa dĺžky a kopcovitosti trasy (až 300 s pre veľmi dlhé 200+ km trasy)
@@ -73040,7 +73725,7 @@
             else orbitSpeed3d = 8;
         }
 
-        // Farbenie čiary (Let -> Vário pri časových dátach; pozemné -> Sklon / Rýchlosť / Tempo)
+        // Farbenie čiary (Let -> Vário; Lyžovanie -> Rýchlosť; Skialp/kopcovité -> Sklon; rovinaté -> Rýchlosť/Tempo)
         let lineColorMode = 'solid';
         let gradRowKey = null;
         if (isAir) {
@@ -73048,6 +73733,9 @@
                 lineColorMode = 'vario';
                 gradRowKey = 'vario';
             }
+        } else if (isAlpine && hasTime) {
+            lineColorMode = 'speed';
+            gradRowKey = 'speed';
         } else if (hasEle && eleSpanM >= 25 && gainPerKm >= 6) {
             lineColorMode = 'slope';
             gradRowKey = 'slope';
@@ -73056,9 +73744,11 @@
             gradRowKey = lineColorMode;
         }
 
-        // Režim stopy pri prekryvoch (v Lete vždy Plná stopa pre zachovanie špirál termík a 3D Závoja)
+        // Režim stopy pri prekryvoch (v Lete vždy Plná stopa; pri Lyžovaní na zjazdovkách kratší Chvost kométy)
         let trailMode = 'full';
-        let cometLengthKm = (totalKm < 25) ? 5 : (totalKm < 55 ? 7 : (totalKm < 100 ? 10 : 15));
+        let cometLengthKm = isAlpine
+            ? ((totalKm < 18) ? 2 : (totalKm < 40 ? 3 : 5))
+            : ((totalKm < 25) ? 5 : (totalKm < 55 ? 7 : (totalKm < 100 ? 10 : 15)));
         if (!isAir) {
             const hasAnyOv = Boolean(typeof routeHasAnyOverlap !== 'undefined' && routeHasAnyOverlap);
             const hasMultiOv = Boolean(
@@ -73067,7 +73757,7 @@
                 (typeof routeOverlapTotalKm !== 'undefined' && routeOverlapTotalKm >= Math.max(2.0, totalKm * 0.25))
             );
             if (hasAnyOv) {
-                trailMode = hasMultiOv ? 'comet' : 'overwrite';
+                trailMode = (isAlpine || hasMultiOv) ? 'comet' : 'overwrite';
             }
         }
 
@@ -73089,6 +73779,9 @@
             hasEle,
             hasTime,
             isFoot,
+            isSkialp,
+            isAlpine,
+            isSki,
             isAir,
             durationSec,
             zoom,
@@ -73216,7 +73909,10 @@
     function applyAutoPlayHardestClimberPC(pts) {
         if (IS_MOBILE_BROWSER || typeof detectTrackClimbs !== 'function') return null;
         const detected = detectTrackClimbs(pts);
-        const catRankMap = { 'HC': 5, '1': 4, '2': 3, '3': 2, '4': 1 };
+        const isGravityMode = (typeof currentTrackActivity === 'string' && currentTrackActivity === 'alpske');
+        const catRankMap = isGravityMode
+            ? { 'DH-K': 4, 'DH-R': 3, 'DH-B': 2, 'DH-G': 1 }
+            : { 'HC': 5, '1': 4, '2': 3, '3': 2, '4': 1 };
 
         let bestClimb = null;
         let bestRank = 0;
@@ -73226,30 +73922,34 @@
         for (let i = 0; i < detected.length; i++) {
             const c = detected[i];
             const st = c && c._stats;
-            if (!st || !st.valid || st.isDescent) continue;
+            if (!st || !st.valid) continue;
+            if (isGravityMode ? !st.isDescent : st.isDescent) continue;
             const cat = String(c.resolvedCat || st.resolvedCat || 'none').toUpperCase();
             const rank = catRankMap[cat] || 0;
-            if (rank <= 0) continue; // Nekategorizované stúpanie (none) ignorujeme
-            const gainM = Math.max(0, Number(st.gainM) || 0);
-            const avgSlope = Math.max(0, Number(st.avgSlopePct) || 0);
-            const score = gainM * avgSlope;
+            if (rank <= 0) continue; // Nekategorizovaný úsek (none) ignorujeme
+            const vertM = isGravityMode ? Math.max(0, Number(st.lossM) || 0) : Math.max(0, Number(st.gainM) || 0);
+            const absSlope = Math.abs(Number(st.avgSlopePct) || 0);
+            const score = vertM * absSlope;
             if (
                 rank > bestRank ||
                 (rank === bestRank && score > bestScore) ||
-                (rank === bestRank && Math.abs(score - bestScore) < 1e-6 && gainM > bestGain)
+                (rank === bestRank && Math.abs(score - bestScore) < 1e-6 && vertM > bestGain)
             ) {
                 bestClimb = c;
                 bestRank = rank;
                 bestScore = score;
-                bestGain = gainM;
+                bestGain = vertM;
             }
         }
 
         if (bestClimb && bestRank > 0) {
-            bestClimb.name = (bestRank >= 3) ? t('climb.epicClimb') : t('climb.defaultClimb');
+            bestClimb.name = isGravityMode
+                ? t('climb.defaultDescent')
+                : ((bestRank >= 3) ? t('climb.epicClimb') : t('climb.defaultClimb'));
             bestClimb.enabled = true;
             bestClimb.category = 'auto';
             bestClimb.isAuto = true;
+            bestClimb.isAutoDescent = isGravityMode;
             bestClimb.locked = false;
             climbItems = [bestClimb];
             climbCardEnabled = true;
@@ -73404,8 +74104,14 @@
                 commitUndoSnapshotNow();
             }
 
-            // 3. Asynchrónny výber najlepšieho satelitného podkladu (Mapy.com Letecká -> Esri -> Google)
-            const chosenMap = await chooseBestAutoPlaySatelliteBasemap();
+            // 3. Asynchrónny výber najlepšieho podkladu (Skialp vždy Zimná; Bikepark / ❄ podľa sezóny/tagu/teploty; MTB / ❄ pri bežkách Zimná)
+            const preferWinterMapAI = Boolean(
+                currentTrackActivity === 'skialp' ||
+                (currentTrackActivity === 'alpske' && lastLoadedTrackIsWinter) ||
+                (currentTrackActivity === 'mtb' && lastLoadedTrackIsNordicSki)
+            );
+            const chosenMap = await chooseBestAutoPlaySatelliteBasemap(preferWinterMapAI);
+            const isWinterTopoMapAI = (chosenMap && chosenMap.style === 'mapy_winter');
             const pts = (rawPoints && rawPoints.length >= 2) ? rawPoints : activePoints;
             const plan = analyzeRouteForAutoPlay(pts);
 
@@ -73426,6 +74132,10 @@
                     if (prevStyle !== chosenMap.style || !is3DModeActive()) {
                         updateMapLayer();
                     }
+                }
+                if (isWinterTopoMapAI && typeof topoDimInput !== 'undefined' && topoDimInput) {
+                    topoDimInput.value = '25';
+                    if (typeof syncTopoDimOverlay === 'function') syncTopoDimOverlay();
                 }
 
                 // 4b. Čiara, neón, stopa a auto-pásma gradientu
@@ -73483,6 +74193,7 @@
                     const lblZ = document.getElementById('lbl-zoom');
                     if (lblZ) lblZ.innerText = String(plan.zoom);
                 }
+                // Orientácia 3D kamery vždy Za smerom jazdy (aj na zimnej mape, aby severné svahy nezakrývali zjazd)
                 if (cam3dOrientationSel) cam3dOrientationSel.value = 'heading';
                 if (cam3dPitchInput) cam3dPitchInput.value = String(plan.pitch3d);
                 if (cam3dOrbitSpeedInput) cam3dOrbitSpeedInput.value = String(plan.orbitSpeed3d);
@@ -73576,9 +74287,9 @@
                     showPace = Boolean(plan.isFoot && plan.hasTime);
                     showTime = Boolean(plan.hasTime && hasTimeData);
                     showHr = Boolean(hasHrData);
-                    showPwr = Boolean(!plan.isFoot && hasPwrData);
+                    showPwr = Boolean(!plan.isFoot && !plan.isSki && hasPwrData);
                     showCad = false;
-                    showAlt = false;
+                    showAlt = Boolean(plan.isSki && plan.hasEle);
                     showVam = false;
                     showVario = false;
                     showAgl = false;
@@ -73639,7 +74350,7 @@
                 btnToggleAgl?.classList.toggle('inactive', !showAgl);
                 if (typeof updateHudVisibility === 'function') updateHudVisibility();
 
-                // PC Climber: 1 najťažšie kategorizované stúpanie (pre Let sa pozemný Climber vždy preskočí)
+                // PC Climber: 1 najťažšie stúpanie (pre Bikepark / ❄ 1 najťažší zjazd; pre Let sa preskočí)
                 if (!IS_MOBILE_BROWSER && !plan.isAir) {
                     climberInfo = applyAutoPlayHardestClimberPC(pts);
                 }
@@ -73891,7 +74602,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.632',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.633',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -73916,7 +74627,7 @@
         const p = Object.assign({}, HELP_SK_DEFAULT, pack || {});
         const modeTag = (currentHelpMode === 'hobby') ? 'HOBBY' : 'PRO';
         const langTag = (lang || 'sk').toUpperCase();
-        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.632';
+        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.633';
         const pdfDocTitle = `CartoLinka_${safeVer}_Navod_${modeTag}_${langTag}`;
         const rawTitle = (p.title || 'V3SOFT CartoLinka – Návod na používanie').replace(/^❓\s*/, '');
         const escPdf = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -86105,8 +86816,9 @@ Klik = presunúť POI na presné súradnice fotky`;
         const peakEle = samples[sampleCount].ele;
         const rawNetEleM = peakEle - startEle;
         const rawAvgSlopePct = (rawNetEleM / (lengthKm * 1000)) * 100;
-        // Ručne označený klesajúci úsek sa automaticky prepne do režimu Zjazd (automatická detekcia ostáva len pre stúpania)
-        const isDescent = Boolean(!climbObj.isAuto && (rawNetEleM <= -8 || (rawNetEleM < -2.5 && rawAvgSlopePct <= -1.5)));
+        // Ručne označený klesajúci úsek alebo automatický zjazd v Bikepark / ❄ (alpske) sa prepne do režimu Zjazd
+        const allowAutoDescent = Boolean(climbObj.isAutoDescent || (typeof currentTrackActivity === 'string' && currentTrackActivity === 'alpske'));
+        const isDescent = Boolean((!climbObj.isAuto || allowAutoDescent) && (rawNetEleM <= -8 || (rawNetEleM < -2.5 && rawAvgSlopePct <= -1.5)));
 
         // Súčet nastúpaných a naklesaných metrov s 1.5 m hysteréziou na úseku
         let climbUpSum = 0;
@@ -86243,10 +86955,140 @@ Klik = presunúť POI na presné súradnice fotky`;
         const pts = (ptsSource && ptsSource.length >= 2) ? ptsSource : ((rawPoints && rawPoints.length >= 2) ? rawPoints : null);
         if (!pts || pts.length < 10) return [];
         const totalKm = pts[pts.length - 1].cumDist || 0;
-        if (totalKm < 0.4) return [];
+        if (totalKm < 0.35) return [];
 
         const smEle = getSmoothedClimbElevations(pts);
         const n = pts.length;
+
+        // V režime Bikepark / ❄ (alpske) Climber automaticky detekuje ZJAZDY namiesto stúpaní (lanoviek)
+        if (typeof currentTrackActivity === 'string' && currentTrackActivity === 'alpske') {
+            const descCands = [];
+            let inDesc = false;
+            let startIdxD = 0;
+            let startEleD = smEle[0];
+            let troughIdx = 0;
+            let troughEle = smEle[0];
+
+            const finalizeDesc = () => {
+                if (!inDesc) return;
+                let sIdx = startIdxD;
+                const tIdx = troughIdx;
+                // Orezanie rovinky pri výstupe z lanovky pred začiatkom zjazdu
+                while (sIdx < tIdx - 1) {
+                    const dStep = pts[sIdx + 1].cumDist - pts[sIdx].cumDist;
+                    if (dStep <= 1e-6) { sIdx++; continue; }
+                    const eStep = smEle[sIdx + 1] - smEle[sIdx];
+                    const sl = (eStep / (dStep * 1000)) * 100;
+                    if (sl > -2.8 && (pts[tIdx].cumDist - pts[sIdx + 1].cumDist) >= 0.25) {
+                        sIdx++;
+                    } else {
+                        break;
+                    }
+                }
+                const lenKm = pts[tIdx].cumDist - pts[sIdx].cumDist;
+                const lossM = smEle[sIdx] - smEle[tIdx];
+                const absAvgPct = (lenKm > 0.04) ? ((lossM / (lenKm * 1000)) * 100) : 0;
+                const isStandardDesc = (lenKm >= 0.30 && lossM >= 45 && absAvgPct >= 3.5);
+                const isSteepDesc = (lenKm >= 0.20 && lossM >= 35 && absAvgPct >= 7.5);
+                if (isStandardDesc || isSteepDesc) {
+                    descCands.push({ sIdx, tIdx, lenKm, lossM, absAvgPct });
+                }
+                inDesc = false;
+            };
+
+            for (let i = 1; i < n; i++) {
+                const e = smEle[i];
+                const d = pts[i].cumDist;
+                if (pts[i].bpStageBreakBefore || pts[i].bpArcBefore) {
+                    finalizeDesc();
+                    startIdxD = i; startEleD = e; troughIdx = i; troughEle = e;
+                    continue;
+                }
+                if (!inDesc) {
+                    if (e < startEleD - 2.0) {
+                        inDesc = true;
+                        troughIdx = i;
+                        troughEle = e;
+                    } else if (e > startEleD) {
+                        startIdxD = i;
+                        startEleD = e;
+                    }
+                } else {
+                    if (e < troughEle) {
+                        troughIdx = i;
+                        troughEle = e;
+                    } else {
+                        const reclimbM = e - troughEle;
+                        const flatTailKm = d - pts[troughIdx].cumDist;
+                        if (reclimbM >= 22.0 || flatTailKm >= 0.55) {
+                            finalizeDesc();
+                            startIdxD = i;
+                            startEleD = e;
+                            troughIdx = i;
+                            troughEle = e;
+                        }
+                    }
+                }
+            }
+            finalizeDesc();
+
+            // Zlúčenie dvoch častí toho istého zjazdu oddelených len krátkou terénnou vlnou
+            const mergedD = [];
+            for (let i = 0; i < descCands.length; i++) {
+                const c = descCands[i];
+                if (mergedD.length > 0) {
+                    const prev = mergedD[mergedD.length - 1];
+                    const gapKm = pts[c.sIdx].cumDist - pts[prev.tIdx].cumDist;
+                    let bumpMax = smEle[prev.tIdx];
+                    for (let k = prev.tIdx; k <= c.sIdx; k++) {
+                        if (smEle[k] > bumpMax) bumpMax = smEle[k];
+                    }
+                    const bumpM = bumpMax - smEle[prev.tIdx];
+                    const combLen = pts[c.tIdx].cumDist - pts[prev.sIdx].cumDist;
+                    const combLoss = smEle[prev.sIdx] - smEle[c.tIdx];
+                    const combAvg = combLen > 0.05 ? (combLoss / (combLen * 1000)) * 100 : 0;
+                    if (gapKm <= 0.30 && bumpM <= 18.0 && combAvg >= 3.8 && smEle[c.tIdx] < smEle[prev.tIdx]) {
+                        prev.tIdx = c.tIdx;
+                        prev.lenKm = combLen;
+                        prev.lossM = combLoss;
+                        prev.absAvgPct = combAvg;
+                        continue;
+                    }
+                }
+                mergedD.push({ ...c });
+            }
+
+            const descResult = [];
+            for (let i = 0; i < mergedD.length; i++) {
+                const m = mergedD[i];
+                const startDisp = Math.round(getDisplayDist(pts[m.sIdx].cumDist) * 100) / 100;
+                const endDisp = Math.round(getDisplayDist(pts[m.tIdx].cumDist) * 100) / 100;
+                const origStart = (typeof pts[m.sIdx].origCumDist === 'number') ? (Math.round(pts[m.sIdx].origCumDist * 100) / 100) : startDisp;
+                const origEnd = (typeof pts[m.tIdx].origCumDist === 'number') ? (Math.round(pts[m.tIdx].origCumDist * 100) / 100) : endDisp;
+                const defLabel = `${t('climb.defaultDescent')} #${i + 1}`;
+                const obj = {
+                    id: climbNextId++,
+                    startKm: startDisp,
+                    endKm: endDisp,
+                    origStartKm: origStart,
+                    origEndKm: origEnd,
+                    name: sanitizeClimbName(defLabel, defLabel),
+                    category: 'auto',
+                    enabled: true,
+                    isAuto: true,
+                    isAutoDescent: true,
+                    locked: false,
+                    resolvedCat: 'DH-B',
+                    _stats: null
+                };
+                const st = computeClimbStatsFromTrack(obj, pts);
+                obj.resolvedCat = st.resolvedCat;
+                obj._stats = st;
+                descResult.push(obj);
+            }
+            return descResult;
+        }
+
         const candidates = [];
 
         let inClimb = false;
@@ -86391,6 +87233,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             category: CLIMB_CATEGORIES.has(c.category) ? c.category : 'auto',
             enabled: c.enabled !== false,
             isAuto: Boolean(c.isAuto),
+            isAutoDescent: Boolean(c.isAutoDescent || (c._stats && c._stats.isDescent && c.isAuto)),
             locked: Boolean(c.locked)
         }));
     }
@@ -86425,6 +87268,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                 category: CLIMB_CATEGORIES.has(item.category) ? item.category : 'auto',
                 enabled: item.enabled !== false,
                 isAuto: Boolean(item.isAuto),
+                isAutoDescent: Boolean(item.isAutoDescent),
                 locked: Boolean(item.locked),
                 resolvedCat: '4',
                 _stats: null
@@ -86450,6 +87294,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                     category: CLIMB_CATEGORIES.has(item.category) ? item.category : 'auto',
                     enabled: item.enabled !== false,
                     isAuto: Boolean(item.isAuto),
+                    isAutoDescent: Boolean(item.isAutoDescent),
                     locked: Boolean(item.locked),
                     resolvedCat: '4',
                     _stats: null
@@ -86478,6 +87323,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                 category: CLIMB_CATEGORIES.has(item.category) ? item.category : 'auto',
                 enabled: item.enabled !== false,
                 isAuto: Boolean(item.isAuto),
+                isAutoDescent: Boolean(item.isAutoDescent),
                 locked: Boolean(item.locked),
                 resolvedCat: '4',
                 _stats: null
@@ -91431,7 +92277,149 @@ Klik = presunúť POI na presné súradnice fotky`;
         return null;
     }
 
+
+    // Automatická detekcia priamych lanovkových presunov pre Bikepark / ❄ (vykreslenie bielou prerušovanou čiarou v 2D aj 3D)
+    let gravityLiftSegCache = null;
+
+    function invalidateGravityLiftCache() {
+        gravityLiftSegCache = null;
+    }
+
+    function getGravityLiftSegmentsCached(ptsSource = null) {
+        if (typeof currentTrackActivity !== 'string' || currentTrackActivity !== 'alpske') return [];
+        const pts = (ptsSource && ptsSource.length >= 2)
+            ? ptsSource
+            : ((activePoints && activePoints.length >= 2) ? activePoints : rawPoints);
+        if (!pts || pts.length < 8) return [];
+
+        const totalKm = pts[pts.length - 1].cumDist || 0;
+        if (totalKm < 0.35) return [];
+
+        if (
+            gravityLiftSegCache &&
+            gravityLiftSegCache.ptsRef === pts &&
+            gravityLiftSegCache.ptsLen === pts.length &&
+            Math.abs(gravityLiftSegCache.totalKm - totalKm) < 1e-4 &&
+            Math.abs(gravityLiftSegCache.trimOff - trimOffsetDist) < 1e-4
+        ) {
+            return gravityLiftSegCache.segments;
+        }
+
+        const smEle = (typeof getSmoothedClimbElevations === 'function')
+            ? getSmoothedClimbElevations(pts)
+            : pts.map(p => (p && typeof p.ele === 'number' && Number.isFinite(p.ele)) ? p.ele : 0);
+
+        const n = pts.length;
+        const segments = [];
+        let inUp = false;
+        let sIdx = 0;
+        let sEle = smEle[0];
+        let pIdx = 0;
+        let pEle = smEle[0];
+
+        const finalizeLift = () => {
+            if (!inUp) return;
+            let a = sIdx;
+            let b = pIdx;
+            // Orezanie státia v rade pri dolnej stanici a rovinky pri výstupe na hornej stanici
+            while (a < b - 1) {
+                const dd = (pts[a + 1].cumDist || 0) - (pts[a].cumDist || 0);
+                if (dd <= 1e-6) { a++; continue; }
+                const sl = ((smEle[a + 1] - smEle[a]) / (dd * 1000)) * 100;
+                if (sl < 4.5 && ((pts[b].cumDist || 0) - (pts[a + 1].cumDist || 0)) >= 0.16) a++;
+                else break;
+            }
+            while (b > a + 1) {
+                const dd = (pts[b].cumDist || 0) - (pts[b - 1].cumDist || 0);
+                if (dd <= 1e-6) { b--; continue; }
+                const sl = ((smEle[b] - smEle[b - 1]) / (dd * 1000)) * 100;
+                if (sl < 4.0 && ((pts[b - 1].cumDist || 0) - (pts[a].cumDist || 0)) >= 0.16) b--;
+                else break;
+            }
+            const relS = pts[a].cumDist || 0;
+            const relE = pts[b].cumDist || 0;
+            const lenKm = relE - relS;
+            const gainM = smEle[b] - smEle[a];
+            const avgGrade = lenKm > 0.05 ? ((gainM / (lenKm * 1000)) * 100) : 0;
+
+            if (lenKm >= 0.18 && gainM >= 55 && avgGrade >= 6.5) {
+                const directKm = getDistance(pts[a].lat, pts[a].lon, pts[b].lat, pts[b].lon);
+                const straightRatio = directKm > 0.08 ? (lenKm / directKm) : 99;
+                if (straightRatio <= 1.28) {
+                    let speedOk = true;
+                    let cadOk = true;
+                    const t0 = pts[a].timeMs;
+                    const t1 = pts[b].timeMs;
+                    if (hasTimeData && t0 && t1 && t1 > t0 + 15000) {
+                        const avgKmh = lenKm / ((t1 - t0) / 3600000);
+                        if (avgKmh < 4.5 || avgKmh > 34.0) speedOk = false;
+                    }
+                    if (hasCadData) {
+                        let cTot = 0, cAct = 0;
+                        const stp = Math.max(1, Math.floor((b - a) / 60));
+                        for (let k = a; k <= b; k += stp) {
+                            cTot++;
+                            if (pts[k].cad !== null && !isNaN(pts[k].cad) && pts[k].cad > 30) cAct++;
+                        }
+                        if (cTot >= 8 && (cAct / cTot) >= 0.40) cadOk = false;
+                    }
+                    if (speedOk && cadOk) {
+                        segments.push({ relS, relE, lenM: lenKm * 1000 });
+                    }
+                }
+            }
+            inUp = false;
+        };
+
+        for (let i = 1; i < n; i++) {
+            const e = smEle[i];
+            if (pts[i].bpStageBreakBefore || pts[i].bpArcBefore) {
+                finalizeLift();
+                sIdx = i; sEle = e; pIdx = i; pEle = e;
+                continue;
+            }
+            if (!inUp) {
+                if (e > sEle + 2.5) {
+                    inUp = true;
+                    pIdx = i;
+                    pEle = e;
+                } else if (e < sEle) {
+                    sIdx = i;
+                    sEle = e;
+                }
+            } else {
+                if (e > pEle) {
+                    pIdx = i;
+                    pEle = e;
+                } else if ((pEle - e) >= 16.0 || ((pts[i].cumDist || 0) - (pts[pIdx].cumDist || 0)) >= 0.35) {
+                    finalizeLift();
+                    sIdx = i; sEle = e; pIdx = i; pEle = e;
+                }
+            }
+        }
+        finalizeLift();
+
+        gravityLiftSegCache = {
+            ptsRef: pts,
+            ptsLen: pts.length,
+            totalKm,
+            trimOff: trimOffsetDist,
+            segments
+        };
+        return segments;
+    }
+
+    function isRelDistInsideGravityLift(relKm) {
+        const segs = getGravityLiftSegmentsCached();
+        if (!segs || segs.length === 0) return false;
+        for (let i = 0; i < segs.length; i++) {
+            if (relKm >= segs[i].relS && relKm <= segs[i].relE) return true;
+        }
+        return false;
+    }
+
     function isRelDistInsideHiddenPortal(relKm) {
+        if (isRelDistInsideGravityLift(relKm)) return true;
         const p = getActivePortalAtRelKm(relKm);
         if (!p) return false;
         if (p.type === 'tunnel') return true;
@@ -91502,7 +92490,12 @@ Klik = presunúť POI na presné súradnice fotky`;
 
     function getPortal3DStaticGeometry(exag, hasTerrain) {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
-        if (!pts || pts.length < 2 || !portalGlobalEnabled || !portalItems.length) return null;
+        const hasPortals3D = Boolean(portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0);
+        const liftSegs3D = (pts && pts.length >= 2 && typeof getGravityLiftSegmentsCached === 'function')
+            ? getGravityLiftSegmentsCached(pts)
+            : [];
+        const hasLifts3D = Boolean(liftSegs3D && liftSegs3D.length > 0);
+        if (!pts || pts.length < 2 || (!hasPortals3D && !hasLifts3D)) return null;
 
         const curDemGen = (typeof gl3dDemTileGen === 'number') ? gl3dDemTileGen : 0;
         const isPlayingNow = Boolean(isAnimating || is3DIntroRunning || is3DWarmupDemoRunning);
@@ -91511,6 +92504,8 @@ Klik = presunúť POI na presné súradnice fotky`;
         if (
             c &&
             c.dataRev === portal3dDataRev &&
+            c.act === currentTrackActivity &&
+            c.liftCount === liftSegs3D.length &&
             c.hasTerrain === hasTerrain &&
             Math.abs(c.exag - exag) < 1e-4 &&
             c.anchorX === gl3dAnchorMercX &&
@@ -91567,7 +92562,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             };
         };
 
-        for (let i = 0; i < portalItems.length; i++) {
+        for (let i = 0; hasPortals3D && i < portalItems.length; i++) {
             const p = portalItems[i];
             if (!p || !p.enabled) continue;
             const relS = Math.max(0, Math.min(totalKm, p.origStartKm - trimOffsetDist));
@@ -91706,10 +92701,49 @@ Klik = presunúť POI na presné súradnice fotky`;
             }
         }
 
+        // Prerušované biele úseky lanoviek pre Bikepark / ❄ (statický 3D VBO, 0 DEM dopytov počas animácie)
+        if (hasLifts3D) {
+            for (let li = 0; li < liftSegs3D.length; li++) {
+                const seg = liftSegs3D[li];
+                const relS = Math.max(0, Math.min(totalKm, seg.relS));
+                const relE = Math.max(0, Math.min(totalKm, seg.relE));
+                const lenM = (relE - relS) * 1000;
+                if (lenM < 20) continue;
+                const steps = Math.max(10, Math.min(72, Math.round(lenM / 18)));
+                const byteOffset = (dashedVerts.length / 8) * 32;
+                for (let k = 0; k <= steps; k++) {
+                    const u = k / steps;
+                    const rk = relS + (relE - relS) * u;
+                    const g = sampleTrackGeoAtRel(rk);
+                    const mx = lonToMerc0X(g.lon) / 256.0 - gl3dAnchorMercX;
+                    const my = latToMerc0Y(g.lat) / 256.0 - gl3dAnchorMercY;
+                    let mz = 0.0;
+                    if (hasTerrain) {
+                        const demEle = safeQuery3DTerrainElevation(g.lon, g.lat);
+                        if (demEle === null) hasMissingDem = true;
+                        mz = compute3DMercZForVertex((demEle !== null) ? demEle : (g.ele * exag), g.lat);
+                    }
+                    dashedVerts.push(mx, my, mz, u, 0.0, 0.0, 0.0, -1.0);
+                }
+                const dashCycles = Math.max(6.0, Math.min(72.0, lenM / 24.0));
+                dashedRanges.push({
+                    byteOffset,
+                    segCount: steps,
+                    relS,
+                    relE,
+                    dashCycles,
+                    isHiddenStyle: false,
+                    isLiftStyle: true
+                });
+            }
+        }
+
         portal3dGeomBuildRev = ((portal3dGeomBuildRev + 1) & 0x3FFFFFFF) || 1;
         portal3dGeomCache = {
             rev: portal3dGeomBuildRev,
             dataRev: portal3dDataRev,
+            act: currentTrackActivity,
+            liftCount: liftSegs3D.length,
             demGen: curDemGen,
             lastDemBuildMs: performance.now(),
             hasMissingDem,
@@ -91738,9 +92772,13 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function renderPortal2DOverlaysOnCanvas(ctx, zoomScale, originX, originY) {
-        if (!ctx || !portalGlobalEnabled || !Array.isArray(portalItems) || portalItems.length === 0) return;
+        if (!ctx) return;
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
         if (!pts || pts.length < 2) return;
+        const hasPortals2D = Boolean(portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0);
+        const liftSegs2D = (typeof getGravityLiftSegmentsCached === 'function') ? getGravityLiftSegmentsCached(pts) : [];
+        const hasLifts2D = Boolean(liftSegs2D && liftSegs2D.length > 0);
+        if (!hasPortals2D && !hasLifts2D) return;
         const totalKm = pts[pts.length - 1].cumDist || 0;
         const revealHiddenTunnels2D = Boolean(finalSummaryHudEl && finalSummaryHudEl.classList.contains('final-summary-visible'));
         const showAll = Boolean(isPreviewMode || revealHiddenTunnels2D);
@@ -91751,7 +92789,7 @@ Klik = presunúť POI na presné súradnice fotky`;
         ctx.save();
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        for (let i = 0; i < portalItems.length; i++) {
+        for (let i = 0; hasPortals2D && i < portalItems.length; i++) {
             const p = portalItems[i];
             if (!p || !p.enabled) continue;
             const isDashedTunnel = (p.type === 'tunnel' && (p.style === 'dashed' || revealHiddenTunnels2D));
@@ -91802,6 +92840,46 @@ Klik = presunúť POI na presné súradnice fotky`;
                 ctx.lineWidth = lw;
             }
             ctx.stroke();
+        }
+
+        // Prerušovaná biela čiara pre lanovkové presuny (Bikepark / ❄) v 2D (PC aj Mobil, podpora Kométy)
+        if (hasLifts2D) {
+            const lwLift = Math.max(2.2, (currentLineWeight || 5) * 0.72);
+            const dashOn = Math.max(7, lwLift * 2.2);
+            const dashOff = Math.max(6, lwLift * 1.8);
+            for (let li = 0; li < liftSegs2D.length; li++) {
+                const seg = liftSegs2D[li];
+                const drawS = Math.max(seg.relS, tailKm);
+                const drawE = Math.min(seg.relE, headKm);
+                if (drawE <= drawS + 0.002) continue;
+                const steps = Math.max(8, Math.min(64, Math.round((drawE - drawS) * 45)));
+                const traceLift2D = () => {
+                    ctx.beginPath();
+                    for (let k = 0; k <= steps; k++) {
+                        const rk = drawS + (drawE - drawS) * (k / steps);
+                        const pos = findIndexByDistance(pts, rk, 0);
+                        const p0 = pts[pos.index];
+                        const p1 = pts[Math.min(pts.length - 1, pos.index + 1)];
+                        const f = pos.frac || 0;
+                        const lat = p0.lat + (p1.lat - p0.lat) * f;
+                        const lon = p0.lon + (p1.lon - p0.lon) * f;
+                        const sx = lonToMerc0X(lon) * zoomScale - originX;
+                        const sy = latToMerc0Y(lat) * zoomScale - originY;
+                        if (k === 0) ctx.moveTo(sx, sy);
+                        else ctx.lineTo(sx, sy);
+                    }
+                };
+                ctx.setLineDash([dashOn, dashOff]);
+                traceLift2D();
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.48)';
+                ctx.lineWidth = lwLift + 2.0;
+                ctx.stroke();
+
+                traceLift2D();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+                ctx.lineWidth = lwLift;
+                ctx.stroke();
+            }
         }
         ctx.restore();
     }
@@ -98968,6 +100046,9 @@ Potiahnite po trase pre posunutie`;
             const labelMap = {
                 sum_distance: () => t('summary.dist'),
                 sum_elevation: () => t('summary.ele'),
+                sum_ski_descent: () => t('summary.descent'),
+                sum_ski_runs: () => t('summary.skiRuns'),
+                sum_ski_dist: () => t('summary.skiDist'),
                 sum_total_time: () => t('summary.totalTime'),
                 sum_moving_time: () => t('summary.movingTime'),
                 sum_avg_speed: () => t('summary.avgSpeed'),
@@ -99606,7 +100687,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.632';
+        const CHANGELOG_VERSION = 'v2.633';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -99616,16 +100697,21 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
-                hotfix: {
-                    badge: '🛠️ HOTFIX',
-                    text: '<strong>Oprava MP4 záznamu pre strihové editory (DaVinci Resolve a i.):</strong> pridaná prísna validácia AVCC snímok (<code>mp4IsValidAvccSample</code>) pred záložnou Annex-B konverziou. Zabraňuje náhodnému poškodeniu malých H.264 snímok (256 – 511 B, typicky v 2D videách alebo pri statickom obraze), ktoré mohli spôsobiť chybu dekódovania pri renderovaní.'
-                },
                 items: [
-                    '<strong>Kompletná revízia slovenskej nápovedy (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> návod je po novom usporiadaný presne podľa skutočných sekcií rozhrania (<em>Rýchly štart → Horná lišta → 1. Mapa → 2. Čiara → 3. Kamera &amp; 3D → 4. HUD → 5. Obsah → 6. Etapy → 7. Let → Časová os &amp; Skratky → CINEMA &amp; Hz → Mobil → Hardvér</em>) s klikateľným obsahom, jasným popisom každého tlačidla, ako ho použiť, zjednoteným limitom <code>20</code> fotografií a zachovanými všetkými tipmi, varovaniami a postupmi.',
-                    '<strong>Nové tlačidlo <code>PDF</code> na stiahnutie nápovedy (PC &amp; Mobil):</strong> vedľa <code>VIDEO NÁVOD</code> a <code>DEMO</code> pribudlo kompaktné tlačidlo v jednom riadku bez pretekania (na mobile ako ikonka sťahovania). Exportuje čisté vektorové PDF aktuálne zobrazeného návodu (<code>PRO</code> alebo <code>HOBBY</code>) cez vstavanú tlač bez externých knižníc — funguje aj offline.',
-                    '<strong>Manuálny prepínač rozhrania <code>Auto | Mobil | PC</code> v <code>⚙️ Nastavenia</code> (všetky zariadenia):</strong> používatelia veľkých tabletov (napr. iPad Pro) aj počítačov si môžu ručne zvoliť a natrvalo uložiť <em>Automatické</em>, <em>Mobilné</em> alebo <em>PC</em> rozhranie (s červeným varovným oknom pri prepnutí z mobilu/tabletu do PC, dotykovou časovou osou a podporou <em>Preview</em> na iPad Safari).'
+                    '<strong>Nové aktivity <code>Skialp</code> &amp; <code>Bikepark / ❄</code> (ikona lanovky) + rozšírenie <code>MTB / ❄</code> o bežky (PC &amp; Mobil):</strong> pribudli režimy <em>Skialp</em> (výstup/zjazd, VAM, sklon až 55 %, max. 95 km/h) a združený zjazdový režim <em>Bikepark / ❄</em> pre bikeparky aj alpské lyžovanie (max. 135 km/h, predvolené farbenie podľa rýchlosti, jednotná vektorová vločka v štýle menu), pričom bežky sú zlúčené pod <code>MTB / ❄</code>.',
+                    '<strong>Biele prerušované lanovky (2D &amp; 3D) a zjazdový <code>⛰️ Climber</code> pre <code>Bikepark / ❄</code>:</strong> priame výstupy lanovkou sa automaticky vykreslia <strong>bielou prerušovanou čiarou</strong> (s podporou <em>Kométy</em>) a <em>Climber</em> namiesto stúpaní automaticky detekuje a zobrazuje <strong>zjazdy</strong> (<code>DH-G / DH-B / DH-R / DH-K</code>) vrátane výberu najťažšieho zjazdu v <code>▶ AI</code>.',
+                    '<strong>Vylepšená detekcia zimných trás &amp; sezónny <code>▶ AI</code>:</strong> čítanie <code>.fit</code> kódov, <code>.gpx/.tcx</code> tagov, názvu/dátumu kurzu bez časov aj fyziky technického <em>Skialpu</em> (s ochranou proti zámene s turistikou + behom dole kopcom); <code>▶ AI</code> pri zimných trasách volí <strong>Mapy.com Zimná</strong> (stmavenie <code>25 %</code>) s kamerou <strong>Za smerom jazdy</strong> a v <em>Súhrne</em> dopĺňa <em>Počet zjazdov</em>, <em>Čistý zjazd</em> a <em>Naklesané metre</em>.',
+                    '<strong>Aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> doplnený popis všetkých 8 aktivít, prerušovaných lanoviek, zjazdového <em>Climbera</em>, sezónnej detekcie aj zjazdových štatistík v <em>Súhrne</em>.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.632',
+                        subtitle: 'Nová nápoveda + PDF export, prepínač Auto|Mobil|PC & MP4 Hotfix',
+                        items: [
+                            '<strong>🛠️ MP4 Hotfix pre strižne (DaVinci Resolve a i.):</strong> prísna validácia AVCC snímok (<code>mp4IsValidAvccSample</code>) pred záložnou Annex-B konverziou eliminuje poškodenie malých 256 – 511 B H.264 snímok.',
+                            '<strong>Kompletná revízia nápovedy (<code>PRO</code> &amp; <code>HOBBY</code>) + <code>PDF</code> export &amp; prepínač <code>Auto | Mobil | PC</code>:</strong> usporiadanie presne podľa sekcií aplikácie, vektorové PDF aj offline a manuálne prepínanie rozhrania v <code>⚙️ Nastavenia</code>.'
+                        ]
+                    },
                     {
                         version: 'v2.631',
                         subtitle: 'PC 16:9 | 9:16 WYSIWYG, WebGL2 Worker & 100/120 fps HFR',
@@ -99641,14 +100727,6 @@ Potiahnite po trase pre posunutie`;
                             '<strong>Hromadné úpravy POI &amp; fotiek (PC &amp; Mobil):</strong> nové okno <code>⚡ Hromadne</code>, čistá fotka bez štítku a hromadné / predvolené nastavenia 4-zónových fotiek.',
                             '<strong>Mobilný zameriavač <code>🎯 POI v mape</code> &amp; 3D Závoj pod mostami:</strong> presné pridávanie a presúvanie POI krížikom na mobile, prepínač <code>Piliere</code> / <code>Závoj</code> v module <em>Portal</em> a 60 fps statická GPU cache.'
                         ]
-                    },
-                    {
-                        version: 'v2.629',
-                        subtitle: '🪂 Let kamera & AI Play, 2-riadkový MINI HUD & Etapy',
-                        items: [
-                            '<strong>3D kamera Sledovať &amp; AI Play pre 🪂 Let:</strong> plynulé sledovanie hlavičky vo vzduchu s dynamickou poistkou výhľadu a špecializovaný letecký režim <strong>AI Play</strong>.',
-                            '<strong>Dlhé trasy (až 1 800 s), 2-riadkový MINI HUD &amp; Etapa + Celkom:</strong> strop dĺžky animácie zvýšený na 30 min, prepínač <code>1 riadok / 2 riadky</code>, kumulatívny prúžok etáp a oprava Drag &amp; Drop všetkých 14 HUD dlaždíc.'
-                        ]
                     }
                 ]
             },
@@ -99660,16 +100738,21 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
-                hotfix: {
-                    badge: '🛠️ HOTFIX',
-                    text: '<strong>MP4 Recording Fix for Video Editors (DaVinci Resolve &amp; others):</strong> added strict AVCC sample validation (<code>mp4IsValidAvccSample</code>) before fallback Annex-B conversion. Prevents false corruption of small H.264 frames (256–511 B, typically in 2D videos or static scenes) that could trigger decoding errors during rendering.'
-                },
                 items: [
-                    '<strong>Reorganized Slovak User Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> restructured to mirror the actual app layout (<em>Quick Start → Top Bar → 1. Map → 2. Line → 3. Camera &amp; 3D → 4. HUD → 5. Content → 6. Stages → 7. Flight → Timeline &amp; Shortcuts → CINEMA &amp; Hz → Mobile → Hardware</em>) with clickable table of contents, button-by-button usage guide, unified <code>20</code>-photo limit, and all tips and warnings preserved.',
-                    '<strong>New <code>PDF</code> Download Button in Help (PC &amp; Mobile):</strong> placed beside <code>VIDEO GUIDE</code> and <code>DEMO</code> on a single non-wrapping row (compact download icon on mobile). Exports the active guide mode (<code>PRO</code> or <code>HOBBY</code>) as crisp vector PDF via built-in print with zero external libraries — works offline too.',
-                    '<strong>Manual <code>Auto | Mobile | PC</code> Interface Switcher in <code>⚙️ Settings</code> (All Devices):</strong> choose and persist <em>Automatic</em>, <em>Mobile</em>, or <em>PC</em> UI across launches (ideal for large tablets like iPad Pro, with a red risk-warning modal when switching mobile devices to PC UI, touch-enabled timeline scrubbing, and iPad Safari <em>Preview</em> fallback).'
+                    '<strong>New Activities <code>Skialp</code> &amp; <code>Bikepark / ❄</code> (Cable Car Icon) + <code>MTB / ❄</code> Cross-Country Support (PC &amp; Mobile):</strong> added <em>Skialp</em> (ski touring with VAM, up to 55% slope, 95 km/h cap) and dual gravity mode <em>Bikepark / ❄</em> for both bike parks and alpine skiing (135 km/h cap, speed-colored defaults, uniform vector snowflake icon), while XC skiing shares <code>MTB / ❄</code>.',
+                    '<strong>White Dashed Chairlifts (2D &amp; 3D) &amp; Descent <code>⛰️ Climber</code> for <code>Bikepark / ❄</code>:</strong> straight lift ascents render as a <strong>white dashed line</strong> (with <em>Comet</em> support), and <em>Climber</em> automatically detects and displays <strong>descents</strong> (<code>DH-G / DH-B / DH-R / DH-K</code>) instead of climbs, including hardest-descent selection in <code>▶ AI</code>.',
+                    '<strong>Enhanced Winter Detection &amp; Seasonal <code>▶ AI</code>:</strong> reads <code>.fit</code> codes, <code>.gpx/.tcx</code> tags, course name/date without timestamps, and technical <em>Skialp</em> physics (protected against hike-up + trail-run-down); <code>▶ AI</code> selects <strong>Mapy.com Winter</strong> (<code>25%</code> dim) with <strong>Heading</strong> camera and adds <em>Runs</em>, <em>Clean descent</em>, and <em>Vertical drop</em> in <em>Summary</em>.',
+                    '<strong>Updated Slovak User Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> updated to cover all 8 activities, dashed chairlifts, descent <em>Climber</em>, seasonal detection, and gravity summary statistics.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.632',
+                        subtitle: 'Revised Help + PDF Export, Auto|Mobile|PC Switcher & MP4 Hotfix',
+                        items: [
+                            '<strong>🛠️ MP4 Hotfix for Video Editors (DaVinci Resolve &amp; others):</strong> strict AVCC sample validation (<code>mp4IsValidAvccSample</code>) before fallback Annex-B conversion prevents false corruption of small 256–511 B H.264 frames.',
+                            '<strong>Reorganized User Guide (<code>PRO</code> &amp; <code>HOBBY</code>) + <code>PDF</code> Export &amp; <code>Auto | Mobile | PC</code> Switcher:</strong> restructured to match app sections, offline vector PDF export, and manual UI mode switcher in <code>⚙️ Settings</code>.'
+                        ]
+                    },
                     {
                         version: 'v2.631',
                         subtitle: 'PC 16:9 | 9:16 WYSIWYG, WebGL2 Worker & 100/120 fps HFR',
@@ -99684,14 +100767,6 @@ Potiahnite po trase pre posunutie`;
                         items: [
                             '<strong>Bulk POI &amp; Photo Settings (PC &amp; Mobile):</strong> new <code>⚡ Bulk</code> popover, standalone photo-only POIs without labels, and bulk / default 4-zone photo settings.',
                             '<strong>Mobile <code>🎯 POI on Map</code> Crosshair &amp; 3D Bridge Curtain:</strong> pan-to-aim POI placement on mobile, <code>Pillars</code> / <code>Curtain</code> toggles in <em>Portal</em>, and 60 fps static GPU buffers.'
-                        ]
-                    },
-                    {
-                        version: 'v2.629',
-                        subtitle: '🪂 Flight Camera & AI Play, 2-Row MINI HUD & Stages',
-                        items: [
-                            '<strong>3D Follow Camera &amp; AI Play for 🪂 Flight:</strong> smooth airborne head tracking with dynamic viewport guard and dedicated aerial <strong>AI Play</strong> preset.',
-                            '<strong>Long routes (up to 1,800 s), 2-row MINI HUD &amp; Stage + Total:</strong> 30 min duration ceiling, <code>1 row / 2 rows</code> toggle, cumulative stage strip, and fixed 2D drag-and-drop across all 14 HUD tiles.'
                         ]
                     }
                 ]
