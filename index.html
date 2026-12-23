@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.633</title>
+    <title>V3SOFT CartoLinka v2.634</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -8226,9 +8226,334 @@
         }
         .ccam-submode-group {
             display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 4px;
+            width: 100%;
+        }
+        .ccam-submode-group button {
+            padding: 6px 4px !important;
+            font-size: 10.5px !important;
+            letter-spacing: -0.1px;
+        }
+        /* Kompaktná PC karta 📍 Pevný bod (Statív) priamo v menu Kamera (Inšpektor) */
+        #tripod-quick-card {
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 6px;
+            padding: 9px 10px;
+            border-radius: 9px;
+            background: rgba(0, 229, 255, 0.07);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            box-sizing: border-box;
+        }
+        #tripod-quick-card.tripod-visible {
+            display: flex;
+        }
+        body.is-mobile-browser #tripod-quick-card {
+            display: none !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #tripod-quick-card {
+            background: rgba(2, 132, 199, 0.08);
+            border-color: rgba(2, 132, 199, 0.28);
+        }
+        .tripod-2d-warn {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 7px;
+            background: rgba(255, 171, 0, 0.16);
+            border: 1px solid rgba(255, 171, 0, 0.45);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #ffd54f;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-2d-warn {
+            background: rgba(245, 158, 11, 0.14);
+            color: #92400e;
+        }
+        .tripod-2d-warn.show {
+            display: flex;
+        }
+        .tripod-2d-warn button {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 193, 7, 0.65);
+            background: rgba(255, 171, 0, 0.28);
+            color: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .tripod-seg-row {
+            display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .tripod-seg-btn {
+            padding: 6px 7px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: #d8e6f2;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .tripod-seg-btn.active {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.28), rgba(0, 151, 167, 0.34));
+            border-color: rgba(0, 229, 255, 0.85);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.22);
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-seg-btn {
+            background: rgba(15, 23, 42, 0.05);
+            border-color: rgba(15, 23, 42, 0.16);
+            color: #1e293b;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-seg-btn.active {
+            background: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+        }
+        .tripod-capture-btn {
+            width: 100%;
+            padding: 7px 9px;
+            border-radius: 7px;
+            border: 1px solid rgba(0, 229, 255, 0.55);
+            background: linear-gradient(135deg, rgba(0, 200, 230, 0.26), rgba(0, 140, 175, 0.36));
+            color: #e8fcff;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: filter 0.15s ease, transform 0.1s ease;
+        }
+        .tripod-capture-btn:hover:not(:disabled) {
+            filter: brightness(1.15);
+        }
+        .tripod-capture-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-capture-btn {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border-color: #0369a1;
+            color: #ffffff;
+        }
+        .tripod-status-box {
+            padding: 6px 8px;
+            border-radius: 7px;
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            font-size: 10.5px;
+            line-height: 1.4;
+            color: #cfe8f5;
+            font-variant-numeric: tabular-nums;
+        }
+        .tripod-status-box.is-warn {
+            border-color: rgba(255, 171, 0, 0.55);
+            background: rgba(255, 171, 0, 0.12);
+            color: #ffe082;
+        }
+        .tripod-status-box.is-los-alert {
+            border-color: rgba(255, 82, 82, 0.62);
+            background: rgba(255, 82, 82, 0.14);
+            color: #ffcdd2;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-status-box {
+            background: rgba(15, 23, 42, 0.05);
+            border-color: rgba(15, 23, 42, 0.12);
+            color: #1e293b;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-status-box.is-warn {
+            background: rgba(245, 158, 11, 0.14);
+            color: #92400e;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-status-box.is-los-alert {
+            background: rgba(239, 68, 68, 0.12);
+            color: #991b1b;
+        }
+        .tripod-slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .tripod-slider-row.group-disabled {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .tripod-slider-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: inherit;
+        }
+        .tripod-checks-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .tripod-checks-stack.group-disabled {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .tripod-check-lbl {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+        .tripod-check-lbl input[type="checkbox"] {
+            margin: 0;
+            accent-color: #00e5ff;
+            cursor: pointer;
+        }
+        .tripod-actions-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .tripod-act-btn {
+            padding: 6px 6px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2f2fc;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .tripod-act-btn.is-active {
+            border-color: rgba(0, 229, 255, 0.8);
+            background: rgba(0, 229, 255, 0.2);
+            color: #ffffff;
+        }
+        .tripod-act-btn.is-vf {
+            border-color: rgba(255, 82, 82, 0.55);
+            background: rgba(255, 82, 82, 0.18);
+            color: #ffd7d7;
+        }
+        .tripod-act-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-act-btn {
+            background: rgba(15, 23, 42, 0.06);
+            border-color: rgba(15, 23, 42, 0.16);
+            color: #0f172a;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-act-btn.is-active {
+            background: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+        }
+        body.pc-studio-cp.cp-theme-ice .tripod-act-btn.is-vf {
+            background: rgba(220, 38, 38, 0.14);
+            border-color: rgba(220, 38, 38, 0.45);
+            color: #991b1b;
+        }
+        /* Sekcia Statívu v plávajúcom paneli Vlastná dráha */
+        #ccam-tripod-panel {
+            display: none;
+            flex-direction: column;
             gap: 6px;
             width: 100%;
+        }
+        #custom-cam-bar.ccam-tripod-mode #ccam-tripod-panel {
+            display: flex;
+        }
+        #custom-cam-bar.ccam-tripod-mode #ccam-roundness-wrap,
+        #custom-cam-bar.ccam-tripod-mode .ccam-ghost-group,
+        #custom-cam-bar.ccam-tripod-mode #ccam-sep-ghost,
+        #custom-cam-bar.ccam-tripod-mode #btn-ccam-undo {
+            display: none !important;
+        }
+        /* 3D Overlay uzol pre 📍 Pevný bod (Statív) */
+        .ccam-tripod-ground-pin {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            margin-left: -15px;
+            margin-top: -15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00e5ff, #0288d1);
+            border: 2.5px solid #ffffff;
+            color: #031521;
+            font-size: 14px;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(0, 229, 255, 0.28);
+            cursor: grab;
+            pointer-events: auto;
+            user-select: none;
+            z-index: 6;
+        }
+        .ccam-tripod-ground-pin:active {
+            cursor: grabbing;
+        }
+        .ccam-tripod-ground-pin.is-static {
+            background: linear-gradient(135deg, #ffb300, #fb8c00);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 179, 0, 0.32);
+        }
+        .ccam-tripod-alt-pill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(7, 17, 28, 0.88);
+            border: 1px solid rgba(0, 229, 255, 0.65);
+            color: #d7f9ff;
+            font-size: 10.5px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            pointer-events: auto;
+            cursor: ns-resize;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            z-index: 6;
+        }
+        .ccam-tripod-alt-pill.is-los-warn {
+            border-color: rgba(255, 82, 82, 0.85);
+            color: #ffcdd2;
+        }
+        .ccam-tripod-air-orb {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            margin-left: -8px;
+            margin-top: -8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff, #00e5ff 55%, #007c91);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.85);
+            display: none;
+            pointer-events: auto;
+            cursor: ns-resize;
+            z-index: 7;
+        }
+        .ccam-tripod-air-orb.is-static {
+            background: radial-gradient(circle at 35% 35%, #fff8e1, #ffca28 55%, #ef6c00);
+            box-shadow: 0 0 12px rgba(255, 193, 7, 0.85);
+            cursor: pointer;
         }
         .ccam-sep {
             width: 100%;
@@ -21618,7 +21943,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.633</span>
+                <span class="app-version-num">v2.634</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -22100,15 +22425,46 @@
             </div>
             <div class="control-group">
                 <label>Kamera</label>
-                <select id="camera-mode" style="width: 106px;" title="Režim kamery počas animácie: plynulé sledovanie hlavičky čiary, statický pohľad na celú trasu alebo vlastná naklikaná dráha kamery (len PC)">
+                <select id="camera-mode" style="width: 106px;" title="Režim kamery počas animácie: plynulé sledovanie hlavičky čiary, statický pohľad na celú trasu, vlastná dráha alebo pevný bod / statív v 3D (len PC)">
                     <option value="follow" selected>Sledovať čiaru</option>
                     <option value="static">Celá trasa</option>
                     <option value="custom">Vlastná dráha</option>
+                    <option value="tripod">📍 Pevný bod (Statív)</option>
                 </select>
             </div>
             <div class="control-group" id="zoom-group">
                 <label>Zoom (<span id="lbl-zoom">14</span>)</label>
                 <input type="range" id="camera-zoom" min="10" max="18" value="14" style="width: 56px;" title="Úroveň priblíženia mapy v režime sledovania čiary (10 = veľký nadhľad, 18 = detail)">
+            </div>
+            <div id="tripod-quick-card" aria-label="Pevný bod (Statív) – PC 3D">
+                <div id="tripod-2d-warn" class="tripod-2d-warn">
+                    <span>Vyžaduje 3D režim</span>
+                    <button type="button" id="btn-tripod-switch-3d" title="Prepnúť mapu do 3D režimu pre Pevný bod (Statív)">🏔️ Prepnúť do 3D</button>
+                </div>
+                <div class="tripod-seg-row" role="group" aria-label="Typ statívu">
+                    <button type="button" id="btn-tripod-mode-static" class="tripod-seg-btn" title="Totálne statický záber bez pohybu, bez rotácie a bez gimbalu — kamera visí na jednom mieste počas celej animácie">🔒 Statický</button>
+                    <button type="button" id="btn-tripod-mode-gimbal" class="tripod-seg-btn active" title="Dron visí v pevnom bode vo vzduchu a kamera (gimbal) sa plynulo otáča za hlavičkou bez zoomu">🎯 Gimbal</button>
+                </div>
+                <button type="button" id="btn-tripod-capture" class="tripod-capture-btn" title="Natočte 3D mapu presne do požadovaného pohľadu a kliknutím zamknite aktuálnu 3D polohu kamery vo vzduchu">📸 Použiť aktuálny pohľad</button>
+                <div id="tripod-status-readout" class="tripod-status-box is-warn">⚠️ Bod nenastavený — natočte 3D pohľad a kliknite 📸 alebo kliknite do mapy v editore.</div>
+                <div id="tripod-alt-wrap" class="tripod-slider-row">
+                    <div class="tripod-slider-hdr"><span>Základná výška (AGL)</span><span><span id="lbl-tripod-base-alt">250</span> m</span></div>
+                    <input type="range" id="tripod-base-alt" min="50" max="2500" step="25" value="250" title="Základná výška zavesenia dronu nad terénom v metroch (v režime Gimbal od nej začína pružný výťah)">
+                </div>
+                <div id="tripod-gimbal-opts" class="tripod-checks-stack">
+                    <label class="tripod-check-lbl" title="Keď hlavička stúpa vyššie ako dron, kamera plynulo stúpa kolmo po zvislej osi Z na udržanie povoleného náklonu a pri zjazde sa vracia späť na základnú výšku">
+                        <input type="checkbox" id="chk-tripod-elevator" checked>
+                        <span>↕️ Pružný výťah (os Z)</span>
+                    </label>
+                    <label class="tripod-check-lbl" title="Kontroluje terén medzi dronom a hlavičkou (Line-of-Sight): upozorní na prekážajúci svah a pri zapnutom výťahu dron plynulo nadvihne ponad hrebeň">
+                        <input type="checkbox" id="chk-tripod-los" checked>
+                        <span>⛰️ Kontrola terénu (LoS)</span>
+                    </label>
+                </div>
+                <div class="tripod-actions-row">
+                    <button type="button" id="btn-tripod-open-editor" class="tripod-act-btn" title="Otvoriť alebo skryť plávajúci editor Vlastnej dráhy na karte 📍 Statív (3D stĺpik v mape, presun ťahaním)">⚙️ Editor v mape</button>
+                    <button type="button" id="btn-tripod-viewfinder" class="tripod-act-btn is-vf" title="Otvoriť 3D hľadáčik okom statívu a prejsť si celú trasu kolieskom myši alebo šípkami (skratka V)" disabled>🔴 Hľadáčik (V)</button>
+                </div>
             </div>
             <div class="control-group" id="view-3d-group">
                 <button id="btn-view-3d" type="button" title="Prepínať medzi 2D mapou (Leaflet + WebGL) a 3D preletom terénom (MapLibre + Mapterhorn Lidar)">2D</button>
@@ -22585,6 +22941,9 @@
                 <polyline id="ccam-svg-curve-line" fill="none" points="" />
             </svg>
             <div id="custom-cam-markers-layer"></div>
+            <div id="ccam-tripod-ground-pin" class="ccam-tripod-ground-pin" title="📍 Pevný bod (Statív) • Ľavým ťahaním presuniete bod na mape • Kolieskom myši meníte základnú výšku">📍</div>
+            <div id="ccam-tripod-alt-pill" class="ccam-tripod-alt-pill" title="Základná výška statívu (AGL) • Kolieskom myši alebo zvislým ťahaním zmeníte výšku">250 m</div>
+            <div id="ccam-tripod-air-orb" class="ccam-tripod-air-orb" title="Zavesený 3D dron (Statív) • Zvislým ťahaním alebo kolieskom myši upravíte základnú výšku"></div>
             <div id="ccam-drone-probe-layer">
                 <div id="ccam-probe-head-wrap" class="ccam-probe-head-wrap">
                     <div id="ccam-probe-head-dot" class="ccam-probe-head-dot" title="Živá hlavička na trase • Ľavým ťahaním posúvajte po trase a sledujte reálnu rýchlosť dronu na 3D krivke (Shift+ťah = 1D presný posun)"></div>
@@ -23245,19 +23604,38 @@
     <div class="ccam-submode-group">
         <button type="button" id="btn-ccam-mode-rail" class="ccam-btn-active" title="Možnosť A (2D aj 3D): stred pohľadu kamery letí plynulo po naklikanej dráhe s oblúčikmi">🛤️ Koľajnica</button>
         <button type="button" id="btn-ccam-mode-drone" title="Možnosť B (len 3D): dron letí po naklikanej dráhe vo zvolenej výške nad terénom a objektív neustále mieri na hlavičku trasy" disabled>🚁 3D Dron</button>
+        <button type="button" id="btn-ccam-mode-tripod" title="Možnosť C (len PC, 3D): jeden pevný bod vo vzduchu — totálne statický záber alebo gimbal s pružným výťahom a kontrolou terénu" disabled>📍 Statív</button>
     </div>
     <span class="ccam-sep" aria-hidden="true"></span>
+    <div id="ccam-tripod-panel">
+        <div class="tripod-seg-row" role="group" aria-label="Režim statívu">
+            <button type="button" id="btn-ccam-tripod-static" class="tripod-seg-btn" title="Totálne statický záber bez pohybu a bez rotácie">🔒 Statický</button>
+            <button type="button" id="btn-ccam-tripod-gimbal" class="tripod-seg-btn active" title="Dron visí na mieste a gimbal plynulo sleduje hlavičku bez zoomu">🎯 Gimbal</button>
+        </div>
+        <button type="button" id="btn-ccam-tripod-capture" class="tripod-capture-btn" title="Zamknúť presnú 3D polohu a pohľad aktuálnej kamery ako Pevný bod (Statív)">📸 Použiť aktuálny pohľad</button>
+        <div id="ccam-tripod-info" class="tripod-status-box is-warn">Kliknite 📸 alebo priamo do 3D mapy pre umiestnenie bodu.</div>
+        <div id="ccam-tripod-gimbal-checks" class="tripod-checks-stack">
+            <label class="tripod-check-lbl" title="Pružný zvislý výťah po osi Z (stúpa pri vyvýšení trasy a vracia sa späť na základnú výšku)">
+                <input type="checkbox" id="chk-ccam-tripod-elevator" checked>
+                <span>↕️ Pružný výťah (os Z)</span>
+            </label>
+            <label class="tripod-check-lbl" title="Kontrola prekrytia terénom medzi dronom a trasou (LoS)">
+                <input type="checkbox" id="chk-ccam-tripod-los" checked>
+                <span>⛰️ Kontrola terénu (LoS)</span>
+            </label>
+        </div>
+    </div>
     <div class="ccam-sliders-stack">
         <label class="ccam-slider-field" id="ccam-roundness-wrap" title="Miera zaoblenia rohov medzi úsečkami do plynulých Bézierových oblúčikov (0 % = ostré zlomy, 100 % = maximálne plynulé oblúky)">
             <span class="ccam-slider-hdr"><span>Oblúky</span><span class="ccam-slider-val"><span id="lbl-ccam-roundness">50</span>%</span></span>
             <input type="range" id="ccam-roundness" min="0" max="100" step="5" value="50">
         </label>
         <label class="ccam-slider-field group-disabled" id="ccam-drone-alt-wrap" title="Globálna výška letu 3D dronu nad terénom v metroch (50 m – 2500 m, v režime Let až 12000 m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)">
-            <span class="ccam-slider-hdr"><span>Výška dronu</span><span class="ccam-slider-val"><span id="lbl-ccam-drone-alt">250</span> m</span></span>
+            <span class="ccam-slider-hdr"><span id="lbl-ccam-drone-alt-title">Výška dronu</span><span class="ccam-slider-val"><span id="lbl-ccam-drone-alt">250</span> m</span></span>
             <input type="range" id="ccam-drone-alt" min="50" max="2500" step="25" value="250" disabled>
         </label>
     </div>
-    <span class="ccam-sep" aria-hidden="true"></span>
+    <span class="ccam-sep" id="ccam-sep-ghost" aria-hidden="true"></span>
     <div class="ccam-ghost-group">
         <button type="button" id="btn-ccam-ghost" class="ccam-btn-ghost-on" title="Zobraziť alebo skryť polopriehľadnú referenčnú (Ghost) dráhu automatickej kamery Sledovať čiaru (v 3D Drone zobrazuje polohu kamery vo vzduchu)">👻 Ghost</button>
         <button type="button" id="btn-ccam-adopt" title="Prevziať automatickú Ghost dráhu do 6–14 upraviteľných bodov 1…N (v režime 3D Dron automaticky nastaví aj výšku letu)" disabled>📥 Prevziať</button>
@@ -23540,7 +23918,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.633</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.634</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -23585,7 +23963,7 @@
                 <!-- 1. Rýchly štart & 4 zóny -->
                 <div class="help-section" id="hp-start">
                     <div class="help-sec-hdr">
-                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.633)</h3>
+                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.634)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
@@ -23663,7 +24041,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>ℹ️ INFO</strong> <span class="help-badge-both">PC/M</span></td>
-                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.633</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
+                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.634</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>❓ HELP</strong> <span class="help-badge-both">PC/M</span></td>
@@ -23813,7 +24191,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Karta „Pohyb kamery“:</span>
-                        <br>• <strong>Režim kamery:</strong> <em>Sledovať čiaru</em> (plynulý let s predstihom look-ahead a tlmením v serpentínach), <em>Celá trasa</em> (statický pohľad na celú trasu naraz) alebo <em>Vlastná dráha</em> (otvorí PC editor dráhy kamery — pozri nižšie).
+                        <br>• <strong>Režim kamery:</strong> <em>Sledovať čiaru</em> (plynulý let s predstihom look-ahead a tlmením v serpentínach), <em>Celá trasa</em> (statický pohľad na celú trasu naraz), <em>Vlastná dráha</em> (otvorí PC editor dráhy kamery) alebo <strong>📍 Pevný bod (Statív)</strong> <span class="help-badge-pc">PC</span> (zavesenie dronu v jedinom pevnom bode 3D mapy — pozri nižšie).
                         <br>• <strong>Zoom (10 – 18):</strong> Priblíženie mapy v režime <em>Sledovať čiaru</em> (10 = veľký nadhľad, 18 = detail).
                     </div>
                     <div class="help-item">
@@ -23832,7 +24210,17 @@
                         <br>• <strong>Štartovací nálet (Intro):</strong> <em>Vypnutý / 🚀 Rýchly (3 s) / 🎬 Filmový (6 s) / 🏔️ Panoramatický (9 s)</em>. Klesá z nadhľadu k 0. km bez HUD; presne <strong>2,5 s pred koncom náletu</strong> sa rozbehne trasa a rozsvieti HUD.
                     </div>
                     <div class="help-item">
-                        <span class="help-item-title">Plávajúci editor „🎥 Vlastná dráha“ (Koľajnica &amp; 3D Dron) <span class="help-badge-pc">PC</span>:</span>
+                        <span class="help-item-title">📍 Pevný bod (Statív) — pre lyžiarske strediská, bikeparky a malé okruhy <span class="help-badge-pc">PC</span>:</span>
+                        Dostupný <strong>v oboch menu so zdieľaným stavom</strong>: ako rýchla karta priamo po výbere <em>Kamera → 📍 Pevný bod (Statív)</em> aj ako 3. záložka <strong>📍 Statív</strong> v plávajúcom editore <em>🎥 Vlastná dráha</em> (len 3D režim).
+                        <br>• <strong>Nastavenie jedným klikom (WYSIWYG):</strong> V 3D mape si myšou natočte požadovaný záber a kliknite <strong>📸 Použiť aktuálny pohľad</strong> — aplikácia zamkne presnú 3D polohu kamery vo vzduchu aj jej smer. Tlačidlom <strong>⚙️ Editor v mape</strong> otvoríte 3D stĺpik na presun bodu ťahaním/klikom do mapy a úpravu základnej výšky (posuvníkom, ťahaním gule alebo kolieskom myši).
+                        <br>• <strong><code>🔒 Statický</code> (totálny statív):</strong> Kamera visí bez pohybu, bez rotácie, bez gimbalu a bez úvodného náletu počas celej animácie — trasa sa len plynulo vykresľuje v obraze (ideálne na celkový záber zjazdovky s lanovkami).
+                        <br>• <strong><code>🎯 Gimbal</code> (pohľad z jedného miesta):</strong> Pozícia <code>[lng, lat]</code> ostáva pevná bez optického zoomu; kamera z tohto bodu plynulo otáča smer aj náklon za hlavičkou podľa posuvníka <em>Rýchlosť gimbalu</em>.
+                        <br>• <strong><code>↕️ Pružný výťah (os Z)</code>:</strong> Keď trasa v režime <em>Gimbal</em> stúpa vyššie ako dron, kamera plynulo vystúpa kolmo nahor s mäkkým nábehom a pri zjazde zase klesne späť na základnú výšku (na 3D stĺpiku vidno rozsah <code>základ → max. výťah</code>).
+                        <br>• <strong><code>⛰️ Kontrola terénu (LoS)</code>:</strong> Vzorkuje terén medzi dronom a hlavičkou, upozorní na prekážajúci svah (<code>⛰️ Terén v ceste</code>) a pri zapnutom pružnom výťahu kameru automaticky nadvihne ponad hrebeň.
+                        <br>• <strong><code>🔴 Hľadáčik (V)</code> &amp; ukladanie:</strong> Kolieskom myši alebo šípkami si pred spustením prejdete celú trasu priamo okom statívu so živým údajom výťahu aj stavu <code>LoS</code>. Nastavenie sa automaticky ukladá do <code>LocalStorage</code> aj <code>.clink</code> projektov (na mobile sa táto PC voľba nezobrazuje).
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-title">Plávajúci editor „🎥 Vlastná dráha“ (Koľajnica, 3D Dron &amp; Statív) <span class="help-badge-pc">PC</span>:</span>
                         Otvorí sa po zvolení <em>Kamera → Vlastná dráha</em> (panel možno presúvať myšou, dvojklik na hlavičku vráti k ľavému okraju, <strong>▲</strong> zbalí do 1 riadku; počas <em>PLAY/CINEMA</em> sa skryje).
                         <br>• <strong>Prepínač režimu:</strong> <strong>🛤️ Koľajnica</strong> (2D/3D — stred záberu ide po naklikanej krivke s vlastným Zoom/Pitch/Šikmým uhlom; v 3D vidno priesvitnú dráhu objektívu vo vzduchu) alebo <strong>🚁 3D Dron</strong> (len 3D — kamera fyzicky letí po oranžovo-zlatej 3D krivke nad terénom, kým gimbal sleduje hlavičku).
                         <br>• <strong>Kreslenie bodov:</strong> Ľavým klikom do mapy pridávate body <strong>1, 2, 3…N</strong>, ľavým ťahaním ich posúvate, cez <strong>+</strong> rozdelíte úsek, pravým klikom zmažete.
@@ -24038,11 +24426,11 @@
                 <!-- 12. Mobilná verzia -->
                 <div class="help-section" id="hp-mobile">
                     <div class="help-sec-hdr">
-                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.633M)</h3>
+                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.634M)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.633M</em>):
+                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.634M</em>):
                         <br>• <strong>Horná lišta:</strong> Logo <em>CartoLinka</em>, <strong>📂 Otvoriť</strong>, <strong>↩ Späť</strong>, <strong>💾 Uložiť</strong> (zelený indikátor zmien), jazyk a <strong>⚙️</strong> (<em>Tmavý / ❄️ Denný režim ICE, prepínač rozhrania Auto | Mobil | PC, INFO, HELP, RESET</em> — na výkonných tabletoch ako iPad Pro tak môžete po potvrdení varovania prepnúť aj do plného PC rozhrania a kedykoľvek sa vrátiť späť).
                         <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> Prepínač <strong>2D | 3D</strong>, <strong>▶ AI</strong>, <strong>▶ PLAY / ■ STOP</strong>, červená ikona kamery <strong>🎥</strong> a 5 záložiek (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                         <br>• <strong>Výsuvný Bottom Sheet:</strong> Nad hárkom ostáva 100 % živá mapa (zatvoríte cez ✕, kliknutím na záložku alebo stiahnutím tiahla nadol; pri <em>PLAY</em> a <em>🎥</em> sa zbalí sám). Na šírku (landscape) sa dock zlúči a panel ukotví vľavo (340 px). Posuvníky majú krokovacie tlačidlá <strong>− / +</strong>.
@@ -24200,7 +24588,7 @@
                         <a href="#help-hobby-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        • <strong>Pohyb a rýchlosť:</strong> <em>Sledovať čiaru</em> (+ <em>Zoom</em>), <em>Celá trasa</em> alebo na PC <strong>Vlastná dráha</strong> (<em>🛤️ Koľajnica</em> alebo <em>🚁 3D Dron</em> — najrýchlejšie kliknite <strong>📥 Prevziať</strong> a upravte body; <code>V</code> prepne priamo do hľadáčika dronu). Pre dĺžku videa je najľahšia voľba <strong>Presná dĺžka (1 – 1 800 s)</strong>.
+                        • <strong>Pohyb a rýchlosť:</strong> <em>Sledovať čiaru</em> (+ <em>Zoom</em>), <em>Celá trasa</em>, na PC <strong>Vlastná dráha</strong> (<em>🛤️ Koľajnica</em> / <em>🚁 3D Dron</em> — najrýchlejšie kliknite <strong>📥 Prevziať</strong> a upravte body) alebo <strong>📍 Pevný bod (Statív)</strong> pre zjazdovky a krátke okruhy (natočte 3D mapu → <strong>📸 Použiť aktuálny pohľad</strong> → vyberte <em>🔒 Statický</em> alebo <em>🎯 Gimbal</em> s pružným výťahom a kontrolou terénu <em>LoS</em>; <code>V</code> otvorí hľadáčik). Pre dĺžku videa je najľahšia voľba <strong>Presná dĺžka (1 – 1 800 s)</strong>.
                         <br>• <strong>3D karty &amp; 🎬 Záver 3D:</strong> Po prepnutí na <strong>3D</strong> nastavíte náklon, úvodný nálet (Intro), výšku kopcov, slnko, náladu oblohy, hmlu a dohľad (50 km). V karte <strong>🎬 Záver 3D &amp; Jastrab</strong> vyberiete štýl záveru (napr. <em>Oddialenie, Pomalý oblet</em> alebo <strong>🦅 Jastrab</strong> nad POI bodom) a otestujete cez <strong>🎬 Náhľad</strong>.
                         <div class="help-warning-guide">
                             <h4>⚠️ Upozornenie k výkonu (Tieňovanie svahov):</h4>
@@ -24250,7 +24638,7 @@
                     </div>
                     <div class="help-item">
                         <strong>Časová os (PC):</strong> Potiahnite bežec na spodnej lište s profilom pre rýchly skok na ľubovoľnú sekundu. <code>Medzerník</code> = pauza, <code>← / →</code> = krok, <code>R</code> / <strong>〰️ Celá</strong> = zobraziť celú trasu bez posunu mapy, <code>Esc</code> = zavrieť okno / ukončiť záznam.
-                        <br><strong>Mobil (v2.633M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
+                        <br><strong>Mobil (v2.634M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
@@ -24286,7 +24674,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.633</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.634</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -24318,13 +24706,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.633</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.634</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.633</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.634</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -24774,7 +25162,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.633';
+    const CARTOLINKA_I18N_BUILD = '2.634';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -26463,7 +26851,26 @@
         showRouteLinks: true,       // prerušované spojnice bodov k polohe hlavičky na trase
         ghostCurve: [],             // nasimulovaná automatická trajektória [{ lat, lon, mx, my }]
         ghostModeKey: '',           // podpis pre cache (trasa + režim + parametre kamery)
-        ghostSuggestedDroneAltM: 250
+        ghostSuggestedDroneAltM: 250,
+        // 📍 Pevný bod (Statív) – len PC, 3D (zdieľaný stav pre menu Kamera aj plávajúci panel Vlastná dráha)
+        tripod: {
+            mode: 'gimbal',         // 'static' (totálne statický záber) | 'gimbal' (dron vo vise + plynulý gimbal bez zoomu)
+            lat: null,
+            lon: null,
+            baseAltM: 250,          // základná výška nad terénom (AGL v metroch)
+            elevatorEnabled: true,  // pružný zvislý výťah po osi Z (stúpanie + návrat na základňu)
+            losCheckEnabled: true,  // kontrola prekrytia terénom (Line-of-Sight) + zdvih ponad hrebeň
+            staticPose: null,       // { centerLon, centerLat, zoom, pitch, bearing, centerEle, hasEle }
+            editorOpen: false,      // otvorenie plávajúceho panela Vlastná dráha na karte Statív
+            lastBaseGroundWorldM: 0,
+            lastMaxAltAglM: null,
+            lastMaxAltWorldM: null,
+            lastMaxPitchDeg: 0,
+            lastLosBlockedCount: 0,
+            lastLosSampleCount: 0,
+            lastLosPeakLiftM: 0,
+            lastUnderDroneWarn: false
+        }
     };
     // Rýchla bezalokačná cache AMSL (PCHIP) & AGL výškových kotiev pre 240 Hz 3D Dron (0 DEM dopytov za snímku)
     let ccamDroneAltAnchorU = new Float64Array(16);
@@ -26484,6 +26891,36 @@
     const ccamStatsBadgeEl = document.getElementById('ccam-stats-badge');
     const btnCcamModeRailEl = document.getElementById('btn-ccam-mode-rail');
     const btnCcamModeDroneEl = document.getElementById('btn-ccam-mode-drone');
+    const btnCcamModeTripodEl = document.getElementById('btn-ccam-mode-tripod');
+    const tripodQuickCardEl = document.getElementById('tripod-quick-card');
+    const tripod2DWarnEl = document.getElementById('tripod-2d-warn');
+    const btnTripodSwitch3DEl = document.getElementById('btn-tripod-switch-3d');
+    const btnTripodModeStaticEl = document.getElementById('btn-tripod-mode-static');
+    const btnTripodModeGimbalEl = document.getElementById('btn-tripod-mode-gimbal');
+    const btnTripodCaptureEl = document.getElementById('btn-tripod-capture');
+    const tripodStatusReadoutEl = document.getElementById('tripod-status-readout');
+    const tripodAltWrapEl = document.getElementById('tripod-alt-wrap');
+    const tripodBaseAltInputEl = document.getElementById('tripod-base-alt');
+    const lblTripodBaseAltEl = document.getElementById('lbl-tripod-base-alt');
+    const tripodGimbalOptsEl = document.getElementById('tripod-gimbal-opts');
+    const chkTripodElevatorEl = document.getElementById('chk-tripod-elevator');
+    const chkTripodLosEl = document.getElementById('chk-tripod-los');
+    const btnTripodOpenEditorEl = document.getElementById('btn-tripod-open-editor');
+    const btnTripodViewfinderEl = document.getElementById('btn-tripod-viewfinder');
+    const btnCcamTripodStaticEl = document.getElementById('btn-ccam-tripod-static');
+    const btnCcamTripodGimbalEl = document.getElementById('btn-ccam-tripod-gimbal');
+    const btnCcamTripodCaptureEl = document.getElementById('btn-ccam-tripod-capture');
+    const ccamTripodInfoEl = document.getElementById('ccam-tripod-info');
+    const ccamTripodGimbalChecksEl = document.getElementById('ccam-tripod-gimbal-checks');
+    const chkCcamTripodElevatorEl = document.getElementById('chk-ccam-tripod-elevator');
+    const chkCcamTripodLosEl = document.getElementById('chk-ccam-tripod-los');
+    const lblCcamDroneAltTitleEl = document.getElementById('lbl-ccam-drone-alt-title');
+    const ccamTripodGroundPinEl = document.getElementById('ccam-tripod-ground-pin');
+    const ccamTripodAltPillEl = document.getElementById('ccam-tripod-alt-pill');
+    const ccamTripodAirOrbEl = document.getElementById('ccam-tripod-air-orb');
+    let cam3dTripodStaticPose = null;
+    let ccamTripodDraggingGround = false;
+    let ccamTripodDraggingAlt = false;
     const ccamRoundnessInputEl = document.getElementById('ccam-roundness');
     const lblCcamRoundnessEl = document.getElementById('lbl-ccam-roundness');
     const ccamDroneAltWrapEl = document.getElementById('ccam-drone-alt-wrap');
@@ -40875,6 +41312,9 @@
 
     function getHawkReferenceOriginLatLon() {
         const camMode = document.getElementById('camera-mode')?.value || 'follow';
+        if (camMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+            return { lat: customCamState.tripod.lat, lon: customCamState.tripod.lon, source: 'drone' };
+        }
         if (camMode === 'custom' && typeof customCamState !== 'undefined' && customCamState && customCamState.subMode === 'drone') {
             if (Array.isArray(customCamState.sampledCurve) && customCamState.sampledCurve.length >= 2) {
                 const lastD = customCamState.sampledCurve[customCamState.sampledCurve.length - 1];
@@ -46163,10 +46603,16 @@
 
     document.getElementById('camera-mode').addEventListener('change', e => {
         const hasValidPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-        if (IS_MOBILE_BROWSER && e.target.value === 'custom' && !hasValidPath) {
+        if (IS_MOBILE_BROWSER && ((e.target.value === 'custom' && !hasValidPath) || e.target.value === 'tripod')) {
             e.target.value = 'follow';
         }
+        if (!IS_MOBILE_BROWSER && e.target.value === 'tripod' && typeof analyzeTripodRouteEnvelope === 'function') {
+            analyzeTripodRouteEnvelope();
+        }
         syncZoomControlForCameraMode();
+        if (!IS_MOBILE_BROWSER && typeof syncTripodUI === 'function') {
+            syncTripodUI();
+        }
         if (typeof syncCustomCamBarUI === 'function') {
             syncCustomCamBarUI();
         }
@@ -49583,7 +50029,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.633M' : 'v2.633',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.634M' : 'v2.634',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -49667,7 +50113,7 @@
                     autoType: s.autoType || null,
                     rawTempC: (typeof s.rawTempC === 'number' && !isNaN(s.rawTempC)) ? s.rawTempC : null
                 })),
-                customCam: (typeof serializeCustomCamTrackData === 'function' && (customCamState.waypoints.length > 0 || (!IS_MOBILE_BROWSER && document.getElementById('camera-mode')?.value === 'custom')))
+                customCam: (typeof serializeCustomCamTrackData === 'function' && (customCamState.waypoints.length > 0 || (typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) || (!IS_MOBILE_BROWSER && (document.getElementById('camera-mode')?.value === 'custom' || document.getElementById('camera-mode')?.value === 'tripod'))))
                     ? serializeCustomCamTrackData()
                     : null,
                 climbs: (typeof serializeClimbTrackData === 'function')
@@ -50677,6 +51123,11 @@
                             if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
                             const camSelClink = document.getElementById('camera-mode');
                             if (camSelClink) camSelClink.value = 'custom';
+                            if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
+                            if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
+                        } else if (!IS_MOBILE_BROWSER && st && st.cameraMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                            const camSelClink = document.getElementById('camera-mode');
+                            if (camSelClink) camSelClink.value = 'tripod';
                             if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
                             if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
                         }
@@ -52631,6 +53082,10 @@
                 if (wantCamMode === 'custom' && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC()) {
                     const camSelImp = document.getElementById('camera-mode');
                     if (camSelImp) camSelImp.value = 'custom';
+                    if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
+                } else if (!IS_MOBILE_BROWSER && wantCamMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                    const camSelImp = document.getElementById('camera-mode');
+                    if (camSelImp) camSelImp.value = 'tripod';
                     if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
                 }
             }
@@ -54938,10 +55393,15 @@
         }
         const rawCamMode = document.getElementById('camera-mode')?.value || 'follow';
         const hasValidCustom3D = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-        const camMode = (IS_MOBILE_BROWSER && rawCamMode === 'custom' && !hasValidCustom3D) ? 'follow' : rawCamMode;
+        const camMode = (IS_MOBILE_BROWSER && ((rawCamMode === 'custom' && !hasValidCustom3D) || rawCamMode === 'tripod')) ? 'follow' : rawCamMode;
         const isCustomMode = (camMode === 'custom' && (!IS_MOBILE_BROWSER || hasValidCustom3D));
+        const isTripodMode = Boolean(!IS_MOBILE_BROWSER && camMode === 'tripod');
+        const isTripodStatic = Boolean(isTripodMode && typeof customCamState !== 'undefined' && customCamState.tripod && customCamState.tripod.mode === 'static');
+        const isTripodGimbal = Boolean(isTripodMode && !isTripodStatic);
         const isCustomDrone = Boolean(isCustomMode && active3d && typeof customCamState !== 'undefined' && customCamState.subMode === 'drone');
         const isCustomRail = Boolean(isCustomMode && !isCustomDrone);
+        const isGimbalDriven = Boolean(isCustomDrone || (active3d && isTripodGimbal));
+        const isPoseLocked = Boolean(isCustomDrone || (active3d && isTripodMode));
 
         const optOrbit = cam3dOrientationSel?.querySelector('option[value="orbit"]');
         const optHeading = cam3dOrientationSel?.querySelector('option[value="heading"]');
@@ -54952,17 +55412,17 @@
             optHeading.disabled = (camMode === 'static');
         }
         if (cam3dOrientationSel) {
-            if ((camMode === 'follow' || isCustomMode) && cam3dOrientationSel.value === 'orbit') {
+            if ((camMode === 'follow' || isCustomMode || isTripodMode) && cam3dOrientationSel.value === 'orbit') {
                 cam3dOrientationSel.value = 'heading';
             } else if (camMode === 'static' && cam3dOrientationSel.value === 'heading') {
                 cam3dOrientationSel.value = 'orbit';
             }
-            cam3dOrientationSel.disabled = isCustomDrone;
+            cam3dOrientationSel.disabled = isPoseLocked;
             const orientRow = cam3dOrientationSel.closest('.cfg-3d-row');
-            if (orientRow) orientRow.classList.toggle('group-disabled', isCustomDrone);
+            if (orientRow) orientRow.classList.toggle('group-disabled', isPoseLocked);
         }
         const curOrientation = cam3dOrientationSel?.value || (camMode === 'static' ? 'orbit' : 'heading');
-        const isRotSpeedActive = isCustomDrone || (curOrientation === 'heading' || curOrientation === 'orbit');
+        const isRotSpeedActive = !isTripodStatic && (isGimbalDriven || (curOrientation === 'heading' || curOrientation === 'orbit'));
         if (cfg3dOrbitSpeedRow) {
             cfg3dOrbitSpeedRow.classList.toggle('group-disabled', !isRotSpeedActive);
         }
@@ -54970,15 +55430,18 @@
             cam3dOrbitSpeedInput.disabled = !isRotSpeedActive;
         }
         if (cam3dPitchInput) {
-            cam3dPitchInput.disabled = isCustomDrone;
+            cam3dPitchInput.disabled = isPoseLocked;
             const pitchRow = cam3dPitchInput.closest('.cfg-3d-row');
-            if (pitchRow) pitchRow.classList.toggle('group-disabled', isCustomDrone);
+            if (pitchRow) pitchRow.classList.toggle('group-disabled', isPoseLocked);
         }
         const lblOrbitTitle = document.getElementById('lbl-3d-orbit-title');
         if (lblOrbitTitle) {
-            lblOrbitTitle.innerText = isCustomDrone
+            lblOrbitTitle.innerText = isGimbalDriven
                 ? 'Rýchlosť gimbalu'
                 : ((curOrientation === 'heading') ? 'Rýchlosť otáčania' : 'Rýchlosť krúženia');
+        }
+        if (!IS_MOBILE_BROWSER && typeof syncTripodUI === 'function') {
+            syncTripodUI();
         }
         const lblPitch = document.getElementById('lbl-3d-pitch');
         if (lblPitch && cam3dPitchInput) lblPitch.innerText = `${cam3dPitchInput.value}°`;
@@ -55686,6 +56149,12 @@
     function get3DLockedBasemapMaxZoom(cfg) {
         const srcMax = (cfg && typeof cfg.maxzoom === 'number') ? cfg.maxzoom : 19;
         const cameraMode = document.getElementById('camera-mode')?.value || 'follow';
+        if (cameraMode === 'tripod' && typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC()) {
+            if (typeof estimateTripodLockedMaxZoom === 'function') {
+                return estimateTripodLockedMaxZoom(srcMax);
+            }
+            return Math.min(srcMax, 16);
+        }
         if (cameraMode === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC()) {
             if (typeof estimate3DDroneLockedMaxZoom === 'function') {
                 return estimate3DDroneLockedMaxZoom(srcMax);
@@ -64433,6 +64902,88 @@
         cam3dTargetSlopeZoomOff = 0;
         cam3dDynSlopeZoomVel = 0;
 
+        cam3dTripodStaticPose = null;
+        if (cfg3d.cameraMode === 'tripod' && typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC()) {
+            if (isTripodStaticActivePC()) {
+                const sp = resolveTripodStaticPose(cfg3d);
+                if (sp) {
+                    cam3dTripodStaticPose = sp;
+                    intro3DTargetPose = null;
+                    cam3dBearingDeg = sp.bearing;
+                    cam3dPrevBearingDeg = sp.bearing;
+                    cam3dBearingVel = 0;
+                    cam3dDynPitchDeg = sp.pitch;
+                    cam3dPrevDynPitchDeg = sp.pitch;
+                    cam3dTargetPitchDeg = sp.pitch;
+                    cam3dDynPitchVel = 0;
+                    cam3dEle = sp.centerEle;
+                    cam3dPrevEle = sp.centerEle;
+                    cam3dSmoothedTargetEle = sp.centerEle;
+                    cam3dLastRawGroundEle = sp.centerEle;
+                    cam3dEleInitialized = Boolean(sp.hasEle);
+                    sync3DBasemapMaxZoomIfNeeded();
+                    if (sp.hasEle) {
+                        set3DCenterClamped(false);
+                        jump3DCameraWithElevation([sp.centerLon, sp.centerLat], sp.zoom, sp.pitch, sp.bearing, sp.centerEle);
+                    } else {
+                        set3DCenterClamped(true);
+                        map3d.jumpTo({ center: [sp.centerLon, sp.centerLat], zoom: sp.zoom, pitch: sp.pitch, bearing: sp.bearing });
+                    }
+                    sync3DHeadMarkerScreenPos();
+                    return;
+                }
+            } else {
+                const initTp = computeTripodGimbalPoseAtPoint(activePoints[0].lat, activePoints[0].lon, activePoints[0].ele || 0, cfg3d, 0);
+                if (initTp) {
+                    cam3dBearingDeg = initTp.bearingDeg;
+                    cam3dPrevBearingDeg = initTp.bearingDeg;
+                    cam3dBearingVel = 0;
+                    cam3dDynPitchDeg = initTp.pitchDeg;
+                    cam3dPrevDynPitchDeg = initTp.pitchDeg;
+                    cam3dTargetPitchDeg = initTp.pitchDeg;
+                    cam3dDynPitchVel = 0;
+                    cam3dDroneStartZoom = initTp.zoom;
+                    sync3DBasemapMaxZoomIfNeeded();
+                    const useIntroTp = Boolean(cfg3d.introMode && cfg3d.introMode !== 'off');
+                    if (useIntroTp) {
+                        const startPitchTp = Math.max(24, Math.min(54, initTp.pitchDeg - 7));
+                        const bearingSweepTp = 9.0;
+                        const startBearingTp = (initTp.bearingDeg - bearingSweepTp + 360) % 360;
+                        const startZoomTp = Math.max(7.5, initTp.zoom - 0.85);
+                        intro3DTargetPose = {
+                            startLon: initTp.centerLon, startLat: initTp.centerLat,
+                            startZoom: startZoomTp, startPitch: startPitchTp, startBearing: startBearingTp,
+                            endLon: initTp.centerLon, endLat: initTp.centerLat,
+                            endZoom: initTp.zoom, endPitch: initTp.pitchDeg, endBearing: initTp.bearingDeg,
+                            bearingSweepDeg: bearingSweepTp,
+                            targetEleWorldM: initTp.targetEleWorldM,
+                            droneAltWorldM: initTp.droneAltWorldM,
+                            droneGroundEleWorldM: initTp.droneGroundEleWorldM
+                        };
+                        setHudIntroHidden(true);
+                        set3DCenterClamped(true);
+                        map3d.jumpTo({ center: [initTp.centerLon, initTp.centerLat], zoom: startZoomTp, pitch: startPitchTp, bearing: startBearingTp });
+                    } else {
+                        intro3DTargetPose = null;
+                        const hasTerrTp = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+                        if (hasTerrTp && Number.isFinite(initTp.targetEleWorldM)) {
+                            set3DCenterClamped(false);
+                            jump3DCameraWithElevation([initTp.centerLon, initTp.centerLat], initTp.zoom, initTp.pitchDeg, initTp.bearingDeg, initTp.targetEleWorldM);
+                            cam3dEle = initTp.targetEleWorldM;
+                            cam3dPrevEle = initTp.targetEleWorldM;
+                            cam3dSmoothedTargetEle = initTp.targetEleWorldM;
+                            cam3dLastRawGroundEle = initTp.targetEleWorldM;
+                            cam3dEleInitialized = true;
+                        } else {
+                            set3DCenterClamped(true);
+                            map3d.jumpTo({ center: [initTp.centerLon, initTp.centerLat], zoom: initTp.zoom, pitch: initTp.pitchDeg, bearing: initTp.bearingDeg });
+                        }
+                    }
+                    sync3DHeadMarkerScreenPos();
+                    return;
+                }
+            }
+        }
         if (cfg3d.cameraMode === 'follow' || cfg3d.cameraMode === 'custom') {
             const useCustomDrone3D = (cfg3d.cameraMode === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC());
             const useCustomRail3D = (cfg3d.cameraMode === 'custom' && !useCustomDrone3D && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
@@ -67417,7 +67968,8 @@
             timelineCurrentFrac = 0;
         }
         const camModeCheck = document.getElementById('camera-mode')?.value || 'follow';
-        if (!skipIntro && is3DModeActive() && map3d && map3dReady && (camModeCheck === 'follow' || camModeCheck === 'custom') && cached3DCamSettings.introMode !== 'off' && intro3DTargetPose) {
+        const allowTripodIntro = Boolean(camModeCheck === 'tripod' && typeof isTripodGimbalActivePC === 'function' && isTripodGimbalActivePC());
+        if (!skipIntro && is3DModeActive() && map3d && map3dReady && (camModeCheck === 'follow' || camModeCheck === 'custom' || allowTripodIntro) && cached3DCamSettings.introMode !== 'off' && intro3DTargetPose) {
             isPreviewMode = false;
             if (!skipPrepare || !is3DCustomGlActive()) {
                 syncCanvasStyles();
@@ -67445,9 +67997,11 @@
 
         const milestoneTarget = parseFloat(document.getElementById('milestone-km').value) || 1;
         const rawCameraModeAnim = document.getElementById('camera-mode').value;
+        const useTripodStatic = Boolean(is3DModeActive() && rawCameraModeAnim === 'tripod' && typeof isTripodStaticActivePC === 'function' && isTripodStaticActivePC());
+        const useTripodGimbal = Boolean(is3DModeActive() && rawCameraModeAnim === 'tripod' && typeof isTripodGimbalActivePC === 'function' && isTripodGimbalActivePC());
         const useCustomDrone = (is3DModeActive() && rawCameraModeAnim === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC());
         const useCustomRail = (rawCameraModeAnim === 'custom' && !useCustomDrone && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-        const cameraMode = (rawCameraModeAnim === 'custom') ? 'follow' : rawCameraModeAnim;
+        const cameraMode = (rawCameraModeAnim === 'custom' || useTripodGimbal) ? 'follow' : (useTripodStatic || rawCameraModeAnim === 'tripod' ? 'static' : rawCameraModeAnim);
         const targetZoom = parseInt(document.getElementById('camera-zoom').value);
 
         const speedMode = document.getElementById('speed-mode').value;
@@ -67749,6 +68303,45 @@
         let droneGroundRawLast = null;
         let droneEleSampleAccum = 0;
         let droneAltCacheRefreshAccum = 0;
+        let tripodAimEle = 0;
+        let tripodAimEleVel = 0;
+        let tripodDesiredAltWorld = 0;
+        let tripodStaticLivePose = useTripodStatic ? (cam3dTripodStaticPose || resolveTripodStaticPose(get3DCameraSettings())) : null;
+        if (useTripodGimbal && typeof computeTripodGimbalPoseAtPoint === 'function') {
+            const initTpSeed = computeTripodGimbalPoseAtPoint(activePoints[0].lat, activePoints[0].lon, activePoints[0].ele || 0, get3DCameraSettings(), 0);
+            currCamX = (activePoints[0].lon - refLon) * mPerLon;
+            currCamY = (activePoints[0].lat - refLat) * mPerLat;
+            prevCamX = currCamX;
+            prevCamY = currCamY;
+            camVx = 0; camVy = 0;
+            if (initTpSeed) {
+                prevDroneZoom = initTpSeed.zoom;
+                currDroneZoom = initTpSeed.zoom;
+                droneZoomVel = 0;
+                droneAltWorld = initTpSeed.droneAltWorldM;
+                tripodDesiredAltWorld = initTpSeed.droneAltWorldM;
+                droneAltVel = 0;
+                droneAltInitialized = true;
+                droneGroundSmoothed = initTpSeed.droneGroundEleWorldM;
+                droneGroundRawLast = initTpSeed.droneGroundEleWorldM;
+                droneGroundInitialized = true;
+                cam3dBearingDeg = initTpSeed.bearingDeg;
+                cam3dPrevBearingDeg = initTpSeed.bearingDeg;
+                cam3dBearingVel = 0;
+                cam3dDynPitchDeg = initTpSeed.pitchDeg;
+                cam3dPrevDynPitchDeg = initTpSeed.pitchDeg;
+                cam3dTargetPitchDeg = initTpSeed.pitchDeg;
+                cam3dDynPitchVel = 0;
+                cam3dEle = initTpSeed.targetEleWorldM;
+                cam3dPrevEle = initTpSeed.targetEleWorldM;
+                cam3dSmoothedTargetEle = initTpSeed.targetEleWorldM;
+                cam3dLastRawGroundEle = initTpSeed.targetEleWorldM;
+                tripodAimEle = initTpSeed.targetEleWorldM;
+                tripodAimEleVel = 0;
+                cam3dEleVel = 0;
+                cam3dEleInitialized = true;
+            }
+        }
         if (useCustomDrone && (!handoffOpts || !cachedPreparedDroneAltReady) && typeof rebuildCustomCamDroneAltAnchorCache === 'function') {
             rebuildCustomCamDroneAltAnchorCache();
             cachedPreparedDroneAltReady = true;
@@ -68248,6 +68841,20 @@
                     camVy += accY * dt;
                     currCamX += camVx * dt;
                     currCamY += camVy * dt;
+                } else if (useTripodGimbal) {
+                    // 📍 Pevný bod (Statív) – Gimbal: mäkké tlmenie zámeru na hlavičku trasy (dron drží pevné [lng, lat])
+                    const hLatTp = pCurr.lat + (pNext.lat - pCurr.lat) * stepFrac;
+                    const hLonTp = pCurr.lon + (pNext.lon - pCurr.lon) * stepFrac;
+                    const headXTp = (hLonTp - refLon) * mPerLon;
+                    const headYTp = (hLatTp - refLat) * mPerLat;
+                    const gimbalSpdCfg = Math.max(1, Math.min(25, (typeof cached3DCamSettings !== 'undefined' && cached3DCamSettings.orbitSpeedDegPerSec) ? cached3DCamSettings.orbitSpeedDegPerSec : 6));
+                    const omegaTp = 0.70 + (gimbalSpdCfg / 25.0) * 1.90;
+                    const accXTp = omegaTp * omegaTp * (headXTp - currCamX) - 2.0 * omegaTp * camVx;
+                    const accYTp = omegaTp * omegaTp * (headYTp - currCamY) - 2.0 * omegaTp * camVy;
+                    camVx += accXTp * dt;
+                    camVy += accYTp * dt;
+                    currCamX += camVx * dt;
+                    currCamY += camVy * dt;
                 } else if (useCustomRail) {
                     // Krok 3 (Možnosť A – len PC): plynulý let kamery presne po vlastnej vyhladenej Bézierovej koľajnici (0 % -> 100 %)
                     const cPt = sampleCustomCamCurveAtProgress(stepCustomProg01);
@@ -68335,7 +68942,88 @@
                 cam3dPrevDynPitchDeg = cam3dDynPitchDeg;
                 cam3dPrevDynSlopeZoomOff = cam3dDynSlopeZoomOff;
 
-                if (cameraMode === 'follow' && useCustomDrone) {
+                if (cameraMode === 'follow' && useTripodGimbal) {
+                    // 📍 Pevný bod (Statív) – Gimbal: zamknuté [lng, lat] + pružný výťah po osi Z + LoS kontrola terénu
+                    prevDroneZoom = currDroneZoom;
+                    const tp = ensureTripodStateObj();
+                    const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
+                    const curTargetLat = refLat + (currCamY / mPerLat);
+                    const curTargetLon = refLon + (currCamX / mPerLon);
+                    const headLatNow = pCurr.lat + (pNext.lat - pCurr.lat) * stepFrac;
+                    const headLonNow = pCurr.lon + (pNext.lon - pCurr.lon) * stepFrac;
+                    const headGpxRawEle = (pCurr.ele || 0) + ((pNext.ele || 0) - (pCurr.ele || 0)) * stepFrac;
+                    const hasTerrTp = Boolean(map3d && typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+
+                    droneEleSampleAccum += dt;
+                    if (!droneGroundInitialized || !cam3dEleInitialized || droneEleSampleAccum >= 0.08) {
+                        droneEleSampleAccum = 0;
+                        const rawUnderTp = hasTerrTp ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
+                        if (rawUnderTp !== null && Number.isFinite(rawUnderTp)) {
+                            droneGroundRawLast = rawUnderTp;
+                            droneGroundSmoothed = rawUnderTp;
+                            droneGroundInitialized = true;
+                        }
+                        const effHeadGround = resolveCustomCamTargetWorldEleM(headLonNow, headLatNow, headGpxRawEle, exag, hasTerrTp);
+                        if (!cam3dEleInitialized) {
+                            cam3dEle = effHeadGround;
+                            cam3dPrevEle = effHeadGround;
+                            cam3dSmoothedTargetEle = effHeadGround;
+                            cam3dLastRawGroundEle = effHeadGround;
+                            tripodAimEle = effHeadGround;
+                            cam3dEleVel = 0;
+                            tripodAimEleVel = 0;
+                            cam3dEleInitialized = true;
+                        } else {
+                            cam3dLastRawGroundEle = effHeadGround;
+                            cam3dSmoothedTargetEle += (effHeadGround - cam3dSmoothedTargetEle) * 0.35;
+                        }
+                        const tpGroundNow = droneGroundInitialized ? droneGroundSmoothed : effHeadGround;
+                        const altEval = computeTripodDesiredWorldAlt(
+                            tp.lat, tp.lon, tp.baseAltM, tpGroundNow,
+                            headLatNow, headLonNow, effHeadGround,
+                            exag, hasTerrTp, Boolean(tp.elevatorEnabled), Boolean(tp.losCheckEnabled)
+                        );
+                        tripodDesiredAltWorld = altEval.desiredWorldAlt;
+                    }
+
+                    // Hladká pružina 2. rádu pre výšku cieľa aj pružný zvislý výťah dronu (stúpanie aj návrat na základňu)
+                    if (cam3dEleInitialized) {
+                        const omegaT = 1.45;
+                        const tAcc = omegaT * omegaT * (cam3dSmoothedTargetEle - cam3dEle) - 2.0 * omegaT * cam3dEleVel;
+                        cam3dEleVel += tAcc * dt;
+                        cam3dEle += cam3dEleVel * dt;
+                        tripodAimEle = cam3dEle;
+                    }
+                    if (!droneAltInitialized) {
+                        droneAltWorld = tripodDesiredAltWorld;
+                        droneAltVel = 0;
+                        droneAltInitialized = true;
+                    } else {
+                        const omegaElev = 1.15;
+                        const eAcc = omegaElev * omegaElev * (tripodDesiredAltWorld - droneAltWorld) - 2.0 * omegaElev * droneAltVel;
+                        droneAltVel += eAcc * dt;
+                        droneAltWorld += droneAltVel * dt;
+                        if (droneGroundInitialized) {
+                            const hardFloor = droneGroundSmoothed + CCAM_DRONE_MIN_CLEARANCE_M * exag;
+                            if (droneAltWorld < hardFloor) {
+                                droneAltWorld = hardFloor;
+                                if (droneAltVel < 0) droneAltVel = 0;
+                            }
+                        }
+                    }
+
+                    const solvedTp = solve3DDroneCameraPose(
+                        tp.lat, tp.lon, droneAltWorld,
+                        curTargetLat, curTargetLon, tripodAimEle,
+                        exag, cam3dBearingDeg, MAP3D_DRONE_FLIGHT_MAX_PITCH
+                    );
+                    if (solvedTp) {
+                        cam3dBearingDeg = solvedTp.bearingDeg;
+                        cam3dTargetPitchDeg = solvedTp.pitchDeg;
+                        cam3dDynPitchDeg = solvedTp.pitchDeg;
+                        currDroneZoom = solvedTp.zoom;
+                    }
+                } else if (cameraMode === 'follow' && useCustomDrone) {
                     // Krok 4: 240 Hz 3D Dron – fyzický let kamery po vlastnej krivke vo zvolenej výške nad terénom + gimbal na hlavičku trasy
                     prevDroneZoom = currDroneZoom;
                     const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
@@ -68652,7 +69340,9 @@
                     cam3dDynSlopeZoomVel += zAcc * dt;
                     cam3dDynSlopeZoomOff = Math.max(-0.55, Math.min(0.55, cam3dDynSlopeZoomOff + cam3dDynSlopeZoomVel * dt));
                 } else {
-                    if (cfg3d.orientation === 'orbit') {
+                    if (useTripodStatic && tripodStaticLivePose) {
+                        cam3dBearingDeg = tripodStaticLivePose.bearing;
+                    } else if (cfg3d.orientation === 'orbit') {
                         cam3dBearingDeg = (cam3dBearingDeg + cfg3d.orbitSpeedDegPerSec * dt) % 360;
                     } else {
                         cam3dBearingDeg = 0;
@@ -68725,7 +69415,22 @@
                 ? Math.max(0, Math.min(1, rDistKm / totalDistKm))
                 : resumeStartFrac;
             if (cameraMode === 'follow') {
-                if (useCustomDrone) {
+                if (useTripodGimbal && typeof computeTripodGimbalPoseAtPoint === 'function') {
+                    currCamX = (rLon - refLon) * mPerLon;
+                    currCamY = (rLat - refLat) * mPerLat;
+                    prevCamX = currCamX;
+                    prevCamY = currCamY;
+                    camVx = 0; camVy = 0;
+                    const sTp = computeTripodGimbalPoseAtPoint(rLat, rLon, rp0.ele || 0, get3DCameraSettings(), 0);
+                    if (sTp) {
+                        prevDroneZoom = sTp.zoom; currDroneZoom = sTp.zoom; droneZoomVel = 0;
+                        droneAltWorld = sTp.droneAltWorldM; tripodDesiredAltWorld = sTp.droneAltWorldM; droneAltVel = 0; droneAltInitialized = true;
+                        droneGroundSmoothed = sTp.droneGroundEleWorldM; droneGroundRawLast = sTp.droneGroundEleWorldM; droneGroundInitialized = true;
+                        cam3dBearingDeg = sTp.bearingDeg; cam3dPrevBearingDeg = sTp.bearingDeg; cam3dBearingVel = 0;
+                        cam3dDynPitchDeg = sTp.pitchDeg; cam3dPrevDynPitchDeg = sTp.pitchDeg; cam3dTargetPitchDeg = sTp.pitchDeg; cam3dDynPitchVel = 0;
+                        cam3dEle = sTp.targetEleWorldM; cam3dPrevEle = sTp.targetEleWorldM; cam3dSmoothedTargetEle = sTp.targetEleWorldM; cam3dLastRawGroundEle = sTp.targetEleWorldM; tripodAimEle = sTp.targetEleWorldM; cam3dEleVel = 0; cam3dEleInitialized = true;
+                    }
+                } else if (useCustomDrone) {
                     const cProg = (typeof mapRouteProgressToCustomCamProgress === 'function')
                         ? mapRouteProgressToCustomCamProgress(rRouteProg01)
                         : rRouteProg01;
@@ -69130,7 +69835,7 @@
                     const renderCamY = prevCamY + (currCamY - prevCamY) * alpha;
                     liveCamLat = refLat + (renderCamY / mPerLat);
                     liveCamLon = refLon + (renderCamX / mPerLon);
-                    if (useCustomDrone) {
+                    if (useCustomDrone || useTripodGimbal) {
                         liveCamZoom = prevDroneZoom + (currDroneZoom - prevDroneZoom) * alpha;
                     } else if (!useCustomRail) {
                         const renderSlopeZoomOff = cam3dPrevDynSlopeZoomOff + (cam3dDynSlopeZoomOff - cam3dPrevDynSlopeZoomOff) * alpha;
@@ -69169,6 +69874,17 @@
                             intro3DBlendState = null;
                         }
                     }
+                } else if (useTripodStatic && tripodStaticLivePose) {
+                    liveCamLon = tripodStaticLivePose.centerLon;
+                    liveCamLat = tripodStaticLivePose.centerLat;
+                    liveCamZoom = tripodStaticLivePose.zoom;
+                    liveCamPitch = tripodStaticLivePose.pitch;
+                    liveCamBearing = tripodStaticLivePose.bearing;
+                    if (tripodStaticLivePose.hasEle && has3DTerrain) {
+                        useFreeElevation = true;
+                        liveCamEle = tripodStaticLivePose.centerEle;
+                    }
+                    hasValidLiveCam = true;
                 } else if (cam3dStaticCenter) {
                     liveCamLon = cam3dStaticCenter[0];
                     liveCamLat = cam3dStaticCenter[1];
@@ -74602,7 +75318,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.633',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.634',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -74627,7 +75343,7 @@
         const p = Object.assign({}, HELP_SK_DEFAULT, pack || {});
         const modeTag = (currentHelpMode === 'hobby') ? 'HOBBY' : 'PRO';
         const langTag = (lang || 'sk').toUpperCase();
-        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.633';
+        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.634';
         const pdfDocTitle = `CartoLinka_${safeVer}_Navod_${modeTag}_${langTag}`;
         const rawTitle = (p.title || 'V3SOFT CartoLinka – Návod na používanie').replace(/^❓\s*/, '');
         const escPdf = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -75712,6 +76428,8 @@
         if (typeof invalidateCustomCamDroneAltCache === 'function') invalidateCustomCamDroneAltCache();
         if (typeof rebuildCustomCamGhostCurve === 'function') rebuildCustomCamGhostCurve(true);
         if (!IS_MOBILE_BROWSER && typeof refreshCustomCamAltPillsText === 'function') refreshCustomCamAltPillsText();
+        if (!IS_MOBILE_BROWSER && typeof analyzeTripodRouteEnvelope === 'function') analyzeTripodRouteEnvelope();
+        if (!IS_MOBILE_BROWSER && typeof syncTripodUI === 'function') syncTripodUI();
         if (!IS_MOBILE_BROWSER && typeof refreshCustomCam3DAirIfVisible === 'function') refreshCustomCam3DAirIfVisible();
         if (!IS_MOBILE_BROWSER && typeof ccamDroneVfActive !== 'undefined' && ccamDroneVfActive && typeof renderCustomCamDroneViewfinderAtTimeSec === 'function') {
             renderCustomCamDroneViewfinderAtTimeSec(ccamDroneVfTimeSec);
@@ -76523,7 +77241,10 @@
             if (s.cameraMode !== undefined) {
                 const hasValidCustomPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
                 const allowDeferredProjectCustom = Boolean(opts && opts.deferTrailOverlapCheck && !IS_MOBILE_BROWSER);
-                const safeCamMode = (s.cameraMode === 'custom' && !hasValidCustomPath && !allowDeferredProjectCustom) ? 'follow' : s.cameraMode;
+                const hasValidTpRestore = Boolean(!IS_MOBILE_BROWSER && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor());
+                const safeCamMode = (s.cameraMode === 'custom' && !hasValidCustomPath && !allowDeferredProjectCustom)
+                    ? 'follow'
+                    : (s.cameraMode === 'tripod' && (IS_MOBILE_BROWSER || (!hasValidTpRestore && !allowDeferredProjectCustom)) ? 'follow' : s.cameraMode);
                 if (IS_MOBILE_BROWSER && safeCamMode === 'custom' && typeof syncMobileCustomCamOption === 'function') {
                     syncMobileCustomCamOption();
                 }
@@ -78744,6 +79465,798 @@
         return Math.min(srcMax, Math.max(13, Math.min(17, Math.ceil(maxEstZoom))));
     }
 
+    // =========================================================================
+    // 📍 PEVNÝ BOD (STATÍV) – PC 3D MOTOR (Statický záber | Gimbal + pružný výťah + LoS)
+    // =========================================================================
+    function createDefaultTripodState(preservePrefs = null) {
+        return {
+            mode: (preservePrefs && preservePrefs.mode === 'static') ? 'static' : 'gimbal',
+            lat: null,
+            lon: null,
+            baseAltM: (preservePrefs && Number.isFinite(preservePrefs.baseAltM))
+                ? clampCustomCamDroneAltM(preservePrefs.baseAltM)
+                : 250,
+            elevatorEnabled: (preservePrefs && typeof preservePrefs.elevatorEnabled === 'boolean') ? preservePrefs.elevatorEnabled : true,
+            losCheckEnabled: (preservePrefs && typeof preservePrefs.losCheckEnabled === 'boolean') ? preservePrefs.losCheckEnabled : true,
+            staticPose: null,
+            editorOpen: Boolean(preservePrefs && preservePrefs.editorOpen),
+            lastBaseGroundWorldM: 0,
+            lastMaxAltAglM: null,
+            lastMaxAltWorldM: null,
+            lastMaxPitchDeg: 0,
+            lastLosBlockedCount: 0,
+            lastLosSampleCount: 0,
+            lastLosPeakLiftM: 0,
+            lastUnderDroneWarn: false
+        };
+    }
+
+    function ensureTripodStateObj() {
+        if (!customCamState.tripod || typeof customCamState.tripod !== 'object') {
+            customCamState.tripod = createDefaultTripodState();
+        }
+        return customCamState.tripod;
+    }
+
+    function isTripodModeSelectedPC() {
+        if (IS_MOBILE_BROWSER) return false;
+        const camSel = document.getElementById('camera-mode');
+        return Boolean(camSel && camSel.value === 'tripod');
+    }
+
+    function hasValidTripodAnchor() {
+        const tp = customCamState.tripod;
+        return Boolean(tp && Number.isFinite(tp.lat) && Number.isFinite(tp.lon));
+    }
+
+    function isTripodCameraActivePC() {
+        return Boolean(
+            isTripodModeSelectedPC() &&
+            typeof is3DModeActive === 'function' &&
+            is3DModeActive() &&
+            hasValidTripodAnchor()
+        );
+    }
+
+    function isTripodStaticActivePC() {
+        return Boolean(isTripodCameraActivePC() && customCamState.tripod.mode === 'static');
+    }
+
+    function isTripodGimbalActivePC() {
+        return Boolean(isTripodCameraActivePC() && customCamState.tripod.mode !== 'static');
+    }
+
+    function isTripodEditorVisiblePC() {
+        return Boolean(
+            !IS_MOBILE_BROWSER &&
+            isTripodModeSelectedPC() &&
+            typeof is3DModeActive === 'function' &&
+            is3DModeActive() &&
+            customCamState.tripod &&
+            customCamState.tripod.editorOpen
+        );
+    }
+
+    // Kontrola prekrytia terénom (Line-of-Sight) pozdĺž lúča dron -> hlavička trasy
+    function evaluateTripodLineOfSight(droneLat, droneLon, droneAltWorldM, targetLat, targetLon, targetEleWorldM, exag, hasTerrain) {
+        if (!hasTerrain || !Number.isFinite(droneLat) || !Number.isFinite(droneLon) || !Number.isFinite(targetLat) || !Number.isFinite(targetLon)) {
+            return { occluded: false, requiredLiftWorldM: 0, maxIntrusionM: 0, peakFrac: 0 };
+        }
+        const safeExag = Math.max(1.0, Number.isFinite(exag) ? exag : 1.4);
+        const marginWorldM = 18.0 * safeExag;
+        const SAMPLES = 10;
+        let maxIntrWorld = 0;
+        let maxReqLiftWorld = 0;
+        let peakFrac = 0;
+
+        for (let i = 1; i <= SAMPLES; i++) {
+            const t = 0.10 + (0.78 * i) / (SAMPLES + 1);
+            const sLat = droneLat + (targetLat - droneLat) * t;
+            const sLon = droneLon + (targetLon - droneLon) * t;
+            const terrZ = safeQuery3DTerrainElevation(sLon, sLat);
+            if (terrZ === null || !Number.isFinite(terrZ)) continue;
+            const rayZ = droneAltWorldM + (targetEleWorldM - droneAltWorldM) * t;
+            const intrusion = (terrZ + marginWorldM) - rayZ;
+            if (intrusion > 0) {
+                const denom = Math.max(0.18, 1.0 - t);
+                const reqLift = intrusion / denom;
+                if (intrusion > maxIntrWorld) {
+                    maxIntrWorld = intrusion;
+                    peakFrac = t;
+                }
+                if (reqLift > maxReqLiftWorld) {
+                    maxReqLiftWorld = reqLift;
+                }
+            }
+        }
+        const maxCapWorld = 1800.0 * safeExag;
+        return {
+            occluded: maxIntrWorld > 0.5,
+            requiredLiftWorldM: Math.min(maxCapWorld, maxReqLiftWorld),
+            maxIntrusionM: maxIntrWorld / safeExag,
+            peakFrac
+        };
+    }
+
+    // Výpočet cieľovej 3D výšky zaveseného dronu s pružným výťahom (soft-knee nábeh 4,5° pred stropom pitchu) + LoS zdvihom
+    function computeTripodDesiredWorldAlt(tripodLat, tripodLon, baseAltAglM, droneGroundWorldM, targetLat, targetLon, targetEleWorldM, exag, hasTerrain, elevatorOn, losOn) {
+        const safeExag = Math.max(1.0, Number.isFinite(exag) ? exag : 1.4);
+        const clampedBaseAgl = clampCustomCamDroneAltM(baseAltAglM);
+        const minGroundClear = CCAM_DRONE_MIN_CLEARANCE_M * safeExag;
+        const baseWorldAlt = droneGroundWorldM + Math.max(CCAM_DRONE_MIN_CLEARANCE_M, clampedBaseAgl) * safeExag;
+
+        const avgLat = (tripodLat + targetLat) * 0.5;
+        const cosAvgLat = Math.max(0.08, Math.cos(avgLat * DEG_TO_RAD));
+        const horizDistM = Math.hypot(
+            (targetLon - tripodLon) * 111320.0 * cosAvgLat,
+            (targetLat - tripodLat) * 111320.0
+        );
+
+        const maxPitchDeg = MAP3D_DRONE_FLIGHT_MAX_PITCH;
+        const tanMaxPitch = Math.tan(maxPitchDeg * DEG_TO_RAD);
+        const minDzHard = Math.max(35.0 * safeExag, horizDistM / Math.max(0.05, tanMaxPitch));
+
+        let pitchReqWorldAlt = baseWorldAlt;
+        let pitchLiftWorldM = 0;
+
+        if (elevatorOn) {
+            const kneeStartDeg = Math.max(30.0, maxPitchDeg - 4.5);
+            const tanKnee = Math.tan(kneeStartDeg * DEG_TO_RAD);
+            const minDzKnee = Math.max(minDzHard + 12.0 * safeExag, horizDistM / Math.max(0.05, tanKnee));
+            const rawDz = baseWorldAlt - targetEleWorldM;
+            let effDz = rawDz;
+            if (rawDz < minDzKnee) {
+                const kneeW = Math.max(15.0 * safeExag, minDzKnee - minDzHard);
+                const deficit = minDzKnee - rawDz;
+                const s = Math.max(0, Math.min(1, deficit / (2.0 * kneeW)));
+                if (rawDz <= minDzHard - kneeW) {
+                    effDz = minDzHard;
+                } else {
+                    const blended = minDzHard + kneeW * (1.0 - s) * (1.0 - s);
+                    effDz = Math.max(minDzHard, Math.max(rawDz, blended));
+                }
+            }
+            pitchReqWorldAlt = Math.max(baseWorldAlt, targetEleWorldM + effDz);
+            pitchLiftWorldM = Math.max(0, pitchReqWorldAlt - baseWorldAlt);
+        }
+
+        const preLosWorldAlt = Math.max(baseWorldAlt, pitchReqWorldAlt, droneGroundWorldM + minGroundClear);
+        let losBlocked = false;
+        let losLiftWorldM = 0;
+        let losIntrusionM = 0;
+        let losBlockedAtBase = false;
+
+        if (losOn && hasTerrain) {
+            const losRes = evaluateTripodLineOfSight(
+                tripodLat, tripodLon, preLosWorldAlt,
+                targetLat, targetLon, targetEleWorldM,
+                safeExag, hasTerrain
+            );
+            losBlocked = losRes.occluded;
+            losIntrusionM = losRes.maxIntrusionM;
+            if (elevatorOn && losRes.requiredLiftWorldM > 0) {
+                losLiftWorldM = losRes.requiredLiftWorldM;
+            }
+            if (!losBlocked && pitchLiftWorldM > 1.0) {
+                const losBase = evaluateTripodLineOfSight(
+                    tripodLat, tripodLon, baseWorldAlt,
+                    targetLat, targetLon, targetEleWorldM,
+                    safeExag, hasTerrain
+                );
+                losBlockedAtBase = losBase.occluded;
+            } else {
+                losBlockedAtBase = losBlocked;
+            }
+        }
+
+        const desiredWorldAlt = Math.max(
+            droneGroundWorldM + minGroundClear,
+            preLosWorldAlt + losLiftWorldM
+        );
+        return {
+            desiredWorldAlt,
+            baseWorldAlt,
+            pitchLiftWorldM,
+            losLiftWorldM,
+            losBlocked,
+            losBlockedAtBase,
+            losIntrusionM,
+            horizDistM
+        };
+    }
+
+    function getTripodDefaultTargetGeo() {
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (pts && pts.length >= 2) {
+            const mid = pts[Math.floor(pts.length * 0.5)];
+            return { lat: mid.lat, lon: mid.lon, ele: mid.ele || 0 };
+        }
+        if (map3d && typeof map3d.getCenter === 'function') {
+            const c = map3d.getCenter();
+            return { lat: c.lat, lon: c.lng, ele: 0 };
+        }
+        return null;
+    }
+
+    function synthesizeTripodStaticPoseFromAnchor(cfg3d) {
+        const tp = ensureTripodStateObj();
+        if (!hasValidTripodAnchor()) return null;
+        const tgt = getTripodDefaultTargetGeo();
+        if (!tgt) return null;
+        const exag = Math.max(1.0, (cfg3d && cfg3d.exaggeration) ? cfg3d.exaggeration : 1.4);
+        const hasTerrain = Boolean(map3d && map3dReady && typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const tEle = resolveCustomCamTargetWorldEleM(tgt.lon, tgt.lat, tgt.ele || 0, exag, hasTerrain);
+        const demD = hasTerrain ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
+        const dGround = (demD !== null && Number.isFinite(demD)) ? demD : tEle;
+        const dAltWorld = dGround + Math.max(CCAM_DRONE_MIN_CLEARANCE_M, clampCustomCamDroneAltM(tp.baseAltM)) * exag;
+        const solved = solve3DDroneCameraPose(
+            tp.lat, tp.lon, dAltWorld,
+            tgt.lat, tgt.lon, tEle,
+            exag, 0, MAP3D_DRONE_FLIGHT_MAX_PITCH
+        );
+        if (!solved) return null;
+        return {
+            centerLon: solved.centerLon,
+            centerLat: solved.centerLat,
+            zoom: solved.zoom,
+            pitch: solved.pitchDeg,
+            bearing: solved.bearingDeg,
+            centerEle: tEle,
+            hasEle: hasTerrain
+        };
+    }
+
+    function resolveTripodStaticPose(cfg3d) {
+        const tp = ensureTripodStateObj();
+        if (tp.staticPose && Number.isFinite(tp.staticPose.centerLon) && Number.isFinite(tp.staticPose.centerLat) && Number.isFinite(tp.staticPose.zoom)) {
+            return {
+                centerLon: tp.staticPose.centerLon,
+                centerLat: tp.staticPose.centerLat,
+                zoom: tp.staticPose.zoom,
+                pitch: Math.max(0, Math.min(MAP3D_DRONE_FLIGHT_MAX_PITCH, Number.isFinite(tp.staticPose.pitch) ? tp.staticPose.pitch : 58)),
+                bearing: Number.isFinite(tp.staticPose.bearing) ? tp.staticPose.bearing : 0,
+                centerEle: Number.isFinite(tp.staticPose.centerEle) ? tp.staticPose.centerEle : 0,
+                hasEle: Boolean(tp.staticPose.hasEle)
+            };
+        }
+        return synthesizeTripodStaticPoseFromAnchor(cfg3d);
+    }
+
+    function computeTripodGimbalPoseAtPoint(targetLat, targetLon, targetGpxEle, cfg3d, fallbackBearingDeg = 0) {
+        const tp = ensureTripodStateObj();
+        if (!hasValidTripodAnchor() || !Number.isFinite(targetLat) || !Number.isFinite(targetLon)) return null;
+        const exag = Math.max(1.0, (cfg3d && cfg3d.exaggeration) ? cfg3d.exaggeration : 1.4);
+        const hasTerrain = Boolean(map3d && map3dReady && typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const tEle = resolveCustomCamTargetWorldEleM(targetLon, targetLat, targetGpxEle || 0, exag, hasTerrain);
+        const demD = hasTerrain ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
+        const dGround = (demD !== null && Number.isFinite(demD)) ? demD : tEle;
+
+        const altEval = computeTripodDesiredWorldAlt(
+            tp.lat, tp.lon, tp.baseAltM, dGround,
+            targetLat, targetLon, tEle,
+            exag, hasTerrain, Boolean(tp.elevatorEnabled), Boolean(tp.losCheckEnabled)
+        );
+        const solved = solve3DDroneCameraPose(
+            tp.lat, tp.lon, altEval.desiredWorldAlt,
+            targetLat, targetLon, tEle,
+            exag, fallbackBearingDeg, MAP3D_DRONE_FLIGHT_MAX_PITCH
+        );
+        if (!solved) return null;
+        solved.droneGroundEleWorldM = dGround;
+        solved.baseWorldAlt = altEval.baseWorldAlt;
+        solved.elevatorDeltaAglM = Math.max(0, Math.round((solved.droneAltWorldM - altEval.baseWorldAlt) / exag));
+        solved.aglM = Math.max(0, Math.round((solved.droneAltWorldM - dGround) / exag));
+        solved.losBlocked = altEval.losBlocked;
+        solved.losLiftAglM = Math.max(0, Math.round(altEval.losLiftWorldM / exag));
+        solved.pitchLiftAglM = Math.max(0, Math.round(altEval.pitchLiftWorldM / exag));
+        return solved;
+    }
+
+    function estimateTripodLockedMaxZoom(srcMax = 19) {
+        const tp = ensureTripodStateObj();
+        const cfg3d = get3DCameraSettings();
+        if (tp.mode === 'static') {
+            const sp = resolveTripodStaticPose(cfg3d);
+            if (sp && Number.isFinite(sp.zoom)) {
+                return Math.min(srcMax, Math.max(12, Math.min(18, Math.ceil(sp.zoom + 0.5))));
+            }
+            return Math.min(srcMax, 16);
+        }
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!hasValidTripodAnchor() || !pts || pts.length < 2) return Math.min(srcMax, 16);
+        let maxZ = 13.0;
+        const SAMPLES = 10;
+        for (let i = 0; i <= SAMPLES; i++) {
+            const idx = Math.min(pts.length - 1, Math.round((i / SAMPLES) * (pts.length - 1)));
+            const p = pts[idx];
+            const s = computeTripodGimbalPoseAtPoint(p.lat, p.lon, p.ele || 0, cfg3d, 0);
+            if (s && s.zoom > maxZ) maxZ = s.zoom;
+        }
+        return Math.min(srcMax, Math.max(13, Math.min(18, Math.ceil(maxZ))));
+    }
+
+    function analyzeTripodRouteEnvelope() {
+        const tp = ensureTripodStateObj();
+        if (!hasValidTripodAnchor()) {
+            tp.lastMaxAltAglM = null;
+            tp.lastMaxAltWorldM = null;
+            tp.lastMaxPitchDeg = 0;
+            tp.lastLosBlockedCount = 0;
+            tp.lastLosSampleCount = 0;
+            tp.lastLosPeakLiftM = 0;
+            tp.lastUnderDroneWarn = false;
+            return;
+        }
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        const cfg3d = get3DCameraSettings();
+        const exag = Math.max(1.0, (cfg3d && cfg3d.exaggeration) ? cfg3d.exaggeration : 1.4);
+        const hasTerrain = Boolean(map3d && map3dReady && typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const demD = hasTerrain ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
+        const fallbackGround = (pts && pts.length > 0 && Number.isFinite(pts[0].ele)) ? (pts[0].ele * exag) : 0;
+        const dGround = (demD !== null && Number.isFinite(demD)) ? demD : fallbackGround;
+        tp.lastBaseGroundWorldM = dGround;
+        const baseWorldAlt = dGround + Math.max(CCAM_DRONE_MIN_CLEARANCE_M, clampCustomCamDroneAltM(tp.baseAltM)) * exag;
+
+        if (!pts || pts.length < 2) {
+            tp.lastMaxAltAglM = clampCustomCamDroneAltM(tp.baseAltM);
+            tp.lastMaxAltWorldM = baseWorldAlt;
+            tp.lastMaxPitchDeg = 0;
+            tp.lastLosBlockedCount = 0;
+            tp.lastLosSampleCount = 0;
+            tp.lastLosPeakLiftM = 0;
+            tp.lastUnderDroneWarn = false;
+            return;
+        }
+
+        const SAMPLES = 24;
+        let maxAltWorld = baseWorldAlt;
+        let maxPitch = 0;
+        let losBlockedCnt = 0;
+        let maxLosLiftWorld = 0;
+        let underDroneWarn = false;
+
+        for (let i = 0; i <= SAMPLES; i++) {
+            const idx = Math.min(pts.length - 1, Math.round((i / SAMPLES) * (pts.length - 1)));
+            const p = pts[idx];
+            const tEle = resolveCustomCamTargetWorldEleM(p.lon, p.lat, p.ele || 0, exag, hasTerrain);
+            const ev = computeTripodDesiredWorldAlt(
+                tp.lat, tp.lon, tp.baseAltM, dGround,
+                p.lat, p.lon, tEle,
+                exag, hasTerrain,
+                Boolean(tp.mode !== 'static' && tp.elevatorEnabled),
+                Boolean(tp.losCheckEnabled)
+            );
+            if (ev.horizDistM < 35.0) underDroneWarn = true;
+            if (ev.desiredWorldAlt > maxAltWorld) maxAltWorld = ev.desiredWorldAlt;
+            if (ev.losBlocked || ev.losBlockedAtBase) losBlockedCnt++;
+            if (ev.losLiftWorldM > maxLosLiftWorld) maxLosLiftWorld = ev.losLiftWorldM;
+            const solved = solve3DDroneCameraPose(
+                tp.lat, tp.lon, ev.desiredWorldAlt,
+                p.lat, p.lon, tEle,
+                exag, 0, MAP3D_DRONE_FLIGHT_MAX_PITCH
+            );
+            if (solved && solved.pitchDeg > maxPitch) maxPitch = solved.pitchDeg;
+        }
+
+        tp.lastMaxAltWorldM = maxAltWorld;
+        tp.lastMaxAltAglM = Math.max(clampCustomCamDroneAltM(tp.baseAltM), Math.round((maxAltWorld - dGround) / exag));
+        tp.lastMaxPitchDeg = maxPitch;
+        tp.lastLosBlockedCount = losBlockedCnt;
+        tp.lastLosSampleCount = SAMPLES + 1;
+        tp.lastLosPeakLiftM = Math.round(maxLosLiftWorld / exag);
+        tp.lastUnderDroneWarn = underDroneWarn;
+    }
+
+    // WYSIWYG: „📸 Použiť aktuálny pohľad“ – vytiahne presnú 3D polohu kamery vo vzduchu aj jej smer
+    function captureCurrent3DViewForTripod() {
+        if (IS_MOBILE_BROWSER || !is3DModeActive() || !map3d || !map3dReady) return false;
+        const tp = ensureTripodStateObj();
+        const cfg3d = get3DCameraSettings();
+        const exag = Math.max(1.0, (cfg3d && cfg3d.exaggeration) ? cfg3d.exaggeration : 1.4);
+        const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+
+        const center = map3d.getCenter();
+        const zoom = map3d.getZoom();
+        const pitch = map3d.getPitch();
+        const bearing = map3d.getBearing();
+        const rawCenterEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
+        const demCenter = hasTerrain ? safeQuery3DTerrainElevation(center.lng, center.lat) : null;
+        const centerEle = Number.isFinite(rawCenterEle) ? rawCenterEle : ((demCenter !== null && Number.isFinite(demCenter)) ? demCenter : 0);
+
+        let camLat = center.lat;
+        let camLon = center.lng;
+        let camAltWorldM = centerEle + 250.0 * exag;
+        let gotFreeCam = false;
+
+        try {
+            if (typeof map3d.getFreeCameraOptions === 'function') {
+                const opts = map3d.getFreeCameraOptions();
+                if (opts && opts.position && Number.isFinite(opts.position.x) && Number.isFinite(opts.position.y) && Number.isFinite(opts.position.z)) {
+                    const pos = opts.position;
+                    if (typeof pos.toLngLat === 'function') {
+                        const ll = pos.toLngLat();
+                        if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) {
+                            camLat = ll.lat;
+                            camLon = ll.lng;
+                        }
+                    } else {
+                        camLon = merc0XToLon(pos.x * 256.0);
+                        camLat = merc0YToLat(Math.max(0.001, Math.min(255.999, pos.y * 256.0)));
+                    }
+                    if (typeof pos.toAltitude === 'function') {
+                        const altA = pos.toAltitude();
+                        if (Number.isFinite(altA)) {
+                            camAltWorldM = altA;
+                            gotFreeCam = true;
+                        }
+                    }
+                    if (!gotFreeCam) {
+                        const cosLat = Math.max(0.05, Math.cos(camLat * DEG_TO_RAD));
+                        const invCirc = (typeof gl3dInvEarthCirc === 'number' && gl3dInvEarthCirc > 0)
+                            ? gl3dInvEarthCirc
+                            : (1.0 / (2.0 * Math.PI * 6371008.8));
+                        camAltWorldM = (pos.z * cosLat) / invCirc;
+                        gotFreeCam = Number.isFinite(camAltWorldM);
+                    }
+                }
+            }
+        } catch (err) {
+            gotFreeCam = false;
+        }
+
+        if (!gotFreeCam) {
+            let fovDeg = 36.86989764584402;
+            let vpH = window.innerHeight || 720;
+            if (typeof map3d.getVerticalFieldOfView === 'function') {
+                const fv = map3d.getVerticalFieldOfView();
+                if (Number.isFinite(fv) && fv > 5 && fv < 120) fovDeg = fv;
+            }
+            if (map3d.transform && Number.isFinite(map3d.transform.height) && map3d.transform.height > 10) {
+                vpH = map3d.transform.height;
+            }
+            const tanHalfFov = Math.tan(fovDeg * 0.5 * DEG_TO_RAD);
+            const cosCLat = Math.max(0.08, Math.cos(center.lat * DEG_TO_RAD));
+            const invCirc = (typeof gl3dInvEarthCirc === 'number' && gl3dInvEarthCirc > 0)
+                ? gl3dInvEarthCirc
+                : (1.0 / (2.0 * Math.PI * 6371008.8));
+            const slantM = (vpH * cosCLat) / Math.max(1e-9, 1024.0 * tanHalfFov * Math.pow(2, zoom) * invCirc);
+            const pRad = Math.max(0, Math.min(89, pitch)) * DEG_TO_RAD;
+            const bRad = bearing * DEG_TO_RAD;
+            const horizM = slantM * Math.sin(pRad);
+            const dzM = slantM * Math.cos(pRad);
+            camLat = center.lat - (Math.cos(bRad) * horizM) / 111320.0;
+            camLon = center.lng - (Math.sin(bRad) * horizM) / (111320.0 * cosCLat);
+            camAltWorldM = centerEle + dzM;
+        }
+
+        const demCam = hasTerrain ? safeQuery3DTerrainElevation(camLon, camLat) : null;
+        const camGroundWorldM = (demCam !== null && Number.isFinite(demCam)) ? demCam : centerEle;
+        const rawAglM = Math.round((camAltWorldM - camGroundWorldM) / exag);
+        const clampedAglM = clampCustomCamDroneAltM(Math.max(CCAM_DRONE_ALT_MIN, rawAglM));
+
+        tp.lat = Math.max(-85.0, Math.min(85.0, camLat));
+        tp.lon = Math.max(-180.0, Math.min(180.0, camLon));
+        tp.baseAltM = clampedAglM;
+        tp.staticPose = {
+            centerLon: center.lng,
+            centerLat: center.lat,
+            zoom: zoom,
+            pitch: pitch,
+            bearing: bearing,
+            centerEle: centerEle,
+            hasEle: hasTerrain
+        };
+
+        analyzeTripodRouteEnvelope();
+        if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
+        if (typeof syncTripodUI === 'function') syncTripodUI();
+        if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+        if (typeof saveCustomCamToStorage === 'function') saveCustomCamToStorage();
+        if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+        return true;
+    }
+
+    function setTripodAnchorLatLon(lat, lon, opts = {}) {
+        if (IS_MOBILE_BROWSER || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+        const tp = ensureTripodStateObj();
+        tp.lat = Math.max(-85.0, Math.min(85.0, lat));
+        tp.lon = Math.max(-180.0, Math.min(180.0, lon));
+        const synth = synthesizeTripodStaticPoseFromAnchor(get3DCameraSettings());
+        if (synth) {
+            tp.staticPose = synth;
+        }
+        analyzeTripodRouteEnvelope();
+        if (typeof syncTripodUI === 'function') syncTripodUI();
+        if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+        if (!opts || opts.save !== false) {
+            if (typeof saveCustomCamToStorage === 'function') saveCustomCamToStorage();
+            if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+        }
+    }
+
+    function setTripodBaseAltM(newAltM, opts = {}) {
+        const tp = ensureTripodStateObj();
+        const clamped = clampCustomCamDroneAltM(newAltM);
+        tp.baseAltM = clamped;
+        if (tp.mode === 'static' && hasValidTripodAnchor()) {
+            const synth = synthesizeTripodStaticPoseFromAnchor(get3DCameraSettings());
+            if (synth) tp.staticPose = synth;
+        }
+        analyzeTripodRouteEnvelope();
+        if (typeof syncTripodUI === 'function') syncTripodUI();
+        if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+        if (opts && opts.save) {
+            if (typeof saveCustomCamToStorage === 'function') saveCustomCamToStorage();
+            if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+        }
+    }
+
+    function setTripodMode(mode) {
+        if (IS_MOBILE_BROWSER) return;
+        const tp = ensureTripodStateObj();
+        const nextMode = (mode === 'static') ? 'static' : 'gimbal';
+        if (tp.mode === nextMode) return;
+        tp.mode = nextMode;
+        if (nextMode === 'static' && hasValidTripodAnchor() && !tp.staticPose) {
+            const synth = synthesizeTripodStaticPoseFromAnchor(get3DCameraSettings());
+            if (synth) tp.staticPose = synth;
+        }
+        analyzeTripodRouteEnvelope();
+        if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
+        if (typeof syncTripodUI === 'function') syncTripodUI();
+        if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+        if (typeof saveCustomCamToStorage === 'function') saveCustomCamToStorage();
+        if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+    }
+
+    function clearTripodAnchor() {
+        const tp = ensureTripodStateObj();
+        tp.lat = null;
+        tp.lon = null;
+        tp.staticPose = null;
+        tp.lastMaxAltAglM = null;
+        tp.lastMaxAltWorldM = null;
+        tp.lastLosBlockedCount = 0;
+        tp.lastLosSampleCount = 0;
+        tp.lastLosPeakLiftM = 0;
+        tp.lastUnderDroneWarn = false;
+        if (ccamDroneVfActive) exitCustomCamDroneViewfinder(false);
+        if (typeof syncTripodUI === 'function') syncTripodUI();
+        if (typeof syncCustomCamBarUI === 'function') syncCustomCamBarUI();
+        if (typeof saveCustomCamToStorage === 'function') saveCustomCamToStorage();
+        if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+    }
+
+    function buildTripodStatusHtml() {
+        const tp = ensureTripodStateObj();
+        const active3d = Boolean(typeof is3DModeActive === 'function' && is3DModeActive());
+        if (!active3d) {
+            return { html: '🏔️ Prepnite mapu do <strong>3D režimu</strong> pre nastavenie Pevného bodu.', cls: 'is-warn' };
+        }
+        if (!hasValidTripodAnchor()) {
+            return { html: '⚠️ Bod nenastavený — natočte 3D pohľad a kliknite <strong>📸</strong> alebo kliknite do mapy v editore.', cls: 'is-warn' };
+        }
+        const baseM = clampCustomCamDroneAltM(tp.baseAltM);
+        if (tp.mode === 'static') {
+            const sp = resolveTripodStaticPose(get3DCameraSettings());
+            const pDeg = sp ? Math.round(sp.pitch) : 0;
+            const bDeg = sp ? Math.round(((sp.bearing % 360) + 360) % 360) : 0;
+            let losTag = '';
+            let cls = '';
+            if (tp.losCheckEnabled && tp.lastLosBlockedCount > 0) {
+                losTag = '<br>⛰️ <strong>Terén v ceste</strong> na časti trasy';
+                cls = 'is-los-alert';
+            } else if (tp.losCheckEnabled && tp.lastLosSampleCount > 0) {
+                losTag = ' • ✅ Čistý výhľad';
+            }
+            return {
+                html: `🔒 <strong>Statický záber</strong> • Pitch ${pDeg}° • Azimut ${bDeg}°${losTag}`,
+                cls
+            };
+        }
+        const maxM = Number.isFinite(tp.lastMaxAltAglM) ? tp.lastMaxAltAglM : baseM;
+        const altStr = (tp.elevatorEnabled && maxM > baseM + 5)
+            ? `Výška: <strong>${baseM} m → ${maxM} m</strong>`
+            : `Výška: <strong>${baseM} m</strong>`;
+        const parts = [`🎯 ${altStr}`];
+        let cls = '';
+        if (tp.losCheckEnabled && tp.lastLosBlockedCount > 0) {
+            if (tp.elevatorEnabled && tp.lastLosPeakLiftM > 5) {
+                parts.push(`⛰️ Výťah obchádza hrebeň (+${tp.lastLosPeakLiftM} m)`);
+                cls = 'is-warn';
+            } else {
+                parts.push('⛰️ <strong>Terén v ceste</strong> (zvýšte výšku / zapnite výťah)');
+                cls = 'is-los-alert';
+            }
+        } else if (tp.losCheckEnabled && tp.lastLosSampleCount > 0) {
+            parts.push('✅ Čistý výhľad');
+        }
+        if (tp.lastUnderDroneWarn) {
+            parts.push('⚠️ Trasa prechádza tesne popod dron');
+            if (!cls) cls = 'is-warn';
+        }
+        return { html: parts.join('<br>'), cls };
+    }
+
+    function syncTripodUI() {
+        if (IS_MOBILE_BROWSER || !tripodQuickCardEl) return;
+        const isTripodSel = isTripodModeSelectedPC();
+        tripodQuickCardEl.classList.toggle('tripod-visible', isTripodSel);
+        if (!isTripodSel) return;
+
+        const tp = ensureTripodStateObj();
+        const active3d = Boolean(typeof is3DModeActive === 'function' && is3DModeActive());
+        const isStatic = (tp.mode === 'static');
+        const maxAlt = getCustomCamDroneAltMaxM();
+        const stepAlt = getCustomCamDroneAltStepM();
+        const clampedAlt = clampCustomCamDroneAltM(tp.baseAltM, maxAlt);
+        tp.baseAltM = clampedAlt;
+
+        if (tripod2DWarnEl) tripod2DWarnEl.classList.toggle('show', !active3d);
+        if (btnTripodModeStaticEl) btnTripodModeStaticEl.classList.toggle('active', isStatic);
+        if (btnTripodModeGimbalEl) btnTripodModeGimbalEl.classList.toggle('active', !isStatic);
+        if (btnCcamTripodStaticEl) btnCcamTripodStaticEl.classList.toggle('active', isStatic);
+        if (btnCcamTripodGimbalEl) btnCcamTripodGimbalEl.classList.toggle('active', !isStatic);
+
+        if (btnTripodCaptureEl) btnTripodCaptureEl.disabled = !active3d;
+        if (btnCcamTripodCaptureEl) btnCcamTripodCaptureEl.disabled = !active3d;
+
+        if (tripodAltWrapEl) tripodAltWrapEl.classList.toggle('group-disabled', !active3d || isStatic);
+        if (tripodBaseAltInputEl) {
+            tripodBaseAltInputEl.max = String(maxAlt);
+            tripodBaseAltInputEl.step = String(stepAlt);
+            tripodBaseAltInputEl.value = String(clampedAlt);
+            tripodBaseAltInputEl.disabled = !active3d || isStatic;
+        }
+        if (lblTripodBaseAltEl) lblTripodBaseAltEl.textContent = String(clampedAlt);
+
+        if (tripodGimbalOptsEl) tripodGimbalOptsEl.classList.toggle('group-disabled', !active3d || isStatic);
+        if (ccamTripodGimbalChecksEl) ccamTripodGimbalChecksEl.classList.toggle('group-disabled', !active3d || isStatic);
+        if (chkTripodElevatorEl) chkTripodElevatorEl.checked = Boolean(tp.elevatorEnabled);
+        if (chkTripodLosEl) chkTripodLosEl.checked = Boolean(tp.losCheckEnabled);
+        if (chkCcamTripodElevatorEl) chkCcamTripodElevatorEl.checked = Boolean(tp.elevatorEnabled);
+        if (chkCcamTripodLosEl) chkCcamTripodLosEl.checked = Boolean(tp.losCheckEnabled);
+
+        const stInfo = buildTripodStatusHtml();
+        if (tripodStatusReadoutEl) {
+            tripodStatusReadoutEl.innerHTML = stInfo.html;
+            tripodStatusReadoutEl.className = 'tripod-status-box' + (stInfo.cls ? (' ' + stInfo.cls) : '');
+        }
+        if (ccamTripodInfoEl) {
+            ccamTripodInfoEl.innerHTML = stInfo.html;
+            ccamTripodInfoEl.className = 'tripod-status-box' + (stInfo.cls ? (' ' + stInfo.cls) : '');
+        }
+        if (btnTripodOpenEditorEl) {
+            btnTripodOpenEditorEl.disabled = !active3d;
+            btnTripodOpenEditorEl.classList.toggle('is-active', Boolean(active3d && tp.editorOpen));
+            btnTripodOpenEditorEl.textContent = (active3d && tp.editorOpen) ? '✕ Skryť editor' : '⚙️ Editor v mape';
+        }
+        if (btnTripodViewfinderEl) {
+            const vfOk = (typeof isCustomCamDroneViewfinderEligible === 'function' && isCustomCamDroneViewfinderEligible());
+            btnTripodViewfinderEl.disabled = !vfOk;
+        }
+    }
+
+    function renderTripodOverlayDOM() {
+        if (IS_MOBILE_BROWSER || !ccamTripodGroundPinEl || !ccamTripodAltPillEl || !ccamTripodAirOrbEl) return;
+        const showTp = Boolean(isTripodEditorVisiblePC() && hasValidTripodAnchor() && shouldShowCustomCamOverlay());
+        if (!showTp) {
+            ccamTripodGroundPinEl.style.display = 'none';
+            ccamTripodAltPillEl.style.display = 'none';
+            ccamTripodAirOrbEl.style.display = 'none';
+            return;
+        }
+        const tp = ensureTripodStateObj();
+        const isStatic = (tp.mode === 'static');
+        const cfg3d = get3DCameraSettings();
+        const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
+        const hasTerrain = Boolean(map3d && map3dReady && typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+        const demD = hasTerrain ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
+        const gEle = (demD !== null && Number.isFinite(demD)) ? demD : (tp.lastBaseGroundWorldM || 0);
+        const baseAgl = clampCustomCamDroneAltM(tp.baseAltM);
+        const baseWorld = gEle + Math.max(CCAM_DRONE_MIN_CLEARANCE_M, baseAgl) * exag;
+        const ovW = (customCamOverlayEl && customCamOverlayEl.clientWidth) || window.innerWidth || 1280;
+        const ovH = (customCamOverlayEl && customCamOverlayEl.clientHeight) || window.innerHeight || 720;
+
+        const camCtx = getCustomCam3DCameraRayContext();
+        const pg = projectCustomCamGeoPoint(tp.lat, tp.lon, camCtx);
+        if (pg && pg.x >= -50 && pg.x <= ovW + 50 && pg.y >= -50 && pg.y <= ovH + 50) {
+            ccamTripodGroundPinEl.style.display = 'flex';
+            ccamTripodGroundPinEl.classList.toggle('is-static', isStatic);
+            ccamTripodGroundPinEl.style.transform = `translate3d(${pg.x.toFixed(1)}px, ${pg.y.toFixed(1)}px, 0)`;
+
+            const maxAgl = Number.isFinite(tp.lastMaxAltAglM) ? tp.lastMaxAltAglM : baseAgl;
+            let pillTxt = (!isStatic && tp.elevatorEnabled && maxAgl > baseAgl + 5)
+                ? `${baseAgl} → ${maxAgl} m`
+                : `${baseAgl} m`;
+            if (tp.losCheckEnabled && tp.lastLosBlockedCount > 0) {
+                pillTxt += ' • ⛰️ LoS';
+            }
+            ccamTripodAltPillEl.textContent = pillTxt;
+            ccamTripodAltPillEl.classList.toggle('is-los-warn', Boolean(tp.losCheckEnabled && tp.lastLosBlockedCount > 0 && (!tp.elevatorEnabled || isStatic)));
+            ccamTripodAltPillEl.style.display = 'inline-flex';
+            ccamTripodAltPillEl.style.transform = `translate3d(${pg.x.toFixed(1)}px, ${(pg.y + 20).toFixed(1)}px, 0) translateX(-50%)`;
+        } else {
+            ccamTripodGroundPinEl.style.display = 'none';
+            ccamTripodAltPillEl.style.display = 'none';
+        }
+
+        const pa = projectCustomCam3DWorldPoint(tp.lat, tp.lon, baseWorld);
+        if (pa && pa.x >= -50 && pa.x <= ovW + 50 && pa.y >= -50 && pa.y <= ovH + 50) {
+            ccamTripodAirOrbEl.style.display = 'block';
+            ccamTripodAirOrbEl.classList.toggle('is-static', isStatic);
+            ccamTripodAirOrbEl.style.transform = `translate3d(${pa.x.toFixed(1)}px, ${pa.y.toFixed(1)}px, 0)`;
+        } else {
+            ccamTripodAirOrbEl.style.display = 'none';
+        }
+    }
+
+    function beginTripodGroundDrag(startEvent) {
+        if (IS_MOBILE_BROWSER || !isTripodEditorVisiblePC() || !isCustomCamEditActive()) return;
+        startEvent.preventDefault();
+        startEvent.stopPropagation();
+        ccamTripodDraggingGround = true;
+        ccamSuppressMapClickUntilMs = performance.now() + 260;
+        if (map3d && map3d.dragPan && typeof map3d.dragPan.disable === 'function') {
+            try { map3d.dragPan.disable(); } catch (e) {}
+        }
+        const onMove = ev => {
+            if (!ccamTripodDraggingGround || !map3d) return;
+            const rect = map3d.getContainer().getBoundingClientRect();
+            const px = ev.clientX - rect.left;
+            const py = ev.clientY - rect.top;
+            try {
+                const ll = map3d.unproject([px, py]);
+                if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) {
+                    setTripodAnchorLatLon(ll.lat, ll.lng, { save: false });
+                }
+            } catch (e) {}
+        };
+        const onUp = () => {
+            if (!ccamTripodDraggingGround) return;
+            ccamTripodDraggingGround = false;
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            if (map3d && map3d.dragPan && typeof map3d.dragPan.enable === 'function') {
+                try { map3d.dragPan.enable(); } catch (e) {}
+            }
+            ccamSuppressMapClickUntilMs = performance.now() + 200;
+            saveCustomCamToStorage();
+            saveUserSettingsToStorage();
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
+    function beginTripodAltDrag(startEvent) {
+        if (IS_MOBILE_BROWSER || !isTripodEditorVisiblePC() || !isCustomCamEditActive()) return;
+        const tp = ensureTripodStateObj();
+        if (tp.mode === 'static') return;
+        startEvent.preventDefault();
+        startEvent.stopPropagation();
+        ccamTripodDraggingAlt = true;
+        const startY = startEvent.clientY;
+        const startAlt = clampCustomCamDroneAltM(tp.baseAltM);
+        ccamSuppressMapClickUntilMs = performance.now() + 260;
+        const onMove = ev => {
+            if (!ccamTripodDraggingAlt) return;
+            const dy = startY - ev.clientY;
+            const mult = ev.altKey ? 1.5 : 4.0;
+            setTripodBaseAltM(Math.round((startAlt + dy * mult) / 5) * 5, { save: false });
+        };
+        const onUp = () => {
+            if (!ccamTripodDraggingAlt) return;
+            ccamTripodDraggingAlt = false;
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            ccamSuppressMapClickUntilMs = performance.now() + 200;
+            saveCustomCamToStorage();
+            saveUserSettingsToStorage();
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
     function computeCustomCamRailStartPose3D(cfg3d) {
         const p0 = sampleCustomCamCurveAtProgress(0);
         if (!p0) return null;
@@ -79181,6 +80694,11 @@
         if (!IS_MOBILE_BROWSER) return;
         const camSel = document.getElementById('camera-mode');
         if (!camSel) return;
+        const optTripod = camSel.querySelector('option[value="tripod"]');
+        if (optTripod) {
+            if (camSel.value === 'tripod') camSel.value = 'follow';
+            optTripod.remove();
+        }
         const hasPath = hasValidCustomCamPathPC();
         let opt = camSel.querySelector('option[value="custom"]');
         if (hasPath) {
@@ -79232,7 +80750,8 @@
 
     function shouldShowCustomCamOverlay() {
         if (IS_MOBILE_BROWSER || ccamDroneVfActive) return false;
-        return Boolean(isCustomCamModeSelectedPC() && customCamState.showOverlay && !isCustomCamBusyPlayback() && !isCustomCamOverlaySuppressedByEndState());
+        const allowEditor = Boolean(isCustomCamModeSelectedPC() || (typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC()));
+        return Boolean(allowEditor && customCamState.showOverlay && !isCustomCamBusyPlayback() && !isCustomCamOverlaySuppressedByEndState());
     }
 
     function isCustomCamEditActive() {
@@ -79906,11 +81425,12 @@
 
     function isCustomCamDroneViewfinderEligible() {
         if (IS_MOBILE_BROWSER || !is3DModeActive() || !map3d || !map3dReady) return false;
-        if (!isCustomCamModeSelectedPC() || customCamState.subMode !== 'drone') return false;
         if (isCustomCamBusyPlayback() || is3DWarmupInputLocked || is3DWarmupDemoRunning) return false;
-        if (!customCamState.waypoints || customCamState.waypoints.length < 2) return false;
         const routePts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
-        return Boolean(routePts && routePts.length >= 2);
+        if (!routePts || routePts.length < 2) return false;
+        if (typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC()) return true;
+        if (!isCustomCamModeSelectedPC() || customCamState.subMode !== 'drone') return false;
+        return Boolean(customCamState.waypoints && customCamState.waypoints.length >= 2);
     }
 
     function formatCustomCamVfClock(sec) {
@@ -79975,6 +81495,79 @@
         const pos = evaluateTimelineTrackPosition(uTime, m);
         const routeFrac = (m.totalDistKm > 1e-6) ? Math.max(0, Math.min(1, pos.distKm / m.totalDistKm)) : uTime;
         ccamDroneProbeRouteFrac = routeFrac;
+
+        if (typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC()) {
+            const tp = ensureTripodStateObj();
+            const cfg3dTp = get3DCameraSettings();
+            const exagTp = Math.max(1.0, cfg3dTp.exaggeration || 1.4);
+            const hasTerrTp = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+            let altLabel = '';
+            let pitchR = 0;
+            let atWarn = false;
+            let losBadge = '';
+            if (tp.mode === 'static') {
+                const spVf = resolveTripodStaticPose(cfg3dTp);
+                if (!spVf) return;
+                if (spVf.hasEle && hasTerrTp) {
+                    set3DCenterClamped(false);
+                    jump3DCameraWithElevation([spVf.centerLon, spVf.centerLat], spVf.zoom, spVf.pitch, spVf.bearing, spVf.centerEle);
+                } else {
+                    set3DCenterClamped(true);
+                    map3d.jumpTo({ center: [spVf.centerLon, spVf.centerLat], zoom: spVf.zoom, pitch: spVf.pitch, bearing: spVf.bearing });
+                }
+                pitchR = Math.round(spVf.pitch);
+                altLabel = `🔒 Statív ${clampCustomCamDroneAltM(tp.baseAltM)} m`;
+                if (tp.losCheckEnabled && hasTerrTp) {
+                    const tEleS = resolveCustomCamTargetWorldEleM(pos.lon, pos.lat, pos.alt || 0, exagTp, hasTerrTp);
+                    const demDS = safeQuery3DTerrainElevation(tp.lon, tp.lat);
+                    const gDS = (demDS !== null && Number.isFinite(demDS)) ? demDS : tEleS;
+                    const losS = evaluateTripodLineOfSight(tp.lat, tp.lon, gDS + clampCustomCamDroneAltM(tp.baseAltM) * exagTp, pos.lat, pos.lon, tEleS, exagTp, hasTerrTp);
+                    losBadge = losS.occluded ? '<span style="color:#ff8a80;">⛰️ Terén v ceste</span>' : '<span style="color:#69f0ae;">✅ LoS</span>';
+                    atWarn = losS.occluded;
+                }
+            } else {
+                const fallbackBTp = Number.isFinite(ccamDroneVfLastBearingDeg) ? ccamDroneVfLastBearingDeg : 0;
+                const sVf = computeTripodGimbalPoseAtPoint(pos.lat, pos.lon, pos.alt || 0, cfg3dTp, fallbackBTp);
+                if (!sVf) return;
+                ccamDroneVfLastBearingDeg = sVf.bearingDeg;
+                set3DCenterClamped(false);
+                jump3DCameraWithElevation([pos.lon, pos.lat], sVf.zoom, sVf.pitchDeg, sVf.bearingDeg, sVf.targetEleWorldM);
+                pitchR = Math.round(sVf.pitchDeg);
+                altLabel = (sVf.elevatorDeltaAglM > 2)
+                    ? `Alt ${sVf.aglM} m (+${sVf.elevatorDeltaAglM} m)`
+                    : `Alt ${sVf.aglM} m`;
+                atWarn = Boolean(sVf.pitchDeg >= MAP3D_DRONE_FLIGHT_MAX_PITCH - 0.5 || sVf.losBlocked);
+                if (tp.losCheckEnabled && hasTerrTp) {
+                    losBadge = sVf.losBlocked
+                        ? '<span style="color:#ff8a80;">⛰️ Terén v ceste</span>'
+                        : (sVf.losLiftAglM > 4 ? `<span style="color:#ffd54f;">↕️ LoS +${sVf.losLiftAglM} m</span>` : '<span style="color:#69f0ae;">✅ LoS</span>');
+                }
+            }
+            if (ccamVfFocusDotEl) {
+                const lx = (pos.p0.laneOx || 0) + ((pos.p1.laneOx || 0) - (pos.p0.laneOx || 0)) * pos.frac;
+                const ly = (pos.p0.laneOy || 0) + ((pos.p1.laneOy || 0) - (pos.p0.laneOy || 0)) * pos.frac;
+                const headShifted = getVisualLaneShiftedGeo3D(pos.lat, pos.lon, lx, ly);
+                const ovW = (ccamDroneVfOverlayEl && ccamDroneVfOverlayEl.clientWidth) || window.innerWidth || 1280;
+                const ovH = (ccamDroneVfOverlayEl && ccamDroneVfOverlayEl.clientHeight) || window.innerHeight || 720;
+                let fp = null;
+                try { fp = map3d.project([headShifted.lon, headShifted.lat]); } catch (err) { fp = null; }
+                if (fp && Number.isFinite(fp.x) && Number.isFinite(fp.y) && fp.x >= -30 && fp.x <= ovW + 30 && fp.y >= -30 && fp.y <= ovH + 30) {
+                    ccamVfFocusDotEl.style.display = 'block';
+                    ccamVfFocusDotEl.style.transform = `translate3d(${fp.x.toFixed(1)}px, ${fp.y.toFixed(1)}px, 0)`;
+                } else {
+                    ccamVfFocusDotEl.style.display = 'none';
+                }
+            }
+            if (ccamVfTelemetryEl) {
+                const dispKm = getDisplayDist(pos.distKm).toFixed(1);
+                const curClock = formatCustomCamVfClock(clampedSec);
+                const totClock = (typeof formatTimelineClock === 'function') ? formatTimelineClock(m.totalSec) : `${m.totalSec.toFixed(1)}s`;
+                if (ccamVfTopPillEl) ccamVfTopPillEl.classList.toggle('is-pitch-warn', atWarn);
+                const losPart = losBadge ? `<span>•</span>${losBadge}` : '';
+                ccamVfTelemetryEl.innerHTML = `<span>${curClock} / ${totClock}</span><span>•</span><span>${dispKm} km</span><span>•</span><span>${altLabel}</span><span>•</span><span>Pitch ${pitchR}°</span>${losPart}`;
+            }
+            return;
+        }
 
         const camProg = (typeof mapRouteProgressToCustomCamProgress === 'function')
             ? mapRouteProgressToCustomCamProgress(routeFrac)
@@ -80133,9 +81726,10 @@
         if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
         clearEndStateIfEditingCustomCam();
 
-        // Ak ešte nemáme v pamäti aktuálnu 3D letovú obálku dronu, jednorazovo ju dopočítame pred skrytím siete
-        if (!ccamAirDroneCurveCache || !ccamAirDroneCurveCache.samples || ccamAirDroneCurveCache.samples.length < 2) {
-            rebuildCustomCam3DAirData();
+        if (!(typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC())) {
+            if (!ccamAirDroneCurveCache || !ccamAirDroneCurveCache.samples || ccamAirDroneCurveCache.samples.length < 2) {
+                rebuildCustomCam3DAirData();
+            }
         }
         const savedCenter = map3d.getCenter();
         const savedEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
@@ -80148,7 +81742,9 @@
             clamped: map3dCenterClampedState
         };
 
-        const startRouteFrac = ensureCustomCamDroneProbeInitialized();
+        const startRouteFrac = (typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC())
+            ? (Number.isFinite(ccamDroneProbeRouteFrac) ? Math.max(0, Math.min(1, ccamDroneProbeRouteFrac)) : 0)
+            : ensureCustomCamDroneProbeInitialized();
         const startSec = getCustomCamVfTimeSecForRouteFrac(startRouteFrac);
         ccamDroneVfTimeSec = startSec;
         ccamDroneVfTargetTimeSec = startSec;
@@ -80276,6 +81872,101 @@
             ccamAirDroneCurveCache = null;
             ccamDroneProbeLastGeo = null;
             ccamAirGlDirty = true;
+            return;
+        }
+        if (typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC()) {
+            const tp = ensureTripodStateObj();
+            if (!shouldShowCustomCamOverlay() || !hasValidTripodAnchor()) {
+                ccamAirVertCount = 0;
+                ccamAirWaypointNodes3D = [];
+                ccamAirDroneCurveCache = null;
+                ccamAirGlDirty = true;
+                if (map3d && typeof map3d.triggerRepaint === 'function') map3d.triggerRepaint();
+                return;
+            }
+            const hasTerrainTp = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+            const cfg3dTp = get3DCameraSettings();
+            const exagTp = Math.max(1.0, cfg3dTp.exaggeration || 1.4);
+            const gDem = hasTerrainTp ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
+            const gEle = (gDem !== null && Number.isFinite(gDem)) ? gDem : (tp.lastBaseGroundWorldM || 0);
+            const baseWorld = gEle + Math.max(CCAM_DRONE_MIN_CLEARANCE_M, clampCustomCamDroneAltM(tp.baseAltM)) * exagTp;
+            const maxWorld = (tp.mode !== 'static' && tp.elevatorEnabled && Number.isFinite(tp.lastMaxAltWorldM))
+                ? Math.max(baseWorld, tp.lastMaxAltWorldM)
+                : baseWorld;
+            ccamAirAnchorMx = lonToMerc0X(tp.lon) / 256.0;
+            ccamAirAnchorMy = latToMerc0Y(tp.lat) / 256.0;
+            const axTp = ccamAirAnchorMx;
+            const ayTp = ccamAirAnchorMy;
+            const segsTp = [];
+            const pushSegTp = (lat0, lon0, z0M, lat1, lon1, z1M, wCss, r, g, b, a, dashCss = 0) => {
+                segsTp.push(
+                    lonToMerc0X(lon0) / 256.0 - axTp, latToMerc0Y(lat0) / 256.0 - ayTp, compute3DMercZForVertex(z0M, lat0),
+                    lonToMerc0X(lon1) / 256.0 - axTp, latToMerc0Y(lat1) / 256.0 - ayTp, compute3DMercZForVertex(z1M, lat1),
+                    wCss, r, g, b, a, dashCss
+                );
+            };
+            const isSt = (tp.mode === 'static');
+            // Hlavný stĺpik (zem -> základná výška)
+            pushSegTp(tp.lat, tp.lon, gEle, tp.lat, tp.lon, baseWorld, 4.4, 0, 0, 0, 0.55, 0);
+            pushSegTp(tp.lat, tp.lon, gEle, tp.lat, tp.lon, baseWorld, 2.4, isSt ? 1.0 : 0.0, isSt ? 0.72 : 0.90, isSt ? 0.0 : 1.0, 0.95, 0);
+            // Horný rozsah pružného výťahu (základ -> max. výťah)
+            if (maxWorld > baseWorld + 5.0 * exagTp) {
+                pushSegTp(tp.lat, tp.lon, baseWorld, tp.lat, tp.lon, maxWorld, 3.8, 0, 0, 0, 0.42, 0);
+                pushSegTp(tp.lat, tp.lon, baseWorld, tp.lat, tp.lon, maxWorld, 2.1, 0.35, 0.95, 1.0, 0.85, 8);
+                // Vodorovná ryska horného stropu výťahu
+                const tickD = 0.00045;
+                pushSegTp(tp.lat, tp.lon - tickD, maxWorld, tp.lat, tp.lon + tickD, maxWorld, 2.2, 0.55, 0.98, 1.0, 0.95, 0);
+                pushSegTp(tp.lat - tickD * 0.65, tp.lon, maxWorld, tp.lat + tickD * 0.65, tp.lon, maxWorld, 2.2, 0.55, 0.98, 1.0, 0.95, 0);
+            }
+            // Zorné lúče k štartu, stredu a cieľu trasy (s indikáciou LoS)
+            const ptsTp = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+            if (ptsTp && ptsTp.length >= 2) {
+                const keyIndices = [0, Math.floor(ptsTp.length * 0.5), ptsTp.length - 1];
+                for (let ki = 0; ki < keyIndices.length; ki++) {
+                    const rp = ptsTp[keyIndices[ki]];
+                    const tEleR = resolveCustomCamTargetWorldEleM(rp.lon, rp.lat, rp.ele || 0, exagTp, hasTerrainTp);
+                    const losK = (tp.losCheckEnabled && hasTerrainTp)
+                        ? evaluateTripodLineOfSight(tp.lat, tp.lon, baseWorld, rp.lat, rp.lon, tEleR, exagTp, hasTerrainTp)
+                        : { occluded: false };
+                    if (losK.occluded) {
+                        pushSegTp(tp.lat, tp.lon, baseWorld, rp.lat, rp.lon, tEleR, 1.8, 1.0, 0.32, 0.32, 0.80, 9);
+                    } else {
+                        pushSegTp(tp.lat, tp.lon, baseWorld, rp.lat, rp.lon, tEleR, 1.4, isSt ? 1.0 : 0.0, isSt ? 0.78 : 0.90, isSt ? 0.2 : 1.0, 0.45, 9);
+                    }
+                }
+            }
+            const segCntTp = (segsTp.length / 12) | 0;
+            const vertCntTp = segCntTp * 6;
+            const needTp = vertCntTp * 14;
+            if (ccamAirVertFloats.length < needTp) {
+                ccamAirVertFloats = new Float32Array(Math.max(needTp, 2048));
+            }
+            const qc = [0, -1, 1, -1, 1, 1, 0, -1, 1, 1, 0, 1];
+            let op = 0;
+            for (let s = 0; s < segCntTp; s++) {
+                const b = s * 12;
+                for (let v = 0; v < 6; v++) {
+                    ccamAirVertFloats[op++] = segsTp[b];
+                    ccamAirVertFloats[op++] = segsTp[b + 1];
+                    ccamAirVertFloats[op++] = segsTp[b + 2];
+                    ccamAirVertFloats[op++] = segsTp[b + 3];
+                    ccamAirVertFloats[op++] = segsTp[b + 4];
+                    ccamAirVertFloats[op++] = segsTp[b + 5];
+                    ccamAirVertFloats[op++] = qc[v * 2];
+                    ccamAirVertFloats[op++] = qc[v * 2 + 1];
+                    ccamAirVertFloats[op++] = segsTp[b + 7];
+                    ccamAirVertFloats[op++] = segsTp[b + 8];
+                    ccamAirVertFloats[op++] = segsTp[b + 9];
+                    ccamAirVertFloats[op++] = segsTp[b + 10];
+                    ccamAirVertFloats[op++] = segsTp[b + 6];
+                    ccamAirVertFloats[op++] = segsTp[b + 11];
+                }
+            }
+            ccamAirVertCount = vertCntTp;
+            ccamAirWaypointNodes3D = [];
+            ccamAirDroneCurveCache = null;
+            ccamAirGlDirty = true;
+            if (map3d && typeof map3d.triggerRepaint === 'function') map3d.triggerRepaint();
             return;
         }
         const wps = customCamState.waypoints;
@@ -80994,13 +82685,15 @@
 
     function syncCustomCam3DLinkHighlightOnly() {
         if (IS_MOBILE_BROWSER || !map3d || !map3dReady || !is3DModeActive()) return;
-        const isDrone = (customCamState.subMode === 'drone');
+        const isTripodEdHi = Boolean(typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC());
+        const isDrone = (!isTripodEdHi && customCamState.subMode === 'drone');
         if (map3d.getLayer('ccam-3d-link-hi-line')) {
             const activeIdx = getCustomCamActiveHighlightIndex();
             const overlayOn = shouldShowCustomCamOverlay();
             const wps = customCamState.waypoints;
             const targets = customCamState.waypointRouteTargets;
             const showHiGround = Boolean(
+                !isTripodEdHi &&
                 !isDrone &&
                 overlayOn &&
                 customCamState.showRouteLinks &&
@@ -81024,7 +82717,7 @@
                 }
             }
         }
-        if (shouldShowCustomCamOverlay() && customCamState.waypoints.length > 0) {
+        if (shouldShowCustomCamOverlay() && (customCamState.waypoints.length > 0 || (typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC() && hasValidTripodAnchor()))) {
             rebuildCustomCam3DAirData();
         }
     }
@@ -81035,8 +82728,9 @@
             if (!ensure3DCustomCamLayers()) return;
         }
         const overlayOn = Boolean(is3DModeActive() && shouldShowCustomCamOverlay());
-        const isDrone = (customCamState.subMode === 'drone');
-        const showGhost3D = Boolean(overlayOn && customCamState.showGhost && customCamState.ghostCurve.length >= 2);
+        const isTripodEd = Boolean(typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC());
+        const isDrone = (!isTripodEd && customCamState.subMode === 'drone');
+        const showGhost3D = Boolean(!isTripodEd && overlayOn && customCamState.showGhost && customCamState.ghostCurve.length >= 2);
         const ghostVis = showGhost3D ? 'visible' : 'none';
         if (map3d.getLayer('ccam-3d-ghost-casing')) map3d.setLayoutProperty('ccam-3d-ghost-casing', 'visibility', ghostVis);
         if (map3d.getLayer('ccam-3d-ghost-line')) map3d.setLayoutProperty('ccam-3d-ghost-line', 'visibility', ghostVis);
@@ -81051,7 +82745,7 @@
         const wps = customCamState.waypoints;
         const targets = customCamState.waypointRouteTargets;
         // V režime 🚁 3D Dron sa spojnice kreslia šikmo v 3D priestore z výšky dronu cez ccam-3d-air-gl; v 🛤️ Koľajnici ostávajú na zemi
-        const showLinksGround3D = Boolean(!isDrone && overlayOn && customCamState.showRouteLinks && wps.length >= 2 && targets && targets.length === wps.length);
+        const showLinksGround3D = Boolean(!isTripodEd && !isDrone && overlayOn && customCamState.showRouteLinks && wps.length >= 2 && targets && targets.length === wps.length);
         if (map3d.getLayer('ccam-3d-links-line')) {
             map3d.setLayoutProperty('ccam-3d-links-line', 'visibility', showLinksGround3D ? 'visible' : 'none');
             if (showLinksGround3D) {
@@ -81071,7 +82765,7 @@
             }
         }
 
-        const visible = Boolean(overlayOn && wps.length >= 2);
+        const visible = Boolean(!isTripodEd && overlayOn && wps.length >= 2);
         const visVal = visible ? 'visible' : 'none';
         const layerIds = ['ccam-3d-helper-casing', 'ccam-3d-helper-line', 'ccam-3d-curve-casing', 'ccam-3d-curve-line'];
         for (let i = 0; i < layerIds.length; i++) {
@@ -81888,9 +83582,30 @@
             ccamDroneProbeHovered = false;
             if (ccamProbeDroneWrapEl) ccamProbeDroneWrapEl.style.display = 'none';
             if (ccamProbeHeadWrapEl) ccamProbeHeadWrapEl.style.display = 'none';
+            if (ccamTripodGroundPinEl) ccamTripodGroundPinEl.style.display = 'none';
+            if (ccamTripodAltPillEl) ccamTripodAltPillEl.style.display = 'none';
+            if (ccamTripodAirOrbEl) ccamTripodAirOrbEl.style.display = 'none';
             if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
             return;
         }
+        if (typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC()) {
+            customCamOverlayEl.classList.remove('ccam-focus-active');
+            if (ccamProbeDroneWrapEl) ccamProbeDroneWrapEl.style.display = 'none';
+            if (ccamProbeHeadWrapEl) ccamProbeHeadWrapEl.style.display = 'none';
+            if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
+            // Skryť uzly bežnej dráhy počas editácie Statívu
+            for (let hi = 0; hi < ccamWpMarkerPool.length; hi++) if (ccamWpMarkerPool[hi]) ccamWpMarkerPool[hi].style.display = 'none';
+            for (let hi = 0; hi < ccamAltPillPool.length; hi++) if (ccamAltPillPool[hi]) ccamAltPillPool[hi].style.display = 'none';
+            for (let hi = 0; hi < ccamAirNodePool.length; hi++) if (ccamAirNodePool[hi]) ccamAirNodePool[hi].style.display = 'none';
+            for (let hi = 0; hi < ccamRouteTargetPool.length; hi++) if (ccamRouteTargetPool[hi]) ccamRouteTargetPool[hi].style.display = 'none';
+            for (let hi = 0; hi < ccamSvgLinkPool.length; hi++) if (ccamSvgLinkPool[hi]) ccamSvgLinkPool[hi].style.display = 'none';
+            for (let hi = 0; hi < ccamMidHandlePool.length; hi++) if (ccamMidHandlePool[hi]) ccamMidHandlePool[hi].style.display = 'none';
+            renderTripodOverlayDOM();
+            return;
+        }
+        if (ccamTripodGroundPinEl) ccamTripodGroundPinEl.style.display = 'none';
+        if (ccamTripodAltPillEl) ccamTripodAltPillEl.style.display = 'none';
+        if (ccamTripodAirOrbEl) ccamTripodAirOrbEl.style.display = 'none';
         if (!isDroneStyle) {
             customCamOverlayEl.classList.remove('ccam-focus-active');
             if (ccamEditingAltWpIndex >= 0) closeCustomCamAltInlineEditor(true);
@@ -82125,6 +83840,10 @@
         if (performance.now() < ccamSuppressMapClickUntilMs) return;
         if (!e || !e.lngLat) return;
         if (e.originalEvent && e.originalEvent.button !== 0) return;
+        if (typeof isTripodEditorVisiblePC === 'function' && isTripodEditorVisiblePC()) {
+            setTripodAnchorLatLon(e.lngLat.lat, e.lngLat.lng, { save: true });
+            return;
+        }
         addCustomCamWaypoint(e.lngLat.lat, e.lngLat.lng);
     }
 
@@ -82141,7 +83860,24 @@
                 lon: Math.round(wp.lon * 1e6) / 1e6,
                 altM: Number.isFinite(wp.altM) ? clampCustomCamDroneAltM(wp.altM) : null,
                 routeFrac: Number.isFinite(wp.routeFrac) ? Math.max(0, Math.min(1, Math.round(wp.routeFrac * 1e5) / 1e5)) : null
-            }))
+            })),
+            tripod: (customCamState.tripod && typeof customCamState.tripod === 'object') ? {
+                mode: (customCamState.tripod.mode === 'static') ? 'static' : 'gimbal',
+                lat: Number.isFinite(customCamState.tripod.lat) ? Math.round(customCamState.tripod.lat * 1e6) / 1e6 : null,
+                lon: Number.isFinite(customCamState.tripod.lon) ? Math.round(customCamState.tripod.lon * 1e6) / 1e6 : null,
+                baseAltM: clampCustomCamDroneAltM(customCamState.tripod.baseAltM),
+                elevatorEnabled: customCamState.tripod.elevatorEnabled !== false,
+                losCheckEnabled: customCamState.tripod.losCheckEnabled !== false,
+                staticPose: (customCamState.tripod.staticPose && Number.isFinite(customCamState.tripod.staticPose.centerLon) && Number.isFinite(customCamState.tripod.staticPose.centerLat) && Number.isFinite(customCamState.tripod.staticPose.zoom)) ? {
+                    centerLon: Math.round(customCamState.tripod.staticPose.centerLon * 1e6) / 1e6,
+                    centerLat: Math.round(customCamState.tripod.staticPose.centerLat * 1e6) / 1e6,
+                    zoom: Math.round(customCamState.tripod.staticPose.zoom * 1e4) / 1e4,
+                    pitch: Math.round((customCamState.tripod.staticPose.pitch || 0) * 1e2) / 1e2,
+                    bearing: Math.round((customCamState.tripod.staticPose.bearing || 0) * 1e2) / 1e2,
+                    centerEle: Number.isFinite(customCamState.tripod.staticPose.centerEle) ? Math.round(customCamState.tripod.staticPose.centerEle * 10) / 10 : 0,
+                    hasEle: Boolean(customCamState.tripod.staticPose.hasEle)
+                } : null
+            } : null
         };
     }
 
@@ -82171,7 +83907,41 @@
         const droneAltitudeM = clampCustomCamDroneAltM(raw.droneAltitudeM !== undefined ? raw.droneAltitudeM : 250, CCAM_DRONE_ALT_MAX_AIR);
         const showGhost = (typeof raw.showGhost === 'boolean') ? raw.showGhost : true;
         const showRouteLinks = (typeof raw.showRouteLinks === 'boolean') ? raw.showRouteLinks : true;
-        return { subMode, roundnessPct, droneAltitudeM, showGhost, showRouteLinks, waypoints: cleanWps };
+        let cleanTripod = null;
+        if (raw.tripod && typeof raw.tripod === 'object') {
+            const rt = raw.tripod;
+            const tpLat = (rt.lat !== null && rt.lat !== undefined && rt.lat !== '' && Number.isFinite(Number(rt.lat)))
+                ? Math.max(-85.0, Math.min(85.0, Number(rt.lat)))
+                : null;
+            const tpLon = (rt.lon !== null && rt.lon !== undefined && rt.lon !== '' && Number.isFinite(Number(rt.lon)))
+                ? Math.max(-180.0, Math.min(180.0, Number(rt.lon)))
+                : null;
+            let tpStatic = null;
+            if (rt.staticPose && typeof rt.staticPose === 'object') {
+                const sp = rt.staticPose;
+                if (Number.isFinite(Number(sp.centerLon)) && Number.isFinite(Number(sp.centerLat)) && Number.isFinite(Number(sp.zoom))) {
+                    tpStatic = {
+                        centerLon: Math.max(-180, Math.min(180, Number(sp.centerLon))),
+                        centerLat: Math.max(-85, Math.min(85, Number(sp.centerLat))),
+                        zoom: Math.max(4, Math.min(20, Number(sp.zoom))),
+                        pitch: Number.isFinite(Number(sp.pitch)) ? Math.max(0, Math.min(88, Number(sp.pitch))) : 58,
+                        bearing: Number.isFinite(Number(sp.bearing)) ? Number(sp.bearing) : 0,
+                        centerEle: Number.isFinite(Number(sp.centerEle)) ? Number(sp.centerEle) : 0,
+                        hasEle: Boolean(sp.hasEle)
+                    };
+                }
+            }
+            cleanTripod = {
+                mode: (rt.mode === 'static') ? 'static' : 'gimbal',
+                lat: tpLat,
+                lon: tpLon,
+                baseAltM: clampCustomCamDroneAltM(rt.baseAltM !== undefined ? rt.baseAltM : 250, CCAM_DRONE_ALT_MAX_AIR),
+                elevatorEnabled: (typeof rt.elevatorEnabled === 'boolean') ? rt.elevatorEnabled : true,
+                losCheckEnabled: (typeof rt.losCheckEnabled === 'boolean') ? rt.losCheckEnabled : true,
+                staticPose: tpStatic
+            };
+        }
+        return { subMode, roundnessPct, droneAltitudeM, showGhost, showRouteLinks, waypoints: cleanWps, tripod: cleanTripod };
     }
 
     function saveCustomCamToStorage() {
@@ -82179,7 +83949,8 @@
         if (currentCustomCamStorageKey === 'gpx_v2_customcam_default') return;
         try {
             let savedOk = true;
-            if (!customCamState.waypoints || customCamState.waypoints.length === 0) {
+            const hasTpSave = Boolean(customCamState.tripod && Number.isFinite(customCamState.tripod.lat) && Number.isFinite(customCamState.tripod.lon));
+            if ((!customCamState.waypoints || customCamState.waypoints.length === 0) && !hasTpSave) {
                 trackStoreRemoveItem(currentCustomCamStorageKey);
             } else {
                 const payload = serializeCustomCamTrackData();
@@ -82217,6 +83988,17 @@
             customCamState.showGhost = clean.showGhost;
             customCamState.showRouteLinks = clean.showRouteLinks;
             customCamState.waypoints = clean.waypoints;
+            if (clean.tripod && typeof ensureTripodStateObj === 'function') {
+                const tpPrev = ensureTripodStateObj();
+                customCamState.tripod = createDefaultTripodState(clean.tripod);
+                customCamState.tripod.lat = clean.tripod.lat;
+                customCamState.tripod.lon = clean.tripod.lon;
+                customCamState.tripod.staticPose = clean.tripod.staticPose;
+                customCamState.tripod.editorOpen = Boolean(tpPrev && tpPrev.editorOpen);
+                if (!IS_MOBILE_BROWSER && typeof analyzeTripodRouteEnvelope === 'function') {
+                    analyzeTripodRouteEnvelope();
+                }
+            }
             customCamState.isEditing = !IS_MOBILE_BROWSER;
             customCamState.ghostModeKey = '';
 
@@ -82247,6 +84029,9 @@
         ccamDroneProbeHovered = false;
         ccamDroneProbeLastGeo = null;
         customCamState.waypoints = [];
+        if (typeof ensureTripodStateObj === 'function') {
+            customCamState.tripod = createDefaultTripodState(ensureTripodStateObj());
+        }
         customCamState.ghostModeKey = '';
         rebuildCustomCamCurve();
         if (IS_MOBILE_BROWSER && typeof syncMobileCustomCamOption === 'function') {
@@ -82338,6 +84123,21 @@
 
     function syncCustomCamStatsBadge() {
         if (IS_MOBILE_BROWSER || !ccamStatsBadgeEl) return;
+        if (typeof isTripodModeSelectedPC === 'function' && isTripodModeSelectedPC()) {
+            const tp = ensureTripodStateObj();
+            if (!hasValidTripodAnchor()) {
+                ccamStatsBadgeEl.textContent = 'Statív nenastavený';
+            } else if (tp.mode === 'static') {
+                ccamStatsBadgeEl.textContent = `🔒 Statický • ${clampCustomCamDroneAltM(tp.baseAltM)} m`;
+            } else {
+                const bM = clampCustomCamDroneAltM(tp.baseAltM);
+                const mM = Number.isFinite(tp.lastMaxAltAglM) ? tp.lastMaxAltAglM : bM;
+                ccamStatsBadgeEl.textContent = (tp.elevatorEnabled && mM > bM + 5)
+                    ? `🎯 Gimbal • ${bM}→${mM} m`
+                    : `🎯 Gimbal • ${bM} m`;
+            }
+            return;
+        }
         const cnt = customCamState.waypoints.length;
         const ptLabel = formatCustomCamPointsCountSk(cnt);
         if (cnt >= 2 && customCamState.totalDistKm > 0.005) {
@@ -82547,34 +84347,43 @@
         if (IS_MOBILE_BROWSER || !customCamBarEl) return;
 
         const isCustomSelected = isCustomCamModeSelectedPC();
+        const isTripodSelected = (typeof isTripodModeSelectedPC === 'function' && isTripodModeSelectedPC());
+        const isTripodEdOpen = Boolean(isTripodSelected && customCamState.tripod && customCamState.tripod.editorOpen);
         const active3d = Boolean(typeof is3DModeActive === 'function' && is3DModeActive());
         const ctrlEl = document.getElementById('controls');
         const busy = isCustomCamBusyPlayback();
 
-        if (ccamDroneVfActive && (!active3d || !isCustomSelected || customCamState.subMode !== 'drone' || busy || !customCamState.waypoints || customCamState.waypoints.length < 2)) {
-            exitCustomCamDroneViewfinder(false);
-            return;
+        if (ccamDroneVfActive) {
+            const vfStillValid = Boolean(active3d && !busy && (
+                (isTripodSelected && hasValidTripodAnchor()) ||
+                (isCustomSelected && customCamState.subMode === 'drone' && customCamState.waypoints && customCamState.waypoints.length >= 2)
+            ));
+            if (!vfStillValid) {
+                exitCustomCamDroneViewfinder(false);
+                return;
+            }
         }
         if (!active3d) {
             if (customCamState.isTopDown3D) {
                 exitCustomCamTopDown3D(false);
             }
         }
-        if ((!isCustomSelected || busy) && customCamState.isTopDown3D) {
+        if (((!isCustomSelected && !isTripodEdOpen) || busy) && customCamState.isTopDown3D) {
             exitCustomCamTopDown3D(!busy);
         }
 
-        const shouldShow = Boolean(isCustomSelected && !busy && !ccamDroneVfActive);
+        const shouldShow = Boolean((isCustomSelected || (isTripodEdOpen && active3d)) && !busy && !ccamDroneVfActive);
         const wasCcamShown = customCamBarEl.classList.contains('ccam-visible');
         customCamBarEl.classList.toggle('ccam-visible', shouldShow);
+        customCamBarEl.classList.toggle('ccam-tripod-mode', Boolean(isTripodEdOpen && active3d));
         if (shouldShow && !wasCcamShown && typeof bringFloatingWindowToFront === 'function') {
             bringFloatingWindowToFront(customCamBarEl);
         }
 
-
-        const isDrone = (active3d && customCamState.subMode === 'drone');
+        const isTripodTab = Boolean(isTripodSelected && active3d);
+        const isDrone = (!isTripodTab && active3d && customCamState.subMode === 'drone');
         if (btnCcamModeRailEl) {
-            btnCcamModeRailEl.classList.toggle('ccam-btn-active', !isDrone);
+            btnCcamModeRailEl.classList.toggle('ccam-btn-active', !isDrone && !isTripodTab);
         }
         if (btnCcamModeDroneEl) {
             btnCcamModeDroneEl.disabled = !active3d;
@@ -82582,6 +84391,13 @@
             btnCcamModeDroneEl.title = active3d
                 ? 'Možnosť B (len 3D): dron letí po naklikanej dráhe vo zvolenej výške nad terénom a objektív neustále mieri na hlavičku trasy'
                 : 'Režim 🚁 3D Dron je dostupný iba po prepnutí mapy do 3D režimu';
+        }
+        if (btnCcamModeTripodEl) {
+            btnCcamModeTripodEl.disabled = !active3d;
+            btnCcamModeTripodEl.classList.toggle('ccam-btn-active', isTripodTab);
+        }
+        if (typeof syncTripodUI === 'function') {
+            syncTripodUI();
         }
         if (ccamRoundnessInputEl) {
             ccamRoundnessInputEl.value = String(customCamState.roundnessPct);
@@ -82591,15 +84407,25 @@
         }
         const droneMaxNow = getCustomCamDroneAltMaxM();
         const droneStepNow = getCustomCamDroneAltStepM();
-        const droneAltClampedNow = clampCustomCamDroneAltM(customCamState.droneAltitudeM, droneMaxNow);
+        const altControlForTripod = Boolean(isTripodTab && customCamState.tripod && customCamState.tripod.mode !== 'static');
+        const altControlEnabled = Boolean(isDrone || altControlForTripod);
+        const droneAltClampedNow = clampCustomCamDroneAltM(
+            isTripodTab ? ensureTripodStateObj().baseAltM : customCamState.droneAltitudeM,
+            droneMaxNow
+        );
+        if (lblCcamDroneAltTitleEl) {
+            lblCcamDroneAltTitleEl.textContent = isTripodTab ? 'Základná výška' : 'Výška dronu';
+        }
         if (ccamDroneAltWrapEl) {
-            ccamDroneAltWrapEl.classList.toggle('group-disabled', !isDrone);
-            ccamDroneAltWrapEl.title = `Globálna výška letu 3D dronu nad terénom v metroch (50 m – ${droneMaxNow} m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)`;
+            ccamDroneAltWrapEl.classList.toggle('group-disabled', !altControlEnabled);
+            ccamDroneAltWrapEl.title = isTripodTab
+                ? `Základná výška zavesenia statívu nad terénom v metroch (50 m – ${droneMaxNow} m; pružný výťah začína od nej)`
+                : `Globálna výška letu 3D dronu nad terénom v metroch (50 m – ${droneMaxNow} m; jednotlivé body môžu mať vlastnú výšku kliknutím na ich prúžok)`;
         }
         if (ccamDroneAltInputEl) {
             ccamDroneAltInputEl.max = String(droneMaxNow);
             ccamDroneAltInputEl.step = String(droneStepNow);
-            ccamDroneAltInputEl.disabled = !isDrone;
+            ccamDroneAltInputEl.disabled = !altControlEnabled;
             ccamDroneAltInputEl.value = String(droneAltClampedNow);
         }
         if (lblCcamDroneAltEl) {
@@ -82632,8 +84458,8 @@
                 ? `Zobraziť / skryť spojnice k trase (${manCnt} ručne posunuté kotvy • pravým klikom resetovať všetky terčíky na Auto)`
                 : 'Zobraziť alebo skryť prerušované spojnice bodov dráhy k presnej polohe hlavičky na trase (terčíky 1…N možno ťahať po trase)';
         }
-        const hasPts = customCamState.waypoints.length > 0;
-        if (btnCcamUndoEl) btnCcamUndoEl.disabled = !hasPts;
+        const hasPts = isTripodTab ? hasValidTripodAnchor() : (customCamState.waypoints.length > 0);
+        if (btnCcamUndoEl) btnCcamUndoEl.disabled = isTripodTab || (customCamState.waypoints.length === 0);
         if (btnCcamClearEl) btnCcamClearEl.disabled = !hasPts;
         if (btnCcamViewfinderEl) {
             const vfCanOpen = isCustomCamDroneViewfinderEligible();
@@ -82722,7 +84548,11 @@
 
         if (btnCcamModeRailEl) {
             btnCcamModeRailEl.addEventListener('click', () => {
-                if (customCamState.subMode === 'rail') return;
+                const camSelNow = document.getElementById('camera-mode');
+                if (camSelNow && camSelNow.value === 'tripod') {
+                    camSelNow.value = 'custom';
+                    ensureTripodStateObj().editorOpen = false;
+                }
                 customCamState.subMode = 'rail';
                 sync3DCameraControlsUI();
                 syncCustomCamBarUI();
@@ -82733,7 +84563,11 @@
         if (btnCcamModeDroneEl) {
             btnCcamModeDroneEl.addEventListener('click', () => {
                 if (!is3DModeActive()) return;
-                if (customCamState.subMode === 'drone') return;
+                const camSelNow = document.getElementById('camera-mode');
+                if (camSelNow && camSelNow.value === 'tripod') {
+                    camSelNow.value = 'custom';
+                    ensureTripodStateObj().editorOpen = false;
+                }
                 customCamState.subMode = 'drone';
                 sync3DCameraControlsUI();
                 syncCustomCamBarUI();
@@ -82741,6 +84575,109 @@
                 saveUserSettingsToStorage();
             });
         }
+        if (btnCcamModeTripodEl) {
+            btnCcamModeTripodEl.addEventListener('click', () => {
+                if (!is3DModeActive()) return;
+                const camSelNow = document.getElementById('camera-mode');
+                if (camSelNow) camSelNow.value = 'tripod';
+                ensureTripodStateObj().editorOpen = true;
+                analyzeTripodRouteEnvelope();
+                syncZoomControlForCameraMode();
+                sync3DCameraControlsUI();
+                syncCustomCamBarUI();
+                saveUserSettingsToStorage();
+            });
+        }
+        // Zdieľané handlery pre 📍 Pevný bod (Statív) – menu Kamera aj plávajúci panel Vlastná dráha
+        if (btnTripodSwitch3DEl) {
+            btnTripodSwitch3DEl.addEventListener('click', () => {
+                if (typeof setViewDimMode === 'function') setViewDimMode('3d');
+            });
+        }
+        [btnTripodModeStaticEl, btnCcamTripodStaticEl].forEach(btn => {
+            if (btn) btn.addEventListener('click', () => setTripodMode('static'));
+        });
+        [btnTripodModeGimbalEl, btnCcamTripodGimbalEl].forEach(btn => {
+            if (btn) btn.addEventListener('click', () => setTripodMode('gimbal'));
+        });
+        [btnTripodCaptureEl, btnCcamTripodCaptureEl].forEach(btn => {
+            if (btn) btn.addEventListener('click', () => {
+                clearEndStateIfEditingCustomCam();
+                captureCurrent3DViewForTripod();
+            });
+        });
+        if (tripodBaseAltInputEl) {
+            tripodBaseAltInputEl.addEventListener('input', e => {
+                setTripodBaseAltM(parseInt(e.target.value, 10) || 250, { save: false });
+            });
+            tripodBaseAltInputEl.addEventListener('change', () => {
+                saveCustomCamToStorage();
+                saveUserSettingsToStorage();
+            });
+        }
+        [chkTripodElevatorEl, chkCcamTripodElevatorEl].forEach(chk => {
+            if (chk) chk.addEventListener('change', e => {
+                ensureTripodStateObj().elevatorEnabled = Boolean(e.target.checked);
+                analyzeTripodRouteEnvelope();
+                syncTripodUI();
+                syncCustomCamBarUI();
+                saveCustomCamToStorage();
+                saveUserSettingsToStorage();
+            });
+        });
+        [chkTripodLosEl, chkCcamTripodLosEl].forEach(chk => {
+            if (chk) chk.addEventListener('change', e => {
+                ensureTripodStateObj().losCheckEnabled = Boolean(e.target.checked);
+                analyzeTripodRouteEnvelope();
+                syncTripodUI();
+                syncCustomCamBarUI();
+                saveCustomCamToStorage();
+                saveUserSettingsToStorage();
+            });
+        });
+        if (btnTripodOpenEditorEl) {
+            btnTripodOpenEditorEl.addEventListener('click', () => {
+                if (!is3DModeActive()) return;
+                clearEndStateIfEditingCustomCam();
+                const tp = ensureTripodStateObj();
+                tp.editorOpen = !tp.editorOpen;
+                if (tp.editorOpen) {
+                    customCamState.showOverlay = true;
+                    customCamState.isEditing = true;
+                    analyzeTripodRouteEnvelope();
+                }
+                syncTripodUI();
+                syncCustomCamBarUI();
+            });
+        }
+        if (btnTripodViewfinderEl) {
+            btnTripodViewfinderEl.addEventListener('click', () => {
+                toggleCustomCamDroneViewfinder();
+            });
+        }
+        if (ccamTripodGroundPinEl) {
+            ccamTripodGroundPinEl.addEventListener('mousedown', beginTripodGroundDrag);
+            ccamTripodGroundPinEl.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
+            ccamTripodGroundPinEl.addEventListener('wheel', e => {
+                if (!isTripodEditorVisiblePC() || ensureTripodStateObj().mode === 'static') return;
+                e.preventDefault();
+                e.stopPropagation();
+                const step = e.shiftKey ? 5 : getCustomCamDroneAltStepM();
+                setTripodBaseAltM(ensureTripodStateObj().baseAltM + (e.deltaY < 0 ? step : -step), { save: true });
+            }, { passive: false });
+        }
+        [ccamTripodAltPillEl, ccamTripodAirOrbEl].forEach(el => {
+            if (!el) return;
+            el.addEventListener('mousedown', beginTripodAltDrag);
+            el.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
+            el.addEventListener('wheel', e => {
+                if (!isTripodEditorVisiblePC() || ensureTripodStateObj().mode === 'static') return;
+                e.preventDefault();
+                e.stopPropagation();
+                const step = e.shiftKey ? 5 : getCustomCamDroneAltStepM();
+                setTripodBaseAltM(ensureTripodStateObj().baseAltM + (e.deltaY < 0 ? step : -step), { save: true });
+            }, { passive: false });
+        });
         if (ccamRoundnessInputEl) {
             ccamRoundnessInputEl.addEventListener('input', e => {
                 const v = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
@@ -82756,6 +84693,10 @@
         if (ccamDroneAltInputEl) {
             ccamDroneAltInputEl.addEventListener('input', e => {
                 const v = clampCustomCamDroneAltM(parseInt(e.target.value, 10) || 250);
+                if (typeof isTripodModeSelectedPC === 'function' && isTripodModeSelectedPC()) {
+                    setTripodBaseAltM(v, { save: false });
+                    return;
+                }
                 customCamState.droneAltitudeM = v;
                 invalidateCustomCamDroneAltCache();
                 if (lblCcamDroneAltEl) lblCcamDroneAltEl.textContent = String(v);
@@ -82834,7 +84775,11 @@
         if (btnCcamClearEl) {
             btnCcamClearEl.addEventListener('click', () => {
                 clearEndStateIfEditingCustomCam();
-                clearCustomCamWaypoints();
+                if (typeof isTripodModeSelectedPC === 'function' && isTripodModeSelectedPC()) {
+                    clearTripodAnchor();
+                } else {
+                    clearCustomCamWaypoints();
+                }
             });
         }
         if (btnCcamVisToggleEl) {
@@ -86095,7 +88040,26 @@ Klik = presunúť POI na presné súradnice fotky`;
             const has3DTerrain = (typeof map3d.getTerrain === 'function') && Boolean(map3d.getTerrain());
             const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
 
-            if (rawCamMode === 'static') {
+            if (rawCamMode === 'tripod' && typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC()) {
+                if (isTripodStaticActivePC()) {
+                    const spScrub = resolveTripodStaticPose(cfg3d);
+                    if (spScrub) {
+                        if (spScrub.hasEle && has3DTerrain) {
+                            set3DCenterClamped(false);
+                            jump3DCameraWithElevation([spScrub.centerLon, spScrub.centerLat], spScrub.zoom, spScrub.pitch, spScrub.bearing, spScrub.centerEle);
+                        } else {
+                            set3DCenterClamped(true);
+                            map3d.jumpTo({ center: [spScrub.centerLon, spScrub.centerLat], zoom: spScrub.zoom, pitch: spScrub.pitch, bearing: spScrub.bearing });
+                        }
+                    }
+                } else {
+                    const sScrub = computeTripodGimbalPoseAtPoint(pos.lat, pos.lon, pos.alt || 0, cfg3d, 0);
+                    if (sScrub) {
+                        set3DCenterClamped(false);
+                        jump3DCameraWithElevation([pos.lon, pos.lat], sScrub.zoom, sScrub.pitchDeg, sScrub.bearingDeg, sScrub.targetEleWorldM);
+                    }
+                }
+            } else if (rawCamMode === 'static') {
                 if (cam3dStaticCenter) {
                     const orbitB = (cfg3d.orientation === 'orbit') ? ((elapsedSec * (cfg3d.orbitSpeedDegPerSec || 6)) % 360) : 0;
                     set3DCenterClamped(true);
@@ -99016,7 +100980,8 @@ Potiahnite po trase pre posunutie`;
         const paneCam = document.createElement('div');
         paneCam.className = 'cp-pane';
         paneCam.dataset.cpPane = 'camera';
-        paneCam.appendChild(makeCard('Pohyb kamery', [cgCamMode, cgZoom]));
+        const tripodQuickCardDom = document.getElementById('tripod-quick-card');
+        paneCam.appendChild(makeCard('Pohyb kamery', [cgCamMode, cgZoom, tripodQuickCardDom]));
         paneCam.appendChild(makeCard('Rýchlosť & Trvanie', [cgSpeedMode, cgDuration, cgSpeedSlider, cgTimelapse, cgPointsSpeed]));
         paneCam.appendChild(makeCard('3D Prelet & Náklon', [row3dOrient, row3dSide, row3dPitch, row3dOrbit, row3dIntro], { only3d: true }));
         const sumOutroBar = document.getElementById('summary-3d-outro-bar');
@@ -100687,7 +102652,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.633';
+        const CHANGELOG_VERSION = 'v2.634';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -100698,12 +102663,20 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
                 items: [
-                    '<strong>Nové aktivity <code>Skialp</code> &amp; <code>Bikepark / ❄</code> (ikona lanovky) + rozšírenie <code>MTB / ❄</code> o bežky (PC &amp; Mobil):</strong> pribudli režimy <em>Skialp</em> (výstup/zjazd, VAM, sklon až 55 %, max. 95 km/h) a združený zjazdový režim <em>Bikepark / ❄</em> pre bikeparky aj alpské lyžovanie (max. 135 km/h, predvolené farbenie podľa rýchlosti, jednotná vektorová vločka v štýle menu), pričom bežky sú zlúčené pod <code>MTB / ❄</code>.',
-                    '<strong>Biele prerušované lanovky (2D &amp; 3D) a zjazdový <code>⛰️ Climber</code> pre <code>Bikepark / ❄</code>:</strong> priame výstupy lanovkou sa automaticky vykreslia <strong>bielou prerušovanou čiarou</strong> (s podporou <em>Kométy</em>) a <em>Climber</em> namiesto stúpaní automaticky detekuje a zobrazuje <strong>zjazdy</strong> (<code>DH-G / DH-B / DH-R / DH-K</code>) vrátane výberu najťažšieho zjazdu v <code>▶ AI</code>.',
-                    '<strong>Vylepšená detekcia zimných trás &amp; sezónny <code>▶ AI</code>:</strong> čítanie <code>.fit</code> kódov, <code>.gpx/.tcx</code> tagov, názvu/dátumu kurzu bez časov aj fyziky technického <em>Skialpu</em> (s ochranou proti zámene s turistikou + behom dole kopcom); <code>▶ AI</code> pri zimných trasách volí <strong>Mapy.com Zimná</strong> (stmavenie <code>25 %</code>) s kamerou <strong>Za smerom jazdy</strong> a v <em>Súhrne</em> dopĺňa <em>Počet zjazdov</em>, <em>Čistý zjazd</em> a <em>Naklesané metre</em>.',
-                    '<strong>Aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> doplnený popis všetkých 8 aktivít, prerušovaných lanoviek, zjazdového <em>Climbera</em>, sezónnej detekcie aj zjazdových štatistík v <em>Súhrne</em>.'
+                    '<strong>Nový režim kamery <code>📍 Pevný bod (Statív)</code> (len PC, 3D) v oboch menu:</strong> pridaný priamo do roletky <code>Kamera</code> (s kompaktnou rýchlou kartou v Inšpektore) aj ako 3. karta <code>📍 Statív</code> v plávajúcom editore <code>🎥 Vlastná dráha</code> so zdieľaným stavom, <code>LocalStorage</code> aj podporou <code>.clink</code> (mobil ostáva nedotknutý).',
+                    '<strong>Dva režimy z jedného bodu &amp; WYSIWYG <code>📸 Použiť aktuálny pohľad</code>:</strong> jedným klikom zamkne presnú 3D polohu kamery vo vzduchu — buď ako <strong>🔒 Statický</strong> záber (úplne bez pohybu, rotácie a gimbalu), alebo <strong>🎯 Gimbal</strong> (pevný bod bez optického zoomu s plynulým sledovaním hlavičky podľa <em>Rýchlosti gimbalu</em>).',
+                    '<strong>Pružný zvislý výťah (os Z) &amp; kontrola prekrytia terénom (<code>⛰️ LoS</code>):</strong> v režime <em>Gimbal</em> kamera plynulo stúpa kolmo nahor s mäkkým nábehom pri stúpaní trasy a pri zjazde sa vracia na základnú výšku; vzorkovanie terénu medzi dronom a hlavičkou hlási prekážajúci svah a pri zapnutom výťahu dron automaticky nadvihne ponad hrebeň.',
+                    '<strong>3D vizualizácia rozsahu výťahu, <code>🔴 Hľadáčik (V)</code> a aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> jediný presúvateľný 3D stĺpik so zornými lúčmi a ryskami základnej/max. výšky, živý údaj výťahu a <code>LoS</code> v Hľadáčiku (<code>V</code>) aj doplnená SK dokumentácia.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.633',
+                        subtitle: 'Skialp & Bikepark / ❄, biele prerušované lanovky & zjazdový Climber',
+                        items: [
+                            '<strong>Nové aktivity <code>Skialp</code> &amp; <code>Bikepark / ❄</code> + rozšírenie <code>MTB / ❄</code> o bežky:</strong> biele prerušované lanovky (2D &amp; 3D s podporou <em>Kométy</em>), zjazdový <em>Climber</em> (<code>DH-G / DH-B / DH-R / DH-K</code>) a sezónny <code>▶ AI</code>.',
+                            '<strong>Vylepšená detekcia zimných trás &amp; aktualizovaná SK nápoveda:</strong> čítanie <code>.fit</code>/<code>.gpx</code>/<code>.tcx</code> metadát a fyziky <em>Skialpu</em>, zjazdové štatistiky v <em>Súhrne</em>.'
+                        ]
+                    },
                     {
                         version: 'v2.632',
                         subtitle: 'Nová nápoveda + PDF export, prepínač Auto|Mobil|PC & MP4 Hotfix',
@@ -100739,12 +102712,20 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
                 items: [
-                    '<strong>New Activities <code>Skialp</code> &amp; <code>Bikepark / ❄</code> (Cable Car Icon) + <code>MTB / ❄</code> Cross-Country Support (PC &amp; Mobile):</strong> added <em>Skialp</em> (ski touring with VAM, up to 55% slope, 95 km/h cap) and dual gravity mode <em>Bikepark / ❄</em> for both bike parks and alpine skiing (135 km/h cap, speed-colored defaults, uniform vector snowflake icon), while XC skiing shares <code>MTB / ❄</code>.',
-                    '<strong>White Dashed Chairlifts (2D &amp; 3D) &amp; Descent <code>⛰️ Climber</code> for <code>Bikepark / ❄</code>:</strong> straight lift ascents render as a <strong>white dashed line</strong> (with <em>Comet</em> support), and <em>Climber</em> automatically detects and displays <strong>descents</strong> (<code>DH-G / DH-B / DH-R / DH-K</code>) instead of climbs, including hardest-descent selection in <code>▶ AI</code>.',
-                    '<strong>Enhanced Winter Detection &amp; Seasonal <code>▶ AI</code>:</strong> reads <code>.fit</code> codes, <code>.gpx/.tcx</code> tags, course name/date without timestamps, and technical <em>Skialp</em> physics (protected against hike-up + trail-run-down); <code>▶ AI</code> selects <strong>Mapy.com Winter</strong> (<code>25%</code> dim) with <strong>Heading</strong> camera and adds <em>Runs</em>, <em>Clean descent</em>, and <em>Vertical drop</em> in <em>Summary</em>.',
-                    '<strong>Updated Slovak User Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> updated to cover all 8 activities, dashed chairlifts, descent <em>Climber</em>, seasonal detection, and gravity summary statistics.'
+                    '<strong>New PC 3D Camera Mode <code>📍 Fixed Point (Tripod)</code> in Both Menus:</strong> added to the <code>Camera</code> selector (with a compact Inspector quick card) and as the 3rd tab <code>📍 Tripod</code> inside the floating <code>🎥 Custom Path</code> editor with shared state, <code>LocalStorage</code>, and <code>.clink</code> support (mobile untouched).',
+                    '<strong>Two Hover Modes &amp; WYSIWYG <code>📸 Use Current View</code>:</strong> lock the exact 3D camera coordinates in one click as either a <strong>🔒 Static</strong> frame (zero pan, tilt, or rotation) or <strong>🎯 Gimbal</strong> (fixed position without optical zoom, smoothly tracking the route head via <em>Gimbal Speed</em>).',
+                    '<strong>Flexible Z-Axis Elevator &amp; Terrain Line-of-Sight (<code>⛰️ LoS</code>):</strong> in <em>Gimbal</em> mode the camera rises vertically with a soft-knee ramp when terrain climbs above it and descends back to base altitude afterward; LoS ray sampling flags blocking terrain and lifts the drone over ridges when the elevator is active.',
+                    '<strong>3D Elevator Pillar, <code>🔴 Viewfinder (V)</code> &amp; Updated Slovak Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> draggable 3D pillar with base-to-max range markers and sight lines, live elevator/LoS telemetry in the <code>V</code> viewfinder, and updated Slovak documentation.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.633',
+                        subtitle: 'Skialp & Bikepark / ❄, White Dashed Chairlifts & Descent Climber',
+                        items: [
+                            '<strong>New <code>Skialp</code> &amp; <code>Bikepark / ❄</code> activities + <code>MTB / ❄</code> XC support:</strong> white dashed chairlifts (2D &amp; 3D with <em>Comet</em>), descent <em>Climber</em> (<code>DH-G / DH-B / DH-R / DH-K</code>), and seasonal <code>▶ AI</code>.',
+                            '<strong>Enhanced winter detection &amp; Slovak guide:</strong> reads <code>.fit</code>/<code>.gpx</code>/<code>.tcx</code> metadata and <em>Skialp</em> physics, plus gravity summary statistics.'
+                        ]
+                    },
                     {
                         version: 'v2.632',
                         subtitle: 'Revised Help + PDF Export, Auto|Mobile|PC Switcher & MP4 Hotfix',
