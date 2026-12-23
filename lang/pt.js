@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Portuguese Language Pack (PT)
-// Build: v2.632 (Guia PRO/HOBBY revisto, exportação PDF e seletor de interface Auto/Móvel/PC) + v2.631
+// Build: v2.633 (Winter & Gravity Activities: Skialp, Bikepark/Ski, White Dashed Chairlifts, Descent Climber & Seasonal AI) + v2.632
 // Place this file in: lang/pt.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -93,6 +93,9 @@
         "summary.defaultStat": "Estatística",
         "summary.dist": "Distância percorrida",
         "summary.ele": "Desnível positivo",
+        "summary.descent": "Desnível negativo",
+        "summary.skiRuns": "Número de descidas",
+        "summary.skiDist": "Descida limpa",
         "summary.totalTime": "Tempo total",
         "summary.movingTime": "Tempo em movimento",
         "summary.avgSpeed": "Velocidade média",
@@ -171,6 +174,18 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.pt = {
         exact: {
+            "MTB /": "BTT /",
+            "MTB / Bežky": "BTT / Esqui fundo",
+            "Hory / Bežky": "Mont. / Fundo",
+            "Skialp": "Skimo",
+            "Hory": "Montanha",
+            "Bikepark /": "Bikepark /",
+            "Bikepark / Ski": "Bikepark / Ski",
+            "Zjazd / Ski": "Descida / Ski",
+            "Indikátor aktivity (automatická detekcia zo súboru). Kliknutím môžete ručne nastaviť aktivitu (Turistika / Beh / MTB & Bežky / Road / Moto / Skialp / Bikepark & Lyžovanie / Let).": "Indicador de atividade (detetada automaticamente do ficheiro). Clique para definir manualmente (Caminhada / Corrida / BTT e Esqui de fundo / Estrada / Moto / Skimo / Bikepark e Esqui / Voo).",
+            "Horská cyklistika a bežky (MTB / Bežky): zapne rýchlosť (km/h) a výkon (W), nastaví predvolené pásma pre horský bicykel aj bežkovanie": "BTT e esqui de fundo (BTT / Esqui fundo): ativa velocidade (km/h) e potência (W) com faixas predefinidas para BTT e esqui nórdico",
+            "Skialpinizmus (Skialp): horský výstupovo-zjazdový režim s farbením podľa sklonu, nadmorskou výškou, VAM a podporou Mapy.com Zimná v AI Play": "Esqui de montanha (Skimo): modo alpino subida/descida com cor por declive, altitude, VAM e mapa Mapy.com Inverno no AI Play",
+            "Bikepark a zjazdové lyžovanie / snowboard (lanovka + zjazd): farbenie podľa rýchlosti, nadmorská výška, oddelené štatistiky zjazdov v Súhrne, kratší Chvost kométy a automatický zimný/satelitný podklad v AI Play": "Bikepark e esqui alpino / snowboard (teleférico + descida): cor por velocidade, altitude, subidas de teleférico a tracejado branco, Climber de descidas, estatísticas de descidas no Resumo, Cometa mais curta e mapa inverno/satélite automático no AI Play",
             "Rozhranie aplikácie": "Interface da aplicação",
             "Stiahnuť návod ako PDF": "Transferir guia em PDF",
             "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Transferir / guardar o guia atual (PRO ou HOBBY) em PDF limpo",

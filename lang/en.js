@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.632 (Revised PRO/HOBBY Guide, PDF Guide Export & Auto/Mobile/PC UI Switcher) + v2.631
+// Build: v2.633 (Winter & Gravity Activities: Skialp, Bikepark/Ski, White Dashed Chairlifts, Descent Climber & Seasonal AI) + v2.632
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -106,6 +106,9 @@
         'summary.defaultStat': 'Ride Statistic',
         'summary.dist': 'Total Distance',
         'summary.ele': 'Elevation Gain',
+        "summary.descent": "Elevation Loss",
+        "summary.skiRuns": "Descent Runs",
+        "summary.skiDist": "Clean Descent",
         'summary.totalTime': 'Total Time',
         'summary.movingTime': 'Moving Time',
         'summary.avgSpeed': 'Average Speed',
@@ -190,6 +193,18 @@
     window.CARTOLINKA_LANG_UI = window.CARTOLINKA_LANG_UI || {};
     window.CARTOLINKA_LANG_UI.en = {
         exact: {
+            "MTB /": "MTB /",
+            "MTB / Bežky": "MTB / XC Ski",
+            "Hory / Bežky": "Mtn / XC Ski",
+            "Skialp": "Ski Touring",
+            "Hory": "Mountains",
+            "Bikepark /": "Bikepark /",
+            "Bikepark / Ski": "Bikepark / Ski",
+            "Zjazd / Ski": "Downhill / Ski",
+            "Indikátor aktivity (automatická detekcia zo súboru). Kliknutím môžete ručne nastaviť aktivitu (Turistika / Beh / MTB & Bežky / Road / Moto / Skialp / Bikepark & Lyžovanie / Let).": "Activity indicator (auto-detected from file). Click to set the activity manually (Hiking / Running / MTB & XC Ski / Road / Moto / Ski Touring / Bikepark & Skiing / Flight).",
+            "Horská cyklistika a bežky (MTB / Bežky): zapne rýchlosť (km/h) a výkon (W), nastaví predvolené pásma pre horský bicykel aj bežkovanie": "Mountain biking & XC skiing (MTB / XC Ski): enables speed (km/h) and power (W), sets default bands for mountain biking and cross-country skiing",
+            "Skialpinizmus (Skialp): horský výstupovo-zjazdový režim s farbením podľa sklonu, nadmorskou výškou, VAM a podporou Mapy.com Zimná v AI Play": "Ski touring (Skialp): alpine ascent-descent mode with slope coloring, altitude, VAM, and Mapy.com Winter basemap support in AI Play",
+            "Bikepark a zjazdové lyžovanie / snowboard (lanovka + zjazd): farbenie podľa rýchlosti, nadmorská výška, oddelené štatistiky zjazdov v Súhrne, kratší Chvost kométy a automatický zimný/satelitný podklad v AI Play": "Bikepark & alpine skiing / snowboarding (chairlift + descent): speed coloring, altitude, white dashed lift lines, descent Climber, separate run stats in Summary, shorter Comet tail, and automatic winter/satellite map in AI Play",
             "Rozhranie aplikácie": "App interface",
             "Stiahnuť návod ako PDF": "Download guide as PDF",
             "Stiahnuť / uložiť aktuálny návod (PRO alebo HOBBY) ako čisté PDF": "Download / save current guide (PRO or HOBBY) as clean PDF",
