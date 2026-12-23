@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – German Language Pack (DE)
-// Build: v2.633 (Winter & Gravity Activities: Skialp, Bikepark/Ski, White Dashed Chairlifts, Descent Climber & Seasonal AI) + v2.632
+// Build: v2.634 (PC 3D Fixed Point / Tripod: Static & Gimbal, Flexible Z Elevator, Terrain LoS & Viewfinder) + v2.633
 // Place this file in: lang/de.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1963,7 +1963,60 @@
             "120 fps (HFR)": "120 fps (HFR)",
             "Full HD na výšku (1080×1920)": "Full HD Hochformat (1080×1920)",
             "HD na výšku (720×1280)": "HD Hochformat (720×1280)",
-            "Nahrá 16:9 video v zvolenom rozlíšení priamo do vybraného priečinka": "Zeichnet 16:9-Video in gewählter Auflösung direkt in den ausgewählten Ordner auf"
+            "Nahrá 16:9 video v zvolenom rozlíšení priamo do vybraného priečinka": "Zeichnet 16:9-Video in gewählter Auflösung direkt in den ausgewählten Ordner auf",
+            // v2.634 Fixed Point (Tripod) – PC 3D
+            "Režim kamery počas animácie: plynulé sledovanie hlavičky čiary, statický pohľad na celú trasu, vlastná dráha alebo pevný bod / statív v 3D (len PC)": "Kameramodus während der Animation: weiche Linienverfolgung, statische Gesamtansicht, eigener Pfad oder fester Punkt / Stativ in 3D (nur PC)",
+            "📍 Pevný bod (Statív)": "📍 Fester Punkt (Stativ)",
+            "Pevný bod (Statív) – PC 3D": "Fester Punkt (Stativ) – PC 3D",
+            "Vyžaduje 3D režim": "Erfordert 3D-Modus",
+            "Prepnúť mapu do 3D režimu pre Pevný bod (Statív)": "Karte für Fester Punkt (Stativ) in den 3D-Modus umschalten",
+            "🏔️ Prepnúť do 3D": "🏔️ Auf 3D wechseln",
+            "Typ statívu": "Stativ-Typ",
+            "Režim statívu": "Stativ-Modus",
+            "🔒 Statický": "🔒 Statisch",
+            "🎯 Gimbal": "🎯 Gimbal",
+            "Totálne statický záber bez pohybu, bez rotácie a bez gimbalu — kamera visí na jednom mieste počas celej animácie": "Vollständig statische Einstellung ohne Bewegung, Rotation oder Gimbal — die Kamera verharrt die gesamte Animation an einem Punkt",
+            "Dron visí v pevnom bode vo vzduchu a kamera (gimbal) sa plynulo otáča za hlavičkou bez zoomu": "Drohne schwebt an einem festen Punkt und der Gimbal schwenkt ohne Zoom sanft dem Routenkopf nach",
+            "Totálne statický záber bez pohybu a bez rotácie": "Vollständig statische Aufnahme ohne Bewegung und Rotation",
+            "Dron visí na mieste a gimbal plynulo sleduje hlavičku bez zoomu": "Drohne schwebt am Ort und der Gimbal verfolgt den Kopf ohne Zoom",
+            "📸 Použiť aktuálny pohľad": "📸 Aktuelle Ansicht nutzen",
+            "Natočte 3D mapu presne do požadovaného pohľadu a kliknutím zamknite aktuálnu 3D polohu kamery vo vzduchu": "Richten Sie die 3D-Karte exakt aus und sperren Sie per Klick die aktuelle 3D-Kameraposition in der Luft",
+            "Zamknúť presnú 3D polohu a pohľad aktuálnej kamery ako Pevný bod (Statív)": "Exakte 3D-Position und Blickrichtung der aktuellen Kamera als Fester Punkt (Stativ) sperren",
+            "⚠️ Bod nenastavený — natočte 3D pohľad a kliknite 📸 alebo kliknite do mapy v editore.": "⚠️ Punkt nicht gesetzt — 3D-Ansicht ausrichten und 📸 klicken oder im Editor auf die Karte klicken.",
+            "Kliknite 📸 alebo priamo do 3D mapy pre umiestnenie bodu.": "📸 klicken oder direkt auf die 3D-Karte klicken, um den Punkt zu setzen.",
+            "🏔️ Prepnite mapu do": "🏔️ Wechseln Sie in den",
+            "3D režimu": "3D-Modus",
+            "pre nastavenie Pevného bodu.": "um einen Festen Punkt zu setzen.",
+            "⚠️ Bod nenastavený — natočte 3D pohľad a kliknite": "⚠️ Punkt nicht gesetzt — 3D-Ansicht ausrichten und auf",
+            "alebo kliknite do mapy v editore.": "klicken oder im Editor auf die Karte klicken.",
+            "Statický záber": "Statische Ansicht",
+            "Terén v ceste": "Gelände im Weg",
+            "⛰️ Terén v ceste": "⛰️ Gelände im Weg",
+            "na časti trasy": "auf Teilen der Route",
+            "🎯 Výška:": "🎯 Höhe:",
+            "(zvýšte výšku / zapnite výťah)": "(Höhe erhöhen / Lift aktivieren)",
+            "✅ Čistý výhľad": "✅ Freie Sicht",
+            "⚠️ Trasa prechádza tesne popod dron": "⚠️ Route verläuft direkt unter der Drohne",
+            "Základná výška (AGL)": "Basishöhe (AGL)",
+            "Základná výška": "Basishöhe",
+            "Základná výška zavesenia dronu nad terénom v metroch (v režime Gimbal od nej začína pružný výťah)": "Basishöhe der schwebenden Drohne über Grund in Metern (im Gimbal-Modus startet dort der flexible Lift)",
+            "↕️ Pružný výťah (os Z)": "↕️ Flexibler Lift (Z-Achse)",
+            "⛰️ Kontrola terénu (LoS)": "⛰️ Sichtlinie / Gelände (LoS)",
+            "Keď hlavička stúpa vyššie ako dron, kamera plynulo stúpa kolmo po zvislej osi Z na udržanie povoleného náklonu a pri zjazde sa vracia späť na základnú výšku": "Steigt die Route über die Drohne, hebt die Kamera sanft vertikal entlang der Z-Achse ab und sinkt danach zurück auf die Basishöhe",
+            "Kontroluje terén medzi dronom a hlavičkou (Line-of-Sight): upozorní na prekážajúci svah a pri zapnutom výťahu dron plynulo nadvihne ponad hrebeň": "Prüft das Gelände zwischen Drohne und Routenkopf (Line-of-Sight): warnt vor Hängen und hebt die Drohne bei aktivem Lift sanft über den Grat",
+            "Pružný zvislý výťah po osi Z (stúpa pri vyvýšení trasy a vracia sa späť na základnú výšku)": "Flexibler vertikaler Z-Lift (steigt bei höheren Routenabschnitten und kehrt zur Basishöhe zurück)",
+            "Kontrola prekrytia terénom medzi dronom a trasou (LoS)": "Prüfung auf Geländeverdeckung zwischen Drohne und Route (LoS)",
+            "⚙️ Editor v mape": "⚙️ Karten-Editor",
+            "✕ Skryť editor": "✕ Editor ausblenden",
+            "Otvoriť alebo skryť plávajúci editor Vlastnej dráhy na karte 📍 Statív (3D stĺpik v mape, presun ťahaním)": "Schwebenden Editor „Eigener Pfad“ auf dem Tab 📍 Stativ öffnen/schließen (3D-Säule auf der Karte, verschiebbar)",
+            "🔴 Hľadáčik (V)": "🔴 Sucher (V)",
+            "Otvoriť 3D hľadáčik okom statívu a prejsť si celú trasu kolieskom myši alebo šípkami (skratka V)": "3D-Sucher aus Stativ-Sicht öffnen und Route per Mausrad oder Pfeiltasten prüfen (Taste V)",
+            "📍 Statív": "📍 Stativ",
+            "Možnosť C (len PC, 3D): jeden pevný bod vo vzduchu — totálne statický záber alebo gimbal s pružným výťahom a kontrolou terénu": "Option C (nur PC, 3D): ein fester Punkt in der Luft — komplett statische Aufnahme oder Gimbal mit flexiblem Lift und Sichtlinienprüfung",
+            "📍 Pevný bod (Statív) • Ľavým ťahaním presuniete bod na mape • Kolieskom myši meníte základnú výšku": "📍 Fester Punkt (Stativ) • Mit linker Maustaste verschieben • Mausrad ändert die Basishöhe",
+            "Základná výška statívu (AGL) • Kolieskom myši alebo zvislým ťahaním zmeníte výšku": "Stativ-Basishöhe (AGL) • Mit Mausrad oder vertikalem Ziehen anpassen",
+            "Zavesený 3D dron (Statív) • Zvislým ťahaním alebo kolieskom myši upravíte základnú výšku": "Schwebende 3D-Drohne (Stativ) • Vertikal ziehen oder Mausrad drehen für Basishöhe",
+            "Statív nenastavený": "Stativ nicht gesetzt"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2374,7 +2427,14 @@
                     .replace(/HUD Etapa \+ Celkom/g, "HUD Etappe + Gesamt")
                     .replace(/HUD denne od 0/g, 'HUD täglich ab 0');
                 return `🎒 Bikepacking-Projekt (${detDe}) + ${dim}-Einstellungen + Solo- & Gesamtbearbeitung • GZIP (API-Schlüssel wird nicht gespeichert).`;
-            }]
+            }],
+            // v2.634 Fixed Point (Tripod) dynamic telemetry & status
+            [/^• Pitch (\d+)° • Azimut (\d+)° • ✅ Čistý výhľad$/, '• Pitch $1° • Azimut $2° • ✅ Freie Sicht'],
+            [/^• Pitch (\d+)° • Azimut (\d+)°$/, '• Pitch $1° • Azimut $2°'],
+            [/^⛰️ Výťah obchádza hrebeň \(\+(\d+) m\)$/, '⛰️ Lift hebt über Grat (+$1 m)'],
+            [/^🔒 Statický • (\d+) m$/, '🔒 Statisch • $1 m'],
+            [/^🔒 Statív (\d+) m$/, '🔒 Stativ $1 m'],
+            [/^Základná výška zavesenia statívu nad terénom v metroch \(50 m – (\d+) m; pružný výťah začína od nej\)$/, 'Basishöhe des Stativs über Grund in Metern (50 m – $1 m; der flexible Lift beginnt ab hier)']
         ]
     };
 })();

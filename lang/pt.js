@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Portuguese Language Pack (PT)
-// Build: v2.633 (Winter & Gravity Activities: Skialp, Bikepark/Ski, White Dashed Chairlifts, Descent Climber & Seasonal AI) + v2.632
+// Build: v2.634 (PC 3D Fixed Point / Tripod: Static & Gimbal, Flexible Z Elevator, Terrain LoS & Viewfinder) + v2.633
 // Place this file in: lang/pt.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1963,7 +1963,60 @@
             "120 fps (HFR)": "120 fps (HFR)",
             "Full HD na výšku (1080×1920)": "Full HD vertical (1080×1920)",
             "HD na výšku (720×1280)": "HD vertical (720×1280)",
-            "Nahrá 16:9 video v zvolenom rozlíšení priamo do vybraného priečinka": "Grava vídeo 16:9 na resolução escolhida diretamente na pasta selecionada"
+            "Nahrá 16:9 video v zvolenom rozlíšení priamo do vybraného priečinka": "Grava vídeo 16:9 na resolução escolhida diretamente na pasta selecionada",
+            // v2.634 Fixed Point (Tripod) – PC 3D
+            "Režim kamery počas animácie: plynulé sledovanie hlavičky čiary, statický pohľad na celú trasu, vlastná dráha alebo pevný bod / statív v 3D (len PC)": "Modo de câmara durante a animação: seguimento fluido, vista estática da rota completa, trajeto próprio ou ponto fixo / tripé em 3D (só PC)",
+            "📍 Pevný bod (Statív)": "📍 Ponto fixo (Tripé)",
+            "Pevný bod (Statív) – PC 3D": "Ponto fixo (Tripé) – PC 3D",
+            "Vyžaduje 3D režim": "Requer modo 3D",
+            "Prepnúť mapu do 3D režimu pre Pevný bod (Statív)": "Mudar o mapa para modo 3D para Ponto fixo (Tripé)",
+            "🏔️ Prepnúť do 3D": "🏔️ Mudar para 3D",
+            "Typ statívu": "Tipo de tripé",
+            "Režim statívu": "Modo de tripé",
+            "🔒 Statický": "🔒 Estático",
+            "🎯 Gimbal": "🎯 Gimbal",
+            "Totálne statický záber bez pohybu, bez rotácie a bez gimbalu — kamera visí na jednom mieste počas celej animácie": "Plano totalmente estático sem movimento, rotação nem gimbal — a câmara fica fixa num único ponto durante toda a animação",
+            "Dron visí v pevnom bode vo vzduchu a kamera (gimbal) sa plynulo otáča za hlavičkou bez zoomu": "O drone paira num ponto fixo no ar e o gimbal roda suavemente seguindo o marcador sem zoom",
+            "Totálne statický záber bez pohybu a bez rotácie": "Plano totalmente estático sem movimento nem rotação",
+            "Dron visí na mieste a gimbal plynulo sleduje hlavičku bez zoomu": "O drone paira no lugar e o gimbal segue suavemente o marcador sem zoom",
+            "📸 Použiť aktuálny pohľad": "📸 Usar vista atual",
+            "Natočte 3D mapu presne do požadovaného pohľadu a kliknutím zamknite aktuálnu 3D polohu kamery vo vzduchu": "Enquadre o mapa 3D exatamente no ângulo desejado e clique para fixar a posição 3D atual da câmara no ar",
+            "Zamknúť presnú 3D polohu a pohľad aktuálnej kamery ako Pevný bod (Statív)": "Fixar a posição e o ângulo 3D exatos da câmara atual como Ponto fixo (Tripé)",
+            "⚠️ Bod nenastavený — natočte 3D pohľad a kliknite 📸 alebo kliknite do mapy v editore.": "⚠️ Ponto não definido — enquadre a vista 3D e clique 📸 ou clique no mapa no editor.",
+            "Kliknite 📸 alebo priamo do 3D mapy pre umiestnenie bodu.": "Clique 📸 ou diretamente no mapa 3D para colocar o ponto.",
+            "🏔️ Prepnite mapu do": "🏔️ Mude o mapa para o",
+            "3D režimu": "modo 3D",
+            "pre nastavenie Pevného bodu.": "para definir um Ponto fixo.",
+            "⚠️ Bod nenastavený — natočte 3D pohľad a kliknite": "⚠️ Ponto não definido — enquadre a vista 3D e clique",
+            "alebo kliknite do mapy v editore.": "ou clique no mapa no editor.",
+            "Statický záber": "Plano estático",
+            "Terén v ceste": "Terreno bloqueia",
+            "⛰️ Terén v ceste": "⛰️ Terreno bloqueia",
+            "na časti trasy": "em parte da rota",
+            "🎯 Výška:": "🎯 Altitude:",
+            "(zvýšte výšku / zapnite výťah)": "(suba a altitude / ative elevador)",
+            "✅ Čistý výhľad": "✅ Vista livre",
+            "⚠️ Trasa prechádza tesne popod dron": "⚠️ A rota passa mesmo por baixo do drone",
+            "Základná výška (AGL)": "Altitude base (AGL)",
+            "Základná výška": "Altitude base",
+            "Základná výška zavesenia dronu nad terénom v metroch (v režime Gimbal od nej začína pružný výťah)": "Altitude base do drone acima do solo em metros (no modo Gimbal o elevador flexível começa aqui)",
+            "↕️ Pružný výťah (os Z)": "↕️ Elevador flexível (eixo Z)",
+            "⛰️ Kontrola terénu (LoS)": "⛰️ Controlo terreno (LoS)",
+            "Keď hlavička stúpa vyššie ako dron, kamera plynulo stúpa kolmo po zvislej osi Z na udržanie povoleného náklonu a pri zjazde sa vracia späť na základnú výšku": "Quando a rota sobe acima do drone, a câmara eleva-se verticalmente no eixo Z para manter a inclinação válida e regressa à altitude base na descida",
+            "Kontroluje terén medzi dronom a hlavičkou (Line-of-Sight): upozorní na prekážajúci svah a pri zapnutom výťahu dron plynulo nadvihne ponad hrebeň": "Verifica o terreno entre o drone e o marcador (Line-of-Sight): alerta para encostas obstrutivas e eleva o drone sobre a crista com o elevador ativo",
+            "Pružný zvislý výťah po osi Z (stúpa pri vyvýšení trasy a vracia sa späť na základnú výšku)": "Elevador vertical flexível no eixo Z (sobe quando a rota ganha altitude e regressa à altitude base)",
+            "Kontrola prekrytia terénom medzi dronom a trasou (LoS)": "Verificação de obstrução do terreno entre o drone e a rota (LoS)",
+            "⚙️ Editor v mape": "⚙️ Editor no mapa",
+            "✕ Skryť editor": "✕ Ocultar editor",
+            "Otvoriť alebo skryť plávajúci editor Vlastnej dráhy na karte 📍 Statív (3D stĺpik v mape, presun ťahaním)": "Mostrar ou ocultar o editor flutuante de Trajeto próprio no separador 📍 Tripé (pilar 3D arrastável no mapa)",
+            "🔴 Hľadáčik (V)": "🔴 Visor (V)",
+            "Otvoriť 3D hľadáčik okom statívu a prejsť si celú trasu kolieskom myši alebo šípkami (skratka V)": "Abrir visor 3D a partir do tripé e percorrer toda a rota com a roda do rato ou setas (atalho V)",
+            "📍 Statív": "📍 Tripé",
+            "Možnosť C (len PC, 3D): jeden pevný bod vo vzduchu — totálne statický záber alebo gimbal s pružným výťahom a kontrolou terénu": "Opção C (só PC, 3D): um ponto fixo no ar — plano totalmente estático ou gimbal com elevador flexível e controlo de terreno",
+            "📍 Pevný bod (Statív) • Ľavým ťahaním presuniete bod na mape • Kolieskom myši meníte základnú výšku": "📍 Ponto fixo (Tripé) • Arraste com o botão esquerdo para mover • Roda do rato ajusta a altitude base",
+            "Základná výška statívu (AGL) • Kolieskom myši alebo zvislým ťahaním zmeníte výšku": "Altitude base do tripé (AGL) • Roda do rato ou arrasto vertical para ajustar",
+            "Zavesený 3D dron (Statív) • Zvislým ťahaním alebo kolieskom myši upravíte základnú výšku": "Drone 3D suspenso (Tripé) • Arraste na vertical ou use a roda do rato para ajustar a altitude base",
+            "Statív nenastavený": "Tripé não definido"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2374,7 +2427,14 @@
                     .replace(/HUD Etapa \+ Celkom/g, "HUD Etapa + Total")
                     .replace(/HUD denne od 0/g, 'HUD diário de 0');
                 return `🎒 Projeto Bikepacking (${detPt}) + ajustes ${dim} + edição individual e global • GZIP (sem chave API).`;
-            }]
+            }],
+            // v2.634 Fixed Point (Tripod) dynamic telemetry & status
+            [/^• Pitch (\d+)° • Azimut (\d+)° • ✅ Čistý výhľad$/, '• Pitch $1° • Azimute $2° • ✅ Vista livre'],
+            [/^• Pitch (\d+)° • Azimut (\d+)°$/, '• Pitch $1° • Azimute $2°'],
+            [/^⛰️ Výťah obchádza hrebeň \(\+(\d+) m\)$/, '⛰️ Elevador contorna crista (+$1 m)'],
+            [/^🔒 Statický • (\d+) m$/, '🔒 Estático • $1 m'],
+            [/^🔒 Statív (\d+) m$/, '🔒 Tripé $1 m'],
+            [/^Základná výška zavesenia statívu nad terénom v metroch \(50 m – (\d+) m; pružný výťah začína od nej\)$/, 'Altitude base do tripé acima do solo em metros (50 m – $1 m; o elevador flexível começa aqui)']
         ]
     };
 })();
