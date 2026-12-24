@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Spanish Language Pack (ES)
-// Build: v2.634 (PC 3D Fixed Point / Tripod: Static & Gimbal, Flexible Z Elevator, Terrain LoS & Viewfinder) + v2.633
+// Build: v2.635 (Per-POI 🐢 Slowdown, CINEMA Record 25/30 fps, 2D Tunnel Fix) + v2.634
 // Place this file in: lang/es.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1960,6 +1960,13 @@
             "Vertikálny formát 9:16 na výšku (YouTube Shorts / Reels / TikTok)": "Formato vertical 9:16 (YouTube Shorts / Reels / TikTok)",
             "Cieľová snímková frekvencia video záznamu (100/120 fps vyžaduje 100/120 Hz monitor)": "Velocidad de fotogramas objetivo (100/120 fps requiere un monitor de 100/120 Hz)",
             "100 fps (HFR)": "100 fps (HFR)",
+            // v2.635 Per-POI Slowdown & 25/30 fps Recording
+            "Cieľová snímková frekvencia video záznamu (25/30 fps pre filmový vzhľad, 50/60 fps štandard, 100/120 fps vyžaduje 100/120 Hz monitor)": "Fotogramas por segundo de grabación (25/30 fps cine, 50/60 fps estándar, 100/120 fps requiere monitor de 100/120 Hz)",
+            "25 fps (PAL)": "25 fps (PAL)",
+            "30 fps": "30 fps",
+            "🖥️ Frekvenciu monitora sa nepodarilo zmerať (odporúčané 60/120 Hz pre 30/60 fps alebo 50/100 Hz pre 25/50 fps).": "🖥️ No se pudo medir el refresco del monitor (se recomienda 60/120 Hz para 30/60 fps o 50/100 Hz para 25/50 fps).",
+            "🐢 Spomalenie pri tomto POI: VYP (klik = cyklicky 0.5× → 0.3× → 0.15× → 0.05× → VYP pre pohodlnejšie čítanie textu)": "🐢 Frenado en este POI: OFF (clic = alterna 0.5× → 0.3× → 0.15× → 0.05× → OFF para leer mejor el texto)",
+            "🐢 Spomalenie pri POI funguje v režime Presná dĺžka (sek) alebo Konštantná (km/s) (kliknutím prednastavíte 0.5× → 0.3× → 0.15× → 0.05×)": "🐢 El frenado en POI funciona en modo Duración exacta (seg) o Constante (km/s) (clic para preajustar 0.5× → 0.3× → 0.15× → 0.05×)",
             "120 fps (HFR)": "120 fps (HFR)",
             "Full HD na výšku (1080×1920)": "Full HD vertical (1080×1920)",
             "HD na výšku (720×1280)": "HD vertical (720×1280)",
@@ -2254,6 +2261,11 @@
             [/^Rozpad:\s*(.+)$/, (_, rest) => 'Desglose: ' + rest.replace(/Chôdza/g, 'Marcha').replace(/Beh/g, 'Carrera').replace(/Bicykel/g, 'Bici')],
             [/^🖥️ Monitor:\s*(\d+)\s*Hz ✓ \(presná zhoda s (\d+) fps\)$/, '🖥️ Monitor: $1 Hz ✓ (coincidencia exacta con $2 fps)'],
             [/^🖥️ Monitor:\s*(\d+)\s*Hz ✓ \(presný (\d+)× násobok (\d+) fps\)$/, '🖥️ Monitor: $1 Hz ✓ (múltiplo exacto $2× de $3 fps)'],
+            // v2.635 25/30 fps Monitor Hz warnings & Per-POI Slowdown tooltips
+            [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok 25 fps\) — pre najplynulejší PAL záznam prepnite Windows na 50 Hz, 75 Hz alebo 100 Hz \(príp\. zvoľte 30 fps na 60\/120 Hz\) a stlačte F5\.$/, "⚠️ El monitor funciona a ~$1 Hz (no es múltiplo de 25 fps) — para grabar en PAL fluido cambia Windows a 50 Hz, 75 Hz o 100 Hz (o elige 30 fps a 60/120 Hz) y pulsa F5."],
+            [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok 30 fps\) — pre najplynulejší záznam bez mikro-trhania prepnite Windows na 60 Hz, 90 Hz alebo 120 Hz a stlačte F5\.$/, "⚠️ El monitor funciona a ~$1 Hz (no es múltiplo de 30 fps) — para grabar sin tirones cambia Windows a 60 Hz, 90 Hz o 120 Hz y pulsa F5."],
+            [/^🐢 Spomalenie pri tomto POI: ([0-9.]+×) \(klik = ďalší stupeň 0\.5× → 0\.3× → 0\.15× → 0\.05× → VYP • pravý klik = VYP\)$/, "🐢 Frenado en este POI: $1 (clic = siguiente nivel 0.5× → 0.3× → 0.15× → 0.05× → OFF • clic derecho = OFF)"],
+            [/^🐢 Spomalenie ([0-9.]+×) uložené, ale aktívne je len v režime Presná dĺžka \(sek\) alebo Konštantná \(km\/s\)$/, "🐢 Frenado $1 guardado, pero solo activo en modo Duración exacta (seg) o Constante (km/s)"],
             [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok (\d+) fps\) — (.+)$/, '⚠️ Tu monitor funciona a ~$1 Hz (no es múltiplo de $2 fps) — ajusta la frecuencia en el sistema a un múltiplo de $2 Hz y pulsa F5.'],
             [/^📁 Cieľový súbor pripravený:\s*(.+)$/, (_, rest) => "📁 Archivo de destino listo: " + rest.replace(/\(strihový\)/g, "(edición)").replace(/\(experimentálne\)/g, "(experimental)")],
             [/^🎬 (.+?) · priamy stream do vybraného priečinka$/, (_, meta) => '🎬 ' + meta.replace(/\(strihový\)/g, "(edición)").replace(/\(experimentálne\)/g, "(experimental)") + " · flujo directo a la carpeta elegida"],

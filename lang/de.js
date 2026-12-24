@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – German Language Pack (DE)
-// Build: v2.634 (PC 3D Fixed Point / Tripod: Static & Gimbal, Flexible Z Elevator, Terrain LoS & Viewfinder) + v2.633
+// Build: v2.635 (Per-POI 🐢 Slowdown, CINEMA Record 25/30 fps, 2D Tunnel Fix) + v2.634
 // Place this file in: lang/de.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -1960,6 +1960,13 @@
             "Vertikálny formát 9:16 na výšku (YouTube Shorts / Reels / TikTok)": "Vertikales 9:16-Hochformat (YouTube Shorts / Reels / TikTok)",
             "Cieľová snímková frekvencia video záznamu (100/120 fps vyžaduje 100/120 Hz monitor)": "Ziel-Bildrate der Videoaufnahme (100/120 fps erfordert einen 100/120-Hz-Monitor)",
             "100 fps (HFR)": "100 fps (HFR)",
+            // v2.635 Per-POI Slowdown & 25/30 fps Recording
+            "Cieľová snímková frekvencia video záznamu (25/30 fps pre filmový vzhľad, 50/60 fps štandard, 100/120 fps vyžaduje 100/120 Hz monitor)": "Ziel-Bildrate der Videoaufnahme (25/30 fps Kino-Look, 50/60 fps Standard, 100/120 fps erfordert einen 100/120-Hz-Monitor)",
+            "25 fps (PAL)": "25 fps (PAL)",
+            "30 fps": "30 fps",
+            "🖥️ Frekvenciu monitora sa nepodarilo zmerať (odporúčané 60/120 Hz pre 30/60 fps alebo 50/100 Hz pre 25/50 fps).": "🖥️ Monitor-Bildwiederholrate konnte nicht gemessen werden (empfohlen: 60/120 Hz für 30/60 fps oder 50/100 Hz für 25/50 fps).",
+            "🐢 Spomalenie pri tomto POI: VYP (klik = cyklicky 0.5× → 0.3× → 0.15× → 0.05× → VYP pre pohodlnejšie čítanie textu)": "🐢 Verlangsamung an diesem POI: AUS (Klick = zyklisch 0.5× → 0.3× → 0.15× → 0.05× → AUS zum besseren Lesen)",
+            "🐢 Spomalenie pri POI funguje v režime Presná dĺžka (sek) alebo Konštantná (km/s) (kliknutím prednastavíte 0.5× → 0.3× → 0.15× → 0.05×)": "🐢 POI-Verlangsamung funktioniert im Modus Feste Dauer (Sek) oder Konstant (km/s) (Klick zum Vorwählen: 0.5× → 0.3× → 0.15× → 0.05×)",
             "120 fps (HFR)": "120 fps (HFR)",
             "Full HD na výšku (1080×1920)": "Full HD Hochformat (1080×1920)",
             "HD na výšku (720×1280)": "HD Hochformat (720×1280)",
@@ -2254,6 +2261,11 @@
             [/^Rozpad:\s*(.+)$/, (_, rest) => 'Aufteilung: ' + rest.replace(/Chôdza/g, 'Wandern').replace(/Beh/g, 'Laufen').replace(/Bicykel/g, 'Rad')],
             [/^🖥️ Monitor:\s*(\d+)\s*Hz ✓ \(presná zhoda s (\d+) fps\)$/, '🖥️ Monitor: $1 Hz ✓ (exakte Übereinstimmung mit $2 fps)'],
             [/^🖥️ Monitor:\s*(\d+)\s*Hz ✓ \(presný (\d+)× násobok (\d+) fps\)$/, '🖥️ Monitor: $1 Hz ✓ (exaktes $2× Vielfaches von $3 fps)'],
+            // v2.635 25/30 fps Monitor Hz warnings & Per-POI Slowdown tooltips
+            [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok 25 fps\) — pre najplynulejší PAL záznam prepnite Windows na 50 Hz, 75 Hz alebo 100 Hz \(príp\. zvoľte 30 fps na 60\/120 Hz\) a stlačte F5\.$/, "⚠️ Monitor läuft mit ~$1 Hz (kein Vielfaches von 25 fps) — für flüssigste PAL-Aufnahmen stellen Sie Windows auf 50 Hz, 75 Hz oder 100 Hz (oder 30 fps bei 60/120 Hz) und drücken F5."],
+            [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok 30 fps\) — pre najplynulejší záznam bez mikro-trhania prepnite Windows na 60 Hz, 90 Hz alebo 120 Hz a stlačte F5\.$/, "⚠️ Monitor läuft mit ~$1 Hz (kein Vielfaches von 30 fps) — für ruckelfreie Aufnahmen stellen Sie Windows auf 60 Hz, 90 Hz oder 120 Hz und drücken F5."],
+            [/^🐢 Spomalenie pri tomto POI: ([0-9.]+×) \(klik = ďalší stupeň 0\.5× → 0\.3× → 0\.15× → 0\.05× → VYP • pravý klik = VYP\)$/, "🐢 Verlangsamung an diesem POI: $1 (Klick = nächste Stufe 0.5× → 0.3× → 0.15× → 0.05× → AUS • Rechtsklick = AUS)"],
+            [/^🐢 Spomalenie ([0-9.]+×) uložené, ale aktívne je len v režime Presná dĺžka \(sek\) alebo Konštantná \(km\/s\)$/, "🐢 Verlangsamung $1 gespeichert, aber nur im Modus Feste Dauer (Sek) oder Konstant (km/s) aktiv"],
             [/^⚠️ Monitor beží na ~(\d+) Hz \(nie je násobok (\d+) fps\) — (.+)$/, '⚠️ Monitor läuft mit ~$1 Hz (kein Vielfaches von $2 fps) — wechseln Sie in den OS-Einstellungen auf ein Vielfaches von $2 Hz und drücken Sie F5.'],
             [/^📁 Cieľový súbor pripravený:\s*(.+)$/, (_, rest) => "📁 Zieldatei bereit: " + rest.replace(/\(strihový\)/g, "(schnittfertig)").replace(/\(experimentálne\)/g, "(experimentell)")],
             [/^🎬 (.+?) · priamy stream do vybraného priečinka$/, (_, meta) => '🎬 ' + meta.replace(/\(strihový\)/g, "(schnittfertig)").replace(/\(experimentálne\)/g, "(experimentell)") + " · Direkt-Stream in den gewählten Ordner"],
