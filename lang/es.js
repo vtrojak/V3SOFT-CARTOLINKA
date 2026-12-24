@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Spanish Language Pack (ES)
-// Build: v2.635 (Per-POI 🐢 Slowdown, CINEMA Record 25/30 fps, 2D Tunnel Fix) + v2.634
+// Build: v2.636 (🌍 Blue Marble Palette & Intensity Slider) + v2.635
 // Place this file in: lang/es.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -301,6 +301,8 @@
             "155° (JV)": "155° (SE)",
             "Nálada oblohy & podkladu": "Ambiente de cielo y mapa",
             "☀️ Deň (Predvolená)": "☀️ Día (Por defecto)",
+            "🌍 Blue Marble": "🌍 Blue Marble",
+            "🌍 Intenzita Blue Marble": "🌍 Intensidad Blue Marble",
             "🌅 Zlatá hodinka": "🌅 Hora dorada",
             "🌙 Nočný neón": "🌙 Neón nocturno",
             "Hustota hmly (horizont)": "Densidad de niebla (horizonte)",
@@ -1117,7 +1119,8 @@
             "Počet bodov a dĺžka vyhladenej dráhy kamery": "Número de puntos y longitud de la trayectoria suavizada",
             "Prehrať / Pozastaviť na aktuálnej sekunde (Medzerník)": "Reproducir / Pausar en el instante actual (Espacio)",
             "Prepočítať a resetovať násobky všetkých odomknutých zón tempa podľa sklonu a dĺžky (zamknuté 🔒 ostanú bez zmeny)": "Recalcular y restablecer los multiplicadores de las zonas desbloqueadas según pendiente y longitud (las bloqueadas 🔒 no cambian)",
-            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Zlatá hodinka / Nočný neón)": "Cambia la atmósfera del horizonte y el tono 3D en directo (Día / Hora dorada / Neón nocturno)",
+            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón)": "Cambia la atmósfera del horizonte y el tono 3D en directo (Día / Blue Marble / Hora dorada / Neón nocturno)",
+            "Intenzita farebnej palety a atmosféry NASA Blue Marble nad mapovým podkladom (0 % = neutrálny deň, 75 % = odporúčaná, 100 % = maximálna sýtosť a hĺbka)": "Intensidad de la paleta de colores y la atmósfera NASA Blue Marble sobre el mapa base (0 % = día neutro, 75 % = recomendada, 100 % = saturación y profundidad máximas)",
             "Prepína dĺžku meraného úseku pre automatické Najprudšie stúpanie aj manuálne POI so sklonom (50 m = ostré stojky, 100 m = vyhladenejší priemer)": "Cambia la ventana de medición para Rampa máx. y POIs de pendiente (50 m = muros cortos, 100 m = media suave)",
             "Prepína okno profilu: 1 = priplávanie zboku (ako súhrn), 2 = plynulý fade-in, VYP = skryté": "Cambia la ventana Perfil: 1 = deslizamiento lateral, 2 = fundido suave, OFF = oculta",
             "Prepína okno štatistiky (HUD): 1 = priplávanie zboku/zdola (ako súhrn), 2 = plynulý fade-in, VYP = skryté": "Cambia la ventana Datos (HUD): 1 = deslizamiento, 2 = fundido suave, OFF = oculta",

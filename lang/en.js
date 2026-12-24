@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.635 (Per-POI 🐢 Slowdown, CINEMA Record 25/30 fps, 2D Tunnel Fix) + v2.634
+// Build: v2.636 (🌍 Blue Marble Palette & Intensity Slider) + v2.635
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -320,6 +320,8 @@
             "155° (JV)": "155° (SE)",
             "Nálada oblohy & podkladu": "Sky & Atmosphere Mood",
             "☀️ Deň (Predvolená)": "☀️ Day (Default)",
+            "🌍 Blue Marble": "🌍 Blue Marble",
+            "🌍 Intenzita Blue Marble": "🌍 Blue Marble Intensity",
             "🌅 Zlatá hodinka": "🌅 Golden Hour",
             "🌙 Nočný neón": "🌙 Night Neon",
             "Hustota hmly (horizont)": "Horizon Fog Density",
@@ -1136,7 +1138,8 @@
             "Počet bodov a dĺžka vyhladenej dráhy kamery": "Waypoint count and length of smoothed camera path",
             "Prehrať / Pozastaviť na aktuálnej sekunde (Medzerník)": "Play / Pause at current timestamp (Spacebar)",
             "Prepočítať a resetovať násobky všetkých odomknutých zón tempa podľa sklonu a dĺžky (zamknuté 🔒 ostanú bez zmeny)": "Recalculate and reset multipliers for all unlocked tempo zones based on grade & length (locked 🔒 zones stay intact)",
-            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Zlatá hodinka / Nočný neón)": "Switches horizon atmosphere and 3D map mood live (Day / Golden Hour / Night Neon)",
+            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón)": "Switches horizon atmosphere and 3D map mood live (Day / Blue Marble / Golden Hour / Night Neon)",
+            "Intenzita farebnej palety a atmosféry NASA Blue Marble nad mapovým podkladom (0 % = neutrálny deň, 75 % = odporúčaná, 100 % = maximálna sýtosť a hĺbka)": "Intensity of the NASA Blue Marble color palette and atmosphere over the basemap (0% = neutral day, 75% = recommended, 100% = maximum saturation & depth)",
             "Prepína dĺžku meraného úseku pre automatické Najprudšie stúpanie aj manuálne POI so sklonom (50 m = ostré stojky, 100 m = vyhladenejší priemer)": "Switches measurement span for Steepest Climb and manual grade POIs (50 m = steep punches, 100 m = smoother average)",
             "Prepína okno profilu: 1 = priplávanie zboku (ako súhrn), 2 = plynulý fade-in, VYP = skryté": "Toggles Profile window: 1 = slide in, 2 = smooth fade-in, OFF = hidden",
             "Prepína okno štatistiky (HUD): 1 = priplávanie zboku/zdola (ako súhrn), 2 = plynulý fade-in, VYP = skryté": "Toggles Stats (HUD) window: 1 = slide in, 2 = smooth fade-in, OFF = hidden",

@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – German Language Pack (DE)
-// Build: v2.635 (Per-POI 🐢 Slowdown, CINEMA Record 25/30 fps, 2D Tunnel Fix) + v2.634
+// Build: v2.636 (🌍 Blue Marble Palette & Intensity Slider) + v2.635
 // Place this file in: lang/de.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -301,6 +301,8 @@
             "155° (JV)": "155° (SO)",
             "Nálada oblohy & podkladu": "Himmel- & Kartenstimmung",
             "☀️ Deň (Predvolená)": "☀️ Tag (Standard)",
+            "🌍 Blue Marble": "🌍 Blue Marble",
+            "🌍 Intenzita Blue Marble": "🌍 Blue-Marble-Intensität",
             "🌅 Zlatá hodinka": "🌅 Goldene Stunde",
             "🌙 Nočný neón": "🌙 Nacht-Neon",
             "Hustota hmly (horizont)": "Nebeldichte (Horizont)",
@@ -1117,7 +1119,8 @@
             "Počet bodov a dĺžka vyhladenej dráhy kamery": "Punktanzahl und Länge des geglätteten Kamerapfads",
             "Prehrať / Pozastaviť na aktuálnej sekunde (Medzerník)": "An aktueller Sekunde abspielen / pausieren (Leertaste)",
             "Prepočítať a resetovať násobky všetkých odomknutých zón tempa podľa sklonu a dĺžky (zamknuté 🔒 ostanú bez zmeny)": "Faktoren aller entsperrten Temposzonen nach Steigung & Länge neu berechnen (gesperrte 🔒 bleiben unverändert)",
-            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Zlatá hodinka / Nočný neón)": "Schaltet Horizont-Atmosphäre und 3D-Kartenstimmung live um (Tag / Goldene Stunde / Nacht-Neon)",
+            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón)": "Schaltet Horizont-Atmosphäre und 3D-Kartenstimmung live um (Tag / Blue Marble / Goldene Stunde / Nacht-Neon)",
+            "Intenzita farebnej palety a atmosféry NASA Blue Marble nad mapovým podkladom (0 % = neutrálny deň, 75 % = odporúčaná, 100 % = maximálna sýtosť a hĺbka)": "Intensität der NASA-Blue-Marble-Farbpalette und Atmosphäre über der Karte (0 % = neutraler Tag, 75 % = empfohlen, 100 % = maximale Sättigung & Tiefe)",
             "Prepína dĺžku meraného úseku pre automatické Najprudšie stúpanie aj manuálne POI so sklonom (50 m = ostré stojky, 100 m = vyhladenejší priemer)": "Wechselt Messfenster für Steilsten Anstieg und manuelle Steigungs-POIs (50 m = kurze Rampen, 100 m = glatterer Schnitt)",
             "Prepína okno profilu: 1 = priplávanie zboku (ako súhrn), 2 = plynulý fade-in, VYP = skryté": "Schaltet Profilfenster um: 1 = seitlich einfahren, 2 = sanft einblenden (Fade), AUS = ausgeblendet",
             "Prepína okno štatistiky (HUD): 1 = priplávanie zboku/zdola (ako súhrn), 2 = plynulý fade-in, VYP = skryté": "Schaltet Statistikfenster (HUD) um: 1 = einfahren, 2 = sanft einblenden (Fade), AUS = ausgeblendet",
