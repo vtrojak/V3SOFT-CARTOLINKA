@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.635</title>
+    <title>V3SOFT CartoLinka v2.636</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -21986,7 +21986,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.635</span>
+                <span class="app-version-num">v2.636</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -22557,11 +22557,16 @@
                                     </div>
                                     <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-sky-mood-row">
                                         <label>Nálada oblohy & podkladu</label>
-                                        <select id="cam3d-sky-mood" title="Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Zlatá hodinka / Nočný neón)">
+                                        <select id="cam3d-sky-mood" title="Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón)">
                                             <option value="day" selected>☀️ Deň (Predvolená)</option>
+                                            <option value="blue_marble">🌍 Blue Marble</option>
                                             <option value="golden">🌅 Zlatá hodinka</option>
                                             <option value="night">🌙 Nočný neón</option>
                                         </select>
+                                    </div>
+                                    <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-bm-intensity-row" style="display: none;">
+                                        <label><span>🌍 Intenzita Blue Marble</span><span id="lbl-3d-bm-intensity">75%</span></label>
+                                        <input type="range" id="cam3d-bm-intensity" min="0" max="100" step="5" value="75" title="Intenzita farebnej palety a atmosféry NASA Blue Marble nad mapovým podkladom (0 % = neutrálny deň, 75 % = odporúčaná, 100 % = maximálna sýtosť a hĺbka)">
                                     </div>
                                     <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-fog-row">
                                         <label><span>Hustota hmly (horizont)</span><span id="lbl-3d-fog">65%</span></label>
@@ -23961,7 +23966,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.635</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.636</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -24006,7 +24011,7 @@
                 <!-- 1. Rýchly štart & 4 zóny -->
                 <div class="help-section" id="hp-start">
                     <div class="help-sec-hdr">
-                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.635)</h3>
+                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.636)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
@@ -24084,7 +24089,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>ℹ️ INFO</strong> <span class="help-badge-both">PC/M</span></td>
-                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.635</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
+                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.636</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>❓ HELP</strong> <span class="help-badge-both">PC/M</span></td>
@@ -24182,7 +24187,7 @@
                         <br>• <strong>Zvýraznenie reliéfu (1.0× – 2.5×, predvolene 1.4×):</strong> Násobí výšku kopcov a dolín z lidarového modelu (v režime <em>🪂 Let</em> je zamknuté na realistických <code>1.0×</code>).
                         <br>• <strong>Tieňovanie svahov (0 % – 100 %, predvolene 0 %):</strong> Plastické tieňovanie hrebeňov metódou <code>igor</code> bez sivého závoja. Pri prepnutí na čisté <em>Mapterhorn 3D</em> podklady sa samo zapne na <em>80 %</em>.
                         <br>• <strong>☀️ Poloha slnka (0° – 360°, predvolene 155° JV):</strong> Otáča smer slnka pre 3D tieňovanie naživo.
-                        <br>• <strong>Nálada oblohy &amp; podkladu:</strong> <em>☀️ Deň</em> / <em>🌅 Zlatá hodinka</em> / <em>🌙 Nočný neón</em> (mení atmosféru horizontu a ladenie na GPU).
+                        <br>• <strong>Nálada oblohy &amp; podkladu:</strong> <em>☀️ Deň</em> / <em>🌍 Blue Marble</em> / <em>🌅 Zlatá hodinka</em> / <em>🌙 Nočný neón</em> (mení atmosféru horizontu a farebné ladenie 3D mapy naživo na GPU, 0 % extra dát). Pri voľbe <strong>🌍 Blue Marble</strong> (inšpirovanej fotografiou NASA <em>Blue Marble</em>) sa zobrazí kontextový posuvník <strong>🌍 Intenzita Blue Marble (0 % – 100 %, predvolene 75 %)</strong>, ktorý plynulo zvýrazní smaragdovú zeleň lesov, čistý kontrast, chladné tiene a hlboký modrý horizont nad satelitnými, topo aj <em>Mapterhorn 3D</em> podkladmi (ukladá sa do <code>localStorage</code> aj <code>.clink</code>).
                         <br>• <strong>Hustota hmly (0 % – 100 %, predvolene 65 %):</strong> Farebne zladená hmla plynulo rozpustí vzdialený obzor bez zúbkov.
                         <br>• <strong>Dohľad 3D terénu (30 km / 50 km / 80 km / Neobmedzený):</strong> Obmedzí sťahovanie zbytočných ďalekých kopcov okolo trasy (šetrí GPU, CPU aj API limity; predvolene <em>50 km</em>).
                         <br>• <strong>↺ Predvolené:</strong> Vráti 3D nastavenia kamery, reliéfu a prostredia na pôvodné hodnoty.
@@ -24469,11 +24474,11 @@
                 <!-- 12. Mobilná verzia -->
                 <div class="help-section" id="hp-mobile">
                     <div class="help-sec-hdr">
-                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.635M)</h3>
+                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.636M)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.635M</em>):
+                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.636M</em>):
                         <br>• <strong>Horná lišta:</strong> Logo <em>CartoLinka</em>, <strong>📂 Otvoriť</strong>, <strong>↩ Späť</strong>, <strong>💾 Uložiť</strong> (zelený indikátor zmien), jazyk a <strong>⚙️</strong> (<em>Tmavý / ❄️ Denný režim ICE, prepínač rozhrania Auto | Mobil | PC, INFO, HELP, RESET</em> — na výkonných tabletoch ako iPad Pro tak môžete po potvrdení varovania prepnúť aj do plného PC rozhrania a kedykoľvek sa vrátiť späť).
                         <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> Prepínač <strong>2D | 3D</strong>, <strong>▶ AI</strong>, <strong>▶ PLAY / ■ STOP</strong>, červená ikona kamery <strong>🎥</strong> a 5 záložiek (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                         <br>• <strong>Výsuvný Bottom Sheet:</strong> Nad hárkom ostáva 100 % živá mapa (zatvoríte cez ✕, kliknutím na záložku alebo stiahnutím tiahla nadol; pri <em>PLAY</em> a <em>🎥</em> sa zbalí sám). Na šírku (landscape) sa dock zlúči a panel ukotví vľavo (340 px). Posuvníky majú krokovacie tlačidlá <strong>− / +</strong>.
@@ -24632,7 +24637,7 @@
                     </div>
                     <div class="help-item">
                         • <strong>Pohyb a rýchlosť:</strong> <em>Sledovať čiaru</em> (+ <em>Zoom</em>), <em>Celá trasa</em>, na PC <strong>Vlastná dráha</strong> (<em>🛤️ Koľajnica</em> / <em>🚁 3D Dron</em> — najrýchlejšie kliknite <strong>📥 Prevziať</strong> a upravte body) alebo <strong>📍 Pevný bod (Statív)</strong> pre zjazdovky a krátke okruhy (natočte 3D mapu → <strong>📸 Použiť aktuálny pohľad</strong> → vyberte <em>🔒 Statický</em> alebo <em>🎯 Gimbal</em> s pružným výťahom a kontrolou terénu <em>LoS</em>; <code>V</code> otvorí hľadáčik). Pre dĺžku videa je najľahšia voľba <strong>Presná dĺžka (1 – 1 800 s)</strong>.
-                        <br>• <strong>3D karty &amp; 🎬 Záver 3D:</strong> Po prepnutí na <strong>3D</strong> nastavíte náklon, úvodný nálet (Intro), výšku kopcov, slnko, náladu oblohy, hmlu a dohľad (50 km). V karte <strong>🎬 Záver 3D &amp; Jastrab</strong> vyberiete štýl záveru (napr. <em>Oddialenie, Pomalý oblet</em> alebo <strong>🦅 Jastrab</strong> nad POI bodom) a otestujete cez <strong>🎬 Náhľad</strong>.
+                        <br>• <strong>3D karty &amp; 🎬 Záver 3D:</strong> Po prepnutí na <strong>3D</strong> nastavíte náklon, úvodný nálet (Intro), výšku kopcov, slnko, náladu oblohy (<em>☀️ Deň</em>, prírodná paleta <strong>🌍 Blue Marble</strong> s posuvníkom intenzity <code>0 – 100 %</code>, <em>🌅 Zlatá hodinka</em>, <em>🌙 Nočný neón</em>), hmlu a dohľad (50 km). V karte <strong>🎬 Záver 3D &amp; Jastrab</strong> vyberiete štýl záveru (napr. <em>Oddialenie, Pomalý oblet</em> alebo <strong>🦅 Jastrab</strong> nad POI bodom) a otestujete cez <strong>🎬 Náhľad</strong>.
                         <div class="help-warning-guide">
                             <h4>⚠️ Upozornenie k výkonu (Tieňovanie svahov):</h4>
                             <strong>Tieňovanie svahov</strong> výrazne zaťažuje grafickú kartu. Na bežných mapách (Google / Mapy.com / Topo) ho nechajte vypnuté na <strong>0 %</strong> a používajte ho hlavne s čistými 3D reliéfmi <strong>Mapterhorn</strong>, kde beží plynulo.
@@ -24681,7 +24686,7 @@
                     </div>
                     <div class="help-item">
                         <strong>Časová os (PC):</strong> Potiahnite bežec na spodnej lište s profilom pre rýchly skok na ľubovoľnú sekundu. <code>Medzerník</code> = pauza, <code>← / →</code> = krok, <code>R</code> / <strong>〰️ Celá</strong> = zobraziť celú trasu bez posunu mapy, <code>Esc</code> = zavrieť okno / ukončiť záznam.
-                        <br><strong>Mobil (v2.635M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
+                        <br><strong>Mobil (v2.636M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
@@ -24717,7 +24722,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.635</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.636</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -24749,13 +24754,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.635</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.636</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.635</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.636</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -25188,18 +25193,18 @@
 
     if (IS_MOBILE_BROWSER) {
         document.body.classList.add('is-mobile-browser');
-        document.title = document.title.replace(/v(\d+\.\d+(?:-[a-z0-9]+)?)/i, 'v$1M');
+        document.title = document.title.replace(/v(\d+\.\d+(?:[-a-z0-9]+)?)/i, 'v$1M');
         const verBadgeEl = document.querySelector('.app-version-num');
         if (verBadgeEl) {
-            verBadgeEl.textContent = verBadgeEl.textContent.replace(/v(\d+\.\d+(?:-[a-z0-9]+)?)/i, 'v$1M');
+            verBadgeEl.textContent = verBadgeEl.textContent.replace(/v(\d+\.\d+(?:[-a-z0-9]+)?)/i, 'v$1M');
         }
         const helpTitleEl = document.getElementById('help-modal-title');
         if (helpTitleEl) {
-            helpTitleEl.textContent = helpTitleEl.textContent.replace(/v(\d+\.\d+(?:-[a-z0-9]+)?)/i, 'v$1M');
+            helpTitleEl.textContent = helpTitleEl.textContent.replace(/v(\d+\.\d+(?:[-a-z0-9]+)?)/i, 'v$1M');
         }
         const infoVerEl = document.getElementById('info-version-val');
         if (infoVerEl) {
-            infoVerEl.textContent = infoVerEl.textContent.replace(/v(\d+\.\d+(?:-[a-z0-9]+)?)/i, 'v$1M');
+            infoVerEl.textContent = infoVerEl.textContent.replace(/v(\d+\.\d+(?:[-a-z0-9]+)?)/i, 'v$1M');
         }
     }
 
@@ -25207,7 +25212,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.635';
+    const CARTOLINKA_I18N_BUILD = '2.636';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -27519,10 +27524,38 @@
         }
     }
 
+    function lerpHexColor3D(hexA, hexB, tRaw) {
+        const t = Math.max(0, Math.min(1, Number(tRaw) || 0));
+        if (t <= 0) return hexA;
+        if (t >= 1) return hexB;
+        const a = parseInt(String(hexA).replace('#', ''), 16);
+        const b = parseInt(String(hexB).replace('#', ''), 16);
+        const ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+        const br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+        const r = Math.round(ar + (br - ar) * t);
+        const g = Math.round(ag + (bg - ag) * t);
+        const bl = Math.round(ab + (bb - ab) * t);
+        return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
+    }
+
     function get3DHypsoColorReliefExpr(skyMoodOverride = null) {
         const mood = (skyMoodOverride && CAM3D_SKY_MOODS.has(skyMoodOverride))
             ? skyMoodOverride
             : (cached3DCamSettings.skyMood || 'day');
+        if (mood === 'blue_marble') {
+            const bmT = Math.max(0, Math.min(1, (Number.isFinite(cached3DCamSettings.blueMarbleIntensityPct) ? cached3DCamSettings.blueMarbleIntensityPct : CAM3D_DEFAULT_BM_INTENSITY_PCT) / 100.0));
+            return [
+                'interpolate', ['linear'], ['elevation'],
+                0,    lerpHexColor3D('#5e7f67', '#1f5b43', bmT),
+                250,  lerpHexColor3D('#6e8f6b', '#2b734c', bmT),
+                480,  lerpHexColor3D('#8aa274', '#468f58', bmT),
+                750,  lerpHexColor3D('#a8af7f', '#6ea365', bmT),
+                1050, lerpHexColor3D('#c3b68f', '#9ba87b', bmT),
+                1400, lerpHexColor3D('#b89c82', '#97a5ae', bmT),
+                1850, lerpHexColor3D('#a89a94', '#c2d2df', bmT),
+                2350, lerpHexColor3D('#d8dee3', '#eef6fc', bmT)
+            ];
+        }
         if (mood === 'golden') {
             return [
                 'interpolate', ['linear'], ['elevation'],
@@ -27592,6 +27625,9 @@
     }
     const cam3dSkyMoodSel = document.getElementById('cam3d-sky-mood');
     const cfg3dSkyMoodRow = document.getElementById('cfg-3d-sky-mood-row');
+    const cam3dBmIntensityInput = document.getElementById('cam3d-bm-intensity');
+    const cfg3dBmIntensityRow = document.getElementById('cfg-3d-bm-intensity-row');
+    const CAM3D_DEFAULT_BM_INTENSITY_PCT = 75;
     const cam3dFogDensityInput = document.getElementById('cam3d-fog-density');
     const cfg3dFogRow = document.getElementById('cfg-3d-fog-row');
     const cam3dTerrainRangeSel = document.getElementById('cam3d-terrain-range');
@@ -27599,7 +27635,7 @@
     const cam3dRadarSizeInput = document.getElementById('cam3d-radar-size');
     const cfg3dRadarRow = document.getElementById('cfg-3d-radar-row');
     const btnReset3DConfig = document.getElementById('btn-reset-3d-config');
-    const CAM3D_SKY_MOODS = new Set(['day', 'golden', 'night']);
+    const CAM3D_SKY_MOODS = new Set(['day', 'blue_marble', 'golden', 'night']);
     const CAM3D_TERRAIN_RANGES = new Set([0, 30, 50, 80]);
     let map3dLastDynamicFogBlend = -1;
     let map3dLastDynamicFogMs = 0;
@@ -27643,6 +27679,7 @@
         hillshadePct: 0,
         sunDirectionDeg: CAM3D_DEFAULT_SUN_DIR_DEG,
         skyMood: 'day',
+        blueMarbleIntensityPct: CAM3D_DEFAULT_BM_INTENSITY_PCT,
         fogDensityPct: 65,
         terrainRangeKm: 50,
         radarSizePct: 50
@@ -27669,6 +27706,7 @@
         const rawMood = (cam3dSkyMoodSel && CAM3D_SKY_MOODS.has(cam3dSkyMoodSel.value))
             ? cam3dSkyMoodSel.value
             : 'day';
+        const rawBmInt = cam3dBmIntensityInput ? parseInt(cam3dBmIntensityInput.value, 10) : CAM3D_DEFAULT_BM_INTENSITY_PCT;
         const rawFog = cam3dFogDensityInput ? parseInt(cam3dFogDensityInput.value, 10) : 65;
         const rawRange = cam3dTerrainRangeSel ? parseInt(cam3dTerrainRangeSel.value, 10) : 50;
         const rawRadar = cam3dRadarSizeInput ? parseInt(cam3dRadarSizeInput.value, 10) : cam3dRadarSizePct;
@@ -27686,6 +27724,7 @@
         cached3DCamSettings.hillshadePct = Number.isFinite(rawHill) ? Math.max(0, Math.min(100, rawHill)) : CAM3D_DEFAULT_STD_HILLSHADE_PCT;
         cached3DCamSettings.sunDirectionDeg = normalize3DSunDirDeg(rawSunDir);
         cached3DCamSettings.skyMood = rawMood;
+        cached3DCamSettings.blueMarbleIntensityPct = Number.isFinite(rawBmInt) ? Math.max(0, Math.min(100, rawBmInt)) : CAM3D_DEFAULT_BM_INTENSITY_PCT;
         cached3DCamSettings.fogDensityPct = Number.isFinite(rawFog) ? Math.max(0, Math.min(100, rawFog)) : 65;
         cached3DCamSettings.terrainRangeKm = CAM3D_TERRAIN_RANGES.has(rawRange) ? rawRange : 50;
         cached3DCamSettings.radarSizePct = clampedRadar;
@@ -50156,6 +50195,7 @@
             cam3dHillshade: cam3dHillshadeInput ? cam3dHillshadeInput.value : '0',
             cam3dSunDir: cam3dSunDirInput ? cam3dSunDirInput.value : String(CAM3D_DEFAULT_SUN_DIR_DEG),
             cam3dSkyMood: cam3dSkyMoodSel ? cam3dSkyMoodSel.value : 'day',
+            cam3dBlueMarbleIntensity: cam3dBmIntensityInput ? cam3dBmIntensityInput.value : String(CAM3D_DEFAULT_BM_INTENSITY_PCT),
             cam3dFogDensity: cam3dFogDensityInput ? cam3dFogDensityInput.value : '65',
             cam3dTerrainRange: cam3dTerrainRangeSel ? cam3dTerrainRangeSel.value : '50',
             cam3dRadarSize: cam3dRadarSizeInput ? cam3dRadarSizeInput.value : '50',
@@ -50274,7 +50314,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.635M' : 'v2.635',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.636M' : 'v2.636',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -55762,6 +55802,18 @@
             if (cfg3dSkyMoodRow) cfg3dSkyMoodRow.classList.toggle('group-disabled', isSolidOrChroma);
             if (cam3dSkyMoodSel) cam3dSkyMoodSel.disabled = isSolidOrChroma;
 
+            const isBlueMarbleMood = Boolean(cam3dSkyMoodSel && cam3dSkyMoodSel.value === 'blue_marble');
+            if (cfg3dBmIntensityRow) {
+                cfg3dBmIntensityRow.style.display = isBlueMarbleMood ? '' : 'none';
+                cfg3dBmIntensityRow.classList.toggle('group-disabled', isSolidOrChroma || !isBlueMarbleMood);
+            }
+            if (cam3dBmIntensityInput) {
+                cam3dBmIntensityInput.disabled = isSolidOrChroma || !isBlueMarbleMood;
+                const bmVal = Math.max(0, Math.min(100, isNaN(parseInt(cam3dBmIntensityInput.value, 10)) ? CAM3D_DEFAULT_BM_INTENSITY_PCT : parseInt(cam3dBmIntensityInput.value, 10)));
+                const lblBm = document.getElementById('lbl-3d-bm-intensity');
+                if (lblBm) lblBm.innerText = `${bmVal}%`;
+            }
+
             if (cfg3dFogRow) cfg3dFogRow.classList.toggle('group-disabled', isSolidOrChroma);
             if (cam3dFogDensityInput) cam3dFogDensityInput.disabled = isSolidOrChroma;
             const lblFog = document.getElementById('lbl-3d-fog');
@@ -56461,9 +56513,11 @@
                 source: 'basemap-3d',
                 paint: {
                     'raster-fade-duration': cfg.isTopoSingleLayer ? 0 : 300,
+                    'raster-brightness-min': bgAndSkySync.rasterBrightnessMin || 0.0,
                     'raster-brightness-max': bgAndSkySync.rasterBrightnessMax,
                     'raster-saturation': bgAndSkySync.rasterSaturation,
-                    'raster-contrast': bgAndSkySync.rasterContrast
+                    'raster-contrast': bgAndSkySync.rasterContrast,
+                    'raster-hue-rotate': bgAndSkySync.rasterHueRotate || 0
                 }
             }, beforeId);
             sync3DTileCacheBuffer();
@@ -56918,10 +56972,37 @@
         const mood = (skyMoodOverride && CAM3D_SKY_MOODS.has(skyMoodOverride))
             ? skyMoodOverride
             : (cached3DCamSettings.skyMood || 'day');
+        const bmPctNow = Number.isFinite(cached3DCamSettings.blueMarbleIntensityPct)
+            ? Math.max(0, Math.min(100, cached3DCamSettings.blueMarbleIntensityPct))
+            : CAM3D_DEFAULT_BM_INTENSITY_PCT;
+        const bmFrac = bmPctNow / 100.0;
         const fogP = compute3DFogParams(cached3DCamSettings.fogDensityPct, pitchDegOverride);
 
         // Čistý Mapterhorn 3D – Sadrový reliéf (svetlý architektonický model bez textúry)
         if (mapStyleVal === 'dem_plaster') {
+            if (mood === 'blue_marble') {
+                const bgCol = lerpHexColor3D('#dfe5ea', '#d2e4f4', bmFrac);
+                const horCol = lerpHexColor3D('#dbe3ea', '#b2d7f6', bmFrac);
+                return {
+                    bgColor: bgCol,
+                    sky: {
+                        'sky-color': lerpHexColor3D('#6288b2', '#1d57a8', bmFrac),
+                        'sky-horizon-blend': Math.round((0.52 - 0.05 * bmFrac) * 1000) / 1000,
+                        'horizon-color': horCol,
+                        'horizon-fog-blend': fogP.horizonFogBlend,
+                        'fog-color': horCol,
+                        'fog-ground-blend': fogP.fogGroundBlend
+                    },
+                    rasterBrightnessMin: 0.0,
+                    rasterBrightnessMax: 1.0,
+                    rasterSaturation: 0.0,
+                    rasterContrast: 0.0,
+                    rasterHueRotate: 0,
+                    hillshadeShadow: lerpHexColor3D('#1b2533', '#091b38', bmFrac),
+                    hillshadeHighlight: lerpHexColor3D('#ffffff', '#f2f9ff', bmFrac),
+                    hillshadeAccent: lerpHexColor3D('#8d9eae', '#6e90b5', bmFrac)
+                };
+            }
             if (mood === 'golden') {
                 return {
                     bgColor: '#e7d5c2',
@@ -56981,6 +57062,29 @@
 
         // Čistý Mapterhorn 3D – Grafitový reliéf (tmavý moderný model pre neónové a gradientové trasy)
         if (mapStyleVal === 'dem_graphite') {
+            if (mood === 'blue_marble') {
+                const bgCol = lerpHexColor3D('#252c36', '#182b44', bmFrac);
+                const horCol = lerpHexColor3D('#232b36', '#1c4478', bmFrac);
+                return {
+                    bgColor: bgCol,
+                    sky: {
+                        'sky-color': lerpHexColor3D('#0c131d', '#07224d', bmFrac),
+                        'sky-horizon-blend': Math.round((0.56 - 0.04 * bmFrac) * 1000) / 1000,
+                        'horizon-color': horCol,
+                        'horizon-fog-blend': fogP.horizonFogBlend,
+                        'fog-color': horCol,
+                        'fog-ground-blend': fogP.fogGroundBlend
+                    },
+                    rasterBrightnessMin: 0.0,
+                    rasterBrightnessMax: 1.0,
+                    rasterSaturation: 0.0,
+                    rasterContrast: 0.0,
+                    rasterHueRotate: 0,
+                    hillshadeShadow: '#000000',
+                    hillshadeHighlight: lerpHexColor3D('#b8cadb', '#98d0ff', bmFrac),
+                    hillshadeAccent: lerpHexColor3D('#111720', '#0b1c36', bmFrac)
+                };
+            }
             if (mood === 'golden') {
                 return {
                     bgColor: '#272228',
@@ -57040,6 +57144,28 @@
 
         // Čistý Mapterhorn 3D – Hypsometrický výškový reliéf (DEM color-relief + čisté tieňovanie)
         if (mapStyleVal === 'dem_hypso') {
+            if (mood === 'blue_marble') {
+                const horCol = lerpHexColor3D('#cddae4', '#a4d0f4', bmFrac);
+                return {
+                    bgColor: lerpHexColor3D('#8aa274', '#468f58', bmFrac),
+                    sky: {
+                        'sky-color': lerpHexColor3D('#547da8', '#1952a4', bmFrac),
+                        'sky-horizon-blend': Math.round((0.52 - 0.06 * bmFrac) * 1000) / 1000,
+                        'horizon-color': horCol,
+                        'horizon-fog-blend': fogP.horizonFogBlend,
+                        'fog-color': horCol,
+                        'fog-ground-blend': fogP.fogGroundBlend
+                    },
+                    rasterBrightnessMin: 0.0,
+                    rasterBrightnessMax: 1.0,
+                    rasterSaturation: 0.0,
+                    rasterContrast: 0.0,
+                    rasterHueRotate: 0,
+                    hillshadeShadow: lerpHexColor3D('#121b26', '#04142e', bmFrac),
+                    hillshadeHighlight: `rgba(225, 244, 255, ${(0.36 * (0.75 + 0.25 * bmFrac)).toFixed(3)})`,
+                    hillshadeAccent: 'rgba(0, 0, 0, 0)'
+                };
+            }
             if (mood === 'golden') {
                 return {
                     bgColor: '#82785e',
@@ -57093,6 +57219,60 @@
                 rasterContrast: 0.0,
                 hillshadeShadow: '#121b26',
                 hillshadeHighlight: 'rgba(255, 248, 224, 0.36)',
+                hillshadeAccent: 'rgba(0, 0, 0, 0)'
+            };
+        }
+
+        // NASA Blue Marble (v2.636) – čistá sýta prírodná paleta, ostrý kontrast, smaragdová zeleň a hlboký modrý horizont
+        if (mood === 'blue_marble') {
+            if (isTopo) {
+                const horCol = lerpHexColor3D('#ccd8e1', '#add4f5', bmFrac);
+                return {
+                    bgColor: horCol,
+                    sky: {
+                        'sky-color': lerpHexColor3D('#5c83ad', '#1d57a8', bmFrac),
+                        'sky-horizon-blend': Math.round((0.52 - 0.06 * bmFrac) * 1000) / 1000,
+                        'horizon-color': horCol,
+                        'horizon-fog-blend': fogP.horizonFogBlend,
+                        'fog-color': horCol,
+                        'fog-ground-blend': fogP.fogGroundBlend
+                    },
+                    rasterBrightnessMin: 0.0,
+                    rasterBrightnessMax: 1.0,
+                    rasterSaturation: Math.round(0.24 * bmFrac * 1000) / 1000,
+                    rasterContrast: Math.round(0.13 * bmFrac * 1000) / 1000,
+                    rasterHueRotate: Math.round(4.0 * bmFrac * 10) / 10,
+                    hillshadeShadow: lerpHexColor3D(isMapyOutdoor ? '#08111c' : '#121d2b', '#041633', bmFrac),
+                    hillshadeHighlight: `rgba(225, 244, 255, ${((isMapyOutdoor ? 0.34 : 0.26) * (0.70 + 0.30 * bmFrac)).toFixed(3)})`,
+                    hillshadeAccent: 'rgba(0, 0, 0, 0)'
+                };
+            }
+            const satHorCol = lerpHexColor3D('#b7cad9', '#9acaf2', bmFrac);
+            return {
+                bgColor: satHorCol,
+                sky: {
+                    'sky-color': lerpHexColor3D('#46709e', '#164ca0', bmFrac),
+                    'sky-horizon-blend': Math.round((0.52 - 0.06 * bmFrac) * 1000) / 1000,
+                    'horizon-color': satHorCol,
+                    'horizon-fog-blend': fogP.horizonFogBlend,
+                    'fog-color': satHorCol,
+                    'fog-ground-blend': fogP.fogGroundBlend
+                },
+                rasterBrightnessMin: 0.0,
+                rasterBrightnessMax: 1.0,
+                rasterSaturation: isDarkSat
+                    ? Math.min(0.48, Math.round((0.12 * hsFrac + 0.30 * bmFrac) * 1000) / 1000)
+                    : Math.round(0.26 * bmFrac * 1000) / 1000,
+                rasterContrast: isDarkSat
+                    ? Math.min(0.24, Math.round((0.06 * hsFrac + 0.16 * bmFrac) * 1000) / 1000)
+                    : Math.round(0.14 * bmFrac * 1000) / 1000,
+                rasterHueRotate: isDarkSat
+                    ? Math.round(7.5 * bmFrac * 10) / 10
+                    : Math.round(6.0 * bmFrac * 10) / 10,
+                hillshadeShadow: lerpHexColor3D(isDarkSat ? '#060d18' : '#000000', '#03132b', bmFrac),
+                hillshadeHighlight: isDarkSat
+                    ? `rgba(215, 238, 255, ${(0.15 * bmFrac).toFixed(3)})`
+                    : `rgba(224, 242, 255, ${(0.14 + 0.10 * bmFrac).toFixed(3)})`,
                 hillshadeAccent: 'rgba(0, 0, 0, 0)'
             };
         }
@@ -57255,9 +57435,11 @@
                     source: 'basemap-3d',
                     paint: {
                         'raster-fade-duration': cfg.isTopoSingleLayer ? 0 : 300,
+                        'raster-brightness-min': bgAndSky.rasterBrightnessMin || 0.0,
                         'raster-brightness-max': bgAndSky.rasterBrightnessMax,
                         'raster-saturation': bgAndSky.rasterSaturation,
-                        'raster-contrast': bgAndSky.rasterContrast
+                        'raster-contrast': bgAndSky.rasterContrast,
+                        'raster-hue-rotate': bgAndSky.rasterHueRotate || 0
                     }
                 });
             } else {
@@ -57359,9 +57541,11 @@
                     map3dLastDynamicFogMs = performance.now();
                 }
                 if (map3d.getLayer('basemap-3d-layer')) {
+                    map3d.setPaintProperty('basemap-3d-layer', 'raster-brightness-min', envCfg.rasterBrightnessMin || 0.0);
                     map3d.setPaintProperty('basemap-3d-layer', 'raster-brightness-max', envCfg.rasterBrightnessMax);
                     map3d.setPaintProperty('basemap-3d-layer', 'raster-saturation', envCfg.rasterSaturation);
                     map3d.setPaintProperty('basemap-3d-layer', 'raster-contrast', envCfg.rasterContrast);
+                    map3d.setPaintProperty('basemap-3d-layer', 'raster-hue-rotate', envCfg.rasterHueRotate || 0);
                 }
                 if (map3d.getLayer('color-relief-3d-layer')) {
                     map3d.setPaintProperty('color-relief-3d-layer', 'color-relief-color', get3DHypsoColorReliefExpr(cfg3d.skyMood));
@@ -65612,6 +65796,14 @@
             }
             if (cam3dSkyMoodSel) {
                 cam3dSkyMoodSel.addEventListener('change', () => {
+                    sync3DCameraControlsUI();
+                    sync3DEnvironmentEffects();
+                });
+            }
+            if (cam3dBmIntensityInput) {
+                cam3dBmIntensityInput.addEventListener('input', e => {
+                    const lbl = document.getElementById('lbl-3d-bm-intensity');
+                    if (lbl) lbl.innerText = `${e.target.value}%`;
                     refresh3DCameraSettingsCache();
                     sync3DEnvironmentEffects();
                 });
@@ -65669,6 +65861,7 @@
                     if (cam3dSunDirInput) cam3dSunDirInput.value = String(CAM3D_DEFAULT_SUN_DIR_DEG);
                     const prevRangeKm = cached3DCamSettings.terrainRangeKm;
                     if (cam3dSkyMoodSel) cam3dSkyMoodSel.value = 'day';
+                    if (cam3dBmIntensityInput) cam3dBmIntensityInput.value = String(CAM3D_DEFAULT_BM_INTENSITY_PCT);
                     if (cam3dFogDensityInput) cam3dFogDensityInput.value = '65';
                     if (cam3dTerrainRangeSel) cam3dTerrainRangeSel.value = '50';
                     cam3dRadarSizePct = 50;
@@ -75209,6 +75402,7 @@
                 cam3dSlopePitchEnabled = Boolean(plan.slopePitchEnabled);
                 if (cam3dIntroModeSel) cam3dIntroModeSel.value = 'cinematic';
                 if (cam3dSkyMoodSel) cam3dSkyMoodSel.value = 'day';
+                if (cam3dBmIntensityInput) cam3dBmIntensityInput.value = String(CAM3D_DEFAULT_BM_INTENSITY_PCT);
                 if (cam3dFogDensityInput) cam3dFogDensityInput.value = '55';
                 if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
                 if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
@@ -75601,7 +75795,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.635',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.636',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -75626,7 +75820,7 @@
         const p = Object.assign({}, HELP_SK_DEFAULT, pack || {});
         const modeTag = (currentHelpMode === 'hobby') ? 'HOBBY' : 'PRO';
         const langTag = (lang || 'sk').toUpperCase();
-        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.635';
+        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.636';
         const pdfDocTitle = `CartoLinka_${safeVer}_Navod_${modeTag}_${langTag}`;
         const rawTitle = (p.title || 'V3SOFT CartoLinka – Návod na používanie').replace(/^❓\s*/, '');
         const escPdf = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -77122,6 +77316,7 @@
         cam3dHillshade: '0',
         cam3dSunDir: '155',
         cam3dSkyMood: 'day',
+        cam3dBlueMarbleIntensity: String(CAM3D_DEFAULT_BM_INTENSITY_PCT),
         cam3dFogDensity: '65',
         cam3dTerrainRange: '50',
         cam3dRadarSize: '50',
@@ -77254,6 +77449,7 @@
                 cam3dHillshade: cam3dHillshadeInput ? cam3dHillshadeInput.value : '0',
                 cam3dSunDir: cam3dSunDirInput ? cam3dSunDirInput.value : String(CAM3D_DEFAULT_SUN_DIR_DEG),
                 cam3dSkyMood: cam3dSkyMoodSel ? cam3dSkyMoodSel.value : 'day',
+                cam3dBlueMarbleIntensity: cam3dBmIntensityInput ? cam3dBmIntensityInput.value : String(CAM3D_DEFAULT_BM_INTENSITY_PCT),
                 cam3dFogDensity: cam3dFogDensityInput ? cam3dFogDensityInput.value : '65',
                 cam3dTerrainRange: cam3dTerrainRangeSel ? cam3dTerrainRangeSel.value : '50',
                 cam3dRadarSize: cam3dRadarSizeInput ? cam3dRadarSizeInput.value : '50',
@@ -77586,6 +77782,10 @@
             }
             if (typeof s.cam3dSkyMood === 'string' && CAM3D_SKY_MOODS.has(s.cam3dSkyMood) && cam3dSkyMoodSel) {
                 cam3dSkyMoodSel.value = s.cam3dSkyMood;
+            }
+            if (s.cam3dBlueMarbleIntensity !== undefined && cam3dBmIntensityInput) {
+                const bmVal = Math.max(0, Math.min(100, isNaN(parseInt(s.cam3dBlueMarbleIntensity, 10)) ? CAM3D_DEFAULT_BM_INTENSITY_PCT : parseInt(s.cam3dBlueMarbleIntensity, 10)));
+                cam3dBmIntensityInput.value = String(bmVal);
             }
             if (s.cam3dFogDensity !== undefined && cam3dFogDensityInput) {
                 const fogVal = Math.max(0, Math.min(100, isNaN(parseInt(s.cam3dFogDensity, 10)) ? 65 : parseInt(s.cam3dFogDensity, 10)));
@@ -78065,7 +78265,7 @@
             'cfg-vario-min-sat', 'cfg-vario-mid-low', 'cfg-vario-mid-high', 'cfg-vario-max-sat',
             'line-width', 'head-size', 'line-smooth',
             'neon-effect', 'trail-mode', 'comet-length', 'camera-mode',
-            'camera-zoom', 'cam3d-orientation', 'cam3d-pitch', 'cam3d-exaggeration', 'cam3d-orbit-speed', 'cam3d-side-angle', 'cam3d-intro-mode', 'cam3d-hillshade', 'cam3d-sun-dir', 'cam3d-sky-mood', 'cam3d-fog-density', 'cam3d-radar-size',
+            'camera-zoom', 'cam3d-orientation', 'cam3d-pitch', 'cam3d-exaggeration', 'cam3d-orbit-speed', 'cam3d-side-angle', 'cam3d-intro-mode', 'cam3d-hillshade', 'cam3d-sun-dir', 'cam3d-sky-mood', 'cam3d-bm-intensity', 'cam3d-fog-density', 'cam3d-radar-size',
             'milestone-km', 'milestone-flash-effect', 'milestone-flash-color',
             'speed-mode', 'anim-speed', 'anim-duration', 'anim-timelapse', 'anim-points-speed',
             'temp-offset', 'hud-scale', 'hud-opacity', 'hud-font-size', 'hud-font-color',
@@ -100212,6 +100412,7 @@ Potiahnite po trase pre posunutie`;
         const row3dHill = document.getElementById('cfg-3d-hillshade-row');
         const row3dSun = document.getElementById('cfg-3d-sun-dir-row');
         const row3dSky = document.getElementById('cfg-3d-sky-mood-row');
+        const row3dBmIntensity = document.getElementById('cfg-3d-bm-intensity-row');
         const row3dFog = document.getElementById('cfg-3d-fog-row');
         const row3dRange = document.getElementById('cfg-3d-range-row');
         const row3dRadar = document.getElementById('cfg-3d-radar-row');
@@ -100420,7 +100621,7 @@ Potiahnite po trase pre posunutie`;
 
         paneMap.appendChild(makeMobCard('Mapový podklad', [cgMapStyle, cgTopoDim, cgMapyKey, cgEsriKey]));
         paneMap.appendChild(makeMobCard('Orezanie trasy', [btnMapTrimModeEl, cgTrim, cgTrimStats]));
-        paneMap.appendChild(makeMobCard('🌍 3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dFog, row3dRange], { only3d: true }));
+        paneMap.appendChild(makeMobCard('🌍 3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dBmIntensity, row3dFog, row3dRange], { only3d: true }));
         sheetScroll.appendChild(paneMap);
 
         // PANE 2: ČIARA
@@ -101222,6 +101423,7 @@ Potiahnite po trase pre posunutie`;
         const row3dHill = document.getElementById('cfg-3d-hillshade-row');
         const row3dSun = document.getElementById('cfg-3d-sun-dir-row');
         const row3dSky = document.getElementById('cfg-3d-sky-mood-row');
+        const row3dBmIntensity = document.getElementById('cfg-3d-bm-intensity-row');
         const row3dFog = document.getElementById('cfg-3d-fog-row');
         const row3dRange = document.getElementById('cfg-3d-range-row');
         const row3dRadar = document.getElementById('cfg-3d-radar-row');
@@ -101539,7 +101741,7 @@ Potiahnite po trase pre posunutie`;
         paneMap.dataset.cpPane = 'map';
         paneMap.appendChild(makeCard('Mapový podklad', [cgMapStyle, cgTopoDim, cgMapyKey, cgMapyLogo, cgEsriKey]));
         paneMap.appendChild(makeCard('Orezanie trasy', [cgTrim, btnMapTrimModeEl, cgTrimStats]));
-        paneMap.appendChild(makeCard('3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dFog, row3dRange, btnReset3DCfg], { only3d: true }));
+        paneMap.appendChild(makeCard('3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dBmIntensity, row3dFog, row3dRange, btnReset3DCfg], { only3d: true }));
         inspScroll.appendChild(paneMap);
 
         // --- PANE 2: ČIARA ---
@@ -103227,7 +103429,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.635';
+        const CHANGELOG_VERSION = 'v2.636';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -103238,12 +103440,18 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
                 items: [
-                    '<strong>Spomalenie animácie pri jednotlivých POI (<code>🐢</code> <code>0.5× / 0.3× / 0.15× / 0.05×</code>, PC &amp; Mobil):</strong> nové cyklické tlačidlo v tabuľke <em>POI Editora</em>, v plávajúcom editore na mape aj na mobilnej karte (<em>TEMPO</em>; pravý klik na PC okamžite vypne). Plynulo pribrzdí okolo bodu bez zásahu do uložených zón <em>Tempa</em> (funguje aj pri zapnutom <em>Auto-tempe</em>) a ukladá sa do <code>IndexedDB</code> aj <code>.clink</code>.',
-                    '<strong><code>CINEMA → Record</code>: nové filmové snímkovanie <code>25 fps (PAL)</code> &amp; <code>30 fps</code> (editor-safe MP4 CFR):</strong> adaptívna VSync CFR brána pre čisté delenie <code>2× / 3× / 4×</code> násobkov monitora (<code>50 / 60 / 75 / 90 / 100 / 120 / 200 / 240 Hz</code>), kompatibilné H.264 profily (Level <code>4.0 / 4.2</code>) a bezpečný HW strop pre 720p.',
-                    '<strong>Oprava vykresľovania tunelov v 2D (WebGL aj záložný Canvas):</strong> odstránené preblikávanie útržkov živej špičky čiary v neviditeľných aj prerušovaných tuneloch vďaka pixelovo presnému orezávaniu na hraniciach portálov v 2D frag-shaderi (vrátane <em>Neónu</em> a <em>Kométy</em>).',
-                    '<strong>Aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> doplnený popis spomalenia pri POI (<code>🐢</code>), záznamu <code>25 / 30 fps</code> a odporúčaných frekvencií monitora.'
+                    '<strong>Nová farebná paleta <code>🌍 Blue Marble</code> s posuvníkom intenzity (<code>0 % – 100 %</code>, predvolene <code>75 %</code>, PC &amp; Mobil 3D):</strong> nová voľba v <em>Nálada oblohy &amp; podkladu</em> inšpirovaná fotografiou NASA <em>Blue Marble</em>. Naživo na GPU (0 % extra dát) plynulo zvýrazní smaragdovú zeleň lesov, čistý kontrast, jemný posun odtieňa, chladné tiene a hlboký modrý horizont nad všetkými satelitnými, topo aj 3D <em>Mapterhorn</em> podkladmi – vrátane ukladania do <code>localStorage</code>, <code>.clink</code> a resetu v <em>↺ Predvolené</em>.',
+                    '<strong>Aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> doplnený popis nálady a palety <code>🌍 Blue Marble</code> vrátane kontextového posuvníka intenzity v sekcii <em>3D Terén &amp; Atmosféra</em>.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.635',
+                        subtitle: 'Spomalenie pri POI (🐢), filmové 25/30 fps MP4 & oprava 2D tunelov',
+                        items: [
+                            '<strong>Spomalenie animácie pri jednotlivých POI (<code>🐢</code> <code>0.5× – 0.05×</code>):</strong> neinvazívne pribrzdenie okolo bodu na PC aj mobile s uložením do <code>IndexedDB</code> a <code>.clink</code>.',
+                            '<strong>Filmové <code>25 / 30 fps</code> v <code>CINEMA → Record</code> &amp; 2D tunely:</strong> adaptívna VSync CFR brána pre 50–240 Hz monitory a pixelovo čisté orezávanie 2D tunelov.'
+                        ]
+                    },
                     {
                         version: 'v2.634',
                         subtitle: 'Režim kamery 📍 Pevný bod (Statív), pružný Z-výťah & kontrola terénu LoS',
@@ -103295,12 +103503,18 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
                 items: [
-                    '<strong>Per-POI Animation Slowdown (<code>🐢</code> <code>0.5× / 0.3× / 0.15× / 0.05×</code>, PC &amp; Mobile):</strong> new cyclic toggle in the <em>POI Editor</em> table, PC map inline editor, and mobile POI card (<em>TEMPO</em>; right-click on PC resets to OFF). Smoothly slows down around the POI as a non-destructive layer on top of <em>Tempo</em> zones (including <em>Auto-tempo</em>) and persists in <code>IndexedDB</code> and <code>.clink</code>.',
-                    '<strong><code>CINEMA → Record</code>: Cinematic <code>25 fps (PAL)</code> &amp; <code>30 fps</code> (Editor-Safe MP4 CFR):</strong> adaptive VSync CFR gate for clean <code>2× / 3× / 4×</code> monitor cadence (<code>50 / 60 / 75 / 90 / 100 / 120 / 200 / 240 Hz</code>), editor-friendly H.264 profiles (Level <code>4.0 / 4.2</code>), and safe 720p hardware bitrate fallback.',
-                    '<strong>2D Tunnel Rendering Fix (WebGL &amp; Canvas Fallback):</strong> eliminated flickering live head-segment fragments inside hidden and dashed tunnels via pixel-accurate portal range clipping in the 2D fragment shader (including <em>Neon</em> and <em>Comet</em>).',
-                    '<strong>Updated Slovak Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> documented per-POI <code>🐢</code> slowdown, <code>25 / 30 fps</code> recording, and monitor refresh rate pairing.'
+                    '<strong>New <code>🌍 Blue Marble</code> Palette with Intensity Slider (<code>0% – 100%</code>, default <code>75%</code>, PC &amp; Mobile 3D):</strong> new preset in <em>Sky &amp; Basemap Mood</em> inspired by NASA <em>Blue Marble</em>. Runs 100% on GPU (zero extra tiles) to smoothly enhance emerald forest tones, crisp contrast, subtle hue balance, alpine shadows, and a deep blue horizon across all satellite, topo, and 3D <em>Mapterhorn</em> basemaps, with full <code>localStorage</code>, <code>.clink</code>, and <em>↺ Default</em> reset support.',
+                    '<strong>Updated Slovak Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> documented the <code>🌍 Blue Marble</code> mood and contextual intensity slider in the <em>3D Terrain &amp; Atmosphere</em> section.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.635',
+                        subtitle: 'Per-POI Slowdown (🐢), 25/30 fps MP4 CFR & 2D Tunnel Fix',
+                        items: [
+                            '<strong>Per-POI Animation Slowdown (<code>🐢</code> <code>0.5× – 0.05×</code>):</strong> smooth non-destructive deceleration around individual POIs on PC &amp; Mobile, persisted in <code>IndexedDB</code> and <code>.clink</code>.',
+                            '<strong>Cinematic <code>25 / 30 fps</code> in <code>CINEMA → Record</code> &amp; 2D Tunnels:</strong> adaptive VSync CFR gate for 50–240 Hz displays and pixel-accurate 2D tunnel portal clipping.'
+                        ]
+                    },
                     {
                         version: 'v2.634',
                         subtitle: 'Fixed Point (Tripod) Camera Mode, Z-Axis Elevator & Terrain LoS',
