@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.634</title>
+    <title>V3SOFT CartoLinka v2.635</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -2071,7 +2071,7 @@
                         0 0 12px rgba(66, 165, 245, 0.65) !important;
         }
         body:not(.is-mobile-browser) #poi-editor-panel {
-            width: 996px;
+            width: 1038px;
         }
         .poi-3d-pins-bar {
             display: flex;
@@ -2327,7 +2327,7 @@
         }
         .poi-row-item {
             display: grid;
-            grid-template-columns: 46px 66px minmax(132px, 1fr) 114px 98px 44px 62px 30px 30px 30px 30px 30px 30px 30px;
+            grid-template-columns: 46px 66px minmax(132px, 1fr) 114px 98px 44px 62px 30px 30px 38px 30px 30px 30px 30px 30px;
             gap: 5px;
             align-items: center;
             background: #262626;
@@ -2346,8 +2346,8 @@
         }
         .mob-poi-sub-row {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 58px 54px;
-            gap: 6px;
+            grid-template-columns: minmax(0, 1fr) 50px 54px 48px;
+            gap: 5px;
             align-items: end;
             width: 100%;
             min-width: 0;
@@ -2496,6 +2496,47 @@
             opacity: 0.36;
             cursor: not-allowed;
             box-shadow: none !important;
+        }
+        .poi-row-item .btn-poi-slow,
+        #poi-map-inline-editor .btn-poi-slow {
+            width: 38px;
+            min-width: 38px;
+            padding: 0 2px;
+            font-size: 13px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.2px;
+        }
+        .btn-poi-slow.has-slow {
+            background: linear-gradient(180deg, #00acc1 0%, #006978 100%) !important;
+            border: 1px solid #4dd0e1 !important;
+            color: #ffffff !important;
+            font-size: 10px !important;
+            font-weight: 900 !important;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.48);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        .btn-poi-slow.has-slow:hover:not(:disabled) {
+            background: linear-gradient(180deg, #26c6da 0%, #00838f 100%) !important;
+            border-color: #b2ebf2 !important;
+        }
+        .btn-poi-slow.has-slow.is-muted {
+            background: #233a42 !important;
+            border: 1px dashed #4dd0e1 !important;
+            color: #b2ebf2 !important;
+            opacity: 0.68;
+            box-shadow: none !important;
+        }
+        body.is-mobile-browser .poi-list-wrap .mob-poi-sub-row .btn-poi-slow {
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 32px !important;
+            padding: 0 2px !important;
+            font-size: 14px !important;
+            justify-content: center !important;
+        }
+        body.is-mobile-browser .poi-list-wrap .mob-poi-sub-row .btn-poi-slow.has-slow {
+            font-size: 11px !important;
         }
         .btn-poi-delete {
             background: #c62828;
@@ -17208,7 +17249,7 @@
         body.pc-studio-cp.cp-theme-ice .btn-poi-small:not(.active-toggle):not(.btn-poi-clear):not(.btn-poi-recreate):not(#btn-close-poi-editor):not(#btn-close-summary-editor):not(#btn-close-climb-editor):not(#btn-close-tempo-editor):not(#btn-close-grad-config):not(#btn-auto-grad-config):not(#btn-poi-add-on-map):not(#btn-poi-bulk-config):not(#btn-auto-pois):not(#btn-toggle-poi-slope-win):not(#btn-climb-auto-detect):not(.btn-win-collapse),
         body.pc-studio-cp.cp-theme-ice .btn-grad-row-reset:not(.fix-flash),
         body.pc-studio-cp.cp-theme-ice .btn-poi-photo:not(.has-photo):not(.has-confetti),
-        body.pc-studio-cp.cp-theme-ice .btn-poi-icon-action:not(.has-photo):not(.has-confetti):not(.btn-poi-delete):not(.btn-poi-slope-calc.has-slope):not(.btn-poi-cycle-next):not(.btn-climb-preview.is-previewing) {
+        body.pc-studio-cp.cp-theme-ice .btn-poi-icon-action:not(.has-photo):not(.has-confetti):not(.has-slow):not(.btn-poi-delete):not(.btn-poi-slope-calc.has-slope):not(.btn-poi-cycle-next):not(.btn-climb-preview.is-previewing) {
             background: #e8eef5 !important;
             border: 1px solid #cbd5e1 !important;
             color: #1e293b !important;
@@ -18005,6 +18046,7 @@
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel #btn-toggle-poi-slope-span:not(.inactive):not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.has-photo:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.has-confetti:not(.is-muted):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.has-slow:not(.is-muted):not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.has-slope:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel button.is-previewing:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #summary-editor-panel button.active:not(:disabled),
@@ -18040,6 +18082,7 @@
         body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor .pmap-ed-slope-span:not(.inactive):not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.has-photo:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.has-confetti:not(.is-muted):not(:disabled),
+        body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.has-slow:not(.is-muted):not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-map-inline-editor button.has-slope:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-pos-btn.selected:not(:disabled),
         body.pc-studio-cp.cp-theme-retro #poi-photo-config-popover .pphoto-cfg-default-btn.is-saved-default:not(:disabled),
@@ -21943,7 +21986,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.634</span>
+                <span class="app-version-num">v2.635</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -23918,7 +23961,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.634</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.635</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -23963,7 +24006,7 @@
                 <!-- 1. Rýchly štart & 4 zóny -->
                 <div class="help-section" id="hp-start">
                     <div class="help-sec-hdr">
-                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.634)</h3>
+                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.635)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
@@ -24041,7 +24084,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>ℹ️ INFO</strong> <span class="help-badge-both">PC/M</span></td>
-                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.634</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
+                                    <td>Zobrazí informácie o aplikácii, číslo verzie (<code>v2.635</code>), tlačidlo <strong>🔗 Zdieľať CartoLinku</strong>, tlačidlo <strong>📲 INŠTALOVAŤ APLIKÁCIU</strong> (inštalácia ako samostatná PWA aplikácia do PC / mobilu cez prehliadač) a odkaz na YouTube kanál autora.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>❓ HELP</strong> <span class="help-badge-both">PC/M</span></td>
@@ -24296,14 +24339,14 @@
                         <br>• <strong>Tlačidlá v karte:</strong> <strong>📍 POI</strong> zapne priame vkladanie a presúvanie uzlov v mape; <strong>📍 POI Editor (N)</strong> otvorí plávajúcu tabuľku všetkých bodov (má aj záložku pre <em>Climber</em>).
                         <br>• <strong>Tlačidlá v hlavičke POI Editora:</strong> <strong><code>📷 X/20 ⚙️</code></strong> (počítadlo fotiek; klik otvorí hromadné a predvolené nastavenie fotiek) · <strong>📐 Sklon: 50m / 100m</strong> (dĺžka meraného úseku pre najprudšie stúpanie aj manuálne sklonové body) · <strong>📏 Úsek: ZAP/VYP</strong> (doplní napr. <code>/ 50 m</code> do názvu sklonu) · <strong>🗺️ Pridať v mape</strong> (zavrie okno a prepne na klikanie v mape; v 3D je hore pilulka <em>🧭 Zhora 0°</em>) · <strong>⚡ Hromadne</strong> (hromadná úprava času s filtrom <em>Všetky / S fotkou / Bez fotky</em>, farby 3D tabule, 2. riadku, hromadné ZAP/VYP a zámok + vlastné predvoľby <em>⭐ Predvolené</em>) · <strong>✨ Auto</strong> (znovu nájde a doplní chýbajúce automatické POI a waypointy bez duplikovania) · <strong>🗑️ Vymazať všetky</strong> · <strong>▲</strong> (zbalenie) · <strong>✕ Zavrieť</strong>.
                         <br>• <strong>Lišta 3D značiek:</strong> <strong>3D PIN: ZAP/VYP</strong> (možno pripraviť už v 2D — v 2D sa naďalej hrajú horné banery, v 3D ich nahradia tabule na bielej nožičke s oblúčikom a zákrytom za kopcami) · <strong>🎉 Konfety: ZAP/VYP</strong> (globálny prepínač gejzíru konfiet; pri každom bode sa zapínajú/vypínajú samostatnou ikonou <strong>🎉</strong>) · <strong>Veľkosť písma (14 – 36 px)</strong> · <strong>Výška nožičky (30 – 120 px)</strong>.
-                        <br>• <strong>Formulár pridania &amp; riadky zoznamu:</strong> Zadajte <strong>km</strong> (2 des. miesta), <strong>Názov</strong> (ak necháte názov prázdny a pripojíte fotku, zobrazí sa <strong>čistá samotná fotografia bez 2D banera aj bez 3D tabule</strong>), <strong>Ikonu</strong> (67 SVG ikon + <em>🚫 Nič</em>, 6 kategórií, vyhľadávanie bez diakritiky a <em>Naposledy použité</em>), <strong>2. riadok</strong> (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text max. 20 znakov / Nič</em>), <strong>Farbu 3D tabule</strong> (auto kontrast písma a rámika), <strong>Čas (s)</strong>, <strong>Fotografiu (📷)</strong> (max. 20 ks/projekt, kompresia do 1 080 px) a <strong>+ Pridať</strong>. V riadku máte: <strong>ZAP/VYP</strong>, <strong>3D ZAP/VYP</strong>, <strong>🖼️</strong> (veľkosť <code>20 – 100 %</code>, 4 zóny + Auto: <em>Vľavo / Hore - Stred / Vpravo / Stred</em> s tlačidlami <strong>📋 Použiť na všetky</strong> a <strong>⭐ Predvolené</strong>), <strong>🎉</strong>, <strong>📐</strong> (zmeria presný sklon na mieste; pravý klik vypne živý prepočet pri ťahaní), <strong>👁️</strong> (živý náhľad), <strong>🔒</strong> (zámok) a <strong>✕</strong> (zmazať).
+                        <br>• <strong>Formulár pridania &amp; riadky zoznamu:</strong> Zadajte <strong>km</strong> (2 des. miesta), <strong>Názov</strong> (ak necháte názov prázdny a pripojíte fotku, zobrazí sa <strong>čistá samotná fotografia bez 2D banera aj bez 3D tabule</strong>), <strong>Ikonu</strong> (67 SVG ikon + <em>🚫 Nič</em>, 6 kategórií, vyhľadávanie bez diakritiky a <em>Naposledy použité</em>), <strong>2. riadok</strong> (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text max. 20 znakov / Nič</em>), <strong>Farbu 3D tabule</strong> (auto kontrast písma a rámika), <strong>Čas (s)</strong>, <strong>Fotografiu (📷)</strong> (max. 20 ks/projekt, kompresia do 1 080 px) a <strong>+ Pridať</strong>. V riadku máte: <strong>ZAP/VYP</strong>, <strong>3D ZAP/VYP</strong>, <strong>🖼️</strong> (veľkosť <code>20 – 100 %</code>, 4 zóny + Auto: <em>Vľavo / Hore - Stred / Vpravo / Stred</em> s tlačidlami <strong>📋 Použiť na všetky</strong> a <strong>⭐ Predvolené</strong>), <strong>🎉</strong>, <strong>🐢</strong> (cyklické spomalenie animácie pri tomto bode: <code>0.5× → 0.3× → 0.15× → 0.05× → VYP</code>; pravý klik na PC okamžite vypne — v 3D PIN brzdí pred tabuľou, v 2D baneri pri zobrazení; funguje v režimoch <em>Presná dĺžka</em> a <em>Konštantná</em> aj bez otvárania <em>Tempa</em>, nenaruší uložené zóny Tempa a ukladá sa do <code>IndexedDB</code> aj <code>.clink</code>), <strong>📐</strong> (zmeria presný sklon na mieste; pravý klik vypne živý prepočet pri ťahaní), <strong>👁️</strong> (živý náhľad), <strong>🔒</strong> (zámok) a <strong>✕</strong> (zmazať).
                         <br>• <strong>Význam farieb uzlov v režime 📍 POI na mape <span class="help-badge-pc">PC</span>:</strong> Klik blízko trasy bod pricvakne; klik ďalej vytvorí <strong>POI mimo trasy</strong> s prerušovaným lasom na spúšťací uzlík na trase. <em>Čierny stred</em> = 2D banner, <em>biely stred</em> = 3D PIN; <em>oranžový okraj</em> = auto POI (najvyšší/najnižší bod, najprudšie stúpanie, max. rýchlosť, prestávky ≥ 10 min, teplota ≥ 15 min, waypointy), <em>biely</em> = vlastný, <em>sivý</em> = zamknutý, <em>prerušovaný</em> = vypnutý. Klik na štítok pod uzlom mení sekundy; klik na kruh otvorí plávajúci 2-riadkový editor.
                         <br>• <strong>EXIF GPS terčík fotografie <span class="help-badge-both">PC/M</span>:</strong> Ak má JPEG fotka GPS údaje ďalej než <code>30 m</code> od POI (do 25 km od trasy), zobrazí sa v mape <strong>zlatý terčík</strong> (pre vybraný bod spojený zlatým lasom). Klik na terčík alebo tlačidlo <strong>🎯</strong> presunie POI presne na miesto fotky (do 40 m sa pricvakne na trasu; inak mimo trasy).
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">⏩ Tempo (N) – Zóny tempa / Slow-Mo a zrýchlenie <span class="help-badge-pc">PC</span>:</span>
                         (Prehráva sa cez <code>.clink</code> aj na mobile.) Funguje v režimoch rýchlosti <em>Konštantná (km/s)</em> a <em>Presná dĺžka (sek)</em>. V okne máte: <strong>ZAP/VYP</strong>, <strong>Úprava v mape</strong>, <strong>✨ Auto tempo</strong> (resetuje odomknuté zóny na 6-stupňový návrh podľa sklonu a dĺžky) a <strong>🗑️ Vymazať všetky</strong>.
-                        <br>• <em>Ako použiť:</em> Kliknite <strong>2× na trasu</strong> (<code>1. klik = OD</code>, <code>2. klik = DO</code>; <code>Esc</code>/pravý klik zruší). Uzly <strong>OD / DO</strong> posúvate myšou, ikonou <strong>🔒</strong> zamknete. Modré pásy = spomalenie (<code>0.10× – 0.90×</code>), sivé = <code>1.00×</code>, oranžové = zrýchlenie (<code>1.10× – 3.00×</code>) s plynulou S-krivkou nábehu (<em>Auto / 100 / 250 / 500 m</em>). Klik na bublinku/hodnotu otvorí 2-stĺpcovú roletku. V <em>Presnej dĺžke</em> drží čas hybridný prepočet (<code>~</code> značí kĺzavo upravené auto-zóny; ručné a 🔒 zóny majú prioritu).
+                        <br>• <em>Ako použiť:</em> Kliknite <strong>2× na trasu</strong> (<code>1. klik = OD</code>, <code>2. klik = DO</code>; <code>Esc</code>/pravý klik zruší). Uzly <strong>OD / DO</strong> posúvate myšou, ikonou <strong>🔒</strong> zamknete. Modré pásy = spomalenie (<code>0.10× – 0.90×</code>), sivé = <code>1.00×</code>, oranžové = zrýchlenie (<code>1.10× – 3.00×</code>) s plynulou S-krivkou nábehu (<em>Auto / 100 / 250 / 500 m</em>). Klik na bublinku/hodnotu otvorí 2-stĺpcovú roletku. V <em>Presnej dĺžke</em> drží čas hybridný prepočet (<code>~</code> značí kĺzavo upravené auto-zóny; ručné a 🔒 zóny majú prioritu; samostatné spomalenie <strong>🐢</strong> pri POI sa pri prehrávaní aplikuje ako neinvazívna nadstavba bez prepisu uložených zón).
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">⛰️ Climber (N) – Profil stúpaní a zjazdov <span class="help-badge-pc">PC</span>:</span>
@@ -24313,7 +24356,7 @@
                     <div class="help-item">
                         <span class="help-item-title">🚇 Portal (N) – Tunely a Mosty <span class="help-badge-pc">PC</span>:</span>
                         (1:1 prehrávanie aj na mobile cez <code>.clink</code>.) Pri otvorení z 2D sa mapa sama prepne do <strong>3D</strong>. Tlačidlá: <strong>🚇 Portal: ZAP/VYP</strong>, <strong>Úprava v mape</strong>, štetec <strong>🚇 Tunel | 🌉 Most</strong>, <strong>🔎 Skontrolovať</strong>, <strong>🗑️ Vymazať všetky</strong> a lišta <strong>🌉 Mosty 3D</strong> (<strong>🏛️ Piliere: ZAP/VYP</strong>, <strong>🪟 Závoj: VYP/ZAP</strong> s krytím <code>10–60 %</code> a voľbou <strong>🎨 Čiara</strong> alebo <strong>🖌️ Vlastná</strong> farba — všetko cez statickú GPU cache pre 60 fps).
-                        <br>• <em>Ako použiť:</em> Zvoľte typ a kliknite <strong>2× na trasu</strong> (<code>OD → DO</code>). Tunel vie čiaru pod kopcom skryť (<em>Skrytý</em>) alebo vykresliť tlmene (<em>Prerušovaný</em>) bez 3D Radaru. Most vedie vzduchom medzi výškami portálov. Klik na bublinku alebo <strong>➰</strong> otvorí uzlíky <strong>+</strong> na tvarovanie krivky (pravý klik uzlík zmaže, pravý klik na <strong>➰</strong> resetuje). <strong>📏</strong> zrovná falošný výškový zub v profile, <strong>🏷️</strong> pridá štítok s názvom a dĺžkou, <strong>👁️</strong> náhľad, <strong>🔒</strong> zámok.
+                        <br>• <em>Ako použiť:</em> Zvoľte typ a kliknite <strong>2× na trasu</strong> (<code>OD → DO</code>). Tunel vie čiaru pod kopcom úplne skryť (<em>Skrytý</em> — s presným orezaním na ústí portálov v 2D aj 3D bez preblikávania špičky) alebo vykresliť tlmene (<em>Prerušovaný</em>) bez 3D Radaru. Most vedie vzduchom medzi výškami portálov. Klik na bublinku alebo <strong>➰</strong> otvorí uzlíky <strong>+</strong> na tvarovanie krivky (pravý klik uzlík zmaže, pravý klik na <strong>➰</strong> resetuje). <strong>📏</strong> zrovná falošný výškový zub v profile, <strong>🏷️</strong> pridá štítok s názvom a dĺžkou, <strong>👁️</strong> náhľad, <strong>🔒</strong> zámok.
                         <div class="help-warning-guide">
                             <h4>⚠️ Dôležité upozornenie k automatickému vyhľadávaniu (🔎 Skontrolovať):</h4>
                             Oranžový odznak <strong>!</strong> a návrhy (<em>🎯 Ukázať / + Pridať</em>) sú len <strong>pasívny pomocník</strong>. Automatika vychádza z DEM a GPS dát, takže <strong>môže robiť chyby</strong> — v hlbokých dolinách označiť falošný tunel alebo krátky most/tunel prehliadnuť. Vždy si úseky skontrolujte a <strong>ručne dolaďte v editore 🚇 Portal</strong>.
@@ -24391,14 +24434,14 @@
                 <!-- 11. CINEMA & Nastavenie Hz -->
                 <div class="help-section" id="hp-cinema">
                     <div class="help-sec-hdr">
-                        <h3>11. 🎥 CINEMA – Preview, Record (16:9 / 9:16, 50–120 fps) a Hz</h3>
+                        <h3>11. 🎥 CINEMA – Preview, Record (16:9 / 9:16, 25–120 fps) a Hz</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">🖥️ Preview vs. ⏺️ Record <span class="help-badge-pc">PC</span> (na mobile červená ikona 🎥 = čistá celá obrazovka):</span>
                         <br>• <strong>🖥️ Preview (Náhľad / OBS Studio):</strong> Skryje celé štúdio, prepne mapu na celú obrazovku a po tichom odpočte (2D: <strong>5 s</strong>; 3D: <strong>5 – 10 s</strong> s prednačítaním koridoru dlaždíc) automaticky spustí animáciu. <code>Esc</code> vráti do editora.
                         <br>• <strong>⏺️ Record (Priamy záznam 16:9 aj 9:16 na disk – cez HTTPS):</strong> Zvoľte v hornej lište <strong><code>16:9</code></strong> alebo <strong><code>9:16</code></strong>, potom v okne Record:
-                        <br>&nbsp;&nbsp;1. <em>Rozlíšenie, snímkovanie a WebGL2 Worker:</em> Okno samo zmeria Hz monitora a overí celočíselnú zhodu s <strong>50 fps PAL</strong>, <strong>60 fps</strong> alebo <strong>HFR 100 / 120 fps</strong>. Vyberiete <strong>rozlíšenie</strong> (<strong>Natívne / Full HD 1920×1080 (1080×1920) / HD 1280×720 (720×1280)</strong>), dátový tok (<strong>15 / 30 / 60 / 100 Mbps</strong>) a formát (<strong>MP4 H.264 CFR</strong> alebo <strong>WebM VP9</strong>). Pre <strong>100 / 120 fps</strong> zlaďte monitor na <strong>100 / 120 Hz</strong> a zvoľte <em>Natívne 9:16</em> alebo ~30 Mbps, aby sa nezahltila fronta enkódera. V Chrome/Edge beží orez a škálovanie v samostatnom <strong>Web Workeri cez WebGL2 GPU blit</strong> s hardvérovým <code>WebCodecs</code> (Level 5.2 pre HFR), presnou VSync CFR bránou a nefragmentovaným MP4 (0 B-frames, Rec.709, 1 s kľúčové snímky — natívne pre <em>PowerDirector 15, DaVinci Resolve, Premiere Pro</em>).
+                        <br>&nbsp;&nbsp;1. <em>Rozlíšenie, snímkovanie a WebGL2 Worker:</em> Okno samo zmeria Hz monitora a overí celočíselnú zhodu s <strong>25 fps (PAL)</strong>, <strong>30 fps</strong>, <strong>50 fps (PAL)</strong>, <strong>60 fps</strong> alebo <strong>HFR 100 / 120 fps</strong>. Vyberiete <strong>rozlíšenie</strong> (<strong>Natívne / Full HD 1920×1080 (1080×1920) / HD 1280×720 (720×1280)</strong>), dátový tok (<strong>15 / 30 / 60 / 100 Mbps</strong>) a formát (<strong>MP4 H.264 CFR</strong> alebo <strong>WebM VP9</strong>). Pre <strong>100 / 120 fps</strong> zlaďte monitor na <strong>100 / 120 Hz</strong> a zvoľte <em>Natívne 9:16</em> alebo ~30 Mbps, aby sa nezahltila fronta enkódera. V Chrome/Edge beží orez a škálovanie v samostatnom <strong>Web Workeri cez WebGL2 GPU blit</strong> s hardvérovým <code>WebCodecs</code> (Level 4.0/4.2 pre 25/30 fps, Level 5.2 pre HFR), adaptívnou VSync CFR bránou (čisté delenie <code>1× / 2× / 3× / 4×</code> Hz) a nefragmentovaným MP4 (0 B-frames, Rec.709, 1 s kľúčové snímky — natívne pre <em>PowerDirector 15, DaVinci Resolve, Premiere Pro</em>).
                         <br>&nbsp;&nbsp;2. <em>Cieľový priečinok &amp; zdieľanie karty:</em> Vyberiete priečinok a názov (v Chrome/Edge priamy stream na disk s 0 MB záťažou RAM; inde stiahnutie do <em>Stiahnutých súborov</em>) a potvrdíte zdieľanie aktuálnej <strong>karty</strong> (nie celého okna).
                         <br>&nbsp;&nbsp;3. <em>Chrome / Edge vs. Firefox:</em> Chrome/Edge automaticky orežú plochu mapy (<code>CropTarget</code>), skryjú kurzor a začnú až po prednačítaní (s 0,35 s úvodnou pauzou). Firefox predvolí <strong>WebM (30 Mbps)</strong> a živého strážcu celej obrazovky — pred záznamom stlačte <code>F11</code>.
                         <br>&nbsp;&nbsp;4. <em>Ukončenie &amp; HTTPS:</em> Záznam sa sám ukončí a uzavrie súbor po záverečnom súhrne (2D / Classic: +4,5 s; 3D záver: +3,5 s; Oblet/Jastrab: +8 s) alebo kedykoľvek cez <strong><code>Esc</code></strong>. Vyžaduje <strong>HTTPS</strong> (napr. GitHub Pages alebo <code>localhost</code>); pri <code>file:///</code> ostáva funkčný režim <em>Preview</em>.
@@ -24409,7 +24452,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Prečo zladiť obnovovaciu frekvenciu monitora (Hz) s fps videa:</span>
-                        WebGL animácia sa synchronizuje priamo s obnovovacou frekvenciou displeja (<code>requestAnimationFrame</code> / VSync). Pri nezhode (napr. 60/144 Hz monitor a 50 fps záznam) vzniká mikro-trhanie (<em>judder</em>). Pre <strong>50 fps (PAL)</strong> nastavte <strong>50 Hz alebo 100 Hz</strong>; pre <strong>60 fps (NTSC)</strong> nastavte <strong>60 Hz alebo 120 Hz</strong>; pre <strong>100 / 120 fps HFR</strong> nastavte <strong>100 / 120 Hz</strong> (príp. 200 / 240 Hz).
+                        WebGL animácia sa synchronizuje priamo s obnovovacou frekvenciou displeja (<code>requestAnimationFrame</code> / VSync). Pri nezhode (napr. 60/144 Hz monitor a 50 fps záznam) vzniká mikro-trhanie (<em>judder</em>). Pre <strong>25 fps (PAL)</strong> nastavte <strong>50 / 75 / 100 Hz</strong> (príp. 200 Hz); pre <strong>30 fps</strong> nastavte <strong>60 / 90 / 120 Hz</strong> (príp. 240 Hz); pre <strong>50 fps (PAL)</strong> nastavte <strong>50 / 100 Hz</strong>; pre <strong>60 fps (NTSC)</strong> nastavte <strong>60 / 120 Hz</strong>; pre <strong>100 / 120 fps HFR</strong> nastavte <strong>100 / 120 Hz</strong> (príp. 200 / 240 Hz).
                         <div class="help-api-guide">
                             <h4>🖥️ Presný postup, ako nastaviť obnovovaciu frekvenciu (Hz) vo Windows 11:</h4>
                             <ol>
@@ -24426,15 +24469,15 @@
                 <!-- 12. Mobilná verzia -->
                 <div class="help-section" id="hp-mobile">
                     <div class="help-sec-hdr">
-                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.634M)</h3>
+                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.635M)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.634M</em>):
+                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.635M</em>):
                         <br>• <strong>Horná lišta:</strong> Logo <em>CartoLinka</em>, <strong>📂 Otvoriť</strong>, <strong>↩ Späť</strong>, <strong>💾 Uložiť</strong> (zelený indikátor zmien), jazyk a <strong>⚙️</strong> (<em>Tmavý / ❄️ Denný režim ICE, prepínač rozhrania Auto | Mobil | PC, INFO, HELP, RESET</em> — na výkonných tabletoch ako iPad Pro tak môžete po potvrdení varovania prepnúť aj do plného PC rozhrania a kedykoľvek sa vrátiť späť).
                         <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> Prepínač <strong>2D | 3D</strong>, <strong>▶ AI</strong>, <strong>▶ PLAY / ■ STOP</strong>, červená ikona kamery <strong>🎥</strong> a 5 záložiek (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                         <br>• <strong>Výsuvný Bottom Sheet:</strong> Nad hárkom ostáva 100 % živá mapa (zatvoríte cez ✕, kliknutím na záložku alebo stiahnutím tiahla nadol; pri <em>PLAY</em> a <em>🎥</em> sa zbalí sám). Na šírku (landscape) sa dock zlúči a panel ukotví vľavo (340 px). Posuvníky majú krokovacie tlačidlá <strong>− / +</strong>.
-                        <br>• <strong>3-záložkový POI Editor &amp; Súhrn + 🎯 POI v mape:</strong> Záložky <em>Zoznam / Pridať / 3D PIN</em> (resp. <em>Záver 3D</em>) s 2-riadkovými kartami, tlačidlom <strong>⚡ Hromadne</strong>, 4-zónovými fotkami <strong>🖼️</strong> (20–100 %) a dotykovým zameriavačom <strong>🎯 POI v mape</strong>: posúvaním mapy pod krížik pridávate viacero bodov za sebou (zelený = prichytený na trasu, oranžový = mimo trasy s lasom; tlačidlá <strong>🧭 0°</strong>, <strong>➕ Pridať sem</strong>, <strong>✅ Hotovo</strong>) alebo ikonou <strong>🎯</strong> na karte bod presuniete.
+                        <br>• <strong>3-záložkový POI Editor &amp; Súhrn + 🎯 POI v mape:</strong> Záložky <em>Zoznam / Pridať / 3D PIN</em> (resp. <em>Záver 3D</em>) s 2-riadkovými kartami, tlačidlom <strong>🐢 TEMPO</strong> (<code>0.5× / 0.3× / 0.15× / 0.05×</code> pri POI), tlačidlom <strong>⚡ Hromadne</strong>, 4-zónovými fotkami <strong>🖼️</strong> (20–100 %) a dotykovým zameriavačom <strong>🎯 POI v mape</strong>: posúvaním mapy pod krížik pridávate viacero bodov za sebou (zelený = prichytený na trasu, oranžový = mimo trasy s lasom; tlačidlá <strong>🧭 0°</strong>, <strong>➕ Pridať sem</strong>, <strong>✅ Hotovo</strong>) alebo ikonou <strong>🎯</strong> na karte bod presuniete.
                         <br>• <strong>Prehrávanie PC <code>.clink</code> projektov 1:1:</strong> Mobil automaticky prehráva <strong>⛰️ Climber</strong> v read-only režime (na výšku v hornej tretine, na šírku kompaktne vľavo bez kolízie s HUD), <strong>🚇 Portal</strong> (tunely, mosty, piliere, 3D závoj), <strong>⏩ Zóny tempa</strong>, <strong>Vlastnú dráhu</strong> (<em>🎥 Vlastná</em> v prepínači kamery), <strong>🎒 Etapy</strong> (vrátane prúžku <em>Etapa + Celkom</em> na šírku) aj <strong>🪂 Let</strong>.
                         <br>• <strong>Čistá celá obrazovka (🎥) &amp; pevný mobilný HUD:</strong> Skryje lišty pre vstavaný záznamník telefónu (na iPhone Safari ťuknutím na mapu vrátite ovládanie). Mierka HUD (40 %), písmo (32 px), priehľadnosť (85 %), logo Mapy.com (32 px) a Buffer (8) sú pevne optimalizované; na šírku sa sprístupní <em>Profil</em> a <em>KLASIK / MINI HUD</em> (od 3+ údajov spojený s profilom, od 5+ údajov 2 riadky).
                     </div>
@@ -24526,7 +24569,7 @@
                         <li><strong>Nahrajte trasu (alebo skúste DEMO):</strong> Kliknite vľavo hore na <strong>📂 Otvoriť</strong> a vyberte súbor (odporúčame <strong><code>.fit</code></strong>; funguje aj <code>.gpx</code>, <code>.tcx</code>, letecké <code>.igc</code> a projekty <code>.clink</code>). Pre rýchlu ukážku kliknite hore na <strong>🏔️ DEMO</strong>.</li>
                         <li><strong>Jedným klikom cez ▶ AI alebo ručne:</strong> Stlačte <strong>▶ AI</strong> (vpravo hore na PC, dole na mobile) — aplikácia sama prepne do <strong>3D</strong>, vyberie satelitnú mapu (pri zimných aktivitách s kľúčom <em>Mapy.com Zimná</em>), farby, tempo, POI, profil aj záver (tlačidlom <strong>↩ Späť</strong> všetko vrátite). Pre ručné úpravy choďte po sekciách <strong>🗺️ Mapa → ✨ Čiara → 🎥 Kamera → 📊 HUD → 📍 Obsah</strong> (klávesy <code>1–7</code>).</li>
                         <li><strong>Pozrite si animáciu:</strong> Kliknite na <strong>PLAY</strong> (<strong>■ STOP</strong> ju kedykoľvek zastaví) alebo potiahnite bežec na spodnej časovej osi.</li>
-                        <li><strong>Nahrajte video alebo prepnite na celú obrazovku:</strong> Na PC si vyberte formát <strong><code>16:9 | 9:16</code></strong> (klasické video alebo Shorts/Reels/TikTok), potom kliknite na <strong>🎥 CINEMA</strong> → <strong>🖥️ Preview</strong> (OBS / náhľad) alebo <strong>⏺️ Record</strong> (priamy záznam <em>Natívne / 1080p / 720p HD</em>, <em>50/60/100/120 fps</em>; odporúčame <strong>Chrome/Edge</strong>, vo Firefoxe <em>WebM + F11</em>; <code>Esc</code> bezpečne uloží). Na mobile skryje ovládanie červená ikona <strong>🎥</strong>.</li>
+                        <li><strong>Nahrajte video alebo prepnite na celú obrazovku:</strong> Na PC si vyberte formát <strong><code>16:9 | 9:16</code></strong> (klasické video alebo Shorts/Reels/TikTok), potom kliknite na <strong>🎥 CINEMA</strong> → <strong>🖥️ Preview</strong> (OBS / náhľad) alebo <strong>⏺️ Record</strong> (priamy záznam <em>Natívne / 1080p / 720p HD</em>, <em>25/30/50/60/100/120 fps</em>; odporúčame <strong>Chrome/Edge</strong>, vo Firefoxe <em>WebM + F11</em>; <code>Esc</code> bezpečne uloží). Na mobile skryje ovládanie červená ikona <strong>🎥</strong>.</li>
                     </ol>
                 </div>
 
@@ -24612,7 +24655,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Sekcia 📍 Obsah:</span>
-                        <br>• <strong>📍 POI / POI Editor:</strong> Auto body + vlastné miesta (67 ikon, fotky max. <strong>20 ks</strong> s vlastnou veľkosťou a 4 zónami cez <strong>🖼️</strong>; prázdny názov = čistá fotka bez štítku). Cez <strong>⚡ Hromadne</strong> upravíte všetky body naraz, <strong>3D PIN</strong> spraví v 3D dopravné tabule a <strong>🎯</strong> (zlatý terčík z GPS fotky) presunie bod na miesto záberu. Na mobile slúži <strong>🎯 POI v mape</strong>.
+                        <br>• <strong>📍 POI / POI Editor:</strong> Auto body + vlastné miesta (67 ikon, fotky max. <strong>20 ks</strong> s vlastnou veľkosťou a 4 zónami cez <strong>🖼️</strong>; prázdny názov = čistá fotka bez štítku). Ikonou <strong>🐢</strong> pri bode zapnete plynulé spomalenie (<code>0.5× / 0.3× / 0.15× / 0.05×</code>) pre pohodlné čítanie textu, cez <strong>⚡ Hromadne</strong> upravíte všetky body naraz, <strong>3D PIN</strong> spraví v 3D dopravné tabule a <strong>🎯</strong> (zlatý terčík z GPS fotky) presunie bod na miesto záberu. Na mobile slúži <strong>🎯 POI v mape</strong>.
                         <br>• <strong>⏩ Tempo (PC):</strong> Plynulé spomalenie/zrýchlenie úsekov 2 klikmi na trasu (<em>OD → DO</em>, predvolene <em>✨ Auto</em>).
                         <br>• <strong>⛰️ Climber (úprava PC, prehrávanie aj na mobile z .clink):</strong> Automatické kategórie kopcov aj ručné označenie <em>Zjazdov</em> (2 klikmi + <code>TAB</code> na dvojkoľajke).
                         <br>• <strong>🚇 Portal (úprava PC, prehrávanie aj na mobile z .clink):</strong> Tunely (skryté / prerušované) a vzdušné mosty s piliermi a 3D závojom. <em>Pozor:</em> automatické <strong>🔎 Skontrolovať</strong> môže robiť chyby — úseky si vždy ručne overte na 3D mape.
@@ -24638,12 +24681,12 @@
                     </div>
                     <div class="help-item">
                         <strong>Časová os (PC):</strong> Potiahnite bežec na spodnej lište s profilom pre rýchly skok na ľubovoľnú sekundu. <code>Medzerník</code> = pauza, <code>← / →</code> = krok, <code>R</code> / <strong>〰️ Celá</strong> = zobraziť celú trasu bez posunu mapy, <code>Esc</code> = zavrieť okno / ukončiť záznam.
-                        <br><strong>Mobil (v2.634M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
+                        <br><strong>Mobil (v2.635M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
                         1. Po prepnutí do <strong>3D</strong> prebehne krátke 4 s zahrievacie demo. Ak neskôr zmeníte zoom alebo mapu, pred <strong>🎥 CINEMA</strong> raz krátko stlačte <strong>PLAY → STOP</strong>.<br>
-                        2. Pri nahrávaní na PC zlaďte frekvenciu monitora (Hz) vo Windows s fps videa: pre <strong>50 fps → 50 / 100 Hz</strong>, pre <strong>60 fps → 60 / 120 Hz</strong>, pre <strong>100 / 120 fps → 100 / 120 Hz</strong> (najplynulejšie v <em>Natívne 9:16</em> pri ~30 Mbps).
+                        2. Pri nahrávaní na PC zlaďte frekvenciu monitora (Hz) vo Windows s fps videa: pre <strong>25 fps → 50 / 75 / 100 Hz</strong>, pre <strong>30 fps → 60 / 90 / 120 Hz</strong>, pre <strong>50 fps → 50 / 100 Hz</strong>, pre <strong>60 fps → 60 / 120 Hz</strong>, pre <strong>100 / 120 fps → 100 / 120 Hz</strong> (najplynulejšie v <em>Natívne 9:16</em> pri ~30 Mbps).
                     </div>
                     <div class="help-item" style="margin-top:10px;">
                         <strong>Odporúčané PC:</strong> 2D beží aj na bežnom notebooku (8 GB RAM). Pre plynulé 3D + neón + 60 fps odporúčame <strong>6+ jadrové CPU</strong>, <strong>16 GB RAM</strong>, dedikovanú GPU <strong>4 GB+ VRAM</strong> a <strong>Chrome / Edge</strong>. <strong>Mobil:</strong> novší Android (8+ GB RAM) alebo iPhone 14 Pro / 15 / 16 s Wi-Fi/5G.
@@ -24674,7 +24717,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.634</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.635</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -24706,13 +24749,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.634</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.635</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.634</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.635</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -24897,7 +24940,9 @@
                     </div>
                     <div class="cinema-rec-opt-col">
                         <label for="cinema-rec-fps">Snímkovanie</label>
-                        <select id="cinema-rec-fps" title="Cieľová snímková frekvencia video záznamu (100/120 fps vyžaduje 100/120 Hz monitor)">
+                        <select id="cinema-rec-fps" title="Cieľová snímková frekvencia video záznamu (25/30 fps pre filmový vzhľad, 50/60 fps štandard, 100/120 fps vyžaduje 100/120 Hz monitor)">
+                            <option value="25">25 fps (PAL)</option>
+                            <option value="30">30 fps</option>
                             <option value="50">50 fps (PAL)</option>
                             <option value="60" selected>60 fps</option>
                             <option value="100">100 fps (HFR)</option>
@@ -25162,7 +25207,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.634';
+    const CARTOLINKA_I18N_BUILD = '2.635';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -27712,6 +27757,7 @@
     let glAnchorMercX = 0;
     let glAnchorMercY = 0;
     let glSyncedFixedCount = 0;
+    const gl2DHiddenRangesBuf = new Float32Array(64);
     let glPointBufferData = new Float32Array(0);
     let glPointBufferCapacityFloats = 0;
     let glCometTailSearchIdx = 0;
@@ -29720,6 +29766,8 @@
         uniform float u_cometLength;
         uniform float u_isNeon;
         uniform float u_useOverwrite;
+        uniform float u_hiddenRangeCount;
+        uniform vec4 u_hiddenRanges[16];
 
         varying vec2 v_localPos;
         varying float v_segLen;
@@ -29858,6 +29906,16 @@
             float distToAxis = length(vec2(v_localPos.x - clampedX, v_localPos.y));
             float t = (v_segLen > 1e-4) ? (clampedX / v_segLen) : 0.0;
             float routeDist = mix(v_d0, v_d1, t);
+
+            if (u_hiddenRangeCount > 0.5) {
+                for (int hi = 0; hi < 16; hi++) {
+                    if (float(hi) >= u_hiddenRangeCount) break;
+                    vec4 hr = u_hiddenRanges[hi];
+                    if ((routeDist > hr.x && routeDist < hr.y) || (routeDist > hr.z && routeDist < hr.w)) {
+                        discard;
+                    }
+                }
+            }
 
             float coreRadius = 0.5 * u_lineWidth;
             float cometFactor = 1.0;
@@ -30087,7 +30145,9 @@
             u_cometLength: gl.getUniformLocation(glLineProgram, 'u_cometLength'),
             u_isNeon: gl.getUniformLocation(glLineProgram, 'u_isNeon'),
             u_laneScale: gl.getUniformLocation(glLineProgram, 'u_laneScale'),
-            u_useOverwrite: gl.getUniformLocation(glLineProgram, 'u_useOverwrite')
+            u_useOverwrite: gl.getUniformLocation(glLineProgram, 'u_useOverwrite'),
+            u_hiddenRangeCount: gl.getUniformLocation(glLineProgram, 'u_hiddenRangeCount'),
+            u_hiddenRanges: gl.getUniformLocation(glLineProgram, 'u_hiddenRanges') || gl.getUniformLocation(glLineProgram, 'u_hiddenRanges[0]')
         };
 
         glCircleLocs = {
@@ -30258,9 +30318,10 @@
             glPointBufferData[vIdx + 4] = Number.isFinite(pt.laneOx) ? pt.laneOx : 0.0;
             glPointBufferData[vIdx + 5] = Number.isFinite(pt.laneOy) ? pt.laneOy : 0.0;
             let ovVal2D = pt.bpArcBefore ? -2.0 : ((typeof pt.overwriteDist === 'number') ? pt.overwriteDist : -1.0);
-            if (ovVal2D > -1.5 && i > 0 && typeof isRelDistInsideHiddenPortal === 'function') {
-                const midKm2D = 0.5 * ((activePoints[i - 1].cumDist || 0) + (pt.cumDist || 0));
-                if (isRelDistInsideHiddenPortal(midKm2D)) ovVal2D = -2.0;
+            if (ovVal2D > -1.5 && i > 0 && typeof isRelRangeFullyInsideHiddenPortal === 'function') {
+                const prevKm2D = activePoints[i - 1].cumDist || 0;
+                const curKm2D = pt.cumDist || 0;
+                if (isRelRangeFullyInsideHiddenPortal(prevKm2D, curKm2D)) ovVal2D = -2.0;
             }
             glPointBufferData[vIdx + 6] = ovVal2D;
         }
@@ -30275,7 +30336,14 @@
             glPointBufferData[vIdx + 3] = getActiveHeadMetricVal();
             glPointBufferData[vIdx + 4] = Number.isFinite(currentRenderHeadLaneOx) ? currentRenderHeadLaneOx : 0.0;
             glPointBufferData[vIdx + 5] = Number.isFinite(currentRenderHeadLaneOy) ? currentRenderHeadLaneOy : 0.0;
-            glPointBufferData[vIdx + 6] = -1.0;
+            let headOv2D = -1.0;
+            if (fixedEndIdx > 0 && typeof isRelRangeFullyInsideHiddenPortal === 'function') {
+                const prevHeadKm2D = activePoints[fixedEndIdx - 1] ? (activePoints[fixedEndIdx - 1].cumDist || 0) : currentRenderHeadDist;
+                if (isRelRangeFullyInsideHiddenPortal(prevHeadKm2D, currentRenderHeadDist)) {
+                    headOv2D = -2.0;
+                }
+            }
+            glPointBufferData[vIdx + 6] = headOv2D;
         }
 
         const endSyncIdx = totalRenderPointsCount;
@@ -30368,6 +30436,12 @@
         ctx.clearRect(0, 0, canvasCssWidth, canvasCssHeight);
         const isGradientMode = (currentLineColorMode === 'slope' || currentLineColorMode === 'speed' || currentLineColorMode === 'pace' || currentLineColorMode === 'hr' || currentLineColorMode === 'power' || currentLineColorMode === 'temp' || currentLineColorMode === 'vario' || currentLineColorMode === 'combo');
         const headMetricVal = getActiveHeadMetricVal();
+        const hiddenRangesFb = (typeof collect2DHiddenPortalRanges === 'function') ? collect2DHiddenPortalRanges() : [];
+        const hasHiddenFb = hiddenRangesFb.length > 0;
+        const getClippedSubsFb = (aD, bD) => {
+            if (!hasHiddenFb || bD <= aD) return [[aD, bD]];
+            return subtractHiddenPortalRanges2D(aD, bD, hiddenRangesFb);
+        };
 
         if (isCometMode) {
             const cometKm = cachedCometLengthKm;
@@ -30389,37 +30463,39 @@
                     const fixedEnd = Math.min(drawnPointsCount, activePoints.length);
                     for (let i = startIdx; i < totalRenderPointsCount - 1; i++) {
                         if (i + 1 < fixedEnd && activePoints[i + 1] && activePoints[i + 1].bpArcBefore) continue;
-                        let d0 = (i < fixedEnd) ? activePoints[i].cumDist : headDist;
-                        let d1 = (i + 1 < fixedEnd) ? activePoints[i + 1].cumDist : headDist;
+                        const d0 = (i < fixedEnd) ? activePoints[i].cumDist : headDist;
+                        const d1 = (i + 1 < fixedEnd) ? activePoints[i + 1].cumDist : headDist;
                         if (d1 <= tailStartDist) continue;
-                        if (typeof isRelDistInsideHiddenPortal === 'function' && isRelDistInsideHiddenPortal(0.5 * (d0 + d1))) continue;
+                        const spanD = d1 - d0;
+                        const visStart = Math.max(tailStartDist, d0);
+                        const subs = getClippedSubsFb(visStart, d1);
+                        if (subs.length === 0) continue;
 
                         const s0 = (i < fixedEnd) ? getActiveMetricPointVal(activePoints[i]) : headMetricVal;
                         const s1 = (i + 1 < fixedEnd) ? getActiveMetricPointVal(activePoints[i + 1]) : headMetricVal;
-                        const midDist = 0.5 * (Math.max(tailStartDist, d0) + d1);
-                        const tailProgress = Math.max(0, Math.min(1, 1.0 - (headDist - midDist) / Math.max(1e-5, cometKm)));
-
                         const idx0 = i * 2;
                         const idx1 = (i + 1) * 2;
-                        let x0 = drawnMercBuffer[idx0] * zoomScale - originX;
-                        let y0 = drawnMercBuffer[idx0 + 1] * zoomScale - originY;
-                        const x1 = drawnMercBuffer[idx1] * zoomScale - originX;
-                        const y1 = drawnMercBuffer[idx1 + 1] * zoomScale - originY;
+                        const bx0 = drawnMercBuffer[idx0] * zoomScale - originX;
+                        const by0 = drawnMercBuffer[idx0 + 1] * zoomScale - originY;
+                        const bx1 = drawnMercBuffer[idx1] * zoomScale - originX;
+                        const by1 = drawnMercBuffer[idx1 + 1] * zoomScale - originY;
 
-                        if (d0 < tailStartDist && d1 > d0) {
-                            const f = (tailStartDist - d0) / (d1 - d0);
-                            x0 = x0 + (x1 - x0) * f;
-                            y0 = y0 + (y1 - y0) * f;
+                        for (let si = 0; si < subs.length; si++) {
+                            const subA = subs[si][0];
+                            const subB = subs[si][1];
+                            const fA = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subA - d0) / spanD)) : 0;
+                            const fB = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subB - d0) / spanD)) : 1;
+                            const midDist = 0.5 * (subA + subB);
+                            const tailProgress = Math.max(0, Math.min(1, 1.0 - (headDist - midDist) / Math.max(1e-5, cometKm)));
+                            ctx.beginPath();
+                            ctx.lineCap = (i === totalRenderPointsCount - 2 && subB >= d1 - 1e-5) ? 'round' : 'butt';
+                            ctx.moveTo(bx0 + (bx1 - bx0) * fA, by0 + (by1 - by0) * fA);
+                            ctx.lineTo(bx0 + (bx1 - bx0) * fB, by0 + (by1 - by0) * fB);
+                            ctx.strokeStyle = getActiveGradientCssColor(currentLineColorMode === 'combo' ? s0 : 0.5 * (s0 + s1));
+                            ctx.globalAlpha = 0.96 * Math.pow(tailProgress, 1.25);
+                            ctx.lineWidth = currentLineWeight * (0.32 + 0.68 * tailProgress);
+                            ctx.stroke();
                         }
-
-                        ctx.beginPath();
-                        ctx.lineCap = (i === totalRenderPointsCount - 2) ? 'round' : 'butt';
-                        ctx.moveTo(x0, y0);
-                        ctx.lineTo(x1, y1);
-                        ctx.strokeStyle = getActiveGradientCssColor(currentLineColorMode === 'combo' ? s0 : 0.5 * (s0 + s1));
-                        ctx.globalAlpha = 0.96 * Math.pow(tailProgress, 1.25);
-                        ctx.lineWidth = currentLineWeight * (0.32 + 0.68 * tailProgress);
-                        ctx.stroke();
                     }
                     ctx.globalAlpha = 1.0;
                 } else {
@@ -30439,26 +30515,30 @@
                             searchIdx++;
                         }
 
-                        const d0 = activePoints[searchIdx].cumDist;
-                        const nextPtIdx = Math.min(activePoints.length - 1, searchIdx + 1);
-                        const d1 = activePoints[nextPtIdx].cumDist;
-                        const frac = (d1 > d0) ? Math.max(0, Math.min(1, (segStartDist - d0) / (d1 - d0))) : 0;
-
-                        const m0Idx = searchIdx * 2;
-                        const m1Idx = nextPtIdx * 2;
-                        const startMercX = activeMercCoords[m0Idx] + (activeMercCoords[m1Idx] - activeMercCoords[m0Idx]) * frac;
-                        const startMercY = activeMercCoords[m0Idx + 1] + (activeMercCoords[m1Idx + 1] - activeMercCoords[m0Idx + 1]) * frac;
-
                         ctx.beginPath();
-                        ctx.moveTo(startMercX * zoomScale - originX, startMercY * zoomScale - originY);
-                        for (let idx = searchIdx + 1; idx <= headIntIdx; idx++) {
-                            const vIdx = idx * 2;
-                            const px = activeMercCoords[vIdx] * zoomScale - originX;
-                            const py = activeMercCoords[vIdx + 1] * zoomScale - originY;
-                            if (activePoints[idx] && activePoints[idx].bpArcBefore) ctx.moveTo(px, py);
-                            else ctx.lineTo(px, py);
+                        const fixedEnd = Math.min(drawnPointsCount, activePoints.length);
+                        for (let idx = searchIdx; idx < totalRenderPointsCount - 1; idx++) {
+                            if (idx + 1 < fixedEnd && activePoints[idx + 1] && activePoints[idx + 1].bpArcBefore) continue;
+                            const segD0 = (idx < fixedEnd) ? activePoints[idx].cumDist : headDist;
+                            const segD1 = (idx + 1 < fixedEnd) ? activePoints[idx + 1].cumDist : headDist;
+                            if (segD1 <= segStartDist) continue;
+                            const spanD = segD1 - segD0;
+                            const visA = Math.max(segStartDist, segD0);
+                            const subs = getClippedSubsFb(visA, segD1);
+                            if (subs.length === 0) continue;
+                            const m0 = idx * 2;
+                            const m1 = (idx + 1) * 2;
+                            const ax0 = drawnMercBuffer[m0] * zoomScale - originX;
+                            const ay0 = drawnMercBuffer[m0 + 1] * zoomScale - originY;
+                            const ax1 = drawnMercBuffer[m1] * zoomScale - originX;
+                            const ay1 = drawnMercBuffer[m1 + 1] * zoomScale - originY;
+                            for (let si = 0; si < subs.length; si++) {
+                                const fA = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subs[si][0] - segD0) / spanD)) : 0;
+                                const fB = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subs[si][1] - segD0) / spanD)) : 1;
+                                ctx.moveTo(ax0 + (ax1 - ax0) * fA, ay0 + (ay1 - ay0) * fA);
+                                ctx.lineTo(ax0 + (ax1 - ax0) * fB, ay0 + (ay1 - ay0) * fB);
+                            }
                         }
-                        ctx.lineTo(headScreenX, headScreenY);
 
                         const layerProgress = (k + 1) / LAYERS;
                         ctx.globalAlpha = (k === LAYERS - 1) ? 0.92 : 0.16;
@@ -30481,25 +30561,61 @@
                 if (useGradient) {
                     for (let i = 0; i < totalRenderPointsCount - 1; i++) {
                         if (i + 1 < fixedEnd && activePoints[i + 1] && activePoints[i + 1].bpArcBefore) continue;
+                        const d0 = (i < fixedEnd) ? activePoints[i].cumDist : currentRenderHeadDist;
+                        const d1 = (i + 1 < fixedEnd) ? activePoints[i + 1].cumDist : currentRenderHeadDist;
+                        const subs = getClippedSubsFb(d0, d1);
+                        if (subs.length === 0) continue;
                         const idx0 = i * 2;
                         const idx1 = (i + 1) * 2;
+                        const bx0 = drawnMercBuffer[idx0] * zoomScale - originX;
+                        const by0 = drawnMercBuffer[idx0 + 1] * zoomScale - originY;
+                        const bx1 = drawnMercBuffer[idx1] * zoomScale - originX;
+                        const by1 = drawnMercBuffer[idx1 + 1] * zoomScale - originY;
+                        const spanD = d1 - d0;
                         const s0 = (i < fixedEnd) ? getActiveMetricPointVal(activePoints[i]) : headMetricVal;
                         const s1 = (i + 1 < fixedEnd) ? getActiveMetricPointVal(activePoints[i + 1]) : headMetricVal;
-                        ctx.beginPath();
-                        ctx.moveTo(drawnMercBuffer[idx0] * zoomScale - originX, drawnMercBuffer[idx0 + 1] * zoomScale - originY);
-                        ctx.lineTo(drawnMercBuffer[idx1] * zoomScale - originX, drawnMercBuffer[idx1 + 1] * zoomScale - originY);
                         ctx.strokeStyle = getActiveGradientCssColor(currentLineColorMode === 'combo' ? s0 : 0.5 * (s0 + s1));
-                        ctx.stroke();
+                        for (let si = 0; si < subs.length; si++) {
+                            const fA = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subs[si][0] - d0) / spanD)) : 0;
+                            const fB = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subs[si][1] - d0) / spanD)) : 1;
+                            ctx.beginPath();
+                            ctx.moveTo(bx0 + (bx1 - bx0) * fA, by0 + (by1 - by0) * fA);
+                            ctx.lineTo(bx0 + (bx1 - bx0) * fB, by0 + (by1 - by0) * fB);
+                            ctx.stroke();
+                        }
                     }
                 } else {
                     ctx.beginPath();
-                    ctx.moveTo(drawnMercBuffer[0] * zoomScale - originX, drawnMercBuffer[1] * zoomScale - originY);
-                    for (let i = 1; i < totalRenderPointsCount; i++) {
-                        const idx = i * 2;
-                        const px = drawnMercBuffer[idx] * zoomScale - originX;
-                        const py = drawnMercBuffer[idx + 1] * zoomScale - originY;
-                        if (i < fixedEnd && activePoints[i] && activePoints[i].bpArcBefore) ctx.moveTo(px, py);
-                        else ctx.lineTo(px, py);
+                    if (!hasHiddenFb) {
+                        ctx.moveTo(drawnMercBuffer[0] * zoomScale - originX, drawnMercBuffer[1] * zoomScale - originY);
+                        for (let i = 1; i < totalRenderPointsCount; i++) {
+                            const idx = i * 2;
+                            const px = drawnMercBuffer[idx] * zoomScale - originX;
+                            const py = drawnMercBuffer[idx + 1] * zoomScale - originY;
+                            if (i < fixedEnd && activePoints[i] && activePoints[i].bpArcBefore) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+                    } else {
+                        for (let i = 0; i < totalRenderPointsCount - 1; i++) {
+                            if (i + 1 < fixedEnd && activePoints[i + 1] && activePoints[i + 1].bpArcBefore) continue;
+                            const d0 = (i < fixedEnd) ? activePoints[i].cumDist : currentRenderHeadDist;
+                            const d1 = (i + 1 < fixedEnd) ? activePoints[i + 1].cumDist : currentRenderHeadDist;
+                            const subs = getClippedSubsFb(d0, d1);
+                            if (subs.length === 0) continue;
+                            const idx0 = i * 2;
+                            const idx1 = (i + 1) * 2;
+                            const bx0 = drawnMercBuffer[idx0] * zoomScale - originX;
+                            const by0 = drawnMercBuffer[idx0 + 1] * zoomScale - originY;
+                            const bx1 = drawnMercBuffer[idx1] * zoomScale - originX;
+                            const by1 = drawnMercBuffer[idx1 + 1] * zoomScale - originY;
+                            const spanD = d1 - d0;
+                            for (let si = 0; si < subs.length; si++) {
+                                const fA = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subs[si][0] - d0) / spanD)) : 0;
+                                const fB = (spanD > 1e-6) ? Math.max(0, Math.min(1, (subs[si][1] - d0) / spanD)) : 1;
+                                ctx.moveTo(bx0 + (bx1 - bx0) * fA, by0 + (by1 - by0) * fA);
+                                ctx.lineTo(bx0 + (bx1 - bx0) * fB, by0 + (by1 - by0) * fB);
+                            }
+                        }
                     }
                     ctx.strokeStyle = currentLineColor;
                     ctx.stroke();
@@ -30529,7 +30645,9 @@
 
         const isOn2DArcFallback = Boolean(!isPreviewMode && bikepackingState.liveArcFlight);
         const headScale = currentHeadSizePercent / 40;
-        if (headScale > 0 && !isOn2DArcFallback) {
+        const headPortal2DFb = (typeof getActivePortalAtRelKm === 'function') ? getActivePortalAtRelKm(currentRenderHeadDist) : null;
+        const hide2DHeadInTunnelFb = Boolean(!isPreviewMode && headPortal2DFb && headPortal2DFb.type === 'tunnel' && headPortal2DFb.style !== 'dashed');
+        if (headScale > 0 && !isOn2DArcFallback && !hide2DHeadInTunnelFb) {
             const headIdx = (totalRenderPointsCount - 1) * 2;
             const headX = drawnMercBuffer[headIdx] * zoomScale - originX;
             const headY = drawnMercBuffer[headIdx + 1] * zoomScale - originY;
@@ -30686,6 +30804,13 @@
                 gl.uniform1f(glLineLocs.u_cometLength, cometKm);
                 gl.uniform1f(glLineLocs.u_laneScale, laneScale2D);
                 gl.uniform1f(glLineLocs.u_useOverwrite, useOverwrite2D ? 1.0 : 0.0);
+                const hiddenVec4Cnt2D = (typeof fill2DHiddenPortalUniformBuf === 'function') ? fill2DHiddenPortalUniformBuf(gl2DHiddenRangesBuf) : 0;
+                if (glLineLocs.u_hiddenRangeCount) {
+                    gl.uniform1f(glLineLocs.u_hiddenRangeCount, hiddenVec4Cnt2D);
+                }
+                if (hiddenVec4Cnt2D > 0 && glLineLocs.u_hiddenRanges) {
+                    gl.uniform4fv(glLineLocs.u_hiddenRanges, gl2DHiddenRangesBuf);
+                }
 
                 // Pass 1: Neon glow pass (if enabled) – MAX blending zabraňuje sčítavaniu žiary v spojoch segmentov
                 if (isNeonOn) {
@@ -34048,6 +34173,7 @@
                 pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                 pinColor: normalizePoiPinColor(p.pinColor),
                 pinConfetti: Boolean(p.pinConfetti),
+                slowMult: normalizePoiSlowMult(p.slowMult),
                 subType: normalizePoiSubType(p.subType),
                 subText: normalizePoiSubText(p.subText),
                 isAuto: Boolean(p.isAuto),
@@ -34077,6 +34203,7 @@
                 console.error('Chyba pri ukladaní POI do databázy:', storageErr);
             }
             if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+            if (typeof rebuildTempoTimeMap === 'function') rebuildTempoTimeMap(false);
             return savedOk;
         } catch (err) {
             console.error('Chyba pri serializácii POI:', err);
@@ -34117,6 +34244,7 @@
                     pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
                     pinColor: normalizePoiPinColor(item.pinColor),
                     pinConfetti: Boolean(item.pinConfetti),
+                    slowMult: normalizePoiSlowMult(item.slowMult),
                     subType: normalizePoiSubType(item.subType),
                     subText: normalizePoiSubText(item.subText),
                     isAuto: Boolean(item.isAuto),
@@ -35584,6 +35712,69 @@
             }
         }
         return '#ffffff';
+    }
+
+    const POI_SLOW_MULT_CYCLE = [0, 0.5, 0.3, 0.15, 0.05];
+
+    function normalizePoiSlowMult(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0.01) return 0;
+        if (n >= 0.40) return 0.5;
+        if (n >= 0.22) return 0.3;
+        if (n >= 0.10) return 0.15;
+        return 0.05;
+    }
+
+    function getNextPoiSlowMult(curVal) {
+        const cur = normalizePoiSlowMult(curVal);
+        const idx = POI_SLOW_MULT_CYCLE.indexOf(cur);
+        return POI_SLOW_MULT_CYCLE[(idx + 1) % POI_SLOW_MULT_CYCLE.length];
+    }
+
+    function formatPoiSlowMultShort(val) {
+        const v = normalizePoiSlowMult(val);
+        if (v === 0.5) return '0.5×';
+        if (v === 0.3) return '0.3×';
+        if (v === 0.15) return '0.15×';
+        if (v === 0.05) return '0.05×';
+        return '';
+    }
+
+    function hasAnyEnabledPoiSlowdown() {
+        if (!Array.isArray(poiItems) || poiItems.length === 0) return false;
+        for (let i = 0; i < poiItems.length; i++) {
+            const p = poiItems[i];
+            if (p && p.enabled !== false && normalizePoiSlowMult(p.slowMult) > 0) return true;
+        }
+        return false;
+    }
+
+    function syncTempoAfterPoiSlowChange() {
+        if (typeof rebuildTempoTimeMap === 'function') rebuildTempoTimeMap(true);
+        if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(true);
+        if (!IS_MOBILE_BROWSER && typeof renderTempoZonesList === 'function' && typeof tempoEditorPanelEl !== 'undefined' && tempoEditorPanelEl && tempoEditorPanelEl.classList.contains('open')) {
+            renderTempoZonesList();
+        }
+    }
+
+    function applyPoiSlowButtonState(btn, poi) {
+        if (!btn || !poi) return;
+        const slowVal = normalizePoiSlowMult(poi.slowMult);
+        const speedSupported = (typeof isSpeedModeTempoSupported === 'function') ? isSpeedModeTempoSupported() : true;
+        const isOn = (slowVal > 0);
+        btn.classList.toggle('has-slow', isOn);
+        btn.classList.toggle('is-muted', isOn && !speedSupported);
+        btn.dataset.slowMult = String(slowVal);
+        btn.textContent = isOn ? formatPoiSlowMultShort(slowVal) : '🐢';
+        if (isOn) {
+            btn.title = speedSupported
+                ? `🐢 Spomalenie pri tomto POI: ${formatPoiSlowMultShort(slowVal)} (klik = ďalší stupeň 0.5× → 0.3× → 0.15× → 0.05× → VYP • pravý klik = VYP)`
+                : `🐢 Spomalenie ${formatPoiSlowMultShort(slowVal)} uložené, ale aktívne je len v režime Presná dĺžka (sek) alebo Konštantná (km/s)`;
+        } else {
+            btn.title = speedSupported
+                ? '🐢 Spomalenie pri tomto POI: VYP (klik = cyklicky 0.5× → 0.3× → 0.15× → 0.05× → VYP pre pohodlnejšie čítanie textu)'
+                : '🐢 Spomalenie pri POI funguje v režime Presná dĺžka (sek) alebo Konštantná (km/s) (kliknutím prednastavíte 0.5× → 0.3× → 0.15× → 0.05×)';
+        }
     }
 
     // Automatická voľba kontrastnej farby písma, ikony a vnútorného rámika podľa jasu pozadia 3D tabule (WCAG luminancia)
@@ -38280,6 +38471,35 @@
                 syncPoi3DPinsUI();
             });
 
+            // 5e. Cyklické spomalenie animácie okolo POI (🐢 → 0.5× → 0.3× → 0.15× → 0.05× → VYP; pravý klik = VYP; PC aj Mobil)
+            const btnSlow = document.createElement('button');
+            btnSlow.type = 'button';
+            btnSlow.className = 'btn-poi-icon-action btn-poi-slow btn-poi-row-slow';
+            applyPoiSlowButtonState(btnSlow, poi);
+            btnSlow.addEventListener('click', () => {
+                poi.slowMult = getNextPoiSlowMult(poi.slowMult);
+                savePoisToStorage();
+                syncTempoAfterPoiSlowChange();
+                renderPoiList();
+                if (!IS_MOBILE_BROWSER && typeof poiMapSelectedId !== 'undefined' && poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                    const edSlowBtn = poiMapInlineEditorEl.querySelector('.pmap-ed-slow');
+                    if (edSlowBtn) applyPoiSlowButtonState(edSlowBtn, poi);
+                }
+            });
+            btnSlow.addEventListener('contextmenu', e => {
+                if (normalizePoiSlowMult(poi.slowMult) > 0) {
+                    e.preventDefault();
+                    poi.slowMult = 0;
+                    savePoisToStorage();
+                    syncTempoAfterPoiSlowChange();
+                    renderPoiList();
+                    if (!IS_MOBILE_BROWSER && typeof poiMapSelectedId !== 'undefined' && poiMapSelectedId === poi.id && poiMapInlineEditorEl && poiMapInlineEditorEl.classList.contains('open')) {
+                        const edSlowBtn = poiMapInlineEditorEl.querySelector('.pmap-ed-slow');
+                        if (edSlowBtn) applyPoiSlowButtonState(edSlowBtn, poi);
+                    }
+                }
+            });
+
                         // 6. Skrytý file input a tlačidlo pre fotografiu (🖼️)
             const rowFileInput = document.createElement('input');
             rowFileInput.type = 'file';
@@ -38584,11 +38804,13 @@
                 rowSub.className = 'mob-poi-sub-row' + (poi.subType === 'custom' ? ' has-custom' : '');
                 inputSubText.className = '';
                 const subTypeField = makeMiniField('2. RIADOK', selectSubType);
+                const slowField = makeMiniField('TEMPO', btnSlow);
                 const confettiField = makeMiniField('KONFETY', btnConfetti);
                 const locateField = makeMiniField('MAPA', btnMobLocate);
                 const subTextField = makeMiniField('TEXT (MAX 20)', inputSubText);
                 subTextField.classList.add('mob-poi-subtext-field');
                 rowSub.appendChild(subTypeField);
+                rowSub.appendChild(slowField);
                 rowSub.appendChild(confettiField);
                 rowSub.appendChild(locateField);
                 rowSub.appendChild(subTextField);
@@ -38617,6 +38839,7 @@
                 if (btnPin3D) row.appendChild(btnPin3D);
                 row.appendChild(inputPinColor);
                 row.appendChild(btnConfetti);
+                row.appendChild(btnSlow);
                 row.appendChild(btnSlope);
                 row.appendChild(rowFileInput);
                 row.appendChild(btnPhoto);
@@ -38687,6 +38910,7 @@
             pin3d: true,
             pinColor: normalizePoiPinColor(poiInputPinColor ? poiInputPinColor.value : '#ffffff'),
             pinConfetti: Boolean(pendingFormPinConfetti),
+            slowMult: 0,
             subType: normalizePoiSubType(poiInputSubType ? poiInputSubType.value : 'ele'),
             subText: normalizePoiSubText(poiInputSubText ? poiInputSubText.value : ''),
             triggered: false
@@ -46583,6 +46807,9 @@
         if (typeof rebuildTempoTimeMap === 'function') rebuildTempoTimeMap(true);
         if (!IS_MOBILE_BROWSER && typeof syncTempoEditorUI === 'function') syncTempoEditorUI();
         if (IS_MOBILE_BROWSER && typeof syncMobAutoTempoUI === 'function') syncMobAutoTempoUI();
+        if (typeof hasAnyEnabledPoiSlowdown === 'function' && hasAnyEnabledPoiSlowdown() && typeof renderPoiList === 'function') {
+            renderPoiList();
+        }
     });
 
     function syncZoomControlForCameraMode() {
@@ -49353,6 +49580,7 @@
             pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
             pinColor: normalizePoiPinColor(p.pinColor),
             pinConfetti: Boolean(p.pinConfetti),
+            slowMult: normalizePoiSlowMult(p.slowMult),
             subType: normalizePoiSubType(p.subType),
             subText: normalizePoiSubText(p.subText),
             isAuto: Boolean(p.isAuto),
@@ -49584,6 +49812,7 @@
                 pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
                 pinColor: normalizePoiPinColor(item.pinColor),
                 pinConfetti: Boolean(item.pinConfetti),
+                slowMult: normalizePoiSlowMult(item.slowMult),
                 subType: normalizePoiSubType(item.subType),
                 subText: normalizePoiSubText(item.subText),
                 isAuto: Boolean(item.isAuto),
@@ -50045,7 +50274,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.634M' : 'v2.634',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.635M' : 'v2.635',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -50101,6 +50330,7 @@
                     pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                     pinColor: normalizePoiPinColor(p.pinColor),
                     pinConfetti: Boolean(p.pinConfetti),
+                    slowMult: normalizePoiSlowMult(p.slowMult),
                     subType: normalizePoiSubType(p.subType),
                     subText: normalizePoiSubText(p.subText),
                     isAuto: Boolean(p.isAuto),
@@ -51052,6 +51282,7 @@
                                 pin3d: (typeof item.pin3d === 'boolean') ? item.pin3d : getDefaultPoi3DPinState(item),
                                 pinColor: normalizePoiPinColor(item.pinColor),
                                 pinConfetti: Boolean(item.pinConfetti),
+                                slowMult: normalizePoiSlowMult(item.slowMult),
                                 subType: normalizePoiSubType(item.subType),
                                 subText: normalizePoiSubText(item.subText),
                                 isAuto: Boolean(item.isAuto),
@@ -51293,6 +51524,7 @@
                                 photoScale: getDefaultPoiPhotoScale(),
                                 enabled: true,
                                 pinColor: getDefaultPoiPinColor(),
+                                slowMult: 0,
                                 subType: getDefaultPoiSubType(),
                                 subText: '',
                                 isAuto: false,
@@ -52270,6 +52502,7 @@
                 pin3d: (typeof p.pin3d === 'boolean') ? p.pin3d : getDefaultPoi3DPinState(p),
                 pinColor: normalizePoiPinColor(p.pinColor),
                 pinConfetti: Boolean(p.pinConfetti),
+                slowMult: normalizePoiSlowMult(p.slowMult),
                 subType: normalizePoiSubType(p.subType),
                 subText: normalizePoiSubText(p.subText),
                 isAuto: Boolean(p.isAuto),
@@ -52456,6 +52689,7 @@
             pin3d: p.pin3d,
             pinColor: p.pinColor,
             pinConfetti: Boolean(p.pinConfetti),
+            slowMult: normalizePoiSlowMult(p.slowMult),
             customName: Boolean(p.customName),
             name: p.name,
             icon: p.icon,
@@ -52733,6 +52967,7 @@
             if (typeof ov.pin3d === 'boolean') fa.pin3d = ov.pin3d;
             if (ov.pinColor) fa.pinColor = normalizePoiPinColor(ov.pinColor);
             if (typeof ov.pinConfetti === 'boolean') fa.pinConfetti = ov.pinConfetti;
+            if (ov.slowMult !== undefined && ov.slowMult !== null) fa.slowMult = normalizePoiSlowMult(ov.slowMult);
             if (ov.icon !== undefined && ov.icon !== null) {
                 fa.icon = normalizePoiIcon(ov.icon);
             }
@@ -71601,34 +71836,46 @@
         const encW = Math.max(2, width & ~1);
         const encH = Math.max(2, height & ~1);
         const bitrate = Math.max(4000000, bitrateMbps * 1000000);
-        const isOver1080p = (encW * encH) > 2073600;
+        const pxCount = encW * encH;
+        const isOver1080p = pxCount > 2073600;
+        const is720pOrLess = pxCount <= 921600;
         const isTallPortrait = encH > 1088;
         const isHighFps = fps > 60;
+        const isLowFps = fps <= 30;
+        // H.264 High Profile Level limity: L4.0 (28) <= 25 Mbps, L4.2 (2a) <= 62.5 Mbps, L5.0 (32) <= 168.75 Mbps
         const codecs = isHighFps
             ? ['avc1.640034', 'avc1.4d4034', 'avc1.640033', 'avc1.640032', 'avc1.4d4033', 'avc1.64002a']
-            : ((!isOver1080p && !isTallPortrait && bitrateMbps <= 50)
-                ? ['avc1.64002a', 'avc1.640032', 'avc1.640033', 'avc1.4d402a', 'avc1.42e02a']
-                : ['avc1.640032', 'avc1.640033', 'avc1.640034', 'avc1.64002a', 'avc1.4d4032', 'avc1.4d4033', 'avc1.4d402a']);
+            : ((isLowFps && !isOver1080p && !isTallPortrait && bitrateMbps <= 20)
+                ? ['avc1.640028', 'avc1.64002a', 'avc1.640032', 'avc1.4d4028', 'avc1.42e028']
+                : ((!isOver1080p && !isTallPortrait && bitrateMbps <= (isLowFps ? 60 : 50))
+                    ? ['avc1.64002a', 'avc1.640032', 'avc1.640033', 'avc1.4d402a', 'avc1.42e02a']
+                    : ['avc1.640032', 'avc1.640033', 'avc1.640034', 'avc1.64002a', 'avc1.4d4032', 'avc1.4d4033', 'avc1.4d402a']));
 
+        // Pri 720p @ 25/30 fps a vysokom bitrate (60/100 Mbps) vyskúšame pred pádom na CPU aj bezpečný HW strop 45 Mbps
+        const bitrateTries = (isLowFps && is720pOrLess && bitrate > 45000000)
+            ? [bitrate, 45000000]
+            : [bitrate];
         const hwModes = ['prefer-hardware', 'no-preference', 'prefer-software'];
         for (let h = 0; h < hwModes.length; h++) {
-            for (let c = 0; c < codecs.length; c++) {
-                const candidate = {
-                    codec: codecs[c],
-                    width: encW,
-                    height: encH,
-                    bitrate,
-                    framerate: fps,
-                    hardwareAcceleration: hwModes[h],
-                    latencyMode: 'realtime', // 0 B-frames -> čisté I/P snímky (PTS == DTS), 100 % kompatibilita so starými strižňami
-                    avc: { format: 'avc' }
-                };
-                try {
-                    const res = await VideoEncoder.isConfigSupported(candidate);
-                    if (res && res.supported) {
-                        return candidate;
-                    }
-                } catch (_) {}
+            for (let b = 0; b < bitrateTries.length; b++) {
+                for (let c = 0; c < codecs.length; c++) {
+                    const candidate = {
+                        codec: codecs[c],
+                        width: encW,
+                        height: encH,
+                        bitrate: bitrateTries[b],
+                        framerate: fps,
+                        hardwareAcceleration: hwModes[h],
+                        latencyMode: 'realtime', // 0 B-frames -> čisté I/P snímky (PTS == DTS), 100 % kompatibilita so starými strižňami
+                        avc: { format: 'avc' }
+                    };
+                    try {
+                        const res = await VideoEncoder.isConfigSupported(candidate);
+                        if (res && res.supported) {
+                            return candidate;
+                        }
+                    } catch (_) {}
+                }
             }
         }
         return null;
@@ -72053,7 +72300,12 @@
         ctx.pumpErrors = 0;
         ctx.writeErrors = 0;
         ctx.writeFailed = false;
-        ctx.cadenceDiv = 1;
+        const trackFpsNow = (typeof videoTrack.getSettings === 'function') ? Number(videoTrack.getSettings().frameRate) : NaN;
+        const monHzNow = cinemaRecState.detectedMonitorHz;
+        const effSrcHz = (Number.isFinite(trackFpsNow) && trackFpsNow > fps * 1.35)
+            ? trackFpsNow
+            : ((Number.isFinite(monHzNow) && monHzNow > fps * 1.35) ? Math.min(120, monHzNow) : fps);
+        ctx.cadenceDiv = Math.max(1, Math.min(4, Math.round(effSrcHz / Math.max(1, fps))));
         ctx.pendingDiskChunks = [];
         ctx.pendingDiskBytes = 0;
 
@@ -72256,12 +72508,15 @@
             const nextSlotUs = ctx.nextFrameIdx * frameDurUsExact;
             const dtFromLastUs = (ctx.lastCapturedRawTsUs !== null) ? (safeTsUs - ctx.lastCapturedRawTsUs) : frameDurUsExact;
 
-            // Presná CFR brána (v2.631):
-            // 1) Zahodí polovičné VSync medzisnímky (10 ms pri 100 Hz -> 50 fps, 8,33 ms pri 120 Hz -> 60 fps -> prah 0,62×T namiesto chybného 0,48×T)
-            // 2) Bezpodmienečne zahodí nadbytočnú snímku, ak prúd predbieha CFR slot o >= 0,45×T (zabraňuje natiahnutiu encodedSec > realSec)
-            const isHalfStepEarly = (dtFromLastUs < frameDurUsExact * 0.62 && relUs < nextSlotUs - frameDurUsExact * 0.15);
-            const isAheadOfCfrSlot = (relUs < nextSlotUs - frameDurUsExact * 0.45);
-            if (isHalfStepEarly || isAheadOfCfrSlot) {
+            // Adaptívna CFR brána (v2.635 – čistá kadencia pre 1×, 2×, 3× aj 4× násobok monitora, napr. 75/90/100/120 Hz -> 25/30/50/60 fps):
+            // Pri 3× (0,67×T) a 4× (0,75×T) zúži prijímacie okno tak, aby nikdy neprekĺzla predposledná medzisnímka
+            const cDiv = ctx.cadenceDiv || 1;
+            const earlyDtFrac = (cDiv >= 4) ? 0.85 : ((cDiv === 3) ? 0.78 : 0.62);
+            const earlySlotTol = (cDiv >= 4) ? 0.10 : ((cDiv === 3) ? 0.12 : 0.15);
+            const aheadSlotTol = (cDiv >= 4) ? 0.17 : ((cDiv === 3) ? 0.22 : (fps <= 30 ? 0.32 : 0.45));
+            const isSubStepEarly = (dtFromLastUs < frameDurUsExact * earlyDtFrac && relUs < nextSlotUs - frameDurUsExact * earlySlotTol);
+            const isAheadOfCfrSlot = (relUs < nextSlotUs - frameDurUsExact * aheadSlotTol);
+            if (isSubStepEarly || isAheadOfCfrSlot) {
                 ctx.droppedEarlyFrames++;
                 if (isOwnedVideoFrame) {
                     if (ctx.latestFrame) {
@@ -72290,7 +72545,7 @@
             // Jemné PLL doladenie bázy pri plynulom 1:1 behu (absorbuje 59.94 vs 60.00 Hz bez periodického duplikovania)
             if (fills === 0) {
                 const phaseErrUs = relUs - (ctx.nextFrameIdx * frameDurUsExact);
-                if (Math.abs(phaseErrUs) < frameDurUsExact * 0.45) {
+                if (Math.abs(phaseErrUs) < frameDurUsExact * aheadSlotTol) {
                     ctx.baseFrameTsUs += phaseErrUs * 0.06;
                 }
             }
@@ -72980,7 +73235,7 @@
             }
             const p = JSON.parse(raw);
             if (resEl && (p.resolution === 'native' || p.resolution === '1080p' || p.resolution === '720p')) resEl.value = p.resolution;
-            if (fpsEl && (p.fps === '50' || p.fps === '60' || p.fps === '100' || p.fps === '120')) fpsEl.value = p.fps;
+            if (fpsEl && (p.fps === '25' || p.fps === '30' || p.fps === '50' || p.fps === '60' || p.fps === '100' || p.fps === '120')) fpsEl.value = p.fps;
             if (brEl && (p.bitrate === '15' || p.bitrate === '30' || p.bitrate === '60' || p.bitrate === '100')) brEl.value = p.bitrate;
             if (fmtEl && (p.format === 'mp4' || p.format === 'webm')) fmtEl.value = p.format;
         } catch (_) {}
@@ -73023,7 +73278,7 @@
         const rawRes = resEl ? resEl.value : 'native';
         const resolution = (rawRes === '720p' || rawRes === '1080p') ? rawRes : 'native';
         const parsedFps = parseInt(fpsEl ? fpsEl.value : '60', 10);
-        const fps = [50, 60, 100, 120].includes(parsedFps) ? parsedFps : 60;
+        const fps = [25, 30, 50, 60, 100, 120].includes(parsedFps) ? parsedFps : 60;
         const parsedBr = parseInt(brEl ? brEl.value : '60', 10);
         const bitrateMbps = [15, 30, 60, 100].includes(parsedBr) ? parsedBr : 60;
         let fmt = fmtEl ? fmtEl.value : 'mp4';
@@ -73056,7 +73311,7 @@
 
     function snapCommonMonitorHz(rawHz) {
         if (!Number.isFinite(rawHz) || rawHz < 20 || rawHz > 500) return null;
-        const std = [50, 60, 72, 75, 90, 100, 120, 144, 165, 180, 240, 300, 360];
+        const std = [25, 30, 50, 60, 72, 75, 90, 100, 120, 144, 150, 165, 180, 200, 240, 300, 360];
         for (let i = 0; i < std.length; i++) {
             if (Math.abs(rawHz - std[i]) <= 1.8) return std[i];
         }
@@ -73115,7 +73370,7 @@
             hzBox.classList.remove('is-ok', 'is-warn');
             hzText.textContent = cinemaRecState.hzMeasuring
                 ? '🖥️ Meriam obnovovaciu frekvenciu monitora…'
-                : '🖥️ Frekvenciu monitora sa nepodarilo zmerať (odporúčané 60/120 Hz pre 60 fps alebo 50/100 Hz pre 50 fps).';
+                : '🖥️ Frekvenciu monitora sa nepodarilo zmerať (odporúčané 60/120 Hz pre 30/60 fps alebo 50/100 Hz pre 25/50 fps).';
             return;
         }
         const ratio = hz / fps;
@@ -73129,7 +73384,11 @@
         } else {
             hzBox.classList.add('is-warn');
             hzBox.classList.remove('is-ok');
-            if (fps === 50) {
+            if (fps === 25) {
+                hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz (nie je násobok 25 fps) — pre najplynulejší PAL záznam prepnite Windows na 50 Hz, 75 Hz alebo 100 Hz (príp. zvoľte 30 fps na 60/120 Hz) a stlačte F5.`;
+            } else if (fps === 30) {
+                hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz (nie je násobok 30 fps) — pre najplynulejší záznam bez mikro-trhania prepnite Windows na 60 Hz, 90 Hz alebo 120 Hz a stlačte F5.`;
+            } else if (fps === 50) {
                 hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz (nie je násobok 50 fps) — pre najplynulejší záznam prepnite Windows na 50 Hz alebo 100 Hz (príp. zvoľte 60 fps na 60/120 Hz) a stlačte F5.`;
             } else if (fps === 100) {
                 hzText.textContent = `⚠️ Monitor beží na ~${hz} Hz — pre plynulý 100 fps HFR záznam prepnite Windows na 100 Hz (alebo 200 Hz) a stlačte F5.`;
@@ -73881,15 +74140,23 @@
         const targetDim = computeCinemaTargetDimensions(profile.resolution, natInfo.width, natInfo.height, portraitMode);
         const idealW = targetDim.width;
         const idealH = targetDim.height;
-        // Čistá VSync kadencia snímania (v2.631):
-        // Pri 2× násobku monitora (100 Hz -> 50 fps, 120 Hz -> 60 fps) žiadame plnú frekvenciu monitora (100/120 fps),
-        // aby Chromium nikdy nevkladal nepravidelné polovičné fázy (ako pri 58/68 fps) a čistý 2:1 výber spravila naša CFR brána.
+        // Čistá VSync kadencia snímania (v2.635):
+        // Pre WebCodecs MP4 pri násobku monitora (50/60/75/90/100/120 Hz -> 25/30/50/60 fps) žiadame čistú frekvenciu monitora (do 120 Hz),
+        // aby Chromium nevkladal nepravidelné medzifázy a presný N:1 výber spravila naša CFR brána. Pre WebM žiadame priamo cieľové fps.
         const monHz = cinemaRecState.detectedMonitorHz;
-        let captureIdealFps = Math.min(120, Math.round(profile.fps * 1.03));
-        if (monHz && monHz >= profile.fps * 1.9 && monHz <= 125) {
-            const mult = Math.round(monHz / profile.fps);
-            if (mult >= 2 && Math.abs((monHz / profile.fps) - mult) <= 0.035) {
-                captureIdealFps = Math.min(120, Math.round(monHz));
+        let captureIdealFps = profile.useWebCodecsMp4 ? Math.min(120, Math.round(profile.fps * 1.03)) : profile.fps;
+        if (profile.useWebCodecsMp4 && monHz && monHz >= profile.fps * 1.9) {
+            if (monHz <= 125) {
+                const mult = Math.round(monHz / profile.fps);
+                if (mult >= 2 && Math.abs((monHz / profile.fps) - mult) <= 0.035) {
+                    captureIdealFps = Math.min(120, Math.round(monHz));
+                }
+            } else if (monHz >= 195 && monHz <= 245) {
+                const halfHz = Math.round(monHz / 2);
+                const mult = Math.round(halfHz / profile.fps);
+                if (mult >= 2 && Math.abs((halfHz / profile.fps) - mult) <= 0.035) {
+                    captureIdealFps = Math.min(120, halfHz);
+                }
             }
         }
         // V 9:16 režime žiadame z celej karty plné natívne rozlíšenie monitora (bez max limitu pred cropTo), aby orez 9:16 mal maximum ostrých pixelov
@@ -75334,7 +75601,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.634',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.635',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -75359,7 +75626,7 @@
         const p = Object.assign({}, HELP_SK_DEFAULT, pack || {});
         const modeTag = (currentHelpMode === 'hobby') ? 'HOBBY' : 'PRO';
         const langTag = (lang || 'sk').toUpperCase();
-        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.634';
+        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.635';
         const pdfDocTitle = `CartoLinka_${safeVer}_Navod_${modeTag}_${langTag}`;
         const rawTitle = (p.title || 'V3SOFT CartoLinka – Návod na používanie').replace(/^❓\s*/, '');
         const escPdf = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -85470,6 +85737,28 @@
             renderPoiList();
             syncPoi3DPinsUI();
         });
+
+        const btnSlowEd = document.createElement('button');
+        btnSlowEd.type = 'button';
+        btnSlowEd.className = 'btn-poi-icon-action btn-poi-slow pmap-ed-slow';
+        applyPoiSlowButtonState(btnSlowEd, poi);
+        btnSlowEd.addEventListener('click', () => {
+            poi.slowMult = getNextPoiSlowMult(poi.slowMult);
+            applyPoiSlowButtonState(btnSlowEd, poi);
+            savePoisToStorage();
+            syncTempoAfterPoiSlowChange();
+            renderPoiList();
+        });
+        btnSlowEd.addEventListener('contextmenu', e => {
+            if (normalizePoiSlowMult(poi.slowMult) > 0) {
+                e.preventDefault();
+                poi.slowMult = 0;
+                applyPoiSlowButtonState(btnSlowEd, poi);
+                savePoisToStorage();
+                syncTempoAfterPoiSlowChange();
+                renderPoiList();
+            }
+        });
         inpPinColor.addEventListener('input', () => {
             poi.pinColor = normalizePoiPinColor(inpPinColor.value);
             if (typeof syncActive3DPoiPinStyles === 'function') syncActive3DPoiPinStyles();
@@ -85764,6 +86053,7 @@
         row2.appendChild(btnPin3D);
         row2.appendChild(inpPinColor);
         row2.appendChild(btnConfettiEd);
+        row2.appendChild(btnSlowEd);
         if (btnCycleNext) row2.appendChild(btnCycleNext);
         else row2.appendChild(btnSlope);
         row2.appendChild(btnSlopeWin);
@@ -86413,6 +86703,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             pin3d: true,
             pinColor: getDefaultPoiPinColor(),
             pinConfetti: false,
+            slowMult: 0,
             subType: getDefaultPoiSubType(),
             subText: '',
             isAuto: false,
@@ -87407,6 +87698,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             pin3d: true,
             pinColor: getDefaultPoiPinColor(),
             pinConfetti: false,
+            slowMult: 0,
             subType: getDefaultPoiSubType(),
             subText: '',
             isAuto: false,
@@ -91699,10 +91991,12 @@ Klik = presunúť POI na presné súradnice fotky`;
                 return m;
             }
 
+            const zMaxRamp = z.isPoiSlow ? Math.min(rBaseKm, Math.max(0.04, (b - a) * 0.75)) : rBaseKm;
+
             // Nábeh pred OD: [a - rL, a] (plynule z baseOut -> m)
             const gapL = (k === 0) ? a : (a - activeZones[k - 1].relEnd);
             if (gapL >= 0.004) {
-                const rL = Math.min(rBaseKm, k === 0 ? a : gapL * 0.5);
+                const rL = Math.min(zMaxRamp, k === 0 ? a : gapL * 0.5);
                 if (rL > 1e-4 && d >= a - rL && d < a) {
                     const s = smoothstep01Tempo((d - (a - rL)) / rL);
                     return baseOut + (m - baseOut) * s;
@@ -91712,7 +92006,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             // Dobeh za DO: (b, b + rR] (plynule z m -> baseOut)
             const gapR = (k === nZ - 1) ? (totalDistKm - b) : (activeZones[k + 1].relStart - b);
             if (gapR >= 0.004) {
-                const rR = Math.min(rBaseKm, k === nZ - 1 ? (totalDistKm - b) : gapR * 0.5);
+                const rR = Math.min(zMaxRamp, k === nZ - 1 ? (totalDistKm - b) : gapR * 0.5);
                 if (rR > 1e-4 && d > b && d <= b + rR) {
                     const s = smoothstep01Tempo((d - b) / rR);
                     return m + (baseOut - m) * s;
@@ -91822,14 +92116,15 @@ Klik = presunúť POI na presné súradnice fotky`;
         }
 
         // 2 rýchle post-rampové kalibračné priechody pre presné pohltenie integrálu S-kriviek
-        const Ncal = 512;
+        const hasNarrowPoiSlow = cleanActive.some(z => z.isPoiSlow);
+        const Ncal = hasNarrowPoiSlow ? 1024 : 512;
         const ddCal = totalDistKm / Ncal;
         const integrateQuick = (curOut) => {
             let tot = 0;
-            let prevInv = 1.0 / Math.max(0.05, evalTempoMultAtRelDist(0, cleanActive, rBaseKm, totalDistKm, curOut));
+            let prevInv = 1.0 / Math.max(0.03, evalTempoMultAtRelDist(0, cleanActive, rBaseKm, totalDistKm, curOut));
             for (let i = 1; i <= Ncal; i++) {
                 const d = (i / Ncal) * totalDistKm;
-                const invM = 1.0 / Math.max(0.05, evalTempoMultAtRelDist(d, cleanActive, rBaseKm, totalDistKm, curOut));
+                const invM = 1.0 / Math.max(0.03, evalTempoMultAtRelDist(d, cleanActive, rBaseKm, totalDistKm, curOut));
                 tot += 0.5 * (prevInv + invM) * ddCal;
                 prevInv = invM;
             }
@@ -91863,10 +92158,145 @@ Klik = presunúť POI na presné súradnice fotky`;
         return { outMult, outClamped, hasMeaningfulOut, glideK };
     }
 
+    // Virtuálne spomaľovacie úseky okolo POI (🐢 0.5× / 0.3× / 0.15× / 0.05×) — nikdy nemenia uložené tempoZones
+    function buildVirtualPoiSlowZones(totalDistKm, speedMode) {
+        if (!Array.isArray(poiItems) || poiItems.length === 0 || totalDistKm <= 1e-5) return [];
+        const exactDurSec = Math.max(1.0, parseFloat(document.getElementById('anim-duration')?.value) || 60);
+        const constSpdKmPerSec = Math.max(0.05, parseFloat(document.getElementById('anim-speed')?.value) || 1.0);
+        const baseSpdKmPerSec = (speedMode === 'constant') ? constSpdKmPerSec : (totalDistKm / exactDurSec);
+        const dispZeroKm = (typeof getDisplayDist === 'function') ? getDisplayDist(0) : 0;
+        const camModeVal = document.getElementById('camera-mode')?.value || 'follow';
+        const is3DGlobal = Boolean(typeof is3DModeActive === 'function' && is3DModeActive() && typeof poi3DPinsEnabled !== 'undefined' && poi3DPinsEnabled && camModeVal !== 'static');
+        const minSpanKm = Math.min(0.025, totalDistKm * 0.04);
+        const maxSpanKm = Math.max(minSpanKm, totalDistKm * 0.12);
+
+        const rawWins = [];
+        for (let i = 0; i < poiItems.length; i++) {
+            const p = poiItems[i];
+            if (!p || p.enabled === false) continue;
+            const slowMult = normalizePoiSlowMult(p.slowMult);
+            if (slowMult <= 0) continue;
+            const relKm = (Number.isFinite(p.km) ? p.km : 0) - dispZeroKm;
+            if (relKm < -0.005 || relKm > totalDistKm + 0.005) continue;
+            const clampedRelKm = Math.max(0, Math.min(totalDistKm, relKm));
+            const durSec = Math.max(1.5, Math.min(8.0, parseFloat(p.duration) || 4.0));
+            const targetSlowSec = Math.max(1.8, Math.min(4.5, durSec * 0.65));
+            const rawSpanKm = targetSlowSec * slowMult * baseSpdKmPerSec;
+            const spanKm = Math.max(minSpanKm, Math.min(maxSpanKm, rawSpanKm));
+            const use3DPin = Boolean(is3DGlobal && typeof shouldUse3DPoiPin === 'function' && shouldUse3DPoiPin(p));
+            const preFrac = use3DPin ? 0.65 : 0.25;
+            let rs = clampedRelKm - spanKm * preFrac;
+            let re = clampedRelKm + spanKm * (1 - preFrac);
+            if (rs < 0) {
+                re = Math.min(totalDistKm, re - rs);
+                rs = 0;
+            }
+            if (re > totalDistKm) {
+                rs = Math.max(0, rs - (re - totalDistKm));
+                re = totalDistKm;
+            }
+            if (re - rs >= Math.min(0.012, totalDistKm * 0.015)) {
+                rawWins.push({ id: p.id, relStart: rs, relEnd: re, speedMult: slowMult });
+            }
+        }
+        if (rawWins.length === 0) return [];
+
+        // Zjednotenie prípadných prekryvov medzi blízkymi POI (v prieniku vyhrá pomalší násobok)
+        const coords = [];
+        for (let i = 0; i < rawWins.length; i++) {
+            coords.push(rawWins[i].relStart, rawWins[i].relEnd);
+        }
+        coords.sort((a, b) => a - b);
+        const uniq = [coords[0]];
+        for (let i = 1; i < coords.length; i++) {
+            if (coords[i] - uniq[uniq.length - 1] > 1e-4) uniq.push(coords[i]);
+        }
+
+        const merged = [];
+        for (let i = 0; i < uniq.length - 1; i++) {
+            const s = uniq[i];
+            const e = uniq[i + 1];
+            if (e - s < 0.005) continue;
+            const mid = (s + e) * 0.5;
+            let minMult = Infinity;
+            let winId = 0;
+            for (let j = 0; j < rawWins.length; j++) {
+                const w = rawWins[j];
+                if (mid >= w.relStart && mid <= w.relEnd && w.speedMult < minMult) {
+                    minMult = w.speedMult;
+                    winId = w.id;
+                }
+            }
+            if (Number.isFinite(minMult)) {
+                if (merged.length > 0 && Math.abs(merged[merged.length - 1].relEnd - s) < 1e-4 && Math.abs(merged[merged.length - 1].speedMult - minMult) < 1e-4) {
+                    merged[merged.length - 1].relEnd = e;
+                } else {
+                    merged.push({
+                        id: 'poi_slow_' + winId + '_' + i,
+                        relStart: s,
+                        relEnd: e,
+                        speedMult: minMult,
+                        effSpeedMult: minMult,
+                        isAuto: false,
+                        locked: true,
+                        isPoiSlow: true
+                    });
+                }
+            }
+        }
+        return merged;
+    }
+
+    // Vyreže virtuálne POI spomaľovacie okienka do podkladových zón (len v pamäti, bez úpravy uložených tempoZones)
+    function overlayPoiSlowOntoBaseZones(baseZones, poiZones, minBaseSegKm) {
+        if (!poiZones || poiZones.length === 0) return baseZones;
+        const result = [];
+        for (let i = 0; i < baseZones.length; i++) {
+            const bz = baseZones[i];
+            let pieces = [{ rs: bz.relStart, re: bz.relEnd }];
+            for (let j = 0; j < poiZones.length; j++) {
+                const pz = poiZones[j];
+                const nextPieces = [];
+                for (let k = 0; k < pieces.length; k++) {
+                    const pc = pieces[k];
+                    if (pz.relEnd <= pc.rs + 1e-5 || pz.relStart >= pc.re - 1e-5) {
+                        nextPieces.push(pc);
+                    } else {
+                        if (pz.relStart > pc.rs + 1e-5) nextPieces.push({ rs: pc.rs, re: pz.relStart });
+                        if (pz.relEnd < pc.re - 1e-5) nextPieces.push({ rs: pz.relEnd, re: pc.re });
+                    }
+                }
+                pieces = nextPieces;
+                if (pieces.length === 0) break;
+            }
+            for (let k = 0; k < pieces.length; k++) {
+                if (pieces[k].re - pieces[k].rs >= minBaseSegKm) {
+                    result.push({
+                        id: bz.id,
+                        relStart: pieces[k].rs,
+                        relEnd: pieces[k].re,
+                        speedMult: bz.speedMult,
+                        effSpeedMult: bz.speedMult,
+                        isAuto: bz.isAuto,
+                        locked: bz.locked,
+                        isPoiSlow: false
+                    });
+                }
+            }
+        }
+        for (let j = 0; j < poiZones.length; j++) {
+            result.push(poiZones[j]);
+        }
+        result.sort((a, b) => a.relStart - b.relStart);
+        return result;
+    }
+
     function rebuildTempoTimeMap(force = false) {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
         const totalDistKm = (pts && pts.length >= 2) ? (pts[pts.length - 1].cumDist || 0) : 0;
-        if (!pts || pts.length < 2 || totalDistKm <= 1e-5 || !tempoZonesGlobalEnabled || !tempoZones || tempoZones.length === 0) {
+        const hasBaseTempo = Boolean(tempoZonesGlobalEnabled && tempoZones && tempoZones.length > 0);
+        const hasPoiSlow = hasAnyEnabledPoiSlowdown();
+        if (!pts || pts.length < 2 || totalDistKm <= 1e-5 || (!hasBaseTempo && !hasPoiSlow)) {
             tempoTimeMap = null;
             tempoTimeMapSig = '';
             return null;
@@ -91874,25 +92304,29 @@ Klik = presunúť POI na presné súradnice fotky`;
 
         const speedMode = document.getElementById('speed-mode')?.value || 'duration';
         const isDurationMode = (speedMode === 'duration');
+        const minSegKm = Math.min(0.02, totalDistKm * 0.02);
 
         const activeZones = [];
-        for (let i = 0; i < tempoZones.length; i++) {
-            const z = tempoZones[i];
-            if (!z || !z.enabled) continue;
-            const rs = Math.max(0, Math.min(totalDistKm, z.origStartKm - trimOffsetDist));
-            const re = Math.max(0, Math.min(totalDistKm, z.origEndKm - trimOffsetDist));
-            if (re - rs < 0.02) continue;
-            const normSpd = normalizeTempoSpeedMult(z.speedMult);
-            const isAutoFlag = Boolean(z.isAuto !== undefined ? z.isAuto : z.autoSpeed);
-            activeZones.push({
-                id: z.id,
-                relStart: rs,
-                relEnd: re,
-                speedMult: normSpd,
-                effSpeedMult: normSpd,
-                isAuto: isAutoFlag,
-                locked: Boolean(z.locked)
-            });
+        if (hasBaseTempo) {
+            for (let i = 0; i < tempoZones.length; i++) {
+                const z = tempoZones[i];
+                if (!z || !z.enabled) continue;
+                const rs = Math.max(0, Math.min(totalDistKm, z.origStartKm - trimOffsetDist));
+                const re = Math.max(0, Math.min(totalDistKm, z.origEndKm - trimOffsetDist));
+                if (re - rs < minSegKm) continue;
+                const normSpd = normalizeTempoSpeedMult(z.speedMult);
+                const isAutoFlag = Boolean(z.isAuto !== undefined ? z.isAuto : z.autoSpeed);
+                activeZones.push({
+                    id: z.id,
+                    relStart: rs,
+                    relEnd: re,
+                    speedMult: normSpd,
+                    effSpeedMult: normSpd,
+                    isAuto: isAutoFlag,
+                    locked: Boolean(z.locked),
+                    isPoiSlow: false
+                });
+            }
         }
         activeZones.sort((a, b) => a.relStart - b.relStart);
         for (let i = 1; i < activeZones.length; i++) {
@@ -91900,7 +92334,9 @@ Klik = presunúť POI na presné súradnice fotky`;
                 activeZones[i].relStart = activeZones[i - 1].relEnd;
             }
         }
-        const cleanActive = activeZones.filter(z => (z.relEnd - z.relStart) >= 0.02);
+        const cleanBase = activeZones.filter(z => (z.relEnd - z.relStart) >= minSegKm);
+        const virtualPoiZones = hasPoiSlow ? buildVirtualPoiSlowZones(totalDistKm, speedMode) : [];
+        const cleanActive = overlayPoiSlowOntoBaseZones(cleanBase, virtualPoiZones, minSegKm);
         if (cleanActive.length === 0) {
             tempoTimeMap = null;
             tempoTimeMapSig = '';
@@ -91909,7 +92345,7 @@ Klik = presunúť POI na presné súradnice fotky`;
 
         const rBaseKm = getTempoRampKmForTrack(totalDistKm);
         const sig = `${speedMode}|${totalDistKm.toFixed(4)}|${trimOffsetDist.toFixed(3)}|${tempoRampMode}|` +
-            cleanActive.map(z => `${z.relStart.toFixed(3)}:${z.relEnd.toFixed(3)}:${z.speedMult}:${z.isAuto ? 1 : 0}:${z.locked ? 1 : 0}`).join(',');
+            cleanActive.map(z => `${z.relStart.toFixed(3)}:${z.relEnd.toFixed(3)}:${z.speedMult}:${z.isAuto ? 1 : 0}:${z.locked ? 1 : 0}:${z.isPoiSlow ? 1 : 0}`).join(',');
         if (!force && tempoTimeMap && tempoTimeMapSig === sig) {
             return tempoTimeMap;
         }
@@ -91926,18 +92362,18 @@ Klik = presunúť POI na presné súradnice fotky`;
             glideK = solved.glideK;
         }
 
-        const N = 1024;
+        const N = (virtualPoiZones.length > 0) ? 2048 : 1024;
         const dd = totalDistKm / N;
         const rawT = new Float64Array(N + 1);
         const multAtSample = new Float32Array(N + 1);
-        let prevInvM = 1.0 / Math.max(0.05, evalTempoMultAtRelDist(0, cleanActive, rBaseKm, totalDistKm, outMult));
+        let prevInvM = 1.0 / Math.max(0.03, evalTempoMultAtRelDist(0, cleanActive, rBaseKm, totalDistKm, outMult));
         multAtSample[0] = 1.0 / prevInvM;
         rawT[0] = 0.0;
 
         for (let i = 1; i <= N; i++) {
             const d = (i / N) * totalDistKm;
             const m = evalTempoMultAtRelDist(d, cleanActive, rBaseKm, totalDistKm, outMult);
-            const invM = 1.0 / Math.max(0.05, m);
+            const invM = 1.0 / Math.max(0.03, m);
             multAtSample[i] = m;
             rawT[i] = rawT[i - 1] + 0.5 * (prevInvM + invM) * dd;
             prevInvM = invM;
@@ -91969,13 +92405,15 @@ Klik = presunúť POI na presné súradnice fotky`;
             z.finalEffMult = finalEff;
             z.wasGlided = wasGlided;
             if (wasGlided) glidedCount++;
-            effById[z.id] = {
-                baseMult: z.speedMult,
-                effSpeedMult: finalEff,
-                wasGlided,
-                isAuto: z.isAuto,
-                locked: z.locked
-            };
+            if (!z.isPoiSlow) {
+                effById[z.id] = {
+                    baseMult: z.speedMult,
+                    effSpeedMult: finalEff,
+                    wasGlided,
+                    isAuto: z.isAuto,
+                    locked: z.locked
+                };
+            }
         }
 
         tempoTimeMap = {
@@ -92002,7 +92440,9 @@ Klik = presunúť POI na presné súradnice fotky`;
 
     function hasActiveTempoTimeMap(speedModeOverride = null) {
         if (!isSpeedModeTempoSupported(speedModeOverride)) return false;
-        if (!tempoZonesGlobalEnabled || !tempoZones || tempoZones.length === 0) return false;
+        const hasBaseTempo = Boolean(tempoZonesGlobalEnabled && tempoZones && tempoZones.length > 0);
+        const hasPoiSlow = hasAnyEnabledPoiSlowdown();
+        if (!hasBaseTempo && !hasPoiSlow) return false;
         if (!tempoTimeMap || !tempoTimeMap.valid) {
             rebuildTempoTimeMap(false);
         }
@@ -94036,6 +94476,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                     pin3d: true,
                     pinColor: isBridge ? '#e3f2fd' : '#f1f5f9',
                     pinConfetti: false,
+                    slowMult: 0,
                     subType: 'custom',
                     subText: desiredSub,
                     isAuto: false,
@@ -94413,6 +94854,117 @@ Klik = presunúť POI na presné súradnice fotky`;
         // Ak má most ručne tvarované uzlíky krivky, pôvodnú rovnú GPX stopu skryjeme a kreslíme tvarovaný vzdušný most
         if (p.type === 'bridge' && Array.isArray(p.waypoints) && p.waypoints.length > 0) return true;
         return false;
+    }
+
+    function collect2DHiddenPortalRanges() {
+        const out = [];
+        const liftSegs = (typeof getGravityLiftSegmentsCached === 'function') ? getGravityLiftSegmentsCached() : [];
+        if (liftSegs && liftSegs.length > 0) {
+            for (let i = 0; i < liftSegs.length; i++) {
+                const s = liftSegs[i].relS;
+                const e = liftSegs[i].relE;
+                if (Number.isFinite(s) && Number.isFinite(e) && e > s + 1e-5) {
+                    out.push([s, e]);
+                }
+            }
+        }
+        if (portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0) {
+            for (let i = 0; i < portalItems.length; i++) {
+                const p = portalItems[i];
+                if (!p || !p.enabled) continue;
+                const hidesMain = (p.type === 'tunnel') || (p.type === 'bridge' && Array.isArray(p.waypoints) && p.waypoints.length > 0);
+                if (!hidesMain) continue;
+                const relS = p.origStartKm - trimOffsetDist;
+                const relE = p.origEndKm - trimOffsetDist;
+                if (Number.isFinite(relS) && Number.isFinite(relE) && relE > relS + 1e-5) {
+                    out.push([relS, relE]);
+                }
+            }
+        }
+        return out;
+    }
+
+    function isRelRangeFullyInsideHiddenPortal(d0, d1) {
+        const lo = Math.min(d0, d1);
+        const hi = Math.max(d0, d1);
+        const liftSegs = (typeof getGravityLiftSegmentsCached === 'function') ? getGravityLiftSegmentsCached() : [];
+        if (liftSegs && liftSegs.length > 0) {
+            for (let i = 0; i < liftSegs.length; i++) {
+                if (lo >= liftSegs[i].relS - 1e-5 && hi <= liftSegs[i].relE + 1e-5) return true;
+            }
+        }
+        if (portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0) {
+            const origLo = lo + trimOffsetDist;
+            const origHi = hi + trimOffsetDist;
+            for (let i = 0; i < portalItems.length; i++) {
+                const p = portalItems[i];
+                if (!p || !p.enabled) continue;
+                const hidesMain = (p.type === 'tunnel') || (p.type === 'bridge' && Array.isArray(p.waypoints) && p.waypoints.length > 0);
+                if (!hidesMain) continue;
+                if (origLo >= p.origStartKm - 1e-5 && origHi <= p.origEndKm + 1e-5) return true;
+            }
+        }
+        return false;
+    }
+
+    function fill2DHiddenPortalUniformBuf(outBuf) {
+        if (!outBuf) return 0;
+        let pairIdx = 0;
+        const maxPairs = 32;
+        const pushPair = (s, e) => {
+            if (pairIdx >= maxPairs || !Number.isFinite(s) || !Number.isFinite(e) || e <= s + 1e-5) return;
+            const off = pairIdx * 2;
+            outBuf[off] = s;
+            outBuf[off + 1] = e;
+            pairIdx++;
+        };
+        const liftSegs = (typeof getGravityLiftSegmentsCached === 'function') ? getGravityLiftSegmentsCached() : [];
+        if (liftSegs && liftSegs.length > 0) {
+            for (let i = 0; i < liftSegs.length; i++) {
+                pushPair(liftSegs[i].relS, liftSegs[i].relE);
+            }
+        }
+        if (portalGlobalEnabled && Array.isArray(portalItems) && portalItems.length > 0) {
+            for (let i = 0; i < portalItems.length; i++) {
+                const p = portalItems[i];
+                if (!p || !p.enabled) continue;
+                const hidesMain = (p.type === 'tunnel') || (p.type === 'bridge' && Array.isArray(p.waypoints) && p.waypoints.length > 0);
+                if (!hidesMain) continue;
+                pushPair(p.origStartKm - trimOffsetDist, p.origEndKm - trimOffsetDist);
+            }
+        }
+        if (pairIdx === 0) return 0;
+        const vec4Count = Math.ceil(pairIdx / 2);
+        // Vyplnenie nepoužitej polovice posledného vec4 hodnotami (-1, -1), aby podmienka (routeDist > -1 && routeDist < -1) bola vždy false
+        if ((pairIdx & 1) === 1) {
+            const padOff = pairIdx * 2;
+            outBuf[padOff] = -1.0;
+            outBuf[padOff + 1] = -1.0;
+        }
+        return vec4Count;
+    }
+
+    function subtractHiddenPortalRanges2D(d0, d1, ranges) {
+        if (!ranges || ranges.length === 0 || d1 <= d0) return [[d0, d1]];
+        let pieces = [[d0, d1]];
+        for (let r = 0; r < ranges.length; r++) {
+            const rs = ranges[r][0];
+            const re = ranges[r][1];
+            const next = [];
+            for (let i = 0; i < pieces.length; i++) {
+                const a = pieces[i][0];
+                const b = pieces[i][1];
+                if (re <= a + 1e-6 || rs >= b - 1e-6) {
+                    next.push([a, b]);
+                } else {
+                    if (rs > a + 1e-6) next.push([a, rs]);
+                    if (re < b - 1e-6) next.push([re, b]);
+                }
+            }
+            pieces = next;
+            if (pieces.length === 0) break;
+        }
+        return pieces;
     }
 
     function getPortalHeadOpacityMultAtRelKm(relKm) {
@@ -102675,7 +103227,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.634';
+        const CHANGELOG_VERSION = 'v2.635';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -102686,12 +103238,20 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
                 items: [
-                    '<strong>Nový režim kamery <code>📍 Pevný bod (Statív)</code> (len PC, 3D) v oboch menu:</strong> pridaný priamo do roletky <code>Kamera</code> (s kompaktnou rýchlou kartou v Inšpektore) aj ako 3. karta <code>📍 Statív</code> v plávajúcom editore <code>🎥 Vlastná dráha</code> so zdieľaným stavom, <code>LocalStorage</code> aj podporou <code>.clink</code> (mobil ostáva nedotknutý).',
-                    '<strong>Dva režimy z jedného bodu &amp; WYSIWYG <code>📸 Použiť aktuálny pohľad</code>:</strong> jedným klikom zamkne presnú 3D polohu kamery vo vzduchu — buď ako <strong>🔒 Statický</strong> záber (úplne bez pohybu, rotácie a gimbalu), alebo <strong>🎯 Gimbal</strong> (pevný bod bez optického zoomu s plynulým sledovaním hlavičky podľa <em>Rýchlosti gimbalu</em>).',
-                    '<strong>Pružný zvislý výťah (os Z) &amp; kontrola prekrytia terénom (<code>⛰️ LoS</code>):</strong> v režime <em>Gimbal</em> kamera plynulo stúpa kolmo nahor s mäkkým nábehom pri stúpaní trasy a pri zjazde sa vracia na základnú výšku; vzorkovanie terénu medzi dronom a hlavičkou hlási prekážajúci svah a pri zapnutom výťahu dron automaticky nadvihne ponad hrebeň.',
-                    '<strong>3D vizualizácia rozsahu výťahu, <code>🔴 Hľadáčik (V)</code> a aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> jediný presúvateľný 3D stĺpik so zornými lúčmi a ryskami základnej/max. výšky, živý údaj výťahu a <code>LoS</code> v Hľadáčiku (<code>V</code>) aj doplnená SK dokumentácia.'
+                    '<strong>Spomalenie animácie pri jednotlivých POI (<code>🐢</code> <code>0.5× / 0.3× / 0.15× / 0.05×</code>, PC &amp; Mobil):</strong> nové cyklické tlačidlo v tabuľke <em>POI Editora</em>, v plávajúcom editore na mape aj na mobilnej karte (<em>TEMPO</em>; pravý klik na PC okamžite vypne). Plynulo pribrzdí okolo bodu bez zásahu do uložených zón <em>Tempa</em> (funguje aj pri zapnutom <em>Auto-tempe</em>) a ukladá sa do <code>IndexedDB</code> aj <code>.clink</code>.',
+                    '<strong><code>CINEMA → Record</code>: nové filmové snímkovanie <code>25 fps (PAL)</code> &amp; <code>30 fps</code> (editor-safe MP4 CFR):</strong> adaptívna VSync CFR brána pre čisté delenie <code>2× / 3× / 4×</code> násobkov monitora (<code>50 / 60 / 75 / 90 / 100 / 120 / 200 / 240 Hz</code>), kompatibilné H.264 profily (Level <code>4.0 / 4.2</code>) a bezpečný HW strop pre 720p.',
+                    '<strong>Oprava vykresľovania tunelov v 2D (WebGL aj záložný Canvas):</strong> odstránené preblikávanie útržkov živej špičky čiary v neviditeľných aj prerušovaných tuneloch vďaka pixelovo presnému orezávaniu na hraniciach portálov v 2D frag-shaderi (vrátane <em>Neónu</em> a <em>Kométy</em>).',
+                    '<strong>Aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> doplnený popis spomalenia pri POI (<code>🐢</code>), záznamu <code>25 / 30 fps</code> a odporúčaných frekvencií monitora.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.634',
+                        subtitle: 'Režim kamery 📍 Pevný bod (Statív), pružný Z-výťah & kontrola terénu LoS',
+                        items: [
+                            '<strong>📍 Pevný bod (Statív) v <code>Kamera</code> aj <code>🎥 Vlastná dráha</code> (PC 3D):</strong> WYSIWYG zachytenie <code>📸 Použiť aktuálny pohľad</code> v režimoch <strong>🔒 Statický</strong> alebo <strong>🎯 Gimbal</strong> s podporou <code>.clink</code>.',
+                            '<strong>Pružný zvislý výťah (os Z) &amp; <code>⛰️ LoS</code>:</strong> automatické vyhýbanie sa prekážajúcemu svahu, 3D vizualizácia rozsahu výťahu a živá telemetria v <code>🔴 Hľadáčiku (V)</code>.'
+                        ]
+                    },
                     {
                         version: 'v2.633',
                         subtitle: 'Skialp & Bikepark / ❄, biele prerušované lanovky & zjazdový Climber',
@@ -102735,12 +103295,20 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
                 items: [
-                    '<strong>New PC 3D Camera Mode <code>📍 Fixed Point (Tripod)</code> in Both Menus:</strong> added to the <code>Camera</code> selector (with a compact Inspector quick card) and as the 3rd tab <code>📍 Tripod</code> inside the floating <code>🎥 Custom Path</code> editor with shared state, <code>LocalStorage</code>, and <code>.clink</code> support (mobile untouched).',
-                    '<strong>Two Hover Modes &amp; WYSIWYG <code>📸 Use Current View</code>:</strong> lock the exact 3D camera coordinates in one click as either a <strong>🔒 Static</strong> frame (zero pan, tilt, or rotation) or <strong>🎯 Gimbal</strong> (fixed position without optical zoom, smoothly tracking the route head via <em>Gimbal Speed</em>).',
-                    '<strong>Flexible Z-Axis Elevator &amp; Terrain Line-of-Sight (<code>⛰️ LoS</code>):</strong> in <em>Gimbal</em> mode the camera rises vertically with a soft-knee ramp when terrain climbs above it and descends back to base altitude afterward; LoS ray sampling flags blocking terrain and lifts the drone over ridges when the elevator is active.',
-                    '<strong>3D Elevator Pillar, <code>🔴 Viewfinder (V)</code> &amp; Updated Slovak Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> draggable 3D pillar with base-to-max range markers and sight lines, live elevator/LoS telemetry in the <code>V</code> viewfinder, and updated Slovak documentation.'
+                    '<strong>Per-POI Animation Slowdown (<code>🐢</code> <code>0.5× / 0.3× / 0.15× / 0.05×</code>, PC &amp; Mobile):</strong> new cyclic toggle in the <em>POI Editor</em> table, PC map inline editor, and mobile POI card (<em>TEMPO</em>; right-click on PC resets to OFF). Smoothly slows down around the POI as a non-destructive layer on top of <em>Tempo</em> zones (including <em>Auto-tempo</em>) and persists in <code>IndexedDB</code> and <code>.clink</code>.',
+                    '<strong><code>CINEMA → Record</code>: Cinematic <code>25 fps (PAL)</code> &amp; <code>30 fps</code> (Editor-Safe MP4 CFR):</strong> adaptive VSync CFR gate for clean <code>2× / 3× / 4×</code> monitor cadence (<code>50 / 60 / 75 / 90 / 100 / 120 / 200 / 240 Hz</code>), editor-friendly H.264 profiles (Level <code>4.0 / 4.2</code>), and safe 720p hardware bitrate fallback.',
+                    '<strong>2D Tunnel Rendering Fix (WebGL &amp; Canvas Fallback):</strong> eliminated flickering live head-segment fragments inside hidden and dashed tunnels via pixel-accurate portal range clipping in the 2D fragment shader (including <em>Neon</em> and <em>Comet</em>).',
+                    '<strong>Updated Slovak Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> documented per-POI <code>🐢</code> slowdown, <code>25 / 30 fps</code> recording, and monitor refresh rate pairing.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.634',
+                        subtitle: 'Fixed Point (Tripod) Camera Mode, Z-Axis Elevator & Terrain LoS',
+                        items: [
+                            '<strong>📍 Fixed Point (Tripod) in <code>Camera</code> &amp; <code>🎥 Custom Path</code> (PC 3D):</strong> WYSIWYG <code>📸 Use Current View</code> capture in <strong>🔒 Static</strong> or <strong>🎯 Gimbal</strong> mode with <code>.clink</code> persistence.',
+                            '<strong>Flexible Z-Axis Elevator &amp; <code>⛰️ LoS</code>:</strong> automatic ridge-clearance lift, 3D range pillar visualization, and live telemetry in the <code>🔴 Viewfinder (V)</code>.'
+                        ]
+                    },
                     {
                         version: 'v2.633',
                         subtitle: 'Skialp & Bikepark / ❄, White Dashed Chairlifts & Descent Climber',
