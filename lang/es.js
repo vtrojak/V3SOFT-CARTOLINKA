@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Spanish Language Pack (ES)
-// Build: v2.636 (🌍 Blue Marble Palette & Intensity Slider) + v2.635
+// Build: v2.637 (Route Ahead + Color Picker, 🌞 Sun-Sync Day Progression & ☀️ Sky Sun) + v2.636
 // Place this file in: lang/es.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2026,7 +2026,33 @@
             "📍 Pevný bod (Statív) • Ľavým ťahaním presuniete bod na mape • Kolieskom myši meníte základnú výšku": "📍 Punto fijo (Trípode) • Arrastra con clic izquierdo para moverlo • Rueda del ratón cambia la altura base",
             "Základná výška statívu (AGL) • Kolieskom myši alebo zvislým ťahaním zmeníte výšku": "Altura base del trípode (AGL) • Rueda del ratón o arrastre vertical para ajustar",
             "Zavesený 3D dron (Statív) • Zvislým ťahaním alebo kolieskom myši upravíte základnú výšku": "Dron 3D suspendido (Trípode) • Arrastra en vertical o gira la rueda para ajustar la altura base",
-            "Statív nenastavený": "Trípode sin definir"
+            "Statív nenastavený": "Trípode sin definir",
+            // v2.637 Route Ahead + Color Picker, Sun-Sync & Sky Sun
+            "Trasa vopred": "Ruta por delante",
+            "Vypnutá": "Desactivada",
+            "Plná línia": "Línea continua",
+            "Prerušovaná": "Discontinua",
+            "Zobrazí ešte neprejdenú časť trasy vopred pred hlavičkou ako statickú tenkú líniu s kontrastným lemom (2D aj 3D)": "Muestra el tramo aún no recorrido por delante del cabezal como una línea guía fina y estática con borde de contraste (2D y 3D)",
+            "Výber farby pre trasu vopred": "Elegir color para la ruta por delante",
+            "Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón / Dynamický priebeh dňa Sun-Sync)": "Cambia la atmósfera del horizonte y el tono del mapa 3D en directo (Día / Blue Marble / Hora dorada / Neón nocturno / Progreso del día Sun-Sync)",
+            "🌞 Priebeh dňa (Sun-Sync)": "🌞 Progreso del día (Sun-Sync)",
+            "☀️ Slnko na oblohe: ZAP": "☀️ Sol en el cielo: ON",
+            "☀️ Slnko na oblohe: VYP": "☀️ Sol en el cielo: OFF",
+            "Zobrazí na 3D oblohe reálne animované slnko s atmosférickou žiarou a farebným prechodom (biela → žltá → oranžová pri horizonte) vrátane zákrytu za 3D horami": "Muestra un sol animado realista en el cielo 3D con brillo atmosférico y transición de color (blanco → amarillo → naranja en el horizonte), ocultándose tras las montañas 3D",
+            "Určí, či sa poloha slnka a obloha riadia reálnym GPS časom trasy, alebo vlastným časovým oknom (Od – Do)": "Define si la posición del sol y el cielo siguen la hora GPS real de la ruta o un intervalo personalizado (Desde – Hasta)",
+            "GPS čas trasy": "Hora GPS de la ruta",
+            "Vlastný čas (Od – Do)": "Hora personalizada (Desde – Hasta)",
+            "Od (Štart)": "Desde (Inicio)",
+            "Čas začiatku animácie pre dynamický priebeh dňa": "Hora de inicio de la animación para el progreso dinámico del día",
+            "Do (Cieľ)": "Hasta (Meta)",
+            "Čas konca animácie (ak je menší ako štart, simuluje prechod cez noc do ďalšieho rána)": "Hora de fin de la animación (si es menor que el inicio, simula el paso por la noche hasta la mañana siguiente)",
+            "Náhľad dňa": "Vista del día",
+            "Rýchly náhľad osvetlenia a oblohy v ľubovoľnom bode priebehu trasy pred spustením animácie": "Vista previa rápida de la luz y el cielo en cualquier punto del recorrido antes de iniciar la animación",
+            "GPS čas: čaká sa na trasu": "Hora GPS: esperando ruta",
+            "🌙 Noc": "🌙 Noche",
+            "🌄 Úsvit": "🌄 Amanecer",
+            "🌆 Súmrak": "🌆 Anochecer",
+            "☀️ Deň": "☀️ Día"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2449,7 +2475,16 @@
             [/^⛰️ Výťah obchádza hrebeň \(\+(\d+) m\)$/, '⛰️ Elevador sortea cresta (+$1 m)'],
             [/^🔒 Statický • (\d+) m$/, '🔒 Estático • $1 m'],
             [/^🔒 Statív (\d+) m$/, '🔒 Trípode $1 m'],
-            [/^Základná výška zavesenia statívu nad terénom v metroch \(50 m – (\d+) m; pružný výťah začína od nej\)$/, 'Altura base del trípode sobre el terreno en metros (50 m – $1 m; el elevador flexible parte desde aquí)']
+            [/^Základná výška zavesenia statívu nad terénom v metroch \(50 m – (\d+) m; pružný výťah začína od nej\)$/, 'Altura base del trípode sobre el terreno en metros (50 m – $1 m; el elevador flexible parte desde aquí)'],
+            // v2.637 Sun-Sync & Sky Sun dynamic labels
+            [/^☀️ Slnko na oblohe:\s*(ZAP|VYP)$/, (_, v) => `☀️ Sol en el cielo: ${v === 'ZAP' ? 'ON' : 'OFF'}`],
+            [/^GPS čas trasy:\s*(\d{2}:\d{2})\s*→\s*(\d{2}:\d{2})$/, 'Hora GPS de la ruta: $1 → $2'],
+            [/^Trasa bez GPS času → použije sa rozsah (\d{2}:\d{2})\s*–\s*(\d{2}:\d{2})$/, 'Ruta sin hora GPS → se usará el rango $1 – $2'],
+            [/^Simulovaný deň:\s*(\d{2}:\d{2})\s*→\s*(\d{2}:\d{2})(\s*\(\+1 deň\))?$/, (_, t0, t1, ov) => `Día simulado: ${t0} → ${t1}${ov ? ' (+1 día)' : ''}`],
+            [/^(\d+)° \((S|SV|V|JV|J|JZ|Z|SZ)\) • ([+-]?\d+° • \d{2}:\d{2})$/, (_, deg, dir, rest) => {
+                const dMap = { S: 'N', SV: 'NE', V: 'E', JV: 'SE', J: 'S', JZ: 'SO', Z: 'O', SZ: 'NO' };
+                return `${deg}° (${dMap[dir] || dir}) • ${rest}`;
+            }]
         ]
     };
 })();
