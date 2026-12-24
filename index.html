@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.636</title>
+    <title>V3SOFT CartoLinka v2.637</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -8084,7 +8084,8 @@
             border-radius: 7px;
             border: 1px solid #383838;
         }
-        #btn-toggle-3d-slope-pitch {
+        #btn-toggle-3d-slope-pitch,
+        #btn-toggle-3d-sun-disc {
             width: 100%;
             height: 28px;
             padding: 0 8px;
@@ -8098,11 +8099,20 @@
             border-color: #4dd0e1;
             color: #ffffff;
         }
+        #btn-toggle-3d-sun-disc.active-toggle {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+            border-color: #fcd34d;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        }
         #btn-toggle-3d-slope-pitch.inactive,
-        #btn-toggle-3d-slope-pitch:disabled {
+        #btn-toggle-3d-slope-pitch:disabled,
+        #btn-toggle-3d-sun-disc.inactive,
+        #btn-toggle-3d-sun-disc:disabled {
             background: #424242;
             border-color: #555;
             color: #aaa;
+            text-shadow: none;
         }
         .cfg-3d-row label {
             font-size: 10px;
@@ -8122,6 +8132,128 @@
             opacity: 0.4;
             pointer-events: none;
         }
+        .sun-sync-subbox {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sun-sync-times-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            width: 100%;
+        }
+        .sun-sync-time-col {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .sun-sync-time-col span {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            color: #9aa7b8;
+        }
+        .sun-sync-time-col input[type="time"] {
+            width: 100%;
+            box-sizing: border-box;
+            height: 28px;
+            padding: 2px 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: #1c222c;
+            color: #f1f5f9;
+            color-scheme: dark;
+        }
+        body.is-mobile-browser .sun-sync-time-col input[type="time"] {
+            height: 36px;
+            font-size: 13px;
+            padding: 4px 8px;
+        }
+        .sun-sync-preview-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 2px;
+        }
+        .sun-sync-preview-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #b7c4d6;
+        }
+        #lbl-3d-sun-sync-preview {
+            color: #ffca28;
+            font-weight: 900;
+            text-transform: none;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .sun-sync-status-note {
+            font-size: 10px;
+            line-height: 1.35;
+            color: #9ef3ff;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 6px;
+            padding: 4px 7px;
+            font-variant-numeric: tabular-nums;
+        }
+        .sun-sync-status-note.is-fallback {
+            color: #ffd54f;
+            background: rgba(255, 193, 7, 0.10);
+            border-color: rgba(255, 193, 7, 0.32);
+        }
+        body.pc-studio-cp.cp-theme-ice .sun-sync-time-col span,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .sun-sync-time-col span,
+        body.pc-studio-cp.cp-theme-ice .sun-sync-preview-hdr,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .sun-sync-preview-hdr {
+            color: #475569 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice .sun-sync-time-col input[type="time"],
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .sun-sync-time-col input[type="time"] {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            color-scheme: light;
+        }
+        body.pc-studio-cp.cp-theme-ice #lbl-3d-sun-sync-preview,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #lbl-3d-sun-sync-preview {
+            color: #b45309 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice .sun-sync-status-note,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .sun-sync-status-note {
+            background: #e0f2fe !important;
+            border-color: #7dd3fc !important;
+            color: #0369a1 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice .sun-sync-status-note.is-fallback,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice .sun-sync-status-note.is-fallback {
+            background: #fef3c7 !important;
+            border-color: #fcd34d !important;
+            color: #92400e !important;
+        }
+        body.pc-studio-cp.cp-theme-retro .sun-sync-time-col input[type="time"] {
+            background: #000000 !important;
+            border-color: var(--retro-border-mid) !important;
+            color: var(--retro-bright) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #lbl-3d-sun-sync-preview,
+        body.pc-studio-cp.cp-theme-retro .sun-sync-status-note {
+            color: var(--retro-bright) !important;
+            background: rgba(0, 255, 65, 0.08) !important;
+            border-color: var(--retro-border-mid) !important;
+        }
         /* Optimalizované 3D ovládanie a čistý REC fallback (iPhone / iOS) na mobile */
         body.is-mobile-browser .paired-controls-row {
             display: flex !important;
@@ -8130,14 +8262,17 @@
             width: 100% !important;
             height: 36px !important;
         }
-        body.is-mobile-browser .paired-controls-row > #milestone-flash-effect {
+        body.is-mobile-browser .paired-controls-row > #milestone-flash-effect,
+        body.is-mobile-browser .paired-controls-row > #route-ahead-mode {
             flex: 1 1 0 !important;
             min-width: 0 !important;
         }
-        body.is-mobile-browser #milestone-color-group {
+        body.is-mobile-browser #milestone-color-group,
+        body.is-mobile-browser #route-ahead-color-group {
             flex: 0 0 auto !important;
         }
-        body.is-mobile-browser #milestone-color-group input[type="color"] {
+        body.is-mobile-browser #milestone-color-group input[type="color"],
+        body.is-mobile-browser #route-ahead-color-group input[type="color"] {
             width: 44px !important;
             height: 36px !important;
         }
@@ -14960,7 +15095,8 @@
         body.pc-studio-cp #cp-inspector #btn-map-trim-mode,
         body.pc-studio-cp #cp-inspector #btn-map-poi-mode,
         body.pc-studio-cp #cp-inspector #btn-reset-3d-config,
-        body.pc-studio-cp #cp-inspector #btn-toggle-3d-slope-pitch {
+        body.pc-studio-cp #cp-inspector #btn-toggle-3d-slope-pitch,
+        body.pc-studio-cp #cp-inspector #btn-toggle-3d-sun-disc {
             width: 100% !important;
             min-width: 0 !important;
             max-width: 100% !important;
@@ -14987,7 +15123,8 @@
             background: var(--cp-bg-input) !important;
             border: 1px solid var(--cp-border-strong) !important;
         }
-        body.pc-studio-cp #cp-inspector #milestone-color-group input[type="color"] {
+        body.pc-studio-cp #cp-inspector #milestone-color-group input[type="color"],
+        body.pc-studio-cp #cp-inspector #route-ahead-color-group input[type="color"] {
             width: 38px !important;
         }
         body.pc-studio-cp #cp-inspector .gradient-palette-row {
@@ -18758,17 +18895,20 @@
             height: 40px !important;
             gap: 6px !important;
         }
-        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .paired-controls-row > #milestone-flash-effect {
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .paired-controls-row > #milestone-flash-effect,
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet .paired-controls-row > #route-ahead-mode {
             flex: 1 1 0 !important;
             min-width: 0 !important;
             width: auto !important;
         }
-        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #milestone-color-group {
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #milestone-color-group,
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #route-ahead-color-group {
             flex: 0 0 44px !important;
             width: 44px !important;
             height: 40px !important;
         }
-        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #milestone-color-group input[type="color"] {
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #milestone-color-group input[type="color"],
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #route-ahead-color-group input[type="color"] {
             width: 44px !important;
             min-width: 44px !important;
             max-width: 44px !important;
@@ -18997,6 +19137,7 @@
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-summary-editor,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-map-trim-mode,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-toggle-3d-slope-pitch,
+        body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-toggle-3d-sun-disc,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-reset-3d-config,
         body.is-mobile-browser.mob-studio-v25 #mob-bottom-sheet #btn-mob-auto-tempo,
         .mob-shortcut-btn {
@@ -21986,7 +22127,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.636</span>
+                <span class="app-version-num">v2.637</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -22466,6 +22607,19 @@
                     <option value="50">50 km</option>
                 </select>
             </div>
+            <div class="control-group" id="route-ahead-group">
+                <label>Trasa vopred</label>
+                <div class="paired-controls-row">
+                    <select id="route-ahead-mode" style="width: 112px;" title="Zobrazí ešte neprejdenú časť trasy vopred pred hlavičkou ako statickú tenkú líniu s kontrastným lemom (2D aj 3D)">
+                        <option value="off" selected>Vypnutá</option>
+                        <option value="solid">Plná línia</option>
+                        <option value="dashed">Prerušovaná</option>
+                    </select>
+                    <span class="paired-control-item group-disabled" id="route-ahead-color-group">
+                        <input type="color" id="route-ahead-color" value="#e2e8f0" title="Výber farby pre trasu vopred" disabled>
+                    </span>
+                </div>
+            </div>
             <div class="control-group">
                 <label>Kamera</label>
                 <select id="camera-mode" style="width: 106px;" title="Režim kamery počas animácie: plynulé sledovanie hlavičky čiary, statický pohľad na celú trasu, vlastná dráha alebo pevný bod / statív v 3D (len PC)">
@@ -22557,16 +22711,45 @@
                                     </div>
                                     <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-sky-mood-row">
                                         <label>Nálada oblohy & podkladu</label>
-                                        <select id="cam3d-sky-mood" title="Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón)">
+                                        <select id="cam3d-sky-mood" title="Prepína atmosféru horizontu a farebné ladenie 3D mapy naživo (Deň / Blue Marble / Zlatá hodinka / Nočný neón / Dynamický priebeh dňa Sun-Sync)">
                                             <option value="day" selected>☀️ Deň (Predvolená)</option>
                                             <option value="blue_marble">🌍 Blue Marble</option>
                                             <option value="golden">🌅 Zlatá hodinka</option>
                                             <option value="night">🌙 Nočný neón</option>
+                                            <option value="sun_sync">🌞 Priebeh dňa (Sun-Sync)</option>
                                         </select>
+                                        <button type="button" id="btn-toggle-3d-sun-disc" class="btn-poi-small active-toggle pc-only-3d-ctrl" title="Zobrazí na 3D oblohe reálne animované slnko s atmosférickou žiarou a farebným prechodom (biela → žltá → oranžová pri horizonte) vrátane zákrytu za 3D horami">☀️ Slnko na oblohe: ZAP</button>
                                     </div>
                                     <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-bm-intensity-row" style="display: none;">
                                         <label><span>🌍 Intenzita Blue Marble</span><span id="lbl-3d-bm-intensity">75%</span></label>
                                         <input type="range" id="cam3d-bm-intensity" min="0" max="100" step="5" value="75" title="Intenzita farebnej palety a atmosféry NASA Blue Marble nad mapovým podkladom (0 % = neutrálny deň, 75 % = odporúčaná, 100 % = maximálna sýtosť a hĺbka)">
+                                    </div>
+                                    <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-sun-sync-row" style="display: none;">
+                                        <label><span>🌞 Priebeh dňa (Sun-Sync)</span><span id="lbl-3d-sun-sync-phase">☀️ Deň</span></label>
+                                        <div class="sun-sync-subbox">
+                                            <select id="cam3d-sun-sync-source" title="Určí, či sa poloha slnka a obloha riadia reálnym GPS časom trasy, alebo vlastným časovým oknom (Od – Do)">
+                                                <option value="gps" selected>GPS čas trasy</option>
+                                                <option value="custom">Vlastný čas (Od – Do)</option>
+                                            </select>
+                                            <div class="sun-sync-times-row" id="sun-sync-custom-times-row" style="display: none;">
+                                                <div class="sun-sync-time-col">
+                                                    <span>Od (Štart)</span>
+                                                    <input type="time" id="cam3d-sun-sync-start" value="05:30" title="Čas začiatku animácie pre dynamický priebeh dňa">
+                                                </div>
+                                                <div class="sun-sync-time-col">
+                                                    <span>Do (Cieľ)</span>
+                                                    <input type="time" id="cam3d-sun-sync-end" value="21:30" title="Čas konca animácie (ak je menší ako štart, simuluje prechod cez noc do ďalšieho rána)">
+                                                </div>
+                                            </div>
+                                            <div class="sun-sync-preview-wrap" id="sun-sync-preview-wrap">
+                                                <div class="sun-sync-preview-hdr">
+                                                    <span>Náhľad dňa</span>
+                                                    <span id="lbl-3d-sun-sync-preview">05:30 • +2°</span>
+                                                </div>
+                                                <input type="range" id="cam3d-sun-sync-preview" min="0" max="100" step="1" value="0" title="Rýchly náhľad osvetlenia a oblohy v ľubovoľnom bode priebehu trasy pred spustením animácie">
+                                            </div>
+                                            <div class="sun-sync-status-note" id="sun-sync-status-note">GPS čas: čaká sa na trasu</div>
+                                        </div>
                                     </div>
                                     <div class="cfg-3d-row pc-only-3d-row" id="cfg-3d-fog-row">
                                         <label><span>Hustota hmly (horizont)</span><span id="lbl-3d-fog">65%</span></label>
@@ -23966,7 +24149,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.636</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.637</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -24187,7 +24370,10 @@
                         <br>• <strong>Zvýraznenie reliéfu (1.0× – 2.5×, predvolene 1.4×):</strong> Násobí výšku kopcov a dolín z lidarového modelu (v režime <em>🪂 Let</em> je zamknuté na realistických <code>1.0×</code>).
                         <br>• <strong>Tieňovanie svahov (0 % – 100 %, predvolene 0 %):</strong> Plastické tieňovanie hrebeňov metódou <code>igor</code> bez sivého závoja. Pri prepnutí na čisté <em>Mapterhorn 3D</em> podklady sa samo zapne na <em>80 %</em>.
                         <br>• <strong>☀️ Poloha slnka (0° – 360°, predvolene 155° JV):</strong> Otáča smer slnka pre 3D tieňovanie naživo.
-                        <br>• <strong>Nálada oblohy &amp; podkladu:</strong> <em>☀️ Deň</em> / <em>🌍 Blue Marble</em> / <em>🌅 Zlatá hodinka</em> / <em>🌙 Nočný neón</em> (mení atmosféru horizontu a farebné ladenie 3D mapy naživo na GPU, 0 % extra dát). Pri voľbe <strong>🌍 Blue Marble</strong> (inšpirovanej fotografiou NASA <em>Blue Marble</em>) sa zobrazí kontextový posuvník <strong>🌍 Intenzita Blue Marble (0 % – 100 %, predvolene 75 %)</strong>, ktorý plynulo zvýrazní smaragdovú zeleň lesov, čistý kontrast, chladné tiene a hlboký modrý horizont nad satelitnými, topo aj <em>Mapterhorn 3D</em> podkladmi (ukladá sa do <code>localStorage</code> aj <code>.clink</code>).
+                        <br>• <strong>Nálada oblohy &amp; podkladu:</strong> <em>☀️ Deň</em> / <em>🌍 Blue Marble</em> / <em>🌅 Zlatá hodinka</em> / <em>🌙 Nočný neón</em> / <strong>🌞 Priebeh dňa (Sun-Sync)</strong> (mení atmosféru horizontu a farebné ladenie 3D mapy naživo na GPU, 0 % extra dát).
+                        <br>&nbsp;&nbsp;– <strong>🌍 Blue Marble:</strong> Zobrazí posuvník <strong>Intenzita Blue Marble (0 % – 100 %, predvolene 75 %)</strong>, ktorý plynulo zvýrazní smaragdovú zeleň lesov, čistý kontrast, chladné tiene a hlboký modrý horizont nad satelitnými, topo aj <em>Mapterhorn 3D</em> podkladmi.
+                        <br>&nbsp;&nbsp;– <strong>🌞 Priebeh dňa (Sun-Sync):</strong> Dynamicky počíta reálnu astronomickú polohu slnka (azimut aj výšku nad obzorom) podľa <em>GPS času trasy</em> alebo <em>vlastného času (Od – Do)</em> (vrátane prechodu cez polnoc) a plynulo mení oblohu, horizont, hmlu, jas podkladu aj smer tieňovania 3D svahov (noc → úsvit → zlatá hodinka → deň → súmrak). Posuvník <strong>Náhľad dňa</strong> umožní pred štartom skontrolovať ľubovoľnú fázu trasy; pri viacdňových etapách (s presunovým oblúkom aj pri plynulom napojení) vždy elegantne prebehne najviac <strong>jedna noc</strong> bez preblikávania viacerých dní.
+                        <br>&nbsp;&nbsp;– <strong>☀️ Slnko na oblohe (ZAP / VYP):</strong> Procedurálny 3D slnečný kotúč s korónou a smerovou žiarou na obzore vykresľovaný priamo na GPU s hardvérovým zákrytom za 3D horami (v <em>Sun-Sync</em> plynulo stúpa a zapadá zo žiarivej bielej cez žltú do oranžovej farby; v režimoch <em>Deň</em>, <em>Blue Marble</em> a <em>Zlatá hodinka</em> sa jeho azimut ovláda posuvníkom <em>☀️ Poloha slnka</em> aj pri vypnutom tieňovaní svahov).
                         <br>• <strong>Hustota hmly (0 % – 100 %, predvolene 65 %):</strong> Farebne zladená hmla plynulo rozpustí vzdialený obzor bez zúbkov.
                         <br>• <strong>Dohľad 3D terénu (30 km / 50 km / 80 km / Neobmedzený):</strong> Obmedzí sťahovanie zbytočných ďalekých kopcov okolo trasy (šetrí GPU, CPU aj API limity; predvolene <em>50 km</em>).
                         <br>• <strong>↺ Predvolené:</strong> Vráti 3D nastavenia kamery, reliéfu a prostredia na pôvodné hodnoty.
@@ -24228,6 +24414,7 @@
                         <br>• <strong>Celá (dvojkoľajka):</strong> Na obojsmerných/dvojkolových úsekoch vyrovná GPS rozptyl a automaticky odsune pruhy vedľa seba s polkruhovým U-oblúčikom na otočke a ochranou proti zarezávaniu do 3D svahu. (Pri súvislom 3. prejazde dlhšom než <code>450 m</code> sa prepne na <em>Celá (prepísať)</em>.)
                         <br>• <strong>Celá (prepísať):</strong> Staršiu stopu (aj neón) pri druhom prejazde čisto zhasne a nahradí novou farbou. <em>(Dvojkoľajka aj Prepísať sú aktívne iba ak trasa reálne obsahuje prekryvy.)</em>
                         <br>• <strong>Kometí chvost &amp; Dĺžka kométy (1, 2, 3, 4, 5, 7, 10, 15, 20, 25 alebo 50 km):</strong> Za hlavičkou ostáva plynulo miznúci a zužujúci sa chvost bez viditeľných bodiek v spojoch.
+                        <br>• <strong>Trasa vopred (Vypnutá / Plná línia / Prerušovaná) + Farba:</strong> Vykreslí ešte neprejdenú časť trasy vopred pred hlavičkou ako tenkú statickú koľajnicu s voliteľnou farbou a automatickým kontrastným lemom (2D aj 3D, PC aj Mobil). Po prejazde hlavičkou sa už za ňou ani za chvostom kométy nevykresľuje; rešpektuje <em>Dvojkoľajku</em>, skryté tunely <em>Portal</em>, <em>Bikepacking</em> presuny aj <em>Let</em>.
                     </div>
                 </div>
 
@@ -24626,7 +24813,7 @@
                     <div class="help-item">
                         • <strong>Aktivita &amp; Farbenie:</strong> 8 režimov (vrátane <strong>MTB / ❄️ (bežky)</strong>, <strong>Skialp</strong> a <strong>Bikepark / ❄️ (zjazd/lyže)</strong>) sa rozpozná automaticky (klikom zmeníte). Čiara môže byť <strong>Jednofarebná</strong>, farebná podľa <strong>Sklonu, Rýchlosti, Tempa, Tepu, Výkonu, Teploty, Vária</strong> (v režime Let) — farby prehodíte cez <strong>⇄</strong> a rozsahy upravíte v <strong>⚙️ Config</strong> (<em>AUTO / FIX</em>) — alebo v režime <strong>Kombo</strong> (viac aktivít na jednej trase s <em>Legendou</em> a na PC úpravou <em>✏️ Úseky</em>).
                         <br>• <strong>Hrúbka, Hlavička, Vyhladenie, Neón &amp; 3D Radar:</strong> Doladíte šírku stopy, veľkosť bodky vpredu, zjemnenie krivky, žiaru aj radar v 3D.
-                        <br>• <strong>Stopa &amp; Kométa:</strong> <em>Celá trasa</em>, <em>Dvojkoľajka</em> (vedľa seba tam/späť), <em>Prepísať</em> alebo <em>Kometí chvost</em> (1 – 50 km).
+                        <br>• <strong>Stopa &amp; Kométa:</strong> <em>Celá trasa</em>, <em>Dvojkoľajka</em> (vedľa seba tam/späť), <em>Prepísať</em> alebo <em>Kometí chvost</em> (1 – 50 km) + voliteľná <strong>Trasa vopred</strong> (<em>Plná línia</em> / <em>Prerušovaná</em> s vlastnou farbou) pre zobrazenie zostávajúcej trasy pred hlavičkou.
                     </div>
                 </div>
 
@@ -24637,7 +24824,7 @@
                     </div>
                     <div class="help-item">
                         • <strong>Pohyb a rýchlosť:</strong> <em>Sledovať čiaru</em> (+ <em>Zoom</em>), <em>Celá trasa</em>, na PC <strong>Vlastná dráha</strong> (<em>🛤️ Koľajnica</em> / <em>🚁 3D Dron</em> — najrýchlejšie kliknite <strong>📥 Prevziať</strong> a upravte body) alebo <strong>📍 Pevný bod (Statív)</strong> pre zjazdovky a krátke okruhy (natočte 3D mapu → <strong>📸 Použiť aktuálny pohľad</strong> → vyberte <em>🔒 Statický</em> alebo <em>🎯 Gimbal</em> s pružným výťahom a kontrolou terénu <em>LoS</em>; <code>V</code> otvorí hľadáčik). Pre dĺžku videa je najľahšia voľba <strong>Presná dĺžka (1 – 1 800 s)</strong>.
-                        <br>• <strong>3D karty &amp; 🎬 Záver 3D:</strong> Po prepnutí na <strong>3D</strong> nastavíte náklon, úvodný nálet (Intro), výšku kopcov, slnko, náladu oblohy (<em>☀️ Deň</em>, prírodná paleta <strong>🌍 Blue Marble</strong> s posuvníkom intenzity <code>0 – 100 %</code>, <em>🌅 Zlatá hodinka</em>, <em>🌙 Nočný neón</em>), hmlu a dohľad (50 km). V karte <strong>🎬 Záver 3D &amp; Jastrab</strong> vyberiete štýl záveru (napr. <em>Oddialenie, Pomalý oblet</em> alebo <strong>🦅 Jastrab</strong> nad POI bodom) a otestujete cez <strong>🎬 Náhľad</strong>.
+                        <br>• <strong>3D karty &amp; 🎬 Záver 3D:</strong> Po prepnutí na <strong>3D</strong> nastavíte náklon, úvodný nálet (Intro), výšku kopcov, slnko, náladu oblohy (<em>☀️ Deň</em>, <strong>🌍 Blue Marble</strong> s intenzitou <code>0 – 100 %</code>, <em>🌅 Zlatá hodinka</em>, <em>🌙 Nočný neón</em> alebo dynamický <strong>🌞 Priebeh dňa (Sun-Sync)</strong> podľa GPS či vlastného času s posuvníkom <em>Náhľad dňa</em> + voliteľné <strong>☀️ Slnko na oblohe (ZAP / VYP)</strong> so zákrytom za horami), hmlu a dohľad (50 km). V karte <strong>🎬 Záver 3D &amp; Jastrab</strong> vyberiete štýl záveru (napr. <em>Oddialenie, Pomalý oblet</em> alebo <strong>🦅 Jastrab</strong> nad POI bodom) a otestujete cez <strong>🎬 Náhľad</strong>.
                         <div class="help-warning-guide">
                             <h4>⚠️ Upozornenie k výkonu (Tieňovanie svahov):</h4>
                             <strong>Tieňovanie svahov</strong> výrazne zaťažuje grafickú kartu. Na bežných mapách (Google / Mapy.com / Topo) ho nechajte vypnuté na <strong>0 %</strong> a používajte ho hlavne s čistými 3D reliéfmi <strong>Mapterhorn</strong>, kde beží plynulo.
@@ -24722,7 +24909,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.636</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.637</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -24754,13 +24941,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.636</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.637</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.636</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.637</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -25212,7 +25399,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.636';
+    const CARTOLINKA_I18N_BUILD = '2.637';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -27224,6 +27411,7 @@
 
     function invalidatePortal3DGeomCache() {
         portal3dDataRev = ((portal3dDataRev + 1) & 0x3FFFFFFF) || 1;
+        if (typeof glFullRouteDirty !== 'undefined') glFullRouteDirty = true;
     }
 
     function clampPortalBridgeCurtainOpacity(val) {
@@ -27466,6 +27654,8 @@
     const cfg3dSideAngleRow = document.getElementById('cfg-3d-side-angle-row');
     const btnToggle3DSlopePitch = document.getElementById('btn-toggle-3d-slope-pitch');
     let cam3dSlopePitchEnabled = true;
+    const btnToggle3DSunDisc = document.getElementById('btn-toggle-3d-sun-disc');
+    let cam3dSunDiscEnabled = true;
     const cam3dIntroModeSel = document.getElementById('cam3d-intro-mode');
     const cfg3dIntroRow = document.getElementById('cfg-3d-intro-row');
     const CAM3D_INTRO_MODES = new Set(['off', 'fast', 'cinematic', 'epic']);
@@ -27538,10 +27728,134 @@
         return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
     }
 
+    function parseCssColor3D(str) {
+        if (typeof str !== 'string') return [0, 0, 0, 1];
+        const s = str.trim();
+        if (s.startsWith('#')) {
+            let h = s.slice(1);
+            if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+            const n = parseInt(h, 16);
+            if (Number.isFinite(n)) {
+                return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1.0];
+            }
+        }
+        const m = s.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+        if (m) {
+            return [
+                Math.max(0, Math.min(255, parseFloat(m[1]) || 0)),
+                Math.max(0, Math.min(255, parseFloat(m[2]) || 0)),
+                Math.max(0, Math.min(255, parseFloat(m[3]) || 0)),
+                m[4] !== undefined ? Math.max(0, Math.min(1, parseFloat(m[4]))) : 1.0
+            ];
+        }
+        return [0, 0, 0, 1];
+    }
+
+    function lerpCssColor3D(colA, colB, tRaw) {
+        const t = Math.max(0, Math.min(1, Number(tRaw) || 0));
+        if (t <= 0.0005) return colA;
+        if (t >= 0.9995) return colB;
+        const a = parseCssColor3D(colA);
+        const b = parseCssColor3D(colB);
+        const r = Math.round(a[0] + (b[0] - a[0]) * t);
+        const g = Math.round(a[1] + (b[1] - a[1]) * t);
+        const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+        const al = a[3] + (b[3] - a[3]) * t;
+        if (al >= 0.999 && a[3] >= 0.999 && b[3] >= 0.999) {
+            return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
+        }
+        return `rgba(${r}, ${g}, ${bl}, ${al.toFixed(3)})`;
+    }
+
+    function getSunSyncPhaseWeights(elevDeg) {
+        const el = Number.isFinite(elevDeg) ? elevDeg : 35.0;
+        if (el <= -6.0) {
+            return { seg: 'night', t: 0.0, nightFrac: 1.0, goldenFrac: 0.0, dayFrac: 0.0 };
+        }
+        if (el < 3.0) {
+            const u = (el - (-6.0)) / 9.0;
+            const s = u * u * (3.0 - 2.0 * u);
+            return { seg: 'night_golden', t: s, nightFrac: 1.0 - s, goldenFrac: s, dayFrac: 0.0 };
+        }
+        if (el < 14.0) {
+            const u = (el - 3.0) / 11.0;
+            const s = u * u * (3.0 - 2.0 * u);
+            return { seg: 'golden_day', t: s, nightFrac: 0.0, goldenFrac: 1.0 - s, dayFrac: s };
+        }
+        return { seg: 'day', t: 1.0, nightFrac: 0.0, goldenFrac: 0.0, dayFrac: 1.0 };
+    }
+
+    function getSunSyncPhaseLabel(elevDeg, azDeg) {
+        const el = Number.isFinite(elevDeg) ? elevDeg : 35.0;
+        const isMorning = (Number.isFinite(azDeg) ? ((azDeg % 360) + 360) % 360 : 155) < 180;
+        if (el <= -6.0) return '🌙 Noc';
+        if (el < 1.5) return isMorning ? '🌄 Úsvit' : '🌆 Súmrak';
+        if (el < 13.5) return '🌅 Zlatá hodinka';
+        return '☀️ Deň';
+    }
+
+    function computeSolarPositionDeg(dateMs, latDeg, lonDeg) {
+        const ms = Number.isFinite(dateMs) ? dateMs : Date.UTC(2026, 5, 21, 10, 0, 0);
+        const lat = Math.max(-89.5, Math.min(89.5, Number.isFinite(latDeg) ? latDeg : 49.44));
+        const lon = Math.max(-180.0, Math.min(180.0, Number.isFinite(lonDeg) ? lonDeg : 18.79));
+        const RAD2DEG = 180.0 / Math.PI;
+        const jd = (ms / 86400000.0) + 2440587.5;
+        const T = (jd - 2451545.0) / 36525.0;
+        const L0 = (((280.46646 + T * (36000.76983 + 0.0003032 * T)) % 360.0) + 360.0) % 360.0;
+        const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+        const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+        const Mrad = M * DEG_TO_RAD;
+        const C = Math.sin(Mrad) * (1.914602 - T * (0.004817 + 0.000014 * T))
+            + Math.sin(2.0 * Mrad) * (0.019993 - 0.000101 * T)
+            + Math.sin(3.0 * Mrad) * 0.000289;
+        const trueLong = L0 + C;
+        const omega = 125.04 - 1934.136 * T;
+        const lam = trueLong - 0.00569 - 0.00478 * Math.sin(omega * DEG_TO_RAD);
+        const eps0 = 23.0 + (26.0 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60.0) / 60.0;
+        const eps = eps0 + 0.00256 * Math.cos(omega * DEG_TO_RAD);
+        const sinDec = Math.sin(eps * DEG_TO_RAD) * Math.sin(lam * DEG_TO_RAD);
+        const decRad = Math.asin(Math.max(-1.0, Math.min(1.0, sinDec)));
+        const tanHalfEps = Math.tan((eps * 0.5) * DEG_TO_RAD);
+        const y = tanHalfEps * tanHalfEps;
+        const L0rad = L0 * DEG_TO_RAD;
+        const eqTime = 4.0 * RAD2DEG * (
+            y * Math.sin(2.0 * L0rad)
+            - 2.0 * e * Math.sin(Mrad)
+            + 4.0 * e * y * Math.sin(Mrad) * Math.cos(2.0 * L0rad)
+            - 0.5 * y * y * Math.sin(4.0 * L0rad)
+            - 1.25 * e * e * Math.sin(2.0 * Mrad)
+        );
+        const utcMin = ((((ms % 86400000.0) + 86400000.0) % 86400000.0) / 60000.0);
+        const tst = (((utcMin + eqTime + 4.0 * lon) % 1440.0) + 1440.0) % 1440.0;
+        const haRad = ((tst / 4.0) - 180.0) * DEG_TO_RAD;
+        const latRad = lat * DEG_TO_RAD;
+        const cosZ = Math.max(-1.0, Math.min(1.0, Math.sin(latRad) * Math.sin(decRad) + Math.cos(latRad) * Math.cos(decRad) * Math.cos(haRad)));
+        const zRad = Math.acos(cosZ);
+        const elevDeg = 90.0 - zRad * RAD2DEG;
+        const sinZ = Math.max(1e-6, Math.sin(zRad));
+        const sinAz = -Math.sin(haRad) * Math.cos(decRad) / sinZ;
+        const cosAz = (Math.sin(decRad) - Math.sin(latRad) * cosZ) / (Math.max(1e-6, Math.cos(latRad)) * sinZ);
+        const azDeg = ((Math.atan2(sinAz, cosAz) * RAD2DEG) + 360.0) % 360.0;
+        return { azimuthDeg: azDeg, elevDeg };
+    }
+
     function get3DHypsoColorReliefExpr(skyMoodOverride = null) {
         const mood = (skyMoodOverride && CAM3D_SKY_MOODS.has(skyMoodOverride))
             ? skyMoodOverride
             : (cached3DCamSettings.skyMood || 'day');
+        if (mood === 'sun_sync') {
+            const w = getSunSyncPhaseWeights(sunSyncState.elevDeg);
+            if (w.seg === 'night') return get3DHypsoColorReliefExpr('night');
+            if (w.seg === 'day') return get3DHypsoColorReliefExpr('day');
+            const exprA = get3DHypsoColorReliefExpr(w.seg === 'night_golden' ? 'night' : 'golden');
+            const exprB = get3DHypsoColorReliefExpr(w.seg === 'night_golden' ? 'golden' : 'day');
+            const out = exprA.slice(0, 3);
+            for (let i = 3; i < exprA.length; i += 2) {
+                out.push(exprA[i]);
+                out.push(lerpHexColor3D(exprA[i + 1], exprB[i + 1], w.t));
+            }
+            return out;
+        }
         if (mood === 'blue_marble') {
             const bmT = Math.max(0, Math.min(1, (Number.isFinite(cached3DCamSettings.blueMarbleIntensityPct) ? cached3DCamSettings.blueMarbleIntensityPct : CAM3D_DEFAULT_BM_INTENSITY_PCT) / 100.0));
             return [
@@ -27628,6 +27942,145 @@
     const cam3dBmIntensityInput = document.getElementById('cam3d-bm-intensity');
     const cfg3dBmIntensityRow = document.getElementById('cfg-3d-bm-intensity-row');
     const CAM3D_DEFAULT_BM_INTENSITY_PCT = 75;
+    const cfg3dSunSyncRow = document.getElementById('cfg-3d-sun-sync-row');
+    const cam3dSunSyncSourceSel = document.getElementById('cam3d-sun-sync-source');
+    const sunSyncCustomTimesRow = document.getElementById('sun-sync-custom-times-row');
+    const cam3dSunSyncStartInput = document.getElementById('cam3d-sun-sync-start');
+    const cam3dSunSyncEndInput = document.getElementById('cam3d-sun-sync-end');
+    const cam3dSunSyncPreviewInput = document.getElementById('cam3d-sun-sync-preview');
+    const sunSyncStatusNoteEl = document.getElementById('sun-sync-status-note');
+    const CAM3D_DEFAULT_SUN_SYNC_START = '05:30';
+    const CAM3D_DEFAULT_SUN_SYNC_END = '21:30';
+    const sunSyncState = {
+        source: 'gps',
+        startStr: CAM3D_DEFAULT_SUN_SYNC_START,
+        endStr: CAM3D_DEFAULT_SUN_SYNC_END,
+        startMin: 330,
+        endMin: 1290,
+        previewFrac: 0.0,
+        lat: 49.44,
+        lon: 18.79,
+        azimuthDeg: CAM3D_DEFAULT_SUN_DIR_DEG,
+        elevDeg: 45.0,
+        clockStr: '12:00',
+        usingCustomFallback: false,
+        hasLiveEval: false,
+        lastAppliedElevDeg: NaN,
+        lastAppliedAzDeg: NaN,
+        lastAppliedMs: 0,
+        lastUiLabelMs: 0,
+        lastAnimIdx: -1,
+        directStageBlend: null
+    };
+    function resetSunSyncAnimTransit() {
+        sunSyncState.lastAnimIdx = -1;
+        sunSyncState.directStageBlend = null;
+    }
+    function computeSunSyncSingleNightTargetMs(tPrevMs, tNextMs) {
+        if (!Number.isFinite(tPrevMs) || !Number.isFinite(tNextMs)) {
+            return { targetMs: Number.isFinite(tNextMs) ? tNextMs : tPrevMs, isOvernight: false };
+        }
+        if (tNextMs <= tPrevMs) {
+            return { targetMs: tNextMs, isOvernight: false };
+        }
+        const dPrev = new Date(tPrevMs);
+        const dNext = new Date(tNextMs);
+        const sameCalDay = (
+            dPrev.getFullYear() === dNext.getFullYear() &&
+            dPrev.getMonth() === dNext.getMonth() &&
+            dPrev.getDate() === dNext.getDate()
+        );
+        if (sameCalDay) {
+            return { targetMs: tNextMs, isOvernight: false };
+        }
+        // Vždy presne 1 noc (nasledujúci kalendárny deň v čase štartu ďalšej etapy) bez ohľadu na počet dní prestávky
+        const nextDayTarget = new Date(
+            dPrev.getFullYear(),
+            dPrev.getMonth(),
+            dPrev.getDate() + 1,
+            dNext.getHours(),
+            dNext.getMinutes(),
+            dNext.getSeconds(),
+            dNext.getMilliseconds()
+        ).getTime();
+        return { targetMs: nextDayTarget, isOvernight: true };
+    }
+    function parseSunSyncClockMin(str, fallbackMin) {
+        if (typeof str === 'string') {
+            const m = str.trim().match(/^(\d{1,2}):(\d{2})$/);
+            if (m) {
+                const hh = Math.max(0, Math.min(23, parseInt(m[1], 10)));
+                const mm = Math.max(0, Math.min(59, parseInt(m[2], 10)));
+                return hh * 60 + mm;
+            }
+        }
+        return fallbackMin;
+    }
+    function formatSunSyncClockMin(totalMin) {
+        const wrapped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+        const hh = Math.floor(wrapped / 60);
+        const mm = wrapped % 60;
+        return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+    function normalizeSunSyncClockStr(str, fallbackStr) {
+        const fbMin = parseSunSyncClockMin(fallbackStr, 330);
+        return formatSunSyncClockMin(parseSunSyncClockMin(str, fbMin));
+    }
+    function normalizeSunSyncSource(val) {
+        return (val === 'custom') ? 'custom' : 'gps';
+    }
+    function hasValidTrackTimesForSunSync() {
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!hasTimeData || !pts || pts.length < 2) return false;
+        const t0 = pts[0]?.timeMs;
+        const t1 = pts[pts.length - 1]?.timeMs;
+        return Boolean(Number.isFinite(t0) && Number.isFinite(t1) && t0 > 0 && t1 >= t0);
+    }
+    function resolveSunSyncDateMs(routeFrac01, rawTrackTimeMs, latDeg, lonDeg) {
+        const u = Math.max(0, Math.min(1, Number.isFinite(routeFrac01) ? routeFrac01 : 0));
+        const trackHasTimes = hasValidTrackTimesForSunSync();
+        const useGps = (sunSyncState.source === 'gps' && trackHasTimes);
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (useGps) {
+            const t0 = pts[0].timeMs;
+            const t1 = pts[pts.length - 1].timeMs;
+            const ms = (Number.isFinite(rawTrackTimeMs) && rawTrackTimeMs > 0)
+                ? rawTrackTimeMs
+                : (t0 + (t1 - t0) * u);
+            const d = new Date(ms);
+            const clk = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            return { dateMs: ms, clockStr: clk, usingCustomFallback: false };
+        }
+        const sMin = sunSyncState.startMin;
+        const eMin = (sunSyncState.endMin > sMin) ? sunSyncState.endMin : (sunSyncState.endMin + 1440);
+        const curMin = sMin + (eMin - sMin) * u;
+        const dayOverflow = Math.floor(curMin / 1440);
+        const minInDay = ((curMin % 1440) + 1440) % 1440;
+        const hh = Math.floor(minInDay / 60);
+        const mm = Math.floor(minInDay % 60);
+        const ss = Math.floor((minInDay - Math.floor(minInDay)) * 60);
+        const refDate = (trackHasTimes && pts && pts[0] && Number.isFinite(pts[0].timeMs))
+            ? new Date(pts[0].timeMs)
+            : new Date(2026, 5, 21, 12, 0, 0);
+        const y = refDate.getFullYear();
+        const mo = refDate.getMonth();
+        const da = refDate.getDate() + dayOverflow;
+        const localDate = new Date(y, mo, da, hh, mm, ss);
+        const browserTzMeridian = (-localDate.getTimezoneOffset() / 60.0) * 15.0;
+        const useBrowserTz = !Number.isFinite(lonDeg) || Math.abs(lonDeg - browserTzMeridian) <= 25.0;
+        let dateMs;
+        if (useBrowserTz) {
+            dateMs = localDate.getTime();
+        } else {
+            const approxTzHours = Math.round(lonDeg / 15.0);
+            dateMs = Date.UTC(y, mo, da, hh, mm, ss) - approxTzHours * 3600000;
+        }
+        return {
+            dateMs,
+            clockStr: formatSunSyncClockMin(minInDay),
+            usingCustomFallback: (sunSyncState.source === 'gps' && !trackHasTimes)
+        };
+    }
     const cam3dFogDensityInput = document.getElementById('cam3d-fog-density');
     const cfg3dFogRow = document.getElementById('cfg-3d-fog-row');
     const cam3dTerrainRangeSel = document.getElementById('cam3d-terrain-range');
@@ -27635,7 +28088,7 @@
     const cam3dRadarSizeInput = document.getElementById('cam3d-radar-size');
     const cfg3dRadarRow = document.getElementById('cfg-3d-radar-row');
     const btnReset3DConfig = document.getElementById('btn-reset-3d-config');
-    const CAM3D_SKY_MOODS = new Set(['day', 'blue_marble', 'golden', 'night']);
+    const CAM3D_SKY_MOODS = new Set(['day', 'blue_marble', 'golden', 'night', 'sun_sync']);
     const CAM3D_TERRAIN_RANGES = new Set([0, 30, 50, 80]);
     let map3dLastDynamicFogBlend = -1;
     let map3dLastDynamicFogMs = 0;
@@ -27646,6 +28099,45 @@
     // Cache vybraných nastavení mimo horúcu 240 Hz / rAF animačnú slučku (0× DOM čítanie počas letu)
     let cachedTrailMode = 'full';
     let cachedCometLengthKm = 3.0;
+    const ROUTE_AHEAD_DEFAULT_COLOR = '#e2e8f0';
+    let cachedRouteAheadMode = 'off'; // 'off' | 'solid' | 'dashed'
+    let cachedRouteAheadColor = ROUTE_AHEAD_DEFAULT_COLOR;
+    let cachedRouteAheadColorRgb = [226 / 255, 232 / 255, 240 / 255];
+    let lockedRouteAheadDashCycles = 0; // Zamknutá statická hustota čiarok počas animácie (0 = prepočítať)
+    function normalizeRouteAheadMode(val) {
+        return (val === 'solid' || val === 'dashed') ? val : 'off';
+    }
+    function normalizeRouteAheadColor(val) {
+        if (typeof val === 'string') {
+            const tr = val.trim();
+            if (/^#[0-9a-fA-F]{6}$/.test(tr)) return tr.toLowerCase();
+            if (/^#[0-9a-fA-F]{3}$/.test(tr)) {
+                return ('#' + tr[1] + tr[1] + tr[2] + tr[2] + tr[3] + tr[3]).toLowerCase();
+            }
+        }
+        return ROUTE_AHEAD_DEFAULT_COLOR;
+    }
+    function syncRouteAheadColorUI(modeOverride = null, colorOverride = null) {
+        const modeVal = normalizeRouteAheadMode(modeOverride !== null ? modeOverride : (document.getElementById('route-ahead-mode')?.value || cachedRouteAheadMode));
+        const colEl = document.getElementById('route-ahead-color');
+        const colGrp = document.getElementById('route-ahead-color-group');
+        const colVal = normalizeRouteAheadColor(colorOverride !== null ? colorOverride : (colEl ? colEl.value : cachedRouteAheadColor));
+        cachedRouteAheadMode = modeVal;
+        cachedRouteAheadColor = colVal;
+        cachedRouteAheadColorRgb = (typeof hexToRgbFloat === 'function')
+            ? hexToRgbFloat(colVal)
+            : [parseInt(colVal.slice(1, 3), 16) / 255, parseInt(colVal.slice(3, 5), 16) / 255, parseInt(colVal.slice(5, 7), 16) / 255];
+        if (colEl) {
+            if (colEl.value.toLowerCase() !== colVal) colEl.value = colVal;
+            colEl.disabled = (modeVal === 'off');
+        }
+        if (colGrp) {
+            colGrp.classList.toggle('group-disabled', modeVal === 'off');
+        }
+    }
+    function invalidateRouteAheadDashLock() {
+        lockedRouteAheadDashCycles = 0;
+    }
     let routeHasLongTripleOverlap = false;
     let routeMaxTripleOverlapKm = 0.0;
     let routeHasAnyOverlap = false;
@@ -27679,6 +28171,7 @@
         hillshadePct: 0,
         sunDirectionDeg: CAM3D_DEFAULT_SUN_DIR_DEG,
         skyMood: 'day',
+        sunDiscEnabled: true,
         blueMarbleIntensityPct: CAM3D_DEFAULT_BM_INTENSITY_PCT,
         fogDensityPct: 65,
         terrainRangeKm: 50,
@@ -27724,6 +28217,7 @@
         cached3DCamSettings.hillshadePct = Number.isFinite(rawHill) ? Math.max(0, Math.min(100, rawHill)) : CAM3D_DEFAULT_STD_HILLSHADE_PCT;
         cached3DCamSettings.sunDirectionDeg = normalize3DSunDirDeg(rawSunDir);
         cached3DCamSettings.skyMood = rawMood;
+        cached3DCamSettings.sunDiscEnabled = Boolean(cam3dSunDiscEnabled);
         cached3DCamSettings.blueMarbleIntensityPct = Number.isFinite(rawBmInt) ? Math.max(0, Math.min(100, rawBmInt)) : CAM3D_DEFAULT_BM_INTENSITY_PCT;
         cached3DCamSettings.fogDensityPct = Number.isFinite(rawFog) ? Math.max(0, Math.min(100, rawFog)) : 65;
         cached3DCamSettings.terrainRangeKm = CAM3D_TERRAIN_RANGES.has(rawRange) ? rawRange : 50;
@@ -27736,6 +28230,11 @@
         if (trailEl) cachedTrailMode = trailEl.value || 'full';
         const cometEl = document.getElementById('comet-length');
         if (cometEl) cachedCometLengthKm = parseFloat(cometEl.value) || 3.0;
+        const railAheadEl = document.getElementById('route-ahead-mode');
+        const railColEl = document.getElementById('route-ahead-color');
+        if (railAheadEl || railColEl) {
+            syncRouteAheadColorUI(railAheadEl ? railAheadEl.value : cachedRouteAheadMode, railColEl ? railColEl.value : cachedRouteAheadColor);
+        }
         const neonEl = document.getElementById('neon-effect');
         if (neonEl) {
             cachedNeonPct = parseNeonPercent(neonEl.value);
@@ -27789,6 +28288,11 @@
     let glCircleProgram = null;
     let glQuadVbo = null;
     let glRouteVbo = null;
+    let glFullRouteVbo = null;
+    let glFullRouteBufferData = new Float32Array(0);
+    let glFullRouteBufferCapFloats = 0;
+    let glFullRouteVertCount = 0;
+    let glFullRouteDirty = true;
     let glLineLocs = null;
     let glCircleLocs = null;
     let ctx2dFallback = null;
@@ -29675,6 +30179,8 @@
         uniform float u_isNeon;
         uniform float u_laneScale;
         uniform float u_useOverwrite;
+        uniform float u_railMode;
+        uniform float u_railCasingPx;
 
         varying vec2 v_localPos;
         varying float v_segLen;
@@ -29701,23 +30207,37 @@
                 gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
                 return;
             }
-            if (u_useOverwrite > 0.5 && ov0 >= 0.0 && ov1 >= 0.0 && ov0 < u_headDist - 0.040 && ov1 < u_headDist - 0.040) {
-                gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
-                return;
-            }
-
-            if (u_isComet > 0.5) {
-                float tailStartDist = max(0.0, u_headDist - u_cometLength);
-                if (d1 <= tailStartDist || u_headDist <= 1e-5) {
+            if (u_railMode > 0.5) {
+                if (d1 <= u_headDist) {
                     gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
                     return;
                 }
-                if (d0 < tailStartDist && d1 > tailStartDist) {
-                    float cutFrac = clamp((tailStartDist - d0) / max(1e-6, d1 - d0), 0.0, 1.0);
+                if (d0 < u_headDist && d1 > u_headDist) {
+                    float cutFrac = clamp((u_headDist - d0) / max(1e-6, d1 - d0), 0.0, 1.0);
                     p0 = mix(p0, p1, cutFrac);
-                    d0 = tailStartDist;
+                    d0 = u_headDist;
                     s0_val = mix(s0_val, s1_val, cutFrac);
                     lane0 = mix(lane0, lane1, cutFrac);
+                }
+            } else {
+                if (u_useOverwrite > 0.5 && ov0 >= 0.0 && ov1 >= 0.0 && ov0 < u_headDist - 0.040 && ov1 < u_headDist - 0.040) {
+                    gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+                    return;
+                }
+
+                if (u_isComet > 0.5) {
+                    float tailStartDist = max(0.0, u_headDist - u_cometLength);
+                    if (d1 <= tailStartDist || u_headDist <= 1e-5) {
+                        gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+                        return;
+                    }
+                    if (d0 < tailStartDist && d1 > tailStartDist) {
+                        float cutFrac = clamp((tailStartDist - d0) / max(1e-6, d1 - d0), 0.0, 1.0);
+                        p0 = mix(p0, p1, cutFrac);
+                        d0 = tailStartDist;
+                        s0_val = mix(s0_val, s1_val, cutFrac);
+                        lane0 = mix(lane0, lane1, cutFrac);
+                    }
                 }
             }
 
@@ -29733,7 +30253,7 @@
             vec2 dir = (segLen > 1e-4) ? (diff / segLen) : vec2(1.0, 0.0);
             vec2 normal = vec2(-dir.y, dir.x);
 
-            float neonExtra = (u_isNeon > 0.005) ? ((u_lineWidth * 1.35 + 8.5) * (0.45 + 2.35 * pow(u_isNeon, 1.15))) : 0.0;
+            float neonExtra = (u_railMode > 0.5) ? u_railCasingPx : ((u_isNeon > 0.005) ? ((u_lineWidth * 1.35 + 8.5) * (0.45 + 2.35 * pow(u_isNeon, 1.15))) : 0.0);
             float halfSpan = 0.5 * u_lineWidth + neonExtra + u_aaWidth * 2.0;
             float localX = (a_quadPos.x < 0.0) ? (-halfSpan) : (segLen + halfSpan);
             float localY = a_quadPos.y * halfSpan;
@@ -29807,6 +30327,9 @@
         uniform float u_useOverwrite;
         uniform float u_hiddenRangeCount;
         uniform vec4 u_hiddenRanges[16];
+        uniform float u_railMode;
+        uniform float u_dashCycles;
+        uniform float u_railCasingPx;
 
         varying vec2 v_localPos;
         varying float v_segLen;
@@ -29957,6 +30480,33 @@
             }
 
             float coreRadius = 0.5 * u_lineWidth;
+            if (u_railMode > 0.5) {
+                if (routeDist <= u_headDist) {
+                    discard;
+                }
+                float dashAlpha = 1.0;
+                if (u_railMode > 1.5 && u_dashCycles > 0.5) {
+                    float dashPhase = fract(routeDist * u_dashCycles);
+                    float segDistPerPx = abs(v_d1 - v_d0) / max(1.0, v_segLen);
+                    float dashAa = clamp(segDistPerPx * u_dashCycles * 1.15, 0.008, 0.14);
+                    dashAlpha = smoothstep(0.0, dashAa, dashPhase) * (1.0 - smoothstep(0.54 - dashAa, 0.54, dashPhase));
+                    if (dashAlpha <= 0.004) {
+                        discard;
+                    }
+                }
+                float outerRadius = coreRadius + u_railCasingPx;
+                float outerCov = 1.0 - smoothstep(outerRadius - u_aaWidth, outerRadius + u_aaWidth, distToAxis);
+                if (outerCov <= 1e-4) {
+                    discard;
+                }
+                float coreMix = 1.0 - smoothstep(coreRadius - u_aaWidth, coreRadius + u_aaWidth, distToAxis);
+                float railLum = dot(u_lineColor, vec3(0.299, 0.587, 0.114));
+                vec3 railEdgeCol = (railLum < 0.24) ? vec3(0.945, 0.961, 0.976) : vec3(0.059, 0.090, 0.165);
+                vec3 railCol = mix(railEdgeCol, u_lineColor, coreMix);
+                float railAlpha = outerCov * mix(0.46, 0.72, coreMix) * dashAlpha;
+                gl_FragColor = vec4(railCol * railAlpha, railAlpha);
+                return;
+            }
             float cometFactor = 1.0;
 
             if (u_isComet > 0.5) {
@@ -30186,7 +30736,10 @@
             u_laneScale: gl.getUniformLocation(glLineProgram, 'u_laneScale'),
             u_useOverwrite: gl.getUniformLocation(glLineProgram, 'u_useOverwrite'),
             u_hiddenRangeCount: gl.getUniformLocation(glLineProgram, 'u_hiddenRangeCount'),
-            u_hiddenRanges: gl.getUniformLocation(glLineProgram, 'u_hiddenRanges') || gl.getUniformLocation(glLineProgram, 'u_hiddenRanges[0]')
+            u_hiddenRanges: gl.getUniformLocation(glLineProgram, 'u_hiddenRanges') || gl.getUniformLocation(glLineProgram, 'u_hiddenRanges[0]'),
+            u_railMode: gl.getUniformLocation(glLineProgram, 'u_railMode'),
+            u_dashCycles: gl.getUniformLocation(glLineProgram, 'u_dashCycles'),
+            u_railCasingPx: gl.getUniformLocation(glLineProgram, 'u_railCasingPx')
         };
 
         glCircleLocs = {
@@ -30219,6 +30772,11 @@
         }
         gl.bindBuffer(gl.ARRAY_BUFFER, glRouteVbo);
         gl.bufferData(gl.ARRAY_BUFFER, glPointBufferCapacityFloats * 4, gl.DYNAMIC_DRAW);
+
+        glFullRouteVbo = gl.createBuffer();
+        glFullRouteBufferCapFloats = 0;
+        glFullRouteVertCount = 0;
+        glFullRouteDirty = true;
 
         gl.disable(gl.DEPTH_TEST);
         gl.disable(gl.CULL_FACE);
@@ -30319,6 +30877,8 @@
         glAnchorMercY = activePoints.length > 0 ? activeMercCoords[1] : 0;
         glSyncedFixedCount = 0;
         glCometTailSearchIdx = 0;
+        glFullRouteDirty = true;
+        lockedRouteAheadDashCycles = 0;
         if (!gl) return;
 
         const neededFloats = Math.max(4096 * 7, (pointCount + 16) * 7);
@@ -30398,6 +30958,90 @@
         }
 
         glSyncedFixedCount = fixedEndIdx;
+    }
+
+    function syncGlFullRouteBuffer() {
+        if (!gl || !glFullRouteVbo || !activePoints || activePoints.length < 2) {
+            glFullRouteVertCount = 0;
+            return;
+        }
+        const n = activePoints.length;
+        if (!glFullRouteDirty && glFullRouteVertCount === n && glFullRouteBufferCapFloats >= n * 7) {
+            return;
+        }
+        const neededFloats = n * 7;
+        if (glFullRouteBufferData.length < neededFloats) {
+            glFullRouteBufferData = new Float32Array(Math.max(4096 * 7, neededFloats + 64 * 7));
+        }
+        for (let i = 0; i < n; i++) {
+            const mIdx = i * 2;
+            const vIdx = i * 7;
+            const pt = activePoints[i];
+            glFullRouteBufferData[vIdx]     = activeMercCoords[mIdx]     - glAnchorMercX;
+            glFullRouteBufferData[vIdx + 1] = activeMercCoords[mIdx + 1] - glAnchorMercY;
+            glFullRouteBufferData[vIdx + 2] = pt.cumDist;
+            glFullRouteBufferData[vIdx + 3] = 0.0;
+            glFullRouteBufferData[vIdx + 4] = Number.isFinite(pt.laneOx) ? pt.laneOx : 0.0;
+            glFullRouteBufferData[vIdx + 5] = Number.isFinite(pt.laneOy) ? pt.laneOy : 0.0;
+            let ovVal2D = pt.bpArcBefore ? -2.0 : -1.0;
+            if (ovVal2D > -1.5 && i > 0 && typeof isRelRangeFullyInsideHiddenPortal === 'function') {
+                const prevKm2D = activePoints[i - 1].cumDist || 0;
+                const curKm2D = pt.cumDist || 0;
+                if (isRelRangeFullyInsideHiddenPortal(prevKm2D, curKm2D)) ovVal2D = -2.0;
+            }
+            glFullRouteBufferData[vIdx + 6] = ovVal2D;
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, glFullRouteVbo);
+        if (glFullRouteBufferCapFloats < neededFloats) {
+            glFullRouteBufferCapFloats = Math.max(4096 * 7, Math.ceil(neededFloats * 1.25));
+            gl.bufferData(gl.ARRAY_BUFFER, glFullRouteBufferCapFloats * 4, gl.STATIC_DRAW);
+        }
+        if (isWebGL2) {
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, glFullRouteBufferData, 0, neededFloats);
+        } else {
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, glFullRouteBufferData.subarray(0, neededFloats));
+        }
+        glFullRouteVertCount = n;
+        glFullRouteDirty = false;
+    }
+
+    function computeStaticRouteAheadDashCycles(is3DMode = false) {
+        const isAnimLocked = Boolean(isAnimating || (typeof is3DIntroRunning !== 'undefined' && is3DIntroRunning));
+        if (isAnimLocked && lockedRouteAheadDashCycles > 0) {
+            return lockedRouteAheadDashCycles;
+        }
+        const camMode = cached3DCamSettings.cameraMode || document.getElementById('camera-mode')?.value || 'follow';
+        let refZoom = parseFloat(document.getElementById('camera-zoom')?.value);
+        if (!Number.isFinite(refZoom)) refZoom = 14;
+        if (camMode === 'static') {
+            if (is3DMode && typeof cam3dStaticZoom === 'number' && Number.isFinite(cam3dStaticZoom)) {
+                refZoom = cam3dStaticZoom;
+            } else if (activePoints && activePoints.length >= 2) {
+                let minLa = Infinity, maxLa = -Infinity, minLo = Infinity, maxLo = -Infinity;
+                const step = Math.max(1, Math.floor(activePoints.length / 64));
+                for (let i = 0; i < activePoints.length; i += step) {
+                    const p = activePoints[i];
+                    if (p.lat < minLa) minLa = p.lat;
+                    if (p.lat > maxLa) maxLa = p.lat;
+                    if (p.lon < minLo) minLo = p.lon;
+                    if (p.lon > maxLo) maxLo = p.lon;
+                }
+                const spanDeg = Math.max(1e-4, maxLa - minLa, (maxLo - minLo) * 0.65);
+                refZoom = Math.max(4, Math.min(17, Math.log2(220 / spanDeg)));
+            }
+        }
+        const refLat = (activePoints && activePoints.length >= 2)
+            ? (0.5 * (activePoints[0].lat + activePoints[activePoints.length - 1].lat))
+            : 49.0;
+        const cosLat = Math.max(0.15, Math.cos(refLat * DEG_TO_RAD));
+        const kmPerPx = (40075.016686 * cosLat) / (512.0 * Math.pow(2, refZoom));
+        const desiredCyclePx = 26.0;
+        const cycleKm = Math.max(1e-5, kmPerPx * desiredCyclePx);
+        const cycles = Math.max(1.0, Math.min(400.0, 1.0 / cycleKm));
+        if (isAnimLocked) {
+            lockedRouteAheadDashCycles = cycles;
+        }
+        return cycles;
     }
 
     function drawGlCircle(centerX, centerY, radius, strokeWidth, fillRgb, strokeRgb, aaWidth) {
@@ -30481,6 +31125,81 @@
             if (!hasHiddenFb || bD <= aD) return [[aD, bD]];
             return subtractHiddenPortalRanges2D(aD, bD, hiddenRangesFb);
         };
+
+        // 0. Trasa vopred (Canvas2D fallback – prísne len dopredu pred hlavičkou, statické vzdialenostné čiarky)
+        if (cachedRouteAheadMode !== 'off' && !isPreviewMode && activePoints.length >= 2) {
+            const headCutFb = currentRenderHeadDist;
+            const railWidthFb = Math.max(2.2, currentLineWeight * 0.48);
+            const railCasingFb = Math.max(0.95, Math.min(1.5, currentLineWeight * 0.18));
+            const railIsDashedFb = (cachedRouteAheadMode === 'dashed');
+            const railCyclesFb = railIsDashedFb ? computeStaticRouteAheadDashCycles(false) : 0.0;
+            const railCycleKmFb = railCyclesFb > 0 ? (1.0 / railCyclesFb) : 1.0;
+            const isDoubleLaneFb = (cachedTrailMode === 'double' && routeHasAnyOverlap && !routeHasLongTripleOverlap);
+            const lanePxFb = isDoubleLaneFb ? (currentLineWeight * ROUTE_DOUBLE_LANE_FACTOR) : 0.0;
+
+            const strokeRailPassFb = (strokeStyle, widthVal, alphaVal) => {
+                ctx.save();
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = widthVal;
+                ctx.globalAlpha = alphaVal;
+                ctx.lineCap = railIsDashedFb ? 'butt' : 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                const startIdxFb = Math.max(0, currentRenderHeadIntIndex - 1);
+                for (let i = startIdxFb; i < activePoints.length - 1; i++) {
+                    const pA = activePoints[i];
+                    const pB = activePoints[i + 1];
+                    if (pB && pB.bpArcBefore) continue;
+                    const d0 = pA.cumDist || 0;
+                    const d1 = pB.cumDist || 0;
+                    if (d1 <= headCutFb) continue;
+                    const spanD = d1 - d0;
+                    const visStart = Math.max(d0, headCutFb);
+                    const subs = getClippedSubsFb(visStart, d1);
+                    if (subs.length === 0) continue;
+                    const m0 = i * 2;
+                    const m1 = (i + 1) * 2;
+                    let ax0 = activeMercCoords[m0] * zoomScale - originX;
+                    let ay0 = activeMercCoords[m0 + 1] * zoomScale - originY;
+                    let ax1 = activeMercCoords[m1] * zoomScale - originX;
+                    let ay1 = activeMercCoords[m1 + 1] * zoomScale - originY;
+                    if (lanePxFb > 0.001) {
+                        ax0 += (pA.laneOx || 0) * lanePxFb;
+                        ay0 += (pA.laneOy || 0) * lanePxFb;
+                        ax1 += (pB.laneOx || 0) * lanePxFb;
+                        ay1 += (pB.laneOy || 0) * lanePxFb;
+                    }
+                    for (let si = 0; si < subs.length; si++) {
+                        const sA = subs[si][0];
+                        const sB = subs[si][1];
+                        if (!railIsDashedFb) {
+                            const fA = (spanD > 1e-6) ? Math.max(0, Math.min(1, (sA - d0) / spanD)) : 0;
+                            const fB = (spanD > 1e-6) ? Math.max(0, Math.min(1, (sB - d0) / spanD)) : 1;
+                            ctx.moveTo(ax0 + (ax1 - ax0) * fA, ay0 + (ay1 - ay0) * fA);
+                            ctx.lineTo(ax0 + (ax1 - ax0) * fB, ay0 + (ay1 - ay0) * fB);
+                        } else {
+                            let kCycle = Math.floor(sA / railCycleKmFb);
+                            const maxCycle = Math.floor(sB / railCycleKmFb) + 1;
+                            for (let kc = kCycle; kc <= maxCycle; kc++) {
+                                const dashA = Math.max(sA, kc * railCycleKmFb);
+                                const dashB = Math.min(sB, (kc + 0.54) * railCycleKmFb);
+                                if (dashB <= dashA + 1e-7) continue;
+                                const fA = (spanD > 1e-6) ? Math.max(0, Math.min(1, (dashA - d0) / spanD)) : 0;
+                                const fB = (spanD > 1e-6) ? Math.max(0, Math.min(1, (dashB - d0) / spanD)) : 1;
+                                ctx.moveTo(ax0 + (ax1 - ax0) * fA, ay0 + (ay1 - ay0) * fA);
+                                ctx.lineTo(ax0 + (ax1 - ax0) * fB, ay0 + (ay1 - ay0) * fB);
+                            }
+                        }
+                    }
+                }
+                ctx.stroke();
+                ctx.restore();
+            };
+            const railLumFb = cachedRouteAheadColorRgb[0] * 0.299 + cachedRouteAheadColorRgb[1] * 0.587 + cachedRouteAheadColorRgb[2] * 0.114;
+            const railEdgeHexFb = (railLumFb < 0.24) ? '#f1f5f9' : '#0f172a';
+            strokeRailPassFb(railEdgeHexFb, railWidthFb + railCasingFb * 2.0, 0.46);
+            strokeRailPassFb(cachedRouteAheadColor, railWidthFb, 0.72);
+        }
 
         if (isCometMode) {
             const cometKm = cachedCometLengthKm;
@@ -30746,6 +31465,81 @@
         const anchorScreenY = glAnchorMercY * zoomScale - originY;
         const cometKm = cachedCometLengthKm;
 
+        const hiddenVec4Cnt2DShared = (typeof fill2DHiddenPortalUniformBuf === 'function') ? fill2DHiddenPortalUniformBuf(gl2DHiddenRangesBuf) : 0;
+
+        // 0. Trasa vopred (2D WebGL GPU instanced – prísne len dopredu od hlavičky, statické čiarky)
+        if (cachedRouteAheadMode !== 'off' && !isPreviewMode && activePoints.length >= 2) {
+            syncGlFullRouteBuffer();
+            const railStartSeg2D = Math.max(0, Math.min(glFullRouteVertCount - 1, currentRenderHeadIntIndex - 1));
+            const railSegCount2D = Math.max(0, (glFullRouteVertCount - 1) - railStartSeg2D);
+            if (railSegCount2D > 0) {
+                const isDoubleLaneRail2D = (trailMode === 'double' && routeHasAnyOverlap && !routeHasLongTripleOverlap);
+                const railWidth2D = Math.max(2.2, currentLineWeight * 0.48);
+                const railCasing2D = Math.max(0.95, Math.min(1.5, currentLineWeight * 0.18));
+                const railLaneScale2D = isDoubleLaneRail2D ? ((currentLineWeight * ROUTE_DOUBLE_LANE_FACTOR) / Math.max(1e-4, railWidth2D)) : 0.0;
+                const railDashCycles2D = (cachedRouteAheadMode === 'dashed') ? computeStaticRouteAheadDashCycles(false) : 0.0;
+                const railByteOff2D = railStartSeg2D * 28;
+
+                gl.useProgram(glLineProgram);
+                gl.bindBuffer(gl.ARRAY_BUFFER, glQuadVbo);
+                gl.enableVertexAttribArray(glLineLocs.a_quadPos);
+                gl.vertexAttribPointer(glLineLocs.a_quadPos, 2, gl.FLOAT, false, 0, 0);
+                setGlAttribDivisor(glLineLocs.a_quadPos, 0);
+
+                gl.bindBuffer(gl.ARRAY_BUFFER, glFullRouteVbo);
+                gl.enableVertexAttribArray(glLineLocs.a_p0);
+                gl.vertexAttribPointer(glLineLocs.a_p0, 4, gl.FLOAT, false, 28, railByteOff2D);
+                setGlAttribDivisor(glLineLocs.a_p0, 1);
+
+                gl.enableVertexAttribArray(glLineLocs.a_x0);
+                gl.vertexAttribPointer(glLineLocs.a_x0, 3, gl.FLOAT, false, 28, railByteOff2D + 16);
+                setGlAttribDivisor(glLineLocs.a_x0, 1);
+
+                gl.enableVertexAttribArray(glLineLocs.a_p1);
+                gl.vertexAttribPointer(glLineLocs.a_p1, 4, gl.FLOAT, false, 28, railByteOff2D + 28);
+                setGlAttribDivisor(glLineLocs.a_p1, 1);
+
+                gl.enableVertexAttribArray(glLineLocs.a_x1);
+                gl.vertexAttribPointer(glLineLocs.a_x1, 3, gl.FLOAT, false, 28, railByteOff2D + 44);
+                setGlAttribDivisor(glLineLocs.a_x1, 1);
+
+                gl.uniform2f(glLineLocs.u_resolution, canvasCssWidth, canvasCssHeight);
+                gl.uniform2f(glLineLocs.u_anchorScreen, anchorScreenX, anchorScreenY);
+                gl.uniform1f(glLineLocs.u_zoomScale, zoomScale);
+                gl.uniform1f(glLineLocs.u_lineWidth, railWidth2D);
+                gl.uniform1f(glLineLocs.u_aaWidth, aaWidth);
+                gl.uniform3f(glLineLocs.u_lineColor, cachedRouteAheadColorRgb[0], cachedRouteAheadColorRgb[1], cachedRouteAheadColorRgb[2]);
+                gl.uniform1f(glLineLocs.u_isComet, 0.0);
+                gl.uniform1f(glLineLocs.u_headDist, currentRenderHeadDist);
+                gl.uniform1f(glLineLocs.u_cometLength, cometKm);
+                gl.uniform1f(glLineLocs.u_isNeon, 0.0);
+                gl.uniform1f(glLineLocs.u_laneScale, railLaneScale2D);
+                gl.uniform1f(glLineLocs.u_useOverwrite, 0.0);
+                if (glLineLocs.u_hiddenRangeCount) gl.uniform1f(glLineLocs.u_hiddenRangeCount, hiddenVec4Cnt2DShared);
+                if (hiddenVec4Cnt2DShared > 0 && glLineLocs.u_hiddenRanges) gl.uniform4fv(glLineLocs.u_hiddenRanges, gl2DHiddenRangesBuf);
+                if (glLineLocs.u_railMode) gl.uniform1f(glLineLocs.u_railMode, (cachedRouteAheadMode === 'dashed') ? 2.0 : 1.0);
+                if (glLineLocs.u_dashCycles) gl.uniform1f(glLineLocs.u_dashCycles, railDashCycles2D);
+                if (glLineLocs.u_railCasingPx) gl.uniform1f(glLineLocs.u_railCasingPx, railCasing2D);
+
+                gl.blendFunc(gl.ONE, gl.ONE);
+                gl.blendEquation(glBlendMaxConstant);
+                drawGlArraysInstanced(gl.TRIANGLES, 0, 6, railSegCount2D);
+
+                if (glLineLocs.u_railMode) gl.uniform1f(glLineLocs.u_railMode, 0.0);
+                if (glLineLocs.u_dashCycles) gl.uniform1f(glLineLocs.u_dashCycles, 0.0);
+                if (glLineLocs.u_railCasingPx) gl.uniform1f(glLineLocs.u_railCasingPx, 0.0);
+
+                setGlAttribDivisor(glLineLocs.a_p0, 0);
+                setGlAttribDivisor(glLineLocs.a_x0, 0);
+                setGlAttribDivisor(glLineLocs.a_p1, 0);
+                setGlAttribDivisor(glLineLocs.a_x1, 0);
+                gl.disableVertexAttribArray(glLineLocs.a_p0);
+                gl.disableVertexAttribArray(glLineLocs.a_x0);
+                gl.disableVertexAttribArray(glLineLocs.a_p1);
+                gl.disableVertexAttribArray(glLineLocs.a_x1);
+            }
+        }
+
         // 1. Vykreslenie trasy (Celá trasa alebo Kometí chvost) cez instanced SDF kapsuly
         if (totalRenderPointsCount >= 2 && (!isCometMode || currentRenderHeadDist > 1e-5)) {
             let firstSegIdx = 0;
@@ -30843,13 +31637,16 @@
                 gl.uniform1f(glLineLocs.u_cometLength, cometKm);
                 gl.uniform1f(glLineLocs.u_laneScale, laneScale2D);
                 gl.uniform1f(glLineLocs.u_useOverwrite, useOverwrite2D ? 1.0 : 0.0);
-                const hiddenVec4Cnt2D = (typeof fill2DHiddenPortalUniformBuf === 'function') ? fill2DHiddenPortalUniformBuf(gl2DHiddenRangesBuf) : 0;
+                const hiddenVec4Cnt2D = hiddenVec4Cnt2DShared;
                 if (glLineLocs.u_hiddenRangeCount) {
                     gl.uniform1f(glLineLocs.u_hiddenRangeCount, hiddenVec4Cnt2D);
                 }
                 if (hiddenVec4Cnt2D > 0 && glLineLocs.u_hiddenRanges) {
                     gl.uniform4fv(glLineLocs.u_hiddenRanges, gl2DHiddenRangesBuf);
                 }
+                if (glLineLocs.u_railMode) gl.uniform1f(glLineLocs.u_railMode, 0.0);
+                if (glLineLocs.u_dashCycles) gl.uniform1f(glLineLocs.u_dashCycles, 0.0);
+                if (glLineLocs.u_railCasingPx) gl.uniform1f(glLineLocs.u_railCasingPx, 0.0);
 
                 // Pass 1: Neon glow pass (if enabled) – MAX blending zabraňuje sčítavaniu žiary v spojoch segmentov
                 if (isNeonOn) {
@@ -30859,10 +31656,15 @@
                     drawGlArraysInstanced(gl.TRIANGLES, 0, 6, instanceCount);
                 }
 
-                // Pass 2: Main crisp line pass – MAX blending (v jednofarebnom aj gradientovom režime)
-                // eliminuje prekrývanie polkruhových spojov kapsúl (bodky v chvoste kométy) pri nulovej extra záťaži
-                gl.blendFunc(gl.ONE, gl.ONE);
-                gl.blendEquation(glBlendMaxConstant);
+                // Pass 2: Main crisp line pass – pri koľajnici v režime Celá trasa použijeme alpha-over,
+                // aby tmavšia hlavná čiara vždy čisto prekryla sivobielu koľajnicu na križovatkách
+                if (!isCometMode && cachedRouteAheadMode !== 'off' && !isPreviewMode) {
+                    gl.blendEquation(gl.FUNC_ADD);
+                    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+                } else {
+                    gl.blendFunc(gl.ONE, gl.ONE);
+                    gl.blendEquation(glBlendMaxConstant);
+                }
                 gl.uniform1f(glLineLocs.u_isNeon, 0.0);
                 drawGlArraysInstanced(gl.TRIANGLES, 0, 6, instanceCount);
 
@@ -46799,6 +47601,32 @@
         }
     });
 
+    document.getElementById('route-ahead-mode')?.addEventListener('change', e => {
+        syncRouteAheadColorUI(e.target.value, null);
+        if (typeof glFullRouteDirty !== 'undefined') glFullRouteDirty = true;
+        if (!isAnimating && totalRenderPointsCount > 0) {
+            renderCustomCanvas();
+        }
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DRouteStyles === 'function') {
+            sync3DRouteStyles();
+        }
+    });
+
+    const onRouteAheadColorChange = (e) => {
+        syncRouteAheadColorUI(null, e.target.value);
+        if (totalRenderPointsCount > 0) {
+            renderCustomCanvas();
+        }
+        if (typeof is3DModeActive === 'function' && is3DModeActive()) {
+            if (typeof sync3DRouteStyles === 'function') sync3DRouteStyles();
+            if (typeof map3d !== 'undefined' && map3d && typeof map3d.triggerRepaint === 'function') {
+                map3d.triggerRepaint();
+            }
+        }
+    };
+    document.getElementById('route-ahead-color')?.addEventListener('input', onRouteAheadColorChange);
+    document.getElementById('route-ahead-color')?.addEventListener('change', onRouteAheadColorChange);
+
     document.getElementById('comet-length').addEventListener('change', e => {
         cachedCometLengthKm = parseFloat(e.target.value) || 3.0;
         if (!isAnimating && totalRenderPointsCount > 0) {
@@ -49146,6 +49974,10 @@
         renderCustomCanvas();
         if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof uploadRouteTo3D === 'function') {
             uploadRouteTo3D(activePoints, true, Boolean(fit3DBounds));
+            if (cached3DCamSettings.skyMood === 'sun_sync') {
+                sync3DCameraControlsUI();
+                refresh3DSunSyncPreview(true);
+            }
         }
         if (typeof updateGradConfigMeasuredStats === 'function') {
             updateGradConfigMeasuredStats();
@@ -50183,6 +51015,8 @@
             neonEffect: document.getElementById('neon-effect').value,
             trailMode: ((!(rawPoints && rawPoints.length >= 2) && pendingPreferredTrailMode) ? pendingPreferredTrailMode : document.getElementById('trail-mode').value),
             cometLength: document.getElementById('comet-length').value,
+            routeAheadMode: normalizeRouteAheadMode(document.getElementById('route-ahead-mode')?.value),
+            routeAheadColor: normalizeRouteAheadColor(document.getElementById('route-ahead-color')?.value),
             cameraMode: document.getElementById('camera-mode').value,
             cameraZoom: document.getElementById('camera-zoom').value,
             cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
@@ -50195,7 +51029,11 @@
             cam3dHillshade: cam3dHillshadeInput ? cam3dHillshadeInput.value : '0',
             cam3dSunDir: cam3dSunDirInput ? cam3dSunDirInput.value : String(CAM3D_DEFAULT_SUN_DIR_DEG),
             cam3dSkyMood: cam3dSkyMoodSel ? cam3dSkyMoodSel.value : 'day',
+            cam3dSunDiscEnabled: Boolean(cam3dSunDiscEnabled),
             cam3dBlueMarbleIntensity: cam3dBmIntensityInput ? cam3dBmIntensityInput.value : String(CAM3D_DEFAULT_BM_INTENSITY_PCT),
+            cam3dSunSyncSource: cam3dSunSyncSourceSel ? normalizeSunSyncSource(cam3dSunSyncSourceSel.value) : 'gps',
+            cam3dSunSyncStart: cam3dSunSyncStartInput ? normalizeSunSyncClockStr(cam3dSunSyncStartInput.value, CAM3D_DEFAULT_SUN_SYNC_START) : CAM3D_DEFAULT_SUN_SYNC_START,
+            cam3dSunSyncEnd: cam3dSunSyncEndInput ? normalizeSunSyncClockStr(cam3dSunSyncEndInput.value, CAM3D_DEFAULT_SUN_SYNC_END) : CAM3D_DEFAULT_SUN_SYNC_END,
             cam3dFogDensity: cam3dFogDensityInput ? cam3dFogDensityInput.value : '65',
             cam3dTerrainRange: cam3dTerrainRangeSel ? cam3dTerrainRangeSel.value : '50',
             cam3dRadarSize: cam3dRadarSizeInput ? cam3dRadarSizeInput.value : '50',
@@ -50314,7 +51152,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.636M' : 'v2.636',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.637M' : 'v2.637',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -55793,14 +56631,32 @@
             const lblHs = document.getElementById('lbl-3d-hillshade');
             if (lblHs && cam3dHillshadeInput) lblHs.innerText = curHsVal === 0 ? '0% (Vyp)' : `${curHsVal}%`;
 
-            const sunDirDisabled = isSolidOrChroma || curHsVal <= 0;
-            if (cfg3dSunDirRow) cfg3dSunDirRow.classList.toggle('group-disabled', sunDirDisabled);
+            const isSunSyncMood = Boolean(cam3dSkyMoodSel && cam3dSkyMoodSel.value === 'sun_sync');
+            const isNightMoodNow = Boolean(cam3dSkyMoodSel && cam3dSkyMoodSel.value === 'night');
+            const sunDiscEligible = !isSolidOrChroma && !isNightMoodNow;
+            const sunDirNeededByDisc = Boolean(sunDiscEligible && cam3dSunDiscEnabled && !isSunSyncMood);
+            const sunDirDisabled = isSolidOrChroma || isSunSyncMood || (curHsVal <= 0 && !sunDirNeededByDisc);
+            if (cfg3dSunDirRow) cfg3dSunDirRow.classList.toggle('group-disabled', isSolidOrChroma || (!isSunSyncMood && curHsVal <= 0 && !sunDirNeededByDisc));
             if (cam3dSunDirInput) cam3dSunDirInput.disabled = sunDirDisabled;
             const lblSunDir = document.getElementById('lbl-3d-sun-dir');
-            if (lblSunDir && cam3dSunDirInput) lblSunDir.innerText = format3DSunDirectionLabel(cam3dSunDirInput.value);
+            if (lblSunDir && cam3dSunDirInput) {
+                if (isSunSyncMood && sunSyncState.hasLiveEval) {
+                    const azRnd = Math.round(((sunSyncState.azimuthDeg % 360) + 360) % 360);
+                    const elRnd = Math.round(sunSyncState.elevDeg);
+                    lblSunDir.innerText = `${format3DSunDirectionLabel(azRnd)} • ${elRnd >= 0 ? '+' : ''}${elRnd}° • ${sunSyncState.clockStr}`;
+                } else {
+                    lblSunDir.innerText = format3DSunDirectionLabel(cam3dSunDirInput.value);
+                }
+            }
 
             if (cfg3dSkyMoodRow) cfg3dSkyMoodRow.classList.toggle('group-disabled', isSolidOrChroma);
             if (cam3dSkyMoodSel) cam3dSkyMoodSel.disabled = isSolidOrChroma;
+            if (btnToggle3DSunDisc) {
+                btnToggle3DSunDisc.disabled = !sunDiscEligible;
+                btnToggle3DSunDisc.textContent = cam3dSunDiscEnabled ? '☀️ Slnko na oblohe: ZAP' : '☀️ Slnko na oblohe: VYP';
+                btnToggle3DSunDisc.classList.toggle('active-toggle', sunDiscEligible && cam3dSunDiscEnabled);
+                btnToggle3DSunDisc.classList.toggle('inactive', !sunDiscEligible || !cam3dSunDiscEnabled);
+            }
 
             const isBlueMarbleMood = Boolean(cam3dSkyMoodSel && cam3dSkyMoodSel.value === 'blue_marble');
             if (cfg3dBmIntensityRow) {
@@ -55812,6 +56668,51 @@
                 const bmVal = Math.max(0, Math.min(100, isNaN(parseInt(cam3dBmIntensityInput.value, 10)) ? CAM3D_DEFAULT_BM_INTENSITY_PCT : parseInt(cam3dBmIntensityInput.value, 10)));
                 const lblBm = document.getElementById('lbl-3d-bm-intensity');
                 if (lblBm) lblBm.innerText = `${bmVal}%`;
+            }
+
+            if (cfg3dSunSyncRow) {
+                cfg3dSunSyncRow.style.display = isSunSyncMood ? '' : 'none';
+                cfg3dSunSyncRow.classList.toggle('group-disabled', isSolidOrChroma || !isSunSyncMood);
+            }
+            if (cam3dSunSyncSourceSel) {
+                sunSyncState.source = normalizeSunSyncSource(cam3dSunSyncSourceSel.value);
+                cam3dSunSyncSourceSel.disabled = isSolidOrChroma || !isSunSyncMood;
+            }
+            if (cam3dSunSyncStartInput) {
+                sunSyncState.startStr = normalizeSunSyncClockStr(cam3dSunSyncStartInput.value, CAM3D_DEFAULT_SUN_SYNC_START);
+                sunSyncState.startMin = parseSunSyncClockMin(sunSyncState.startStr, 330);
+                cam3dSunSyncStartInput.disabled = isSolidOrChroma || !isSunSyncMood;
+            }
+            if (cam3dSunSyncEndInput) {
+                sunSyncState.endStr = normalizeSunSyncClockStr(cam3dSunSyncEndInput.value, CAM3D_DEFAULT_SUN_SYNC_END);
+                sunSyncState.endMin = parseSunSyncClockMin(sunSyncState.endStr, 1290);
+                cam3dSunSyncEndInput.disabled = isSolidOrChroma || !isSunSyncMood;
+            }
+            const hasGpsTimesNow = hasValidTrackTimesForSunSync();
+            const showCustomTimesNow = Boolean(isSunSyncMood && (sunSyncState.source === 'custom' || !hasGpsTimesNow));
+            if (sunSyncCustomTimesRow) {
+                sunSyncCustomTimesRow.style.display = showCustomTimesNow ? '' : 'none';
+            }
+            if (cam3dSunSyncPreviewInput) {
+                cam3dSunSyncPreviewInput.disabled = isSolidOrChroma || !isSunSyncMood;
+            }
+            if (sunSyncStatusNoteEl && isSunSyncMood) {
+                const ptsRef = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+                if (sunSyncState.source === 'gps' && hasGpsTimesNow && ptsRef && ptsRef.length >= 2) {
+                    const d0 = new Date(ptsRef[0].timeMs);
+                    const d1 = new Date(ptsRef[ptsRef.length - 1].timeMs);
+                    const t0s = `${String(d0.getHours()).padStart(2, '0')}:${String(d0.getMinutes()).padStart(2, '0')}`;
+                    const t1s = `${String(d1.getHours()).padStart(2, '0')}:${String(d1.getMinutes()).padStart(2, '0')}`;
+                    sunSyncStatusNoteEl.textContent = `GPS čas trasy: ${t0s} → ${t1s}`;
+                    sunSyncStatusNoteEl.classList.remove('is-fallback');
+                } else if (sunSyncState.source === 'gps' && !hasGpsTimesNow) {
+                    sunSyncStatusNoteEl.textContent = `Trasa bez GPS času → použije sa rozsah ${sunSyncState.startStr} – ${sunSyncState.endStr}`;
+                    sunSyncStatusNoteEl.classList.add('is-fallback');
+                } else {
+                    const overNote = (sunSyncState.endMin <= sunSyncState.startMin) ? ' (+1 deň)' : '';
+                    sunSyncStatusNoteEl.textContent = `Simulovaný deň: ${sunSyncState.startStr} → ${sunSyncState.endStr}${overNote}`;
+                    sunSyncStatusNoteEl.classList.remove('is-fallback');
+                }
             }
 
             if (cfg3dFogRow) cfg3dFogRow.classList.toggle('group-disabled', isSolidOrChroma);
@@ -56972,6 +57873,38 @@
         const mood = (skyMoodOverride && CAM3D_SKY_MOODS.has(skyMoodOverride))
             ? skyMoodOverride
             : (cached3DCamSettings.skyMood || 'day');
+        if (mood === 'sun_sync') {
+            const w = getSunSyncPhaseWeights(sunSyncState.elevDeg);
+            if (w.seg === 'night') {
+                return get3DBackgroundAndSkyConfig(mapStyleVal, solidColor, 'night', pitchDegOverride);
+            }
+            if (w.seg === 'day') {
+                return get3DBackgroundAndSkyConfig(mapStyleVal, solidColor, 'day', pitchDegOverride);
+            }
+            const cfgA = get3DBackgroundAndSkyConfig(mapStyleVal, solidColor, w.seg === 'night_golden' ? 'night' : 'golden', pitchDegOverride);
+            const cfgB = get3DBackgroundAndSkyConfig(mapStyleVal, solidColor, w.seg === 'night_golden' ? 'golden' : 'day', pitchDegOverride);
+            const t = w.t;
+            const lerpNum = (a, b) => Math.round(((Number(a) || 0) + ((Number(b) || 0) - (Number(a) || 0)) * t) * 1000) / 1000;
+            return {
+                bgColor: lerpCssColor3D(cfgA.bgColor, cfgB.bgColor, t),
+                sky: (cfgA.sky && cfgB.sky) ? {
+                    'sky-color': lerpCssColor3D(cfgA.sky['sky-color'], cfgB.sky['sky-color'], t),
+                    'sky-horizon-blend': lerpNum(cfgA.sky['sky-horizon-blend'], cfgB.sky['sky-horizon-blend']),
+                    'horizon-color': lerpCssColor3D(cfgA.sky['horizon-color'], cfgB.sky['horizon-color'], t),
+                    'horizon-fog-blend': lerpNum(cfgA.sky['horizon-fog-blend'], cfgB.sky['horizon-fog-blend']),
+                    'fog-color': lerpCssColor3D(cfgA.sky['fog-color'], cfgB.sky['fog-color'], t),
+                    'fog-ground-blend': lerpNum(cfgA.sky['fog-ground-blend'], cfgB.sky['fog-ground-blend'])
+                } : (cfgA.sky || cfgB.sky || null),
+                rasterBrightnessMin: lerpNum(cfgA.rasterBrightnessMin || 0.0, cfgB.rasterBrightnessMin || 0.0),
+                rasterBrightnessMax: lerpNum(cfgA.rasterBrightnessMax, cfgB.rasterBrightnessMax),
+                rasterSaturation: lerpNum(cfgA.rasterSaturation, cfgB.rasterSaturation),
+                rasterContrast: lerpNum(cfgA.rasterContrast, cfgB.rasterContrast),
+                rasterHueRotate: lerpNum(cfgA.rasterHueRotate || 0, cfgB.rasterHueRotate || 0),
+                hillshadeShadow: lerpCssColor3D(cfgA.hillshadeShadow, cfgB.hillshadeShadow, t),
+                hillshadeHighlight: lerpCssColor3D(cfgA.hillshadeHighlight, cfgB.hillshadeHighlight, t),
+                hillshadeAccent: lerpCssColor3D(cfgA.hillshadeAccent, cfgB.hillshadeAccent, t)
+            };
+        }
         const bmPctNow = Number.isFinite(cached3DCamSettings.blueMarbleIntensityPct)
             ? Math.max(0, Math.min(100, cached3DCamSettings.blueMarbleIntensityPct))
             : CAM3D_DEFAULT_BM_INTENSITY_PCT;
@@ -57384,6 +58317,11 @@
         if (isTopo && cached3DCamSettings.skyMood === 'night') {
             return Math.min(clamped, 0.22);
         }
+        if (isTopo && cached3DCamSettings.skyMood === 'sun_sync') {
+            const w = getSunSyncPhaseWeights(sunSyncState.elevDeg);
+            const nightCap = Math.min(clamped, 0.22);
+            return Math.round((clamped + (nightCap - clamped) * w.nightFrac) * 1000) / 1000;
+        }
         return clamped;
     }
 
@@ -57470,8 +58408,13 @@
             });
             // Čisté plastické tieňovanie svahov (metóda 'igor' v MapLibre v5.5+ bez sivého závoja + živá poloha slnka)
             {
-                const hsExag = computeEffective3DHillshadeExag(cfg3d.hillshadePct, mapStyleVal);
-                const sunDir = normalize3DSunDirDeg(cfg3d.sunDirectionDeg);
+                const hsExagBase = computeEffective3DHillshadeExag(cfg3d.hillshadePct, mapStyleVal);
+                const hsExag = (cfg3d.skyMood === 'sun_sync')
+                    ? computeSunSyncHillshadeExag(hsExagBase, sunSyncState.elevDeg)
+                    : hsExagBase;
+                const sunDir = (cfg3d.skyMood === 'sun_sync' && sunSyncState.hasLiveEval)
+                    ? normalize3DSunDirDeg(Math.round(sunSyncState.azimuthDeg))
+                    : normalize3DSunDirDeg(cfg3d.sunDirectionDeg);
                 const hsPaint = {
                     'hillshade-exaggeration': hsExag,
                     'hillshade-illumination-direction': sunDir,
@@ -57519,13 +58462,101 @@
         map3d.setPaintProperty('topo-dim-3d-layer', 'background-opacity', effective);
     }
 
-    // Živé prepínanie tieňovania svahov (hillshade) a nálady oblohy / nočného neónu bez rebuildu mapy (len PC, len 3D)
-    function sync3DEnvironmentEffects() {
+    function computeSunSyncHillshadeExag(baseExag, elevDeg) {
+        if (baseExag <= 0) return 0;
+        const w = getSunSyncPhaseWeights(elevDeg);
+        const mult = w.nightFrac * 0.65 + w.goldenFrac * 1.12 + w.dayFrac * 1.0;
+        return Math.max(0, Math.min(1.0, Math.round(baseExag * mult * 1000) / 1000));
+    }
+
+    function updateSunSyncUiReadouts(nowMs, force = false) {
+        if (!force && (nowMs - sunSyncState.lastUiLabelMs) < 220) return;
+        sunSyncState.lastUiLabelMs = nowMs;
+        const azRnd = Math.round(((sunSyncState.azimuthDeg % 360) + 360) % 360);
+        const elRnd = Math.round(sunSyncState.elevDeg);
+        const elTxt = `${elRnd >= 0 ? '+' : ''}${elRnd}°`;
+        const phaseTxt = getSunSyncPhaseLabel(sunSyncState.elevDeg, azRnd);
+        const lblPhase = document.getElementById('lbl-3d-sun-sync-phase');
+        if (lblPhase) lblPhase.innerText = phaseTxt;
+        const lblPrev = document.getElementById('lbl-3d-sun-sync-preview');
+        if (lblPrev) lblPrev.innerText = `${sunSyncState.clockStr} • ${elTxt}`;
+        if (cached3DCamSettings.skyMood === 'sun_sync') {
+            const lblSunDir = document.getElementById('lbl-3d-sun-dir');
+            if (lblSunDir) lblSunDir.innerText = `${format3DSunDirectionLabel(azRnd)} • ${elTxt} • ${sunSyncState.clockStr}`;
+            if (cam3dSunDirInput) cam3dSunDirInput.value = String(azRnd);
+        }
+    }
+
+    function update3DSunSyncAt(latDeg, lonDeg, rawTrackTimeMs, routeFrac01, nowMs = performance.now(), force = false, fastTransit = false) {
+        if (cached3DCamSettings.skyMood !== 'sun_sync') return false;
+        const lat = Number.isFinite(latDeg) ? latDeg : (activePoints?.[0]?.lat ?? rawPoints?.[0]?.lat ?? 49.44);
+        const lon = Number.isFinite(lonDeg) ? lonDeg : (activePoints?.[0]?.lon ?? rawPoints?.[0]?.lon ?? 18.79);
+        const res = resolveSunSyncDateMs(routeFrac01, rawTrackTimeMs, lat, lon);
+        const sol = computeSolarPositionDeg(res.dateMs, lat, lon);
+        sunSyncState.lat = lat;
+        sunSyncState.lon = lon;
+        sunSyncState.azimuthDeg = sol.azimuthDeg;
+        sunSyncState.elevDeg = sol.elevDeg;
+        sunSyncState.clockStr = res.clockStr;
+        sunSyncState.usingCustomFallback = res.usingCustomFallback;
+        sunSyncState.hasLiveEval = true;
+
+        updateSunSyncUiReadouts(nowMs, force);
+
+        if (!map3d || !map3dReady || !is3DModeActive()) return false;
+        const minIntervalMs = fastTransit ? (IS_MOBILE_BROWSER ? 85 : 48) : (IS_MOBILE_BROWSER ? 220 : 120);
+        const minElevDelta = fastTransit ? 0.14 : 0.22;
+        const dElev = Number.isFinite(sunSyncState.lastAppliedElevDeg) ? Math.abs(sol.elevDeg - sunSyncState.lastAppliedElevDeg) : 999;
+        let dAz = Number.isFinite(sunSyncState.lastAppliedAzDeg) ? Math.abs(sol.azimuthDeg - sunSyncState.lastAppliedAzDeg) : 999;
+        if (dAz > 180) dAz = 360 - dAz;
+        if (!force && ((nowMs - sunSyncState.lastAppliedMs) < minIntervalMs || (dElev < minElevDelta && dAz < 1.0))) {
+            return false;
+        }
+        sunSyncState.lastAppliedElevDeg = sol.elevDeg;
+        sunSyncState.lastAppliedAzDeg = sol.azimuthDeg;
+        sunSyncState.lastAppliedMs = nowMs;
+
+        const pitchNow = (typeof map3d.getPitch === 'function') ? map3d.getPitch() : cached3DCamSettings.pitch;
+        sync3DEnvironmentEffects(pitchNow);
+        return true;
+    }
+
+    function refresh3DSunSyncPreview(force = true) {
+        if (cached3DCamSettings.skyMood !== 'sun_sync') return;
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        const u = Math.max(0, Math.min(1, Number.isFinite(sunSyncState.previewFrac) ? sunSyncState.previewFrac : 0));
+        let lat = 49.44, lon = 18.79, tMs = NaN;
+        if (pts && pts.length >= 2) {
+            const fIdx = u * (pts.length - 1);
+            const i0 = Math.floor(fIdx);
+            const i1 = Math.min(pts.length - 1, i0 + 1);
+            const f = fIdx - i0;
+            lat = pts[i0].lat + (pts[i1].lat - pts[i0].lat) * f;
+            lon = pts[i0].lon + (pts[i1].lon - pts[i0].lon) * f;
+            if (Number.isFinite(pts[i0].timeMs) && Number.isFinite(pts[i1].timeMs)) {
+                tMs = pts[i0].timeMs + (pts[i1].timeMs - pts[i0].timeMs) * f;
+            }
+        }
+        update3DSunSyncAt(lat, lon, tMs, u, performance.now(), force);
+    }
+
+    // Živé prepínanie tieňovania svahov (hillshade) a nálady oblohy / nočného neónu / Sun-Sync bez rebuildu mapy
+    function sync3DEnvironmentEffects(pitchDegOverride = null) {
         if (!map3d || !map3dReady || !is3DModeActive()) return;
         const cfg = get3DBasemapConfig();
         const cfg3d = get3DCameraSettings(true);
+        if (cfg3d.skyMood === 'sun_sync' && !sunSyncState.hasLiveEval) {
+            const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+            const p0 = (pts && pts.length > 0) ? pts[0] : null;
+            const resInit = resolveSunSyncDateMs(sunSyncState.previewFrac, p0?.timeMs, p0?.lat ?? 49.44, p0?.lon ?? 18.79);
+            const solInit = computeSolarPositionDeg(resInit.dateMs, p0?.lat ?? 49.44, p0?.lon ?? 18.79);
+            sunSyncState.azimuthDeg = solInit.azimuthDeg;
+            sunSyncState.elevDeg = solInit.elevDeg;
+            sunSyncState.clockStr = resInit.clockStr;
+            sunSyncState.hasLiveEval = true;
+        }
         const mapStyleVal = document.getElementById('map-style')?.value || 'satellite_hybrid';
-        const envCfg = get3DBackgroundAndSkyConfig(mapStyleVal, cfg.solidColor || null, cfg3d.skyMood);
+        const envCfg = get3DBackgroundAndSkyConfig(mapStyleVal, cfg.solidColor || null, cfg3d.skyMood, pitchDegOverride);
 
         const map3dEl = document.getElementById('map-3d');
         if (map3dEl) map3dEl.style.background = envCfg.bgColor;
@@ -57570,8 +58601,13 @@
                             }
                         }
                     }
-                    const hsExag = computeEffective3DHillshadeExag(cfg3d.hillshadePct, mapStyleVal);
-                    const sunDir = normalize3DSunDirDeg(cfg3d.sunDirectionDeg);
+                    const hsExagBase = computeEffective3DHillshadeExag(cfg3d.hillshadePct, mapStyleVal);
+                    const hsExag = (cfg3d.skyMood === 'sun_sync')
+                        ? computeSunSyncHillshadeExag(hsExagBase, sunSyncState.elevDeg)
+                        : hsExagBase;
+                    const sunDir = (cfg3d.skyMood === 'sun_sync' && sunSyncState.hasLiveEval)
+                        ? normalize3DSunDirDeg(Math.round(sunSyncState.azimuthDeg))
+                        : normalize3DSunDirDeg(cfg3d.sunDirectionDeg);
                     map3d.setLayoutProperty('hillshade-3d-layer', 'visibility', hsExag > 0 ? 'visible' : 'none');
                     map3d.setPaintProperty('hillshade-3d-layer', 'hillshade-exaggeration', hsExag);
                     map3d.setPaintProperty('hillshade-3d-layer', 'hillshade-illumination-direction', sunDir);
@@ -58808,6 +59844,8 @@
         uniform float u_refClipW;
         uniform float u_laneOffsetPx;
         uniform float u_useOverwrite;
+        uniform float u_railMode;
+        uniform float u_railCasingPx;
 
         varying vec2 v_localPos;
         varying float v_segLen;
@@ -58835,39 +59873,53 @@
                 gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
                 return;
             }
-            if (d0 >= u_headDist || u_headDist <= 1e-6) {
-                gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-                return;
-            }
-            if (u_useOverwrite > 0.5 && ov0 >= 0.0 && ov1 >= 0.0 && ov0 < u_headDist - 0.040 && ov1 < u_headDist - 0.040) {
-                gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-                return;
-            }
-
             vec3 p0 = vec3(a_p0.xy, a_p0.z + u_liftMercZ);
             vec3 p1 = vec3(a_p1.xy, a_p1.z + u_liftMercZ);
 
-            if (d1 > u_headDist) {
-                float tipFrac = clamp((u_headDist - d0) / max(1e-7, d1 - d0), 0.0, 1.0);
-                p1 = mix(p0, p1, tipFrac);
-                d1 = u_headDist;
-                m1 = mix(m0, m1, tipFrac);
-                lane1 = mix(lane0, lane1, tipFrac);
-                if (ov0 >= 0.0 && ov1 >= 0.0) ov1 = mix(ov0, ov1, tipFrac);
-            }
-
-            if (u_isComet > 0.5) {
-                float tailStartDist = max(0.0, u_headDist - u_cometLength);
-                if (d1 <= tailStartDist) {
+            if (u_railMode > 0.5) {
+                if (d1 <= u_headDist) {
                     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
                     return;
                 }
-                if (d0 < tailStartDist && d1 > tailStartDist) {
-                    float cutFrac = clamp((tailStartDist - d0) / max(1e-7, d1 - d0), 0.0, 1.0);
+                if (d0 < u_headDist && d1 > u_headDist) {
+                    float cutFrac = clamp((u_headDist - d0) / max(1e-7, d1 - d0), 0.0, 1.0);
                     p0 = mix(p0, p1, cutFrac);
-                    d0 = tailStartDist;
+                    d0 = u_headDist;
                     m0 = mix(m0, m1, cutFrac);
                     lane0 = mix(lane0, lane1, cutFrac);
+                }
+            } else {
+                if (d0 >= u_headDist || u_headDist <= 1e-6) {
+                    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+                    return;
+                }
+                if (u_useOverwrite > 0.5 && ov0 >= 0.0 && ov1 >= 0.0 && ov0 < u_headDist - 0.040 && ov1 < u_headDist - 0.040) {
+                    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+                    return;
+                }
+
+                if (d1 > u_headDist) {
+                    float tipFrac = clamp((u_headDist - d0) / max(1e-7, d1 - d0), 0.0, 1.0);
+                    p1 = mix(p0, p1, tipFrac);
+                    d1 = u_headDist;
+                    m1 = mix(m0, m1, tipFrac);
+                    lane1 = mix(lane0, lane1, tipFrac);
+                    if (ov0 >= 0.0 && ov1 >= 0.0) ov1 = mix(ov0, ov1, tipFrac);
+                }
+
+                if (u_isComet > 0.5) {
+                    float tailStartDist = max(0.0, u_headDist - u_cometLength);
+                    if (d1 <= tailStartDist) {
+                        gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+                        return;
+                    }
+                    if (d0 < tailStartDist && d1 > tailStartDist) {
+                        float cutFrac = clamp((tailStartDist - d0) / max(1e-7, d1 - d0), 0.0, 1.0);
+                        p0 = mix(p0, p1, cutFrac);
+                        d0 = tailStartDist;
+                        m0 = mix(m0, m1, cutFrac);
+                        lane0 = mix(lane0, lane1, cutFrac);
+                    }
                 }
             }
 
@@ -58947,7 +59999,8 @@
             vec2 dir = (segLen > 1e-4) ? (diff / segLen) : vec2(1.0, 0.0);
             vec2 nrm = vec2(-dir.y, dir.x);
 
-            float halfSpan = 0.5 * u_lineWidth * wScale + u_halfSpanExtra + u_aaWidth * 2.0;
+            float railExtra = (u_railMode > 0.5) ? u_railCasingPx : 0.0;
+            float halfSpan = 0.5 * u_lineWidth * wScale + u_halfSpanExtra + railExtra + u_aaWidth * 2.0;
             float localX = (a_quadPos.x < 0.0) ? (-halfSpan) : (segLen + halfSpan);
             float localY = a_quadPos.y * halfSpan;
 
@@ -59028,6 +60081,8 @@
         uniform float u_opacity;
         uniform float u_useOverwrite;
         uniform float u_dashCycles;
+        uniform float u_railMode;
+        uniform float u_railCasingPx;
 
         varying vec2 v_localPos;
         varying float v_segLen;
@@ -59156,6 +60211,49 @@
             float t = (v_segLen > 1e-4) ? (clampedX / v_segLen) : 0.0;
             float routeDist = mix(v_d0, v_d1, t);
 
+            if (u_railMode > 0.5) {
+                if (routeDist <= u_headDist) {
+                    discard;
+                }
+                float dashAlpha = 1.0;
+                if (u_railMode > 1.5 && u_dashCycles > 0.5) {
+                    float dashPhase = fract(routeDist * u_dashCycles);
+                    float segDistPerPx = abs(v_d1 - v_d0) / max(1.0, v_segLen);
+                    float dashAa = clamp(segDistPerPx * u_dashCycles * 1.15, 0.008, 0.14);
+                    dashAlpha = smoothstep(0.0, dashAa, dashPhase) * (1.0 - smoothstep(0.54 - dashAa, 0.54, dashPhase));
+                    if (dashAlpha <= 0.004) {
+                        discard;
+                    }
+                }
+                float rCore = 0.5 * u_lineWidth;
+                float rOuter = rCore + u_railCasingPx;
+                vec3 railCoreCol = u_lineColor;
+                float railLum = dot(railCoreCol, vec3(0.299, 0.587, 0.114));
+                vec3 railEdgeCol = (railLum < 0.24) ? vec3(0.945, 0.961, 0.976) : vec3(0.059, 0.090, 0.165);
+                if (u_passMode < 0.5) {
+                    float oCov = 1.0 - smoothstep(rOuter - u_aaWidth, rOuter + u_aaWidth, distToAxis);
+                    if (oCov <= 0.002) discard;
+                    float cMix = 1.0 - smoothstep(rCore - u_aaWidth, rCore + u_aaWidth, distToAxis);
+                    vec3 rc = mix(railEdgeCol, railCoreCol, cMix);
+                    float ra = oCov * mix(0.46, 0.72, cMix) * dashAlpha * u_opacity;
+                    if (ra <= 0.002) discard;
+                    gl_FragColor = vec4(rc * ra, ra);
+                    return;
+                }
+                if (u_passMode < 1.5) {
+                    if (distToAxis > rCore || (u_railMode > 1.5 && dashAlpha < 0.25)) discard;
+                    float ra = 0.72 * dashAlpha * u_opacity;
+                    if (ra <= 0.002) discard;
+                    gl_FragColor = vec4(railCoreCol * ra, ra);
+                    return;
+                }
+                if (distToAxis <= rCore || distToAxis >= rOuter + u_aaWidth) discard;
+                float eCov = 1.0 - smoothstep(rOuter - u_aaWidth, rOuter + u_aaWidth, distToAxis);
+                float ea = 0.46 * eCov * dashAlpha * u_opacity;
+                if (ea <= 0.002) discard;
+                gl_FragColor = vec4(railEdgeCol * ea, ea);
+                return;
+            }
             if (u_dashCycles > 0.5) {
                 float dashFrac = fract(routeDist * u_dashCycles);
                 if (dashFrac > 0.56) {
@@ -59350,6 +60448,79 @@
             }
             vec3 premulCol = coreCol * coreAlpha + radarCol * radarAlpha * (1.0 - coreAlpha);
             gl_FragColor = vec4(premulCol, outAlpha);
+        }
+    `;
+
+    const GL3D_SUN_VS = `
+        precision highp float;
+        attribute vec2 a_quadPos;
+        varying vec2 v_ndc;
+        void main() {
+            v_ndc = a_quadPos;
+            gl_Position = vec4(a_quadPos, 0.9999, 1.0);
+        }
+    `;
+
+    const GL3D_SUN_FS = `
+        precision highp float;
+        uniform mat3 u_invRayMat;
+        uniform vec3 u_sunDir;
+        uniform float u_sunElevDeg;
+        uniform float u_opacity;
+
+        varying vec2 v_ndc;
+
+        void main() {
+            vec3 rayDir = normalize(u_invRayMat * vec3(v_ndc, 1.0));
+            // Jemné utlmenie pod matematickým horizontom (poistka za okrajom 3D dlaždíc)
+            float horizMask = smoothstep(-0.022, 0.006, rayDir.z);
+            if (horizMask <= 0.002) discard;
+
+            float setVis = smoothstep(-3.8, 0.8, u_sunElevDeg);
+            if (setVis <= 0.002) discard;
+
+            float cosAng = clamp(dot(rayDir, u_sunDir), -1.0, 1.0);
+            float ang = acos(cosAng);
+
+            // Plynulý farebný prechod: vysoko biela -> žltá (17°..5°) -> oranžovo-červená pri horizonte (5°..-1°)
+            float tYellow = 1.0 - smoothstep(4.5, 17.5, u_sunElevDeg);
+            float tOrange = 1.0 - smoothstep(-1.2, 5.5, u_sunElevDeg);
+
+            vec3 coreCol = mix(vec3(1.00, 0.995, 0.96), vec3(1.00, 0.92, 0.64), tYellow);
+            coreCol = mix(coreCol, vec3(1.00, 0.60, 0.20), tOrange);
+
+            vec3 coronaCol = mix(vec3(1.00, 0.95, 0.80), vec3(1.00, 0.76, 0.32), tYellow);
+            coronaCol = mix(coronaCol, vec3(1.00, 0.39, 0.10), tOrange);
+
+            vec3 glowCol = mix(vec3(0.94, 0.97, 1.00), vec3(1.00, 0.70, 0.34), tYellow);
+            glowCol = mix(glowCol, vec3(0.98, 0.36, 0.12), tOrange);
+
+            // Zdanlivý polomer kotúča (~1.05°; pri horizonte opticky mierne väčší)
+            float discRad = mix(0.0175, 0.0235, tOrange);
+            float discSoft = mix(0.0032, 0.0056, tOrange);
+
+            float discVis = smoothstep(-1.4, 0.4, u_sunElevDeg);
+            float disc = (1.0 - smoothstep(discRad - discSoft, discRad + discSoft, ang)) * discVis;
+            float hotCenter = (1.0 - smoothstep(0.0, discRad * 0.76, ang)) * discVis * (1.0 - 0.52 * tOrange);
+
+            // Koróna okolo kotúča + široký Mie atmosférický rozptyl
+            float corona = exp(-ang / mix(0.036, 0.058, tYellow)) * (0.64 + 0.24 * tOrange) * smoothstep(-2.4, 0.6, u_sunElevDeg);
+            float mieHalo = pow(max(0.0, cosAng), mix(14.0, 6.5, tOrange)) * (0.20 + 0.22 * tYellow + 0.12 * tOrange) * setVis;
+
+            // Smerová žiara na obzore v azimute slnka (presvetlí horizont aj keď je kotúč tesne nad okrajom záberu)
+            vec2 rayH = normalize(rayDir.xy + vec2(1e-6));
+            vec2 sunH = normalize(u_sunDir.xy + vec2(1e-6));
+            float azMatch = pow(max(0.0, dot(rayH, sunH)), mix(4.0, 2.6, tOrange));
+            float horizBand = exp(-max(0.0, rayDir.z) / mix(0.11, 0.17, tOrange));
+            float horizGlow = azMatch * horizBand * (0.13 + 0.28 * tYellow + 0.15 * tOrange) * setVis;
+
+            float discA = clamp(disc, 0.0, 1.0) * horizMask * u_opacity;
+            vec3 glowAdd = (glowCol * (mieHalo + horizGlow) + coronaCol * corona) * horizMask * u_opacity;
+            vec3 discPremul = (coreCol + vec3(0.32, 0.28, 0.20) * hotCenter) * discA;
+            float outA = clamp(discA + corona * 0.26 * horizMask * u_opacity, 0.0, 1.0);
+            vec3 outRgb = min(vec3(1.0), discPremul + glowAdd);
+            if (outA <= 0.001 && max(outRgb.r, max(outRgb.g, outRgb.b)) <= 0.002) discard;
+            gl_FragColor = vec4(outRgb, outA);
         }
     `;
 
@@ -60067,8 +61238,11 @@
             return;
         }
 
+        const hasRailAheadNow = (cachedRouteAheadMode !== 'off');
         const lookBack = IS_MOBILE_BROWSER ? 90 : 120;
-        const lookAhead = IS_MOBILE_BROWSER ? 220 : 340;
+        const lookAhead = hasRailAheadNow
+            ? (IS_MOBILE_BROWSER ? 650 : 900)
+            : (IS_MOBILE_BROWSER ? 220 : 340);
         const winLo = Math.max(0, gl3dHeadSearchIdx - lookBack);
         const winHi = Math.min(gl3dVertCount - 1, gl3dHeadSearchIdx + lookAhead);
         const winLen = winHi - winLo + 1;
@@ -60081,8 +61255,12 @@
         const zoomTagNow = Math.max(1, Math.min(25, Math.floor((typeof map3d.getZoom === 'function') ? map3d.getZoom() : 14)));
         const targetDemTag = Math.min(14, zoomTagNow);
         const curGen = gl3dDemTileGen;
-        const maxQueries = IS_MOBILE_BROWSER ? 10 : 28;
-        const timeBudgetMs = IS_MOBILE_BROWSER ? 0.45 : 1.05;
+        const maxQueries = hasRailAheadNow
+            ? (IS_MOBILE_BROWSER ? 24 : 36)
+            : (IS_MOBILE_BROWSER ? 10 : 28);
+        const timeBudgetMs = hasRailAheadNow
+            ? (IS_MOBILE_BROWSER ? 0.85 : 1.25)
+            : (IS_MOBILE_BROWSER ? 0.45 : 1.05);
         const zTol = Math.max(1e-9, gl3dInvEarthCirc * 0.18);
         const tStart = performance.now();
 
@@ -60668,6 +61846,16 @@
                     this._compProg = compProg;
                     this._clearProg = clearProg;
                     this._downProg = downProg;
+                    const sunProg = createGlProgram(glCtx, GL3D_SUN_VS, GL3D_SUN_FS);
+                    this._sunProg = sunProg;
+                    this._sunLocs = sunProg ? {
+                        a_quadPos: glCtx.getAttribLocation(sunProg, 'a_quadPos'),
+                        u_invRayMat: glCtx.getUniformLocation(sunProg, 'u_invRayMat'),
+                        u_sunDir: glCtx.getUniformLocation(sunProg, 'u_sunDir'),
+                        u_sunElevDeg: glCtx.getUniformLocation(sunProg, 'u_sunElevDeg'),
+                        u_opacity: glCtx.getUniformLocation(sunProg, 'u_opacity')
+                    } : null;
+                    this._sunInvRayBuf = new Float32Array(9);
                     const airCurtainProg = createGlProgram(glCtx, GL3D_AIR_CURTAIN_VS, GL3D_AIR_CURTAIN_FS);
                     this._airCurtainProg = airCurtainProg;
                     this._airCurtainLocs = airCurtainProg ? {
@@ -60784,7 +61972,9 @@
                         u_opacity: glCtx.getUniformLocation(lineProg, 'u_opacity'),
                         u_laneOffsetPx: glCtx.getUniformLocation(lineProg, 'u_laneOffsetPx'),
                         u_useOverwrite: glCtx.getUniformLocation(lineProg, 'u_useOverwrite'),
-                        u_dashCycles: glCtx.getUniformLocation(lineProg, 'u_dashCycles')
+                        u_dashCycles: glCtx.getUniformLocation(lineProg, 'u_dashCycles'),
+                        u_railMode: glCtx.getUniformLocation(lineProg, 'u_railMode'),
+                        u_railCasingPx: glCtx.getUniformLocation(lineProg, 'u_railCasingPx')
                     };
 
                     this._circleLocs = {
@@ -60950,6 +62140,7 @@
                         this._vaoComp   = makeQuadVao(this._compLocs.a_quadPos);
                         this._vaoClear  = makeQuadVao(this._clearLocs.a_quadPos);
                         this._vaoDown   = makeQuadVao(this._downLocs.a_quadPos);
+                        this._vaoSun    = (this._sunLocs && this._sunLocs.a_quadPos >= 0) ? makeQuadVao(this._sunLocs.a_quadPos) : null;
 
                         glCtx.bindVertexArray(null);
                     }
@@ -60980,6 +62171,7 @@
                         if (this._vaoComp) glCtx.deleteVertexArray(this._vaoComp);
                         if (this._vaoClear) glCtx.deleteVertexArray(this._vaoClear);
                         if (this._vaoDown) glCtx.deleteVertexArray(this._vaoDown);
+                        if (this._vaoSun) glCtx.deleteVertexArray(this._vaoSun);
                     }
                     if (this._quadVbo) glCtx.deleteBuffer(this._quadVbo);
                     if (this._routeVbo) glCtx.deleteBuffer(this._routeVbo);
@@ -60998,7 +62190,11 @@
                     if (this._compProg) glCtx.deleteProgram(this._compProg);
                     if (this._clearProg) glCtx.deleteProgram(this._clearProg);
                     if (this._downProg) glCtx.deleteProgram(this._downProg);
+                    if (this._sunProg) glCtx.deleteProgram(this._sunProg);
                 } catch (err) {}
+                this._vaoSun = null;
+                this._sunProg = null;
+                this._sunLocs = null;
                 this._vaoLine = null;
                 this._vaoLineRev = null;
                 this._vaoCircle = null;
@@ -61039,8 +62235,103 @@
                 map3dCustomGlReady = false;
             },
 
+            _renderSkySun(glCtx, rawMatrix) {
+                if (!this._sunProg || !this._sunLocs || !cached3DCamSettings.sunDiscEnabled) return;
+                const mapStyleVal = document.getElementById('map-style')?.value || 'satellite_hybrid';
+                if (mapStyleVal === 'none' || mapStyleVal === 'green' || mapStyleVal === 'blue' || mapStyleVal === 'red') return;
+                const mood = cached3DCamSettings.skyMood || 'day';
+                if (mood === 'night') return;
+
+                let azDeg = normalize3DSunDirDeg(cached3DCamSettings.sunDirectionDeg);
+                let elDeg = 10.5;
+                if (mood === 'sun_sync') {
+                    if (!sunSyncState.hasLiveEval) {
+                        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+                        const p0 = (pts && pts.length > 0) ? pts[0] : null;
+                        const res0 = resolveSunSyncDateMs(sunSyncState.previewFrac, p0?.timeMs, p0?.lat ?? 49.44, p0?.lon ?? 18.79);
+                        const sol0 = computeSolarPositionDeg(res0.dateMs, p0?.lat ?? 49.44, p0?.lon ?? 18.79);
+                        sunSyncState.azimuthDeg = sol0.azimuthDeg;
+                        sunSyncState.elevDeg = sol0.elevDeg;
+                        sunSyncState.clockStr = res0.clockStr;
+                        sunSyncState.hasLiveEval = true;
+                    }
+                    azDeg = sunSyncState.azimuthDeg;
+                    elDeg = sunSyncState.elevDeg;
+                } else if (mood === 'golden') {
+                    elDeg = 4.2;
+                } else {
+                    elDeg = 10.5;
+                }
+                if (!Number.isFinite(elDeg) || elDeg < -4.0) return;
+
+                // Presná inverzná 3×3 matica pohľadového lúča z riadkov [0, 1, 3] MapLibre mainMatrix
+                const a00 = rawMatrix[0], a01 = rawMatrix[4], a02 = rawMatrix[8];
+                const a10 = rawMatrix[1], a11 = rawMatrix[5], a12 = rawMatrix[9];
+                const a20 = rawMatrix[3], a21 = rawMatrix[7], a22 = rawMatrix[11];
+                const c00 = a11 * a22 - a12 * a21;
+                const c01 = a12 * a20 - a10 * a22;
+                const c02 = a10 * a21 - a11 * a20;
+                const det = a00 * c00 + a01 * c01 + a02 * c02;
+                if (!Number.isFinite(det) || Math.abs(det) < 1e-18) return;
+                const invDet = 1.0 / det;
+                const m0 = c00 * invDet;
+                const m1 = c01 * invDet;
+                const m2 = c02 * invDet;
+                const m3 = (a02 * a21 - a01 * a22) * invDet;
+                const m4 = (a00 * a22 - a02 * a20) * invDet;
+                const m5 = (a01 * a20 - a00 * a21) * invDet;
+                const m6 = (a01 * a12 - a02 * a11) * invDet;
+                const m7 = (a02 * a10 - a00 * a12) * invDet;
+                const m8 = (a00 * a11 - a01 * a10) * invDet;
+                const maxAbs = Math.max(
+                    Math.abs(m0), Math.abs(m1), Math.abs(m2),
+                    Math.abs(m3), Math.abs(m4), Math.abs(m5),
+                    Math.abs(m6), Math.abs(m7), Math.abs(m8)
+                );
+                if (!Number.isFinite(maxAbs) || maxAbs < 1e-18) return;
+                const normScale = 1.0 / maxAbs;
+                const buf = this._sunInvRayBuf;
+                buf[0] = m0 * normScale; buf[1] = m1 * normScale; buf[2] = m2 * normScale;
+                buf[3] = m3 * normScale; buf[4] = m4 * normScale; buf[5] = m5 * normScale;
+                buf[6] = m6 * normScale; buf[7] = m7 * normScale; buf[8] = m8 * normScale;
+
+                const azRad = azDeg * DEG_TO_RAD;
+                const elRad = elDeg * DEG_TO_RAD;
+                const cosEl = Math.cos(elRad);
+                const sdx = cosEl * Math.sin(azRad);
+                const sdy = -cosEl * Math.cos(azRad);
+                const sdz = Math.sin(elRad);
+
+                const SL = this._sunLocs;
+                glCtx.enable(glCtx.BLEND);
+                glCtx.blendEquation(glCtx.FUNC_ADD);
+                glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
+                glCtx.enable(glCtx.DEPTH_TEST);
+                glCtx.depthFunc(glCtx.LEQUAL);
+                glCtx.depthMask(false);
+                glCtx.disable(glCtx.STENCIL_TEST);
+                glCtx.disable(glCtx.CULL_FACE);
+
+                glCtx.useProgram(this._sunProg);
+                if (this._isWebGL2 && this._vaoSun) {
+                    glCtx.bindVertexArray(this._vaoSun);
+                } else {
+                    if (this._isWebGL2) glCtx.bindVertexArray(null);
+                    glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._quadVbo);
+                    glCtx.enableVertexAttribArray(SL.a_quadPos);
+                    glCtx.vertexAttribPointer(SL.a_quadPos, 2, glCtx.FLOAT, false, 0, 0);
+                    if (this._isWebGL2) glCtx.vertexAttribDivisor(SL.a_quadPos, 0);
+                    else if (this._instExt) this._instExt.vertexAttribDivisorANGLE(SL.a_quadPos, 0);
+                }
+                glCtx.uniformMatrix3fv(SL.u_invRayMat, false, buf);
+                glCtx.uniform3f(SL.u_sunDir, sdx, sdy, sdz);
+                glCtx.uniform1f(SL.u_sunElevDeg, elDeg);
+                glCtx.uniform1f(SL.u_opacity, 1.0);
+                glCtx.drawArrays(glCtx.TRIANGLES, 0, 6);
+            },
+
             render(glCtx, options) {
-                if (!is3DCustomGlActive() || gl3dVertCount < 2 || gl3dOpacity <= 0.002) return;
+                if (!is3DCustomGlActive()) return;
                 if (typeof glCtx.isContextLost === 'function' && glCtx.isContextLost()) return;
 
                 const fbW = glCtx.drawingBufferWidth || 1;
@@ -61058,6 +62349,11 @@
                         ? options.defaultProjectionData.mainMatrix
                         : ((options && options.modelViewProjectionMatrix) ? options.modelViewProjectionMatrix : options);
                     if (!rawMatrix || rawMatrix.length < 16) return;
+
+                    // 0. 3D Slnko a smerová žiara na oblohe (vykreslí sa za horami cez DEPTH_TEST a pred trasou aj neónovým Bloomom)
+                    this._renderSkySun(glCtx, rawMatrix);
+
+                    if (gl3dVertCount < 2 || gl3dOpacity <= 0.002) return;
 
                     const dpr = (map3d && typeof map3d.getPixelRatio === 'function')
                         ? (map3d.getPixelRatio() || window.devicePixelRatio || 1)
@@ -61191,17 +62487,19 @@
                     const L = this._lineLocs;
                     const baseByteOffset = firstSegIdx * 32;
 
-                    const bindLineGeometry = () => {
+                    const bindLineGeometry = (overrideStartSeg = null) => {
+                        const startSegNow = (overrideStartSeg !== null) ? overrideStartSeg : firstSegIdx;
+                        const byteOffNow = startSegNow * 32;
                         glCtx.useProgram(this._lineProg);
                         if (this._isWebGL2) {
                             glCtx.bindVertexArray(this._vaoLine);
-                            if (this._lastVaoBaseSegIdx !== firstSegIdx) {
+                            if (this._lastVaoBaseSegIdx !== startSegNow) {
                                 glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._routeVbo);
-                                glCtx.vertexAttribPointer(L.a_p0, 4, glCtx.FLOAT, false, 32, baseByteOffset);
-                                glCtx.vertexAttribPointer(L.a_p1, 4, glCtx.FLOAT, false, 32, baseByteOffset + 32);
-                                glCtx.vertexAttribPointer(L.a_e0, 4, glCtx.FLOAT, false, 32, baseByteOffset + 16);
-                                glCtx.vertexAttribPointer(L.a_e1, 4, glCtx.FLOAT, false, 32, baseByteOffset + 48);
-                                this._lastVaoBaseSegIdx = firstSegIdx;
+                                glCtx.vertexAttribPointer(L.a_p0, 4, glCtx.FLOAT, false, 32, byteOffNow);
+                                glCtx.vertexAttribPointer(L.a_p1, 4, glCtx.FLOAT, false, 32, byteOffNow + 32);
+                                glCtx.vertexAttribPointer(L.a_e0, 4, glCtx.FLOAT, false, 32, byteOffNow + 16);
+                                glCtx.vertexAttribPointer(L.a_e1, 4, glCtx.FLOAT, false, 32, byteOffNow + 48);
+                                this._lastVaoBaseSegIdx = startSegNow;
                             }
                         } else {
                             glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._quadVbo);
@@ -61211,19 +62509,19 @@
 
                             glCtx.bindBuffer(glCtx.ARRAY_BUFFER, this._routeVbo);
                             glCtx.enableVertexAttribArray(L.a_p0);
-                            glCtx.vertexAttribPointer(L.a_p0, 4, glCtx.FLOAT, false, 32, baseByteOffset);
+                            glCtx.vertexAttribPointer(L.a_p0, 4, glCtx.FLOAT, false, 32, byteOffNow);
                             this._instExt.vertexAttribDivisorANGLE(L.a_p0, 1);
 
                             glCtx.enableVertexAttribArray(L.a_p1);
-                            glCtx.vertexAttribPointer(L.a_p1, 4, glCtx.FLOAT, false, 32, baseByteOffset + 32);
+                            glCtx.vertexAttribPointer(L.a_p1, 4, glCtx.FLOAT, false, 32, byteOffNow + 32);
                             this._instExt.vertexAttribDivisorANGLE(L.a_p1, 1);
 
                             glCtx.enableVertexAttribArray(L.a_e0);
-                            glCtx.vertexAttribPointer(L.a_e0, 4, glCtx.FLOAT, false, 32, baseByteOffset + 16);
+                            glCtx.vertexAttribPointer(L.a_e0, 4, glCtx.FLOAT, false, 32, byteOffNow + 16);
                             this._instExt.vertexAttribDivisorANGLE(L.a_e0, 1);
 
                             glCtx.enableVertexAttribArray(L.a_e1);
-                            glCtx.vertexAttribPointer(L.a_e1, 4, glCtx.FLOAT, false, 32, baseByteOffset + 48);
+                            glCtx.vertexAttribPointer(L.a_e1, 4, glCtx.FLOAT, false, 32, byteOffNow + 48);
                             this._instExt.vertexAttribDivisorANGLE(L.a_e1, 1);
                         }
                     };
@@ -61320,6 +62618,8 @@
                         glCtx.uniform1f(L.u_laneDepthBias, laneDepthBias3D);
                         glCtx.uniform1f(L.u_useOverwrite, useOverwrite3D ? 1.0 : 0.0);
                         if (L.u_dashCycles) glCtx.uniform1f(L.u_dashCycles, 0.0);
+                        if (L.u_railMode) glCtx.uniform1f(L.u_railMode, 0.0);
+                        if (L.u_railCasingPx) glCtx.uniform1f(L.u_railCasingPx, 0.0);
                         glCtx.uniform3f(L.u_lineColor, currentLineRgb[0], currentLineRgb[1], currentLineRgb[2]);
                         glCtx.uniform1f(L.u_colorMode, colorModeFloat);
                         glCtx.uniform3f(L.u_colorMin, currentSlopeMinRgb[0], currentSlopeMinRgb[1], currentSlopeMinRgb[2]);
@@ -62187,6 +63487,91 @@
                         glCtx.uniform1f(L.u_opacity, gl3dOpacity * (0.22 + 0.22 * neonU) * neonFade);
                         drawInstances();
                         disableWebGl1Instanced();
+                    }
+
+                    // 2a-rail. Trasa vopred (3D tenká sivobiela koľajnica s tmavým lemom pod hlavnou trasou; stencil 0x40 eliminuje bodky v spojoch)
+                    const show3DRailNow = Boolean(
+                        cachedRouteAheadMode !== 'off' &&
+                        !isPreviewMode &&
+                        !is3DOutroRunning &&
+                        !gl3dOutroForceFullRoute &&
+                        gl3dVertCount >= 2 &&
+                        gl3dOpacity > 0.004 &&
+                        this._lineProg
+                    );
+                    if (show3DRailNow) {
+                        const railStartSeg3D = Math.max(0, Math.min(gl3dVertCount - 1, hIdx));
+                        const railSegCount3D = Math.max(0, (gl3dVertCount - 1) - railStartSeg3D);
+                        if (railSegCount3D > 0) {
+                        const railWidthPx3D = Math.max(2.2, effLineWeight * 0.48) * dpr;
+                        const railCasingPx3D = Math.max(0.95, Math.min(1.5, effLineWeight * 0.18)) * dpr;
+                        const railDashCycles3D = (cachedRouteAheadMode === 'dashed') ? computeStaticRouteAheadDashCycles(true) : 0.0;
+                        const railDepthBias3D = hasTerrain ? Math.min(0.024, depthBias * 1.05) : 0.0;
+
+                        glCtx.enable(glCtx.BLEND);
+                        glCtx.blendEquation(glCtx.FUNC_ADD);
+                        glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
+                        if (hasTerrain) {
+                            glCtx.enable(glCtx.DEPTH_TEST);
+                            glCtx.depthFunc(glCtx.LEQUAL);
+                        } else {
+                            glCtx.disable(glCtx.DEPTH_TEST);
+                        }
+                        glCtx.depthMask(false);
+
+                        bindLineGeometry(railStartSeg3D);
+                        setCommonLineUniforms();
+                        glCtx.uniform2f(L.u_resolution, vpW, vpH);
+                        glCtx.uniform1f(L.u_aaWidth, Math.max(1.0, 0.72 * dpr));
+                        glCtx.uniform1f(L.u_lineWidth, railWidthPx3D);
+                        glCtx.uniform1f(L.u_halfSpanExtra, 0.0);
+                        glCtx.uniform1f(L.u_liftMercZ, liftMercZ);
+                        glCtx.uniform1f(L.u_depthBias, railDepthBias3D);
+                        glCtx.uniform1f(L.u_isBloomSource, 0.0);
+                        glCtx.uniform1f(L.u_isComet, 0.0);
+                        glCtx.uniform1f(L.u_useOverwrite, 0.0);
+                        glCtx.uniform3f(L.u_lineColor, cachedRouteAheadColorRgb[0], cachedRouteAheadColorRgb[1], cachedRouteAheadColorRgb[2]);
+                        glCtx.uniform1f(L.u_opacity, gl3dOpacity);
+                        if (L.u_railMode) glCtx.uniform1f(L.u_railMode, (cachedRouteAheadMode === 'dashed') ? 2.0 : 1.0);
+                        if (L.u_dashCycles) glCtx.uniform1f(L.u_dashCycles, railDashCycles3D);
+                        if (L.u_railCasingPx) glCtx.uniform1f(L.u_railCasingPx, railCasingPx3D);
+
+                        const drawRailInst3D = () => {
+                            if (this._isWebGL2) {
+                                glCtx.drawArraysInstanced(glCtx.TRIANGLES, 0, 6, railSegCount3D);
+                            } else {
+                                this._instExt.drawArraysInstancedANGLE(glCtx.TRIANGLES, 0, 6, railSegCount3D);
+                            }
+                        };
+
+                        if (this._hasStencil) {
+                            const railMask = 0x40;
+                            glCtx.stencilMask(railMask);
+                            glCtx.clearStencil(0);
+                            glCtx.clear(glCtx.STENCIL_BUFFER_BIT);
+                            glCtx.enable(glCtx.STENCIL_TEST);
+                            glCtx.stencilFunc(glCtx.NOTEQUAL, railMask, railMask);
+                            glCtx.stencilOp(glCtx.KEEP, glCtx.KEEP, glCtx.REPLACE);
+
+                            // Pass 1: Sivobiele jadro (zapisuje stencil = 0x40)
+                            glCtx.uniform1f(L.u_passMode, 1.0);
+                            drawRailInst3D();
+                            // Pass 2: Tmavý vlasový lem len mimo jadra (NOTEQUAL 0x40)
+                            glCtx.uniform1f(L.u_passMode, 2.0);
+                            drawRailInst3D();
+                            glCtx.disable(glCtx.STENCIL_TEST);
+                            glCtx.stencilMask(0xFF);
+                        } else {
+                            glCtx.disable(glCtx.STENCIL_TEST);
+                            glCtx.uniform1f(L.u_passMode, 0.0);
+                            drawRailInst3D();
+                        }
+
+                        if (L.u_railMode) glCtx.uniform1f(L.u_railMode, 0.0);
+                        if (L.u_dashCycles) glCtx.uniform1f(L.u_dashCycles, 0.0);
+                        if (L.u_railCasingPx) glCtx.uniform1f(L.u_railCasingPx, 0.0);
+                        disableWebGl1Instanced();
+                        }
                     }
 
                     // 2b. Ostré 3D jadro čiary s presným hardvérovým hĺbkovým testom terénu
@@ -64100,6 +65485,40 @@
             });
         }
 
+        // 0. Trasa vopred (fallback MapLibre vrstvy pre zariadenia bez Custom WebGL)
+        if (!map3d.getSource('route-3d-rail-source')) {
+            map3d.addSource('route-3d-rail-source', {
+                type: 'geojson',
+                data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: [] } }
+            });
+        }
+        if (!map3d.getLayer('route-3d-rail-casing')) {
+            map3d.addLayer({
+                id: 'route-3d-rail-casing',
+                type: 'line',
+                source: 'route-3d-rail-source',
+                layout: { 'line-cap': 'round', 'line-join': 'round', 'visibility': 'none' },
+                paint: {
+                    'line-color': '#0f172a',
+                    'line-width': Math.max(4.0, currentLineWeight * 0.48 + 2.2),
+                    'line-opacity': 0.46
+                }
+            });
+        }
+        if (!map3d.getLayer('route-3d-rail-line')) {
+            map3d.addLayer({
+                id: 'route-3d-rail-line',
+                type: 'line',
+                source: 'route-3d-rail-source',
+                layout: { 'line-cap': 'round', 'line-join': 'round', 'visibility': 'none' },
+                paint: {
+                    'line-color': '#e2e8f0',
+                    'line-width': Math.max(2.2, currentLineWeight * 0.48),
+                    'line-opacity': 0.68
+                }
+            });
+        }
+
         // 1. Vrstvy vonkajšej neónovej aury (spodná vrstva)
         for (let k = 0; k < MAP3D_MAX_CHUNKS; k++) {
             const id = get3DChunkGlowOuterId(k);
@@ -64747,6 +66166,54 @@
         }
     }
 
+    function sync3DFallbackRailLayer(headIdxOverride = null, headCoordOverride = null) {
+        if (!map3d || !map3dReady) return;
+        const hasRailLayers = Boolean(map3d.getLayer('route-3d-rail-line') && map3d.getLayer('route-3d-rail-casing'));
+        if (!hasRailLayers) return;
+        const showFbRail = Boolean(
+            !is3DCustomGlActive() &&
+            cachedRouteAheadMode !== 'off' &&
+            !isPreviewMode &&
+            !is3DOutroRunning &&
+            activePoints && activePoints.length >= 2
+        );
+        const vis = showFbRail ? 'visible' : 'none';
+        map3d.setLayoutProperty('route-3d-rail-casing', 'visibility', vis);
+        map3d.setLayoutProperty('route-3d-rail-line', 'visibility', vis);
+        if (!showFbRail) return;
+
+        const rw = Math.max(2.2, currentLineWeight * 0.48);
+        const rc = Math.max(0.95, Math.min(1.5, currentLineWeight * 0.18));
+        const dashArr = (cachedRouteAheadMode === 'dashed') ? [3.2, 2.6] : null;
+        const railLum3Fb = cachedRouteAheadColorRgb[0] * 0.299 + cachedRouteAheadColorRgb[1] * 0.587 + cachedRouteAheadColorRgb[2] * 0.114;
+        const railEdgeHex3Fb = (railLum3Fb < 0.24) ? '#f1f5f9' : '#0f172a';
+        map3d.setPaintProperty('route-3d-rail-casing', 'line-color', railEdgeHex3Fb);
+        map3d.setPaintProperty('route-3d-rail-line', 'line-color', cachedRouteAheadColor);
+        map3d.setPaintProperty('route-3d-rail-casing', 'line-width', rw + rc * 2.0);
+        map3d.setPaintProperty('route-3d-rail-line', 'line-width', rw);
+        map3d.setPaintProperty('route-3d-rail-casing', 'line-dasharray', dashArr);
+        map3d.setPaintProperty('route-3d-rail-line', 'line-dasharray', dashArr);
+
+        const railSrc = map3d.getSource('route-3d-rail-source');
+        if (railSrc) {
+            const startI = Number.isInteger(headIdxOverride) ? Math.max(0, Math.min(activePoints.length - 1, headIdxOverride + 1)) : 0;
+            const lines = [];
+            let curLine = (headCoordOverride && startI < activePoints.length) ? [headCoordOverride] : [];
+            for (let i = startI; i < activePoints.length; i++) {
+                const pt = activePoints[i];
+                const isBreak = Boolean(i > 0 && (pt.bpArcBefore || (typeof isRelRangeFullyInsideHiddenPortal === 'function' && isRelRangeFullyInsideHiddenPortal(activePoints[i - 1].cumDist || 0, pt.cumDist || 0))));
+                if (isBreak) {
+                    if (curLine.length >= 2) lines.push(curLine);
+                    curLine = [[pt.lon, pt.lat]];
+                } else {
+                    curLine.push([pt.lon, pt.lat]);
+                }
+            }
+            if (curLine.length >= 2) lines.push(curLine);
+            railSrc.setData({ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: lines } });
+        }
+    }
+
     function sync3DRouteStyles() {
         if (!map3d || !map3dReady) return;
         const neonPctNow = parseNeonPercent(document.getElementById('neon-effect')?.value);
@@ -64916,6 +66383,10 @@
 
         if (isCometNow && !isGrad) {
             apply3DTipSolidCometGradient();
+        }
+
+        if (typeof sync3DFallbackRailLayer === 'function') {
+            sync3DFallbackRailLayer();
         }
 
         sync3DHeadMarkerAppearance();
@@ -65162,6 +66633,9 @@
         const anchoredGradStops = IS_MOBILE_BROWSER ? 48 : 64;
         map3dAnimFrameCounter++;
         const isPacedFrame = isFinalFrame || (map3dAnimFrameCounter === 1) || ((map3dAnimFrameCounter % lineUpdateStride) === 0);
+        if (cachedRouteAheadMode !== 'off' && isPacedFrame && typeof sync3DFallbackRailLayer === 'function') {
+            sync3DFallbackRailLayer(isFinalFrame ? activePoints.length : clampedIdx, isFinalFrame ? null : headCoord);
+        }
 
         if (trailMode === 'comet' && !isPreviewMode) {
             if (map3dDoneHasData) {
@@ -65794,10 +67268,66 @@
                     sync3DEnvironmentEffects();
                 });
             }
+            if (btnToggle3DSunDisc) {
+                btnToggle3DSunDisc.addEventListener('click', () => {
+                    cam3dSunDiscEnabled = !cam3dSunDiscEnabled;
+                    sync3DCameraControlsUI();
+                    if (is3DModeActive() && map3d && map3dReady && typeof map3d.triggerRepaint === 'function') {
+                        map3d.triggerRepaint();
+                    }
+                    if (typeof saveUserSettingsToStorage === 'function') saveUserSettingsToStorage();
+                });
+            }
             if (cam3dSkyMoodSel) {
                 cam3dSkyMoodSel.addEventListener('change', () => {
+                    sunSyncState.lastAppliedElevDeg = NaN;
+                    sunSyncState.lastAppliedAzDeg = NaN;
                     sync3DCameraControlsUI();
-                    sync3DEnvironmentEffects();
+                    if (cam3dSkyMoodSel.value === 'sun_sync') {
+                        refresh3DSunSyncPreview(true);
+                    } else {
+                        sync3DEnvironmentEffects();
+                    }
+                });
+            }
+            if (cam3dSunSyncSourceSel) {
+                cam3dSunSyncSourceSel.addEventListener('change', () => {
+                    sunSyncState.source = normalizeSunSyncSource(cam3dSunSyncSourceSel.value);
+                    sunSyncState.lastAppliedElevDeg = NaN;
+                    sync3DCameraControlsUI();
+                    refresh3DSunSyncPreview(true);
+                });
+            }
+            const onSunSyncTimeRangeInput = (previewEnd) => {
+                if (cam3dSunSyncStartInput) {
+                    sunSyncState.startStr = normalizeSunSyncClockStr(cam3dSunSyncStartInput.value, CAM3D_DEFAULT_SUN_SYNC_START);
+                    sunSyncState.startMin = parseSunSyncClockMin(sunSyncState.startStr, 330);
+                }
+                if (cam3dSunSyncEndInput) {
+                    sunSyncState.endStr = normalizeSunSyncClockStr(cam3dSunSyncEndInput.value, CAM3D_DEFAULT_SUN_SYNC_END);
+                    sunSyncState.endMin = parseSunSyncClockMin(sunSyncState.endStr, 1290);
+                }
+                if (typeof previewEnd === 'number' && !isAnimating) {
+                    sunSyncState.previewFrac = previewEnd;
+                    if (cam3dSunSyncPreviewInput) cam3dSunSyncPreviewInput.value = String(Math.round(previewEnd * 100));
+                }
+                sunSyncState.lastAppliedElevDeg = NaN;
+                sync3DCameraControlsUI();
+                refresh3DSunSyncPreview(true);
+            };
+            if (cam3dSunSyncStartInput) {
+                cam3dSunSyncStartInput.addEventListener('input', () => onSunSyncTimeRangeInput(0.0));
+                cam3dSunSyncStartInput.addEventListener('change', () => onSunSyncTimeRangeInput(0.0));
+            }
+            if (cam3dSunSyncEndInput) {
+                cam3dSunSyncEndInput.addEventListener('input', () => onSunSyncTimeRangeInput(1.0));
+                cam3dSunSyncEndInput.addEventListener('change', () => onSunSyncTimeRangeInput(1.0));
+            }
+            if (cam3dSunSyncPreviewInput) {
+                cam3dSunSyncPreviewInput.addEventListener('input', e => {
+                    const pVal = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+                    sunSyncState.previewFrac = pVal / 100.0;
+                    refresh3DSunSyncPreview(true);
                 });
             }
             if (cam3dBmIntensityInput) {
@@ -65861,7 +67391,18 @@
                     if (cam3dSunDirInput) cam3dSunDirInput.value = String(CAM3D_DEFAULT_SUN_DIR_DEG);
                     const prevRangeKm = cached3DCamSettings.terrainRangeKm;
                     if (cam3dSkyMoodSel) cam3dSkyMoodSel.value = 'day';
+                    cam3dSunDiscEnabled = true;
                     if (cam3dBmIntensityInput) cam3dBmIntensityInput.value = String(CAM3D_DEFAULT_BM_INTENSITY_PCT);
+                    if (cam3dSunSyncSourceSel) cam3dSunSyncSourceSel.value = 'gps';
+                    if (cam3dSunSyncStartInput) cam3dSunSyncStartInput.value = CAM3D_DEFAULT_SUN_SYNC_START;
+                    if (cam3dSunSyncEndInput) cam3dSunSyncEndInput.value = CAM3D_DEFAULT_SUN_SYNC_END;
+                    if (cam3dSunSyncPreviewInput) cam3dSunSyncPreviewInput.value = '0';
+                    sunSyncState.source = 'gps';
+                    sunSyncState.startStr = CAM3D_DEFAULT_SUN_SYNC_START;
+                    sunSyncState.endStr = CAM3D_DEFAULT_SUN_SYNC_END;
+                    sunSyncState.startMin = 330;
+                    sunSyncState.endMin = 1290;
+                    sunSyncState.previewFrac = 0.0;
                     if (cam3dFogDensityInput) cam3dFogDensityInput.value = '65';
                     if (cam3dTerrainRangeSel) cam3dTerrainRangeSel.value = '50';
                     cam3dRadarSizePct = 50;
@@ -68087,6 +69628,7 @@
         gl3dHeadDistKm = 0;
         gl3dHeadSearchIdx = 0;
         gl3dCometSearchIdx = 0;
+        resetSunSyncAnimTransit();
         cancel3DCustomGlDemSlicePass(true);
         cancel3DCustomGlFade();
         gl3dOpacity = 1.0;
@@ -68278,6 +69820,10 @@
 
         // Nastav počiatočný pohľad kamery ešte pred štartom
         if (is3DModeActive()) {
+            if (cached3DCamSettings.skyMood === 'sun_sync' && activePoints.length > 0) {
+                sunSyncState.lastAppliedElevDeg = NaN;
+                update3DSunSyncAt(activePoints[0].lat, activePoints[0].lon, activePoints[0].timeMs, 0.0, performance.now(), true);
+            }
             prepare3DSceneBeforeStart();
             if (typeof prewarm3DStartAreaTiles === 'function' && activePoints.length > 0) {
                 prewarm3DStartAreaTiles(activePoints[0].lat, activePoints[0].lon, false);
@@ -68357,6 +69903,8 @@
     // 3. FIXED TIME STEP ARCHITEKTÚRA S INTERPOLÁCIOU + CLAMPING & KĹZAVÝ PRIEMER
     // =========================================================================
     function startAnimationNow(skipPrepare = false, skipIntro = false, handoffOpts = null, startFromOpts = null) {
+        lockedRouteAheadDashCycles = 0;
+        resetSunSyncAnimTransit();
         if (rawPoints.length === 0) return;
         if (!IS_MOBILE_BROWSER && typeof ccamDroneVfActive !== 'undefined' && ccamDroneVfActive && typeof exitCustomCamDroneViewfinder === 'function') {
             exitCustomCamDroneViewfinder(false);
@@ -70513,6 +72061,88 @@
                 }
 
                 update3DRouteProgress(targetIntIndex, interpLat, interpLon, interpDist, now, physicsFinished, effectiveNominalDt);
+                if (cached3DCamSettings.skyMood === 'sun_sync') {
+                    let sunLat = interpLat;
+                    let sunLon = interpLon;
+                    let sunTimeMs = interpTime;
+                    let sunProg01 = (totalDistKm > 1e-6) ? Math.max(0, Math.min(1, interpDist / totalDistKm)) : 0;
+                    let sunFastTransit = false;
+                    const useGpsSunNow = (sunSyncState.source === 'gps' && hasValidTrackTimesForSunSync());
+
+                    if (isOnTransferArc && bikepackingState.liveArcFlight && bikepackingState.liveArcFlight.arc) {
+                        const af = bikepackingState.liveArcFlight;
+                        const aIdx = af.arc.pointIdx;
+                        sunLat = af.lat;
+                        sunLon = af.lon;
+                        sunSyncState.directStageBlend = null;
+                        sunSyncState.lastAnimIdx = aIdx;
+                        if (useGpsSunNow && aIdx > 0 && aIdx < activePoints.length) {
+                            const tPrev = activePoints[aIdx - 1]?.timeMs;
+                            const tNext = activePoints[aIdx]?.timeMs;
+                            if (Number.isFinite(tPrev) && Number.isFinite(tNext)) {
+                                const sn = computeSunSyncSingleNightTargetMs(tPrev, tNext);
+                                sunTimeMs = tPrev + (sn.targetMs - tPrev) * af.easedT;
+                                sunFastTransit = sn.isOvernight;
+                            }
+                        }
+                    } else if (useGpsSunNow && activePoints.length >= 2) {
+                        // Detekcia priameho nočného prechodu etáp na rovnakom mieste (bez presunového oblúka -> plynulý 2,5 s nočný timelapse za jazdy)
+                        let triggerStageIdx = -1;
+                        if (pNext && (pNext.bpStageBreakBefore || pNext.bpDayChanged) && !pNext.bpArcBefore && frac > 0.001) {
+                            if (!sunSyncState.directStageBlend || sunSyncState.directStageBlend.stageIdx !== nextIdx) {
+                                if (sunSyncState.lastAnimIdx < nextIdx) {
+                                    triggerStageIdx = nextIdx;
+                                }
+                            }
+                        }
+                        if (triggerStageIdx < 0 && sunSyncState.lastAnimIdx >= 0 && targetIntIndex > sunSyncState.lastAnimIdx) {
+                            for (let k = sunSyncState.lastAnimIdx + 1; k <= targetIntIndex; k++) {
+                                const pk = activePoints[k];
+                                if (pk && (pk.bpStageBreakBefore || pk.bpDayChanged) && !pk.bpArcBefore) {
+                                    triggerStageIdx = k;
+                                }
+                            }
+                        }
+                        if (triggerStageIdx > 0 && triggerStageIdx < activePoints.length) {
+                            const tPrevS = activePoints[triggerStageIdx - 1]?.timeMs;
+                            const tNextS = activePoints[triggerStageIdx]?.timeMs;
+                            if (Number.isFinite(tPrevS) && Number.isFinite(tNextS)) {
+                                const snDirect = computeSunSyncSingleNightTargetMs(tPrevS, tNextS);
+                                if (snDirect.isOvernight) {
+                                    sunSyncState.directStageBlend = {
+                                        fromMs: tPrevS,
+                                        toMs: snDirect.targetMs,
+                                        stageStartTimeMs: tNextS,
+                                        startNowMs: now,
+                                        durationMs: 2500,
+                                        stageIdx: triggerStageIdx
+                                    };
+                                }
+                            }
+                        }
+                        if (targetIntIndex > sunSyncState.lastAnimIdx) {
+                            sunSyncState.lastAnimIdx = targetIntIndex;
+                        } else if (sunSyncState.lastAnimIdx < 0) {
+                            sunSyncState.lastAnimIdx = targetIntIndex;
+                        }
+                        if (sunSyncState.directStageBlend && !physicsFinished) {
+                            const bl = sunSyncState.directStageBlend;
+                            const uBl = Math.max(0, Math.min(1, (now - bl.startNowMs) / bl.durationMs));
+                            if (uBl >= 1.0) {
+                                sunSyncState.directStageBlend = null;
+                            } else {
+                                const easeBl = 0.5 - 0.5 * Math.cos(Math.PI * uBl);
+                                const liveDeltaMs = (targetIntIndex >= bl.stageIdx && Number.isFinite(interpTime) && interpTime >= bl.stageStartTimeMs)
+                                    ? (interpTime - bl.stageStartTimeMs)
+                                    : 0;
+                                const effEndMs = bl.toMs + liveDeltaMs;
+                                sunTimeMs = bl.fromMs + (effEndMs - bl.fromMs) * easeBl;
+                                sunFastTransit = true;
+                            }
+                        }
+                    }
+                    update3DSunSyncAt(sunLat, sunLon, sunTimeMs, physicsFinished ? 1.0 : sunProg01, now, physicsFinished, sunFastTransit);
+                }
             } else {
                 // Posun kamery z interpolovaného Fixed-Step stavu (Leaflet posúva len podkladovú mapu)
                 if (cameraMode === 'follow') {
@@ -75795,7 +77425,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.636',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.637',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -75820,7 +77450,7 @@
         const p = Object.assign({}, HELP_SK_DEFAULT, pack || {});
         const modeTag = (currentHelpMode === 'hobby') ? 'HOBBY' : 'PRO';
         const langTag = (lang || 'sk').toUpperCase();
-        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.636';
+        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.637';
         const pdfDocTitle = `CartoLinka_${safeVer}_Navod_${modeTag}_${langTag}`;
         const rawTitle = (p.title || 'V3SOFT CartoLinka – Návod na používanie').replace(/^❓\s*/, '');
         const escPdf = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -77304,6 +78934,8 @@
         neonEffect: '0',
         trailMode: 'full',
         cometLength: '3',
+        routeAheadMode: 'off',
+        routeAheadColor: '#e2e8f0',
         cameraMode: 'follow',
         cameraZoom: '14',
         cam3dOrientation: 'heading',
@@ -77316,7 +78948,11 @@
         cam3dHillshade: '0',
         cam3dSunDir: '155',
         cam3dSkyMood: 'day',
+        cam3dSunDiscEnabled: true,
         cam3dBlueMarbleIntensity: String(CAM3D_DEFAULT_BM_INTENSITY_PCT),
+        cam3dSunSyncSource: 'gps',
+        cam3dSunSyncStart: CAM3D_DEFAULT_SUN_SYNC_START,
+        cam3dSunSyncEnd: CAM3D_DEFAULT_SUN_SYNC_END,
         cam3dFogDensity: '65',
         cam3dTerrainRange: '50',
         cam3dRadarSize: '50',
@@ -77437,6 +79073,8 @@
                 neonEffect: document.getElementById('neon-effect').value,
                 trailMode: ((!(rawPoints && rawPoints.length >= 2) && pendingPreferredTrailMode) ? pendingPreferredTrailMode : document.getElementById('trail-mode').value),
                 cometLength: document.getElementById('comet-length').value,
+                routeAheadMode: normalizeRouteAheadMode(document.getElementById('route-ahead-mode')?.value),
+                routeAheadColor: normalizeRouteAheadColor(document.getElementById('route-ahead-color')?.value),
                 cameraMode: document.getElementById('camera-mode').value,
                 cameraZoom: document.getElementById('camera-zoom').value,
                 cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
@@ -77449,7 +79087,11 @@
                 cam3dHillshade: cam3dHillshadeInput ? cam3dHillshadeInput.value : '0',
                 cam3dSunDir: cam3dSunDirInput ? cam3dSunDirInput.value : String(CAM3D_DEFAULT_SUN_DIR_DEG),
                 cam3dSkyMood: cam3dSkyMoodSel ? cam3dSkyMoodSel.value : 'day',
+                cam3dSunDiscEnabled: Boolean(cam3dSunDiscEnabled),
                 cam3dBlueMarbleIntensity: cam3dBmIntensityInput ? cam3dBmIntensityInput.value : String(CAM3D_DEFAULT_BM_INTENSITY_PCT),
+                cam3dSunSyncSource: cam3dSunSyncSourceSel ? normalizeSunSyncSource(cam3dSunSyncSourceSel.value) : 'gps',
+                cam3dSunSyncStart: cam3dSunSyncStartInput ? normalizeSunSyncClockStr(cam3dSunSyncStartInput.value, CAM3D_DEFAULT_SUN_SYNC_START) : CAM3D_DEFAULT_SUN_SYNC_START,
+                cam3dSunSyncEnd: cam3dSunSyncEndInput ? normalizeSunSyncClockStr(cam3dSunSyncEndInput.value, CAM3D_DEFAULT_SUN_SYNC_END) : CAM3D_DEFAULT_SUN_SYNC_END,
                 cam3dFogDensity: cam3dFogDensityInput ? cam3dFogDensityInput.value : '65',
                 cam3dTerrainRange: cam3dTerrainRangeSel ? cam3dTerrainRangeSel.value : '50',
                 cam3dRadarSize: cam3dRadarSizeInput ? cam3dRadarSizeInput.value : '50',
@@ -77683,6 +79325,14 @@
                 document.getElementById('comet-length').value = nextComet;
                 cachedCometLengthKm = parseFloat(nextComet) || 3.0;
             }
+            {
+                const nextRailAhead = normalizeRouteAheadMode(s.routeAheadMode);
+                const nextRailColor = normalizeRouteAheadColor(s.routeAheadColor);
+                const railEl = document.getElementById('route-ahead-mode');
+                if (railEl) railEl.value = nextRailAhead;
+                syncRouteAheadColorUI(nextRailAhead, nextRailColor);
+                if (typeof glFullRouteDirty !== 'undefined') glFullRouteDirty = true;
+            }
             if (s.trailMode !== undefined) {
                 const trailEl = document.getElementById('trail-mode');
                 const validTrailModes = ['full', 'double', 'overwrite', 'comet'];
@@ -77783,10 +79433,31 @@
             if (typeof s.cam3dSkyMood === 'string' && CAM3D_SKY_MOODS.has(s.cam3dSkyMood) && cam3dSkyMoodSel) {
                 cam3dSkyMoodSel.value = s.cam3dSkyMood;
             }
+            if (typeof s.cam3dSunDiscEnabled === 'boolean') {
+                cam3dSunDiscEnabled = s.cam3dSunDiscEnabled;
+            }
             if (s.cam3dBlueMarbleIntensity !== undefined && cam3dBmIntensityInput) {
                 const bmVal = Math.max(0, Math.min(100, isNaN(parseInt(s.cam3dBlueMarbleIntensity, 10)) ? CAM3D_DEFAULT_BM_INTENSITY_PCT : parseInt(s.cam3dBlueMarbleIntensity, 10)));
                 cam3dBmIntensityInput.value = String(bmVal);
             }
+            if (cam3dSunSyncSourceSel) {
+                const ssSrc = normalizeSunSyncSource(s.cam3dSunSyncSource);
+                cam3dSunSyncSourceSel.value = ssSrc;
+                sunSyncState.source = ssSrc;
+            }
+            if (cam3dSunSyncStartInput) {
+                const ssStart = normalizeSunSyncClockStr(s.cam3dSunSyncStart, CAM3D_DEFAULT_SUN_SYNC_START);
+                cam3dSunSyncStartInput.value = ssStart;
+                sunSyncState.startStr = ssStart;
+                sunSyncState.startMin = parseSunSyncClockMin(ssStart, 330);
+            }
+            if (cam3dSunSyncEndInput) {
+                const ssEnd = normalizeSunSyncClockStr(s.cam3dSunSyncEnd, CAM3D_DEFAULT_SUN_SYNC_END);
+                cam3dSunSyncEndInput.value = ssEnd;
+                sunSyncState.endStr = ssEnd;
+                sunSyncState.endMin = parseSunSyncClockMin(ssEnd, 1290);
+            }
+            sunSyncState.lastAppliedElevDeg = NaN;
             if (s.cam3dFogDensity !== undefined && cam3dFogDensityInput) {
                 const fogVal = Math.max(0, Math.min(100, isNaN(parseInt(s.cam3dFogDensity, 10)) ? 65 : parseInt(s.cam3dFogDensity, 10)));
                 cam3dFogDensityInput.value = String(fogVal);
@@ -78264,8 +79935,8 @@
             'cfg-temp-min-sat', 'cfg-temp-mid-low', 'cfg-temp-mid-high', 'cfg-temp-max-sat',
             'cfg-vario-min-sat', 'cfg-vario-mid-low', 'cfg-vario-mid-high', 'cfg-vario-max-sat',
             'line-width', 'head-size', 'line-smooth',
-            'neon-effect', 'trail-mode', 'comet-length', 'camera-mode',
-            'camera-zoom', 'cam3d-orientation', 'cam3d-pitch', 'cam3d-exaggeration', 'cam3d-orbit-speed', 'cam3d-side-angle', 'cam3d-intro-mode', 'cam3d-hillshade', 'cam3d-sun-dir', 'cam3d-sky-mood', 'cam3d-bm-intensity', 'cam3d-fog-density', 'cam3d-radar-size',
+            'neon-effect', 'trail-mode', 'comet-length', 'route-ahead-mode', 'route-ahead-color', 'camera-mode',
+            'camera-zoom', 'cam3d-orientation', 'cam3d-pitch', 'cam3d-exaggeration', 'cam3d-orbit-speed', 'cam3d-side-angle', 'cam3d-intro-mode', 'cam3d-hillshade', 'cam3d-sun-dir', 'cam3d-sky-mood', 'cam3d-bm-intensity', 'cam3d-sun-sync-source', 'cam3d-sun-sync-start', 'cam3d-sun-sync-end', 'cam3d-fog-density', 'cam3d-radar-size',
             'milestone-km', 'milestone-flash-effect', 'milestone-flash-color',
             'speed-mode', 'anim-speed', 'anim-duration', 'anim-timelapse', 'anim-points-speed',
             'temp-offset', 'hud-scale', 'hud-opacity', 'hud-font-size', 'hud-font-color',
@@ -88655,6 +90326,10 @@ Klik = presunúť POI na presné súradnice fotky`;
                 gl3dCometSearchIdx = 0;
             }
             update3DRouteProgress(pos.idx, pos.lat, pos.lon, pos.distKm, nowMs, u >= 0.9999, 1 / 60);
+            if (cached3DCamSettings.skyMood === 'sun_sync') {
+                resetSunSyncAnimTransit();
+                update3DSunSyncAt(pos.lat, pos.lon, pos.timeMs, routeProg01, nowMs, true);
+            }
         } else {
             if (rawCamMode === 'static') {
                 syncTopLeftFromMap();
@@ -100367,6 +102042,7 @@ Potiahnite po trase pre posunutie`;
         const cgNeon = document.getElementById('cg-neon');
         const cgTrailMode = document.getElementById('trail-mode')?.closest('.control-group');
         const cgCometLen = document.getElementById('comet-length-group');
+        const cgRouteAhead = document.getElementById('route-ahead-group');
 
         const cgCamMode = document.getElementById('camera-mode')?.closest('.control-group');
         const cgZoom = document.getElementById('zoom-group');
@@ -100413,6 +102089,7 @@ Potiahnite po trase pre posunutie`;
         const row3dSun = document.getElementById('cfg-3d-sun-dir-row');
         const row3dSky = document.getElementById('cfg-3d-sky-mood-row');
         const row3dBmIntensity = document.getElementById('cfg-3d-bm-intensity-row');
+        const row3dSunSync = document.getElementById('cfg-3d-sun-sync-row');
         const row3dFog = document.getElementById('cfg-3d-fog-row');
         const row3dRange = document.getElementById('cfg-3d-range-row');
         const row3dRadar = document.getElementById('cfg-3d-radar-row');
@@ -100621,7 +102298,7 @@ Potiahnite po trase pre posunutie`;
 
         paneMap.appendChild(makeMobCard('Mapový podklad', [cgMapStyle, cgTopoDim, cgMapyKey, cgEsriKey]));
         paneMap.appendChild(makeMobCard('Orezanie trasy', [btnMapTrimModeEl, cgTrim, cgTrimStats]));
-        paneMap.appendChild(makeMobCard('🌍 3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dBmIntensity, row3dFog, row3dRange], { only3d: true }));
+        paneMap.appendChild(makeMobCard('🌍 3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dBmIntensity, row3dSunSync, row3dFog, row3dRange], { only3d: true }));
         sheetScroll.appendChild(paneMap);
 
         // PANE 2: ČIARA
@@ -100631,7 +102308,7 @@ Potiahnite po trase pre posunutie`;
         paneLine.appendChild(makeMobCard('Aktivita & Farbenie', [makeMobRow2(cgActivity, cgLineColorMode), cgLineSolid, cgLineGradPal, cgGradCfg]));
         if (row3dRadar) row3dRadar.classList.add('mob-only-3d');
         paneLine.appendChild(makeMobCard('Geometria & Neón', [cgWidth, cgHeadSize, cgLineSmooth, cgNeon, row3dRadar]));
-        paneLine.appendChild(makeMobCard('Stopa & Kométa', [makeMobRow2(cgTrailMode, cgCometLen)]));
+        paneLine.appendChild(makeMobCard('Stopa & Kométa', [makeMobRow2(cgTrailMode, cgCometLen), cgRouteAhead]));
         sheetScroll.appendChild(paneLine);
 
         // PANE 3: KAMERA
@@ -101377,6 +103054,7 @@ Potiahnite po trase pre posunutie`;
         const cgNeon = document.getElementById('cg-neon');
         const cgTrailMode = document.getElementById('trail-mode')?.closest('.control-group');
         const cgCometLen = document.getElementById('comet-length-group');
+        const cgRouteAhead = document.getElementById('route-ahead-group');
         const cgCamMode = document.getElementById('camera-mode')?.closest('.control-group');
         const cgZoom = document.getElementById('zoom-group');
         const btnView3DEl = document.getElementById('btn-view-3d');
@@ -101424,6 +103102,7 @@ Potiahnite po trase pre posunutie`;
         const row3dSun = document.getElementById('cfg-3d-sun-dir-row');
         const row3dSky = document.getElementById('cfg-3d-sky-mood-row');
         const row3dBmIntensity = document.getElementById('cfg-3d-bm-intensity-row');
+        const row3dSunSync = document.getElementById('cfg-3d-sun-sync-row');
         const row3dFog = document.getElementById('cfg-3d-fog-row');
         const row3dRange = document.getElementById('cfg-3d-range-row');
         const row3dRadar = document.getElementById('cfg-3d-radar-row');
@@ -101741,7 +103420,7 @@ Potiahnite po trase pre posunutie`;
         paneMap.dataset.cpPane = 'map';
         paneMap.appendChild(makeCard('Mapový podklad', [cgMapStyle, cgTopoDim, cgMapyKey, cgMapyLogo, cgEsriKey]));
         paneMap.appendChild(makeCard('Orezanie trasy', [cgTrim, btnMapTrimModeEl, cgTrimStats]));
-        paneMap.appendChild(makeCard('3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dBmIntensity, row3dFog, row3dRange, btnReset3DCfg], { only3d: true }));
+        paneMap.appendChild(makeCard('3D Terén & Atmosféra', [row3dExag, row3dHill, row3dSun, row3dSky, row3dBmIntensity, row3dSunSync, row3dFog, row3dRange, btnReset3DCfg], { only3d: true }));
         inspScroll.appendChild(paneMap);
 
         // --- PANE 2: ČIARA ---
@@ -101750,7 +103429,7 @@ Potiahnite po trase pre posunutie`;
         paneLine.dataset.cpPane = 'line';
         paneLine.appendChild(makeCard('Aktivita & Farbenie', [makeRow2(cgActivity, cgLineColorMode), cgLineSolid, cgLineGradPal, cgGradCfg]));
         paneLine.appendChild(makeCard('Geometria & Neón', [cgWidth, cgHeadSize, cgLineSmooth, cgNeon, row3dRadar ? (() => { row3dRadar.classList.add('cp-only-3d'); return row3dRadar; })() : null]));
-        paneLine.appendChild(makeCard('Stopa & Kométa', [makeRow2(cgTrailMode, cgCometLen)]));
+        paneLine.appendChild(makeCard('Stopa & Kométa', [makeRow2(cgTrailMode, cgCometLen), cgRouteAhead]));
         inspScroll.appendChild(paneLine);
 
         // --- PANE 3: KAMERA 3D ---
@@ -103429,7 +105108,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.636';
+        const CHANGELOG_VERSION = 'v2.637';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -103440,10 +105119,17 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
                 items: [
-                    '<strong>Nová farebná paleta <code>🌍 Blue Marble</code> s posuvníkom intenzity (<code>0 % – 100 %</code>, predvolene <code>75 %</code>, PC &amp; Mobil 3D):</strong> nová voľba v <em>Nálada oblohy &amp; podkladu</em> inšpirovaná fotografiou NASA <em>Blue Marble</em>. Naživo na GPU (0 % extra dát) plynulo zvýrazní smaragdovú zeleň lesov, čistý kontrast, jemný posun odtieňa, chladné tiene a hlboký modrý horizont nad všetkými satelitnými, topo aj 3D <em>Mapterhorn</em> podkladmi – vrátane ukladania do <code>localStorage</code>, <code>.clink</code> a resetu v <em>↺ Predvolené</em>.',
-                    '<strong>Aktualizovaná slovenská nápoveda (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> doplnený popis nálady a palety <code>🌍 Blue Marble</code> vrátane kontextového posuvníka intenzity v sekcii <em>3D Terén &amp; Atmosféra</em>.'
+                    '<strong>Nová funkcia <code>Trasa vopred</code> (<code>Vypnutá</code> / <code>Plná línia</code> / <code>Prerušovaná</code> + výber farby, 2D &amp; 3D, PC &amp; Mobil):</strong> nová voľba v karte <em>Stopa &amp; Kométa</em> zobrazí ešte neprejdenú časť trasy vopred pred hlavičkou ako statickú tenkú líniu s voliteľnou farbou a automatickým kontrastným lemom (po prejazde sa za hlavičkou ani za chvostom kométy už nevykresľuje). Rešpektuje <em>Dvojkoľajku</em>, skryté tunely <em>Portal</em>, <em>Bikepacking</em> presuny aj <em>Let</em>, beží plne na GPU a ukladá sa do <code>localStorage</code> aj <code>.clink</code>.',
+                    '<strong>Dynamický priebeh dňa <code>🌞 Priebeh dňa (Sun-Sync)</code> &amp; <code>☀️ Slnko na oblohe</code> (3D, PC &amp; Mobil):</strong> nová položka v roletke <em>Nálada oblohy &amp; podkladu</em> vypočítava reálnu polohu slnka (azimut a výšku nad obzorom) z <em>GPS času trasy</em> alebo z <em>vlastného času (Od – Do)</em> s posuvníkom <em>Náhľad dňa</em> a plynulo mení oblohu, horizont, hmlu, jas podkladu aj tieňovanie 3D svahov (noc → úsvit → zlatá hodinka → deň → súmrak; medzi viacdňovými etapami vždy prebehne najviac jedna noc). Prepínačom <strong>☀️ Slnko na oblohe (ZAP / VYP)</strong> možno zobraziť reálne animované GPU slnko s korónou, farebným prechodom pri horizonte (biela → žltá → oranžová) a presným 3D zákrytom za horami.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.636',
+                        subtitle: 'Nová farebná paleta 🌍 Blue Marble s posuvníkom intenzity (0 % – 100 %)',
+                        items: [
+                            '<strong>Nová farebná paleta <code>🌍 Blue Marble</code> s posuvníkom intenzity (<code>0 % – 100 %</code>, predvolene <code>75 %</code>):</strong> 100 % GPU ladenie smaragdovej zelene, kontrastu a hlbokého modrého horizontu nad satelitnými, topo aj 3D <em>Mapterhorn</em> podkladmi.'
+                        ]
+                    },
                     {
                         version: 'v2.635',
                         subtitle: 'Spomalenie pri POI (🐢), filmové 25/30 fps MP4 & oprava 2D tunelov',
@@ -103503,10 +105189,17 @@ Potiahnite po trase pre posunutie`;
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
                 items: [
-                    '<strong>New <code>🌍 Blue Marble</code> Palette with Intensity Slider (<code>0% – 100%</code>, default <code>75%</code>, PC &amp; Mobile 3D):</strong> new preset in <em>Sky &amp; Basemap Mood</em> inspired by NASA <em>Blue Marble</em>. Runs 100% on GPU (zero extra tiles) to smoothly enhance emerald forest tones, crisp contrast, subtle hue balance, alpine shadows, and a deep blue horizon across all satellite, topo, and 3D <em>Mapterhorn</em> basemaps, with full <code>localStorage</code>, <code>.clink</code>, and <em>↺ Default</em> reset support.',
-                    '<strong>Updated Slovak Guide (<code>PRO</code> &amp; <code>HOBBY</code>):</strong> documented the <code>🌍 Blue Marble</code> mood and contextual intensity slider in the <em>3D Terrain &amp; Atmosphere</em> section.'
+                    '<strong>New <code>Route Ahead</code> Guide Line (<code>Off</code> / <code>Solid</code> / <code>Dashed</code> + Color Picker, 2D &amp; 3D, PC &amp; Mobile):</strong> new option under <em>Trail &amp; Comet</em> renders only the upcoming route ahead of the head marker as a static thin guide rail with a custom color picker and automatic contrast casing (never redrawn behind the head or comet tail). Respects <em>Dual Lane</em>, hidden <em>Portal</em> tunnels, <em>Bikepacking</em> transfers, and <em>Flight</em> mode, runs fully on the GPU, and persists in <code>localStorage</code> and <code>.clink</code>.',
+                    '<strong>Dynamic <code>🌞 Day Progression (Sun-Sync)</code> &amp; <code>☀️ Sky Sun</code> (3D, PC &amp; Mobile):</strong> new option in <em>Sky &amp; Basemap Mood</em> computes real astronomical solar elevation and azimuth from <em>GPS Track Time</em> or a <em>Custom Range (Start – End)</em> with a live <em>Day Preview</em> slider, smoothly transitioning sky, horizon, fog, basemap lighting, and 3D hillshade across night, dawn, golden hour, daylight, and dusk (always at most one smooth night across multi-day stage breaks). Toggleable <strong>☀️ Sky Sun (ON / OFF)</strong> renders an animated procedural GPU sun with corona, horizon color shift (white → yellow → orange), and exact 3D mountain depth occlusion.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.636',
+                        subtitle: 'New 🌍 Blue Marble Palette with Intensity Slider (0% – 100%)',
+                        items: [
+                            '<strong>New <code>🌍 Blue Marble</code> Palette with Intensity Slider (<code>0% – 100%</code>, default <code>75%</code>):</strong> 100% GPU-driven emerald vegetation, crisp contrast, and deep blue horizon across satellite, topo, and 3D <em>Mapterhorn</em> basemaps.'
+                        ]
+                    },
                     {
                         version: 'v2.635',
                         subtitle: 'Per-POI Slowdown (🐢), 25/30 fps MP4 CFR & 2D Tunnel Fix',
