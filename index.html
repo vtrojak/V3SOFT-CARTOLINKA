@@ -26905,6 +26905,8 @@
     let pitchOffBadgeVisible = false;
     let MAP3D_MAX_PITCH = MAP3D_STD_MAX_PITCH;
     let MAP3D_DRONE_FLIGHT_MAX_PITCH = MAP3D_STD_DRONE_FLIGHT_MAX_PITCH;
+    let mobClinkPitchOverrideDeg = null;
+    let mobClinkFlightPitchCapDeg = null;
     const CCAM_DRONE_MIN_CLEARANCE_M = 50.0; // Minimálny bezpečný odstup dronu nad kopcami medzi uzlami
     const MAP3D_USE_BAKED_SEGMENTS = IS_MOBILE_BROWSER;
     const MAP3D_CUSTOM_GL_ENABLED = true;
@@ -28185,13 +28187,15 @@
     function refresh3DCameraSettingsCache() {
         const cameraMode = document.getElementById('camera-mode')?.value || 'follow';
         let orientation = cam3dOrientationSel ? cam3dOrientationSel.value : 'heading';
-        if ((cameraMode === 'follow' || cameraMode === 'custom') && orientation === 'orbit') {
+        if ((cameraMode === 'follow' || cameraMode === 'custom' || cameraMode === 'tripod') && orientation === 'orbit') {
             orientation = 'heading';
         }
         if (cameraMode === 'static' && orientation === 'heading') {
             orientation = 'orbit';
         }
-        const rawPitch = cam3dPitchInput ? parseFloat(cam3dPitchInput.value) : 58;
+        const rawPitch = (IS_MOBILE_BROWSER && Number.isFinite(mobClinkPitchOverrideDeg))
+            ? mobClinkPitchOverrideDeg
+            : (cam3dPitchInput ? parseFloat(cam3dPitchInput.value) : 58);
         const rawExag = cam3dExagInput ? parseFloat(cam3dExagInput.value) : 1.4;
         const rawOrbitSpd = cam3dOrbitSpeedInput ? parseFloat(cam3dOrbitSpeedInput.value) : 6;
         const rawSideAngle = cam3dSideAngleInput ? parseInt(cam3dSideAngleInput.value, 10) : 0;
@@ -47704,7 +47708,8 @@
 
     document.getElementById('camera-mode').addEventListener('change', e => {
         const hasValidPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-        if (IS_MOBILE_BROWSER && ((e.target.value === 'custom' && !hasValidPath) || e.target.value === 'tripod')) {
+        const hasValidTp = Boolean(typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor());
+        if (IS_MOBILE_BROWSER && ((e.target.value === 'custom' && !hasValidPath) || (e.target.value === 'tripod' && !hasValidTp))) {
             e.target.value = 'follow';
         }
         if (!IS_MOBILE_BROWSER && e.target.value === 'tripod') {
@@ -51024,7 +51029,9 @@
             cameraMode: document.getElementById('camera-mode').value,
             cameraZoom: document.getElementById('camera-zoom').value,
             cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
-            cam3dPitch: cam3dPitchInput ? cam3dPitchInput.value : '58',
+            cam3dPitch: (IS_MOBILE_BROWSER && Number.isFinite(mobClinkPitchOverrideDeg))
+                ? String(Math.round(mobClinkPitchOverrideDeg))
+                : (cam3dPitchInput ? cam3dPitchInput.value : '58'),
             cam3dExaggeration: isAirActivity() ? '1.0' : (cam3dExagInput ? cam3dExagInput.value : '1.4'),
             cam3dOrbitSpeed: cam3dOrbitSpeedInput ? cam3dOrbitSpeedInput.value : '6',
             cam3dSideAngle: cam3dSideAngleInput ? cam3dSideAngleInput.value : '0',
@@ -51149,8 +51156,8 @@
             saveCurrentBikepackingActiveSnapshot();
         }
         const stylePayload = buildClinkStylePayload();
-        // Čistý štýl neobsahuje naklikané body Vlastnej dráhy – prepneme kameru na bezpečný režim Sledovať
-        if (!isProject && stylePayload && stylePayload.cameraMode === 'custom') {
+        // Čistý štýl neobsahuje naklikané body Vlastnej dráhy ani Statívu – prepneme kameru na bezpečný režim Sledovať
+        if (!isProject && stylePayload && (stylePayload.cameraMode === 'custom' || stylePayload.cameraMode === 'tripod')) {
             stylePayload.cameraMode = 'follow';
         }
         const payload = {
@@ -51530,7 +51537,15 @@
                         if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
                         if (camSelImp) camSelImp.value = 'custom';
                         if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
+                    } else if (data.style && data.style.cameraMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                        const camSelImp = document.getElementById('camera-mode');
+                        if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
+                        if (camSelImp) camSelImp.value = 'tripod';
+                        if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
                     }
+                }
+                if (IS_MOBILE_BROWSER && typeof applyMobileClinkPitchFromData === 'function') {
+                    applyMobileClinkPitchFromData(data.style || null, (data.track && data.track.customCam) ? data.track.customCam : null);
                 }
                 if (isDemo && !IS_MOBILE_BROWSER) {
                     applyPcDemoCustomCamPresentation();
@@ -51592,8 +51607,12 @@
                 const safeStyle = sanitizeClinkStyleForApply(data.style);
                 const hasLoadedTrack = Boolean(originalRawPoints && originalRawPoints.length > 1);
                 const hasValidCustomPathNow = Boolean(hasLoadedTrack && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-                if (safeStyle.cameraMode === 'custom' && !hasValidCustomPathNow) {
+                const hasValidTripodNow = Boolean(hasLoadedTrack && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor());
+                if ((safeStyle.cameraMode === 'custom' && !hasValidCustomPathNow) || (safeStyle.cameraMode === 'tripod' && !hasValidTripodNow)) {
                     safeStyle.cameraMode = 'follow';
+                }
+                if (IS_MOBILE_BROWSER && typeof applyMobileClinkPitchFromData === 'function') {
+                    applyMobileClinkPitchFromData(data.style || null, null);
                 }
                 const isFootActivity = (currentTrackActivity === 'turistika' || currentTrackActivity === 'beh');
                 if (hasLoadedTrack) {
@@ -52081,6 +52100,9 @@
                     if (typeof setPitchUnlockMode === 'function') {
                         setPitchUnlockMode(Boolean(st && st.pitchUnlocked === true), false);
                     }
+                    if (IS_MOBILE_BROWSER && typeof applyMobileClinkPitchFromData === 'function') {
+                        applyMobileClinkPitchFromData(st, tr.customCam || null);
+                    }
 
                     if (activityTypeGroupEl && btnActivityIndicatorEl) {
                         activityTypeGroupEl.classList.remove('group-disabled');
@@ -52254,7 +52276,8 @@
                             if (camSelClink) camSelClink.value = 'custom';
                             if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
                             if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
-                        } else if (!IS_MOBILE_BROWSER && st && st.cameraMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                        } else if (st && st.cameraMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                            if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
                             const camSelClink = document.getElementById('camera-mode');
                             if (camSelClink) camSelClink.value = 'tripod';
                             if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
@@ -52288,6 +52311,9 @@
                     return true;
                 }
 
+                if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
+                    clearMobileClinkPitchOverride(true);
+                }
                 // Povolenie indikátora aktivity a načítanie uloženej aktivity (alebo automatická detekcia z celej pôvodnej trasy)
                 if (activityTypeGroupEl && btnActivityIndicatorEl) {
                     activityTypeGroupEl.classList.remove('group-disabled');
@@ -54216,7 +54242,8 @@
                     const camSelImp = document.getElementById('camera-mode');
                     if (camSelImp) camSelImp.value = 'custom';
                     if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
-                } else if (!IS_MOBILE_BROWSER && wantCamMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                } else if (wantCamMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) {
+                    if (typeof syncMobileCustomCamOption === 'function') syncMobileCustomCamOption();
                     const camSelImp = document.getElementById('camera-mode');
                     if (camSelImp) camSelImp.value = 'tripod';
                     if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
@@ -56526,9 +56553,10 @@
         }
         const rawCamMode = document.getElementById('camera-mode')?.value || 'follow';
         const hasValidCustom3D = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
-        const camMode = (IS_MOBILE_BROWSER && ((rawCamMode === 'custom' && !hasValidCustom3D) || rawCamMode === 'tripod')) ? 'follow' : rawCamMode;
+        const hasValidTripod3D = Boolean(typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor());
+        const camMode = (IS_MOBILE_BROWSER && ((rawCamMode === 'custom' && !hasValidCustom3D) || (rawCamMode === 'tripod' && !hasValidTripod3D))) ? 'follow' : rawCamMode;
         const isCustomMode = (camMode === 'custom' && (!IS_MOBILE_BROWSER || hasValidCustom3D));
-        const isTripodMode = Boolean(!IS_MOBILE_BROWSER && camMode === 'tripod');
+        const isTripodMode = Boolean(camMode === 'tripod' && (!IS_MOBILE_BROWSER || hasValidTripod3D));
         const isTripodStatic = Boolean(isTripodMode && typeof customCamState !== 'undefined' && customCamState.tripod && customCamState.tripod.mode === 'static');
         const isTripodGimbal = Boolean(isTripodMode && !isTripodStatic);
         const isCustomDrone = Boolean(isCustomMode && active3d && typeof customCamState !== 'undefined' && customCamState.subMode === 'drone');
@@ -56577,7 +56605,12 @@
             syncTripodUI();
         }
         const lblPitch = document.getElementById('lbl-3d-pitch');
-        if (lblPitch && cam3dPitchInput) lblPitch.innerText = `${cam3dPitchInput.value}°`;
+        if (lblPitch && cam3dPitchInput) {
+            const dispPitch = (IS_MOBILE_BROWSER && Number.isFinite(mobClinkPitchOverrideDeg))
+                ? Math.round(mobClinkPitchOverrideDeg)
+                : cam3dPitchInput.value;
+            lblPitch.innerText = `${dispPitch}°`;
+        }
         const isAirExagLockedNow = (typeof isAirActivity === 'function' && isAirActivity());
         if (cam3dExagInput) {
             if (isAirExagLockedNow) {
@@ -67137,6 +67170,9 @@
                     return;
                 }
                 if (map3d) {
+                    if (typeof map3d.setMaxPitch === 'function') {
+                        try { map3d.setMaxPitch(MAP3D_DRONE_FLIGHT_MAX_PITCH); } catch (_) {}
+                    }
                     map3d.resize();
                     sync3DTileCacheBuffer();
                     if (map3dAppliedBasemapKey !== get3DBasemapKey()) {
@@ -67201,6 +67237,9 @@
         }
         if (cam3dPitchInput) {
             cam3dPitchInput.addEventListener('input', e => {
+                if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
+                    clearMobileClinkPitchOverride(false);
+                }
                 const lbl = document.getElementById('lbl-3d-pitch');
                 if (lbl) lbl.innerText = `${e.target.value}°`;
                 refresh3DCameraSettingsCache();
@@ -67388,6 +67427,9 @@
             if (btnReset3DConfig) {
                 btnReset3DConfig.addEventListener('click', () => {
                     const camMode = document.getElementById('camera-mode')?.value || 'follow';
+                    if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
+                        clearMobileClinkPitchOverride(false);
+                    }
                     if (cam3dOrientationSel) cam3dOrientationSel.value = (camMode === 'static') ? 'orbit' : 'heading';
                     if (cam3dPitchInput) cam3dPitchInput.value = '58';
                     if (cam3dExagInput) cam3dExagInput.value = '1.4';
@@ -77029,6 +77071,9 @@
                     if (lblZ) lblZ.innerText = String(plan.zoom);
                 }
                 // Orientácia 3D kamery vždy Za smerom jazdy (aj na zimnej mape, aby severné svahy nezakrývali zjazd)
+                if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
+                    clearMobileClinkPitchOverride(false);
+                }
                 if (cam3dOrientationSel) cam3dOrientationSel.value = 'heading';
                 if (cam3dPitchInput) cam3dPitchInput.value = String(plan.pitch3d);
                 if (cam3dOrbitSpeedInput) cam3dOrbitSpeedInput.value = String(plan.orbitSpeed3d);
@@ -78512,37 +78557,129 @@
     const hckdOverlayEl = document.getElementById('hckd-overlay');
     const pitchOffIndicatorEl = document.getElementById('pitch-off-indicator');
 
-    function setPitchUnlockMode(unlocked, showBadge = false) {
-        const nextUnlocked = Boolean(unlocked);
-        const nextShowBadge = Boolean(nextUnlocked && showBadge && !IS_MOBILE_BROWSER);
-        pitchLimitUnlocked = nextUnlocked;
-        pitchOffBadgeVisible = nextShowBadge;
-        MAP3D_MAX_PITCH = pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : MAP3D_STD_MAX_PITCH;
-        MAP3D_DRONE_FLIGHT_MAX_PITCH = pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : MAP3D_STD_DRONE_FLIGHT_MAX_PITCH;
-
-        if (pitchOffIndicatorEl) {
-            pitchOffIndicatorEl.classList.toggle('visible', pitchOffBadgeVisible);
+    function syncEffective3DPitchLimits() {
+        if (IS_MOBILE_BROWSER) {
+            const ovBase = Number.isFinite(mobClinkPitchOverrideDeg) ? mobClinkPitchOverrideDeg : 0;
+            const ovFlight = Number.isFinite(mobClinkFlightPitchCapDeg) ? mobClinkFlightPitchCapDeg : 0;
+            MAP3D_MAX_PITCH = Math.max(
+                MAP3D_STD_MAX_PITCH,
+                ovBase,
+                pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : 0
+            );
+            MAP3D_DRONE_FLIGHT_MAX_PITCH = Math.max(
+                MAP3D_STD_DRONE_FLIGHT_MAX_PITCH,
+                ovFlight,
+                MAP3D_MAX_PITCH,
+                pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : 0
+            );
+        } else {
+            MAP3D_MAX_PITCH = pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : MAP3D_STD_MAX_PITCH;
+            MAP3D_DRONE_FLIGHT_MAX_PITCH = pitchLimitUnlocked ? MAP3D_UNLOCKED_MAX_PITCH : MAP3D_STD_DRONE_FLIGHT_MAX_PITCH;
         }
+        const editSliderMax = IS_MOBILE_BROWSER ? MAP3D_STD_MAX_PITCH : MAP3D_MAX_PITCH;
         if (cam3dPitchInput) {
-            cam3dPitchInput.max = String(MAP3D_MAX_PITCH);
-            if (!pitchLimitUnlocked && parseFloat(cam3dPitchInput.value) > MAP3D_MAX_PITCH) {
-                cam3dPitchInput.value = String(MAP3D_MAX_PITCH);
+            cam3dPitchInput.max = String(editSliderMax);
+            if (parseFloat(cam3dPitchInput.value) > editSliderMax) {
+                cam3dPitchInput.value = String(editSliderMax);
             }
             const lblP = document.getElementById('lbl-3d-pitch');
-            if (lblP) lblP.innerText = `${cam3dPitchInput.value}°`;
+            if (lblP) {
+                const dispPitch = (IS_MOBILE_BROWSER && Number.isFinite(mobClinkPitchOverrideDeg))
+                    ? Math.round(mobClinkPitchOverrideDeg)
+                    : cam3dPitchInput.value;
+                lblP.innerText = `${dispPitch}°`;
+            }
         }
         if (typeof map3d !== 'undefined' && map3d) {
             try {
                 if (typeof map3d.setMaxPitch === 'function') {
                     map3d.setMaxPitch(MAP3D_DRONE_FLIGHT_MAX_PITCH);
                 }
-                if (!pitchLimitUnlocked && typeof map3d.getPitch === 'function' && typeof map3d.setPitch === 'function') {
+                if (typeof map3d.getPitch === 'function' && typeof map3d.setPitch === 'function') {
                     if (map3d.getPitch() > MAP3D_DRONE_FLIGHT_MAX_PITCH) {
                         map3d.setPitch(MAP3D_DRONE_FLIGHT_MAX_PITCH);
                     }
                 }
             } catch (err) {}
         }
+    }
+
+    function applyMobileClinkPitchFromData(styleObj, customCamObj) {
+        if (!IS_MOBILE_BROWSER) return;
+        const stPitch = (styleObj && styleObj.cam3dPitch !== undefined && styleObj.cam3dPitch !== null && styleObj.cam3dPitch !== '')
+            ? parseFloat(styleObj.cam3dPitch)
+            : NaN;
+        if (Number.isFinite(stPitch) && stPitch > MAP3D_STD_MAX_PITCH) {
+            mobClinkPitchOverrideDeg = Math.min(MAP3D_UNLOCKED_MAX_PITCH, stPitch);
+        } else {
+            mobClinkPitchOverrideDeg = null;
+        }
+
+        const tpSrc = (customCamObj && customCamObj.tripod && typeof customCamObj.tripod === 'object')
+            ? customCamObj.tripod
+            : ((typeof customCamState !== 'undefined' && customCamState && customCamState.tripod) ? customCamState.tripod : null);
+        const staticPosePitch = (tpSrc && tpSrc.staticPose && Number.isFinite(Number(tpSrc.staticPose.pitch)))
+            ? Number(tpSrc.staticPose.pitch)
+            : NaN;
+        const hasPcTripod = Boolean(tpSrc && Number.isFinite(Number(tpSrc.lat)) && Number.isFinite(Number(tpSrc.lon)));
+        const hasPcDrone = Boolean(
+            (customCamObj && customCamObj.subMode === 'drone' && Array.isArray(customCamObj.waypoints) && customCamObj.waypoints.length >= 2) ||
+            (typeof customCamState !== 'undefined' && customCamState && customCamState.subMode === 'drone' && Array.isArray(customCamState.waypoints) && customCamState.waypoints.length >= 2)
+        );
+
+        let neededCap = MAP3D_STD_DRONE_FLIGHT_MAX_PITCH;
+        if (styleObj && styleObj.pitchUnlocked === true) {
+            neededCap = MAP3D_UNLOCKED_MAX_PITCH;
+        }
+        if (hasPcTripod || hasPcDrone) {
+            neededCap = Math.max(neededCap, 78);
+        }
+        if (Number.isFinite(staticPosePitch)) {
+            neededCap = Math.max(neededCap, Math.min(MAP3D_UNLOCKED_MAX_PITCH, staticPosePitch));
+        }
+        if (Number.isFinite(mobClinkPitchOverrideDeg)) {
+            neededCap = Math.max(neededCap, mobClinkPitchOverrideDeg);
+        }
+        mobClinkFlightPitchCapDeg = (neededCap > MAP3D_STD_DRONE_FLIGHT_MAX_PITCH) ? neededCap : null;
+        syncEffective3DPitchLimits();
+        if (typeof refresh3DCameraSettingsCache === 'function') refresh3DCameraSettingsCache();
+    }
+
+    function clearMobileClinkPitchOverride(resetFlightCap = true) {
+        if (!IS_MOBILE_BROWSER) return;
+        mobClinkPitchOverrideDeg = null;
+        if (resetFlightCap) {
+            mobClinkFlightPitchCapDeg = null;
+            pitchLimitUnlocked = false;
+        } else {
+            // Používateľ na mobile upravil Pitch ručne -> vrátime bežný mobilný limit Pitch,
+            // no ak je aktívny PC Statív / 3D Dron, necháme jeho letový strop.
+            const hasFlightCam = Boolean(
+                (typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor()) ||
+                (typeof customCamState !== 'undefined' && customCamState && customCamState.subMode === 'drone' && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC())
+            );
+            if (!hasFlightCam) {
+                mobClinkFlightPitchCapDeg = null;
+                pitchLimitUnlocked = false;
+            } else if (pitchLimitUnlocked) {
+                mobClinkFlightPitchCapDeg = MAP3D_UNLOCKED_MAX_PITCH;
+                pitchLimitUnlocked = false;
+            }
+        }
+        syncEffective3DPitchLimits();
+        if (typeof refresh3DCameraSettingsCache === 'function') refresh3DCameraSettingsCache();
+    }
+
+    function setPitchUnlockMode(unlocked, showBadge = false) {
+        const nextUnlocked = Boolean(unlocked);
+        const nextShowBadge = Boolean(nextUnlocked && showBadge && !IS_MOBILE_BROWSER);
+        pitchLimitUnlocked = nextUnlocked;
+        pitchOffBadgeVisible = nextShowBadge;
+
+        if (pitchOffIndicatorEl) {
+            pitchOffIndicatorEl.classList.toggle('visible', pitchOffBadgeVisible);
+        }
+        syncEffective3DPitchLimits();
         if (typeof refresh3DCameraSettingsCache === 'function') refresh3DCameraSettingsCache();
         if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
         if (typeof invalidateCustomCamDroneAltCache === 'function') invalidateCustomCamDroneAltCache();
@@ -79383,11 +79520,11 @@
             if (s.cameraMode !== undefined) {
                 const hasValidCustomPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
                 const allowDeferredProjectCustom = Boolean(opts && opts.deferTrailOverlapCheck && !IS_MOBILE_BROWSER);
-                const hasValidTpRestore = Boolean(!IS_MOBILE_BROWSER && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor());
+                const hasValidTpRestore = Boolean(typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor());
                 const safeCamMode = (s.cameraMode === 'custom' && !hasValidCustomPath && !allowDeferredProjectCustom)
                     ? 'follow'
-                    : (s.cameraMode === 'tripod' && (IS_MOBILE_BROWSER || (!hasValidTpRestore && !allowDeferredProjectCustom)) ? 'follow' : s.cameraMode);
-                if (IS_MOBILE_BROWSER && safeCamMode === 'custom' && typeof syncMobileCustomCamOption === 'function') {
+                    : (s.cameraMode === 'tripod' && !hasValidTpRestore && !allowDeferredProjectCustom ? 'follow' : s.cameraMode);
+                if (IS_MOBILE_BROWSER && (safeCamMode === 'custom' || safeCamMode === 'tripod') && typeof syncMobileCustomCamOption === 'function') {
                     syncMobileCustomCamOption();
                 }
                 document.getElementById('camera-mode').value = safeCamMode;
@@ -79409,8 +79546,10 @@
                 cam3dOrientationSel.value = s.cam3dOrientation;
             }
             if (s.cam3dPitch !== undefined && cam3dPitchInput) {
-                cam3dPitchInput.max = String(MAP3D_MAX_PITCH);
-                const pVal = Math.max(0, Math.min(MAP3D_MAX_PITCH, parseInt(s.cam3dPitch) || 58));
+                const editPitchMax = IS_MOBILE_BROWSER ? MAP3D_STD_MAX_PITCH : MAP3D_MAX_PITCH;
+                cam3dPitchInput.max = String(editPitchMax);
+                const rawP = parseInt(s.cam3dPitch, 10);
+                const pVal = Math.max(0, Math.min(editPitchMax, Number.isFinite(rawP) ? rawP : 58));
                 cam3dPitchInput.value = pVal;
             }
             if (s.cam3dExaggeration !== undefined && cam3dExagInput) {
@@ -81666,9 +81805,10 @@
     }
 
     function isTripodModeSelectedPC() {
-        if (IS_MOBILE_BROWSER) return false;
         const camSel = document.getElementById('camera-mode');
-        return Boolean(camSel && camSel.value === 'tripod');
+        if (!camSel || camSel.value !== 'tripod') return false;
+        if (IS_MOBILE_BROWSER) return hasValidTripodAnchor();
+        return true;
     }
 
     function hasValidTripodAnchor() {
@@ -82889,10 +83029,25 @@
         if (!IS_MOBILE_BROWSER) return;
         const camSel = document.getElementById('camera-mode');
         if (!camSel) return;
-        const optTripod = camSel.querySelector('option[value="tripod"]');
-        if (optTripod) {
-            if (camSel.value === 'tripod') camSel.value = 'follow';
-            optTripod.remove();
+        const hasTripod = hasValidTripodAnchor();
+        let optTripod = camSel.querySelector('option[value="tripod"]');
+        if (hasTripod) {
+            const tpModeTag = (customCamState.tripod && customCamState.tripod.mode === 'static') ? '🔒 Statický' : '🎯 Gimbal';
+            const tpLabel = `📍 Statív (z PC · ${tpModeTag})`;
+            if (!optTripod) {
+                optTripod = document.createElement('option');
+                optTripod.value = 'tripod';
+                camSel.appendChild(optTripod);
+            }
+            if (optTripod.textContent !== tpLabel) {
+                optTripod.textContent = tpLabel;
+            }
+        } else {
+            if (camSel.value === 'tripod') {
+                camSel.value = 'follow';
+                if (typeof syncZoomControlForCameraMode === 'function') syncZoomControlForCameraMode();
+            }
+            if (optTripod) optTripod.remove();
         }
         const hasPath = hasValidCustomCamPathPC();
         let opt = camSel.querySelector('option[value="custom"]');
@@ -101893,14 +102048,20 @@ Potiahnite po trase pre posunutie`;
         const bFollow = document.getElementById('mob-cam-pill-follow');
         const bStatic = document.getElementById('mob-cam-pill-static');
         const bCustom = document.getElementById('mob-cam-pill-custom');
+        const bTripod = document.getElementById('mob-cam-pill-tripod');
         if (!camSel || !bFollow || !bStatic) return;
         const hasCustomOpt = Boolean(camSel.querySelector('option[value="custom"]'));
+        const hasTripodOpt = Boolean(camSel.querySelector('option[value="tripod"]'));
         const curVal = camSel.value || 'follow';
         bFollow.classList.toggle('active', curVal === 'follow');
         bStatic.classList.toggle('active', curVal === 'static');
         if (bCustom) {
             bCustom.style.display = hasCustomOpt ? '' : 'none';
             bCustom.classList.toggle('active', curVal === 'custom' && hasCustomOpt);
+        }
+        if (bTripod) {
+            bTripod.style.display = hasTripodOpt ? '' : 'none';
+            bTripod.classList.toggle('active', curVal === 'tripod' && hasTripodOpt);
         }
     }
 
@@ -102144,12 +102305,17 @@ Potiahnite po trase pre posunutie`;
         if (typeof syncSummaryVisualToggleUI === 'function') syncSummaryVisualToggleUI();
 
         if (cam3dPitchInput) {
-            cam3dPitchInput.max = String(MAP3D_MAX_PITCH);
-            if (parseFloat(cam3dPitchInput.value) > MAP3D_MAX_PITCH) {
-                cam3dPitchInput.value = String(MAP3D_MAX_PITCH);
+            cam3dPitchInput.max = String(MAP3D_STD_MAX_PITCH);
+            if (parseFloat(cam3dPitchInput.value) > MAP3D_STD_MAX_PITCH) {
+                cam3dPitchInput.value = String(MAP3D_STD_MAX_PITCH);
             }
             const lblPitchMob = document.getElementById('lbl-3d-pitch');
-            if (lblPitchMob) lblPitchMob.innerText = `${cam3dPitchInput.value}°`;
+            if (lblPitchMob) {
+                const dispPitch = Number.isFinite(mobClinkPitchOverrideDeg)
+                    ? Math.round(mobClinkPitchOverrideDeg)
+                    : cam3dPitchInput.value;
+                lblPitchMob.innerText = `${dispPitch}°`;
+            }
         }
 
         // 2a. Jednotný formát hlavičiek všetkých mobilných posuvníkov: názov vľavo, hodnota vpravo bez zátvoriek
@@ -102603,10 +102769,13 @@ Potiahnite po trase pre posunutie`;
         const bCamFollow = makeCamSeg('mob-cam-pill-follow', 'follow', 'Sledovať');
         const bCamStatic = makeCamSeg('mob-cam-pill-static', 'static', 'Celá');
         const bCamCustom = makeCamSeg('mob-cam-pill-custom', 'custom', '🎥 Vlastná');
+        const bCamTripod = makeCamSeg('mob-cam-pill-tripod', 'tripod', '📍 Statív');
         bCamCustom.style.display = 'none';
+        bCamTripod.style.display = 'none';
         camSegWrap.appendChild(bCamFollow);
         camSegWrap.appendChild(bCamStatic);
         camSegWrap.appendChild(bCamCustom);
+        camSegWrap.appendChild(bCamTripod);
         if (cgCamMode) cgCamMode.classList.add('mob-hidden-select');
 
         paneCam.appendChild(makeMobCard('Pohyb kamery', [camSegWrap, cgCamMode, cgZoom]));
