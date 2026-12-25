@@ -26219,14 +26219,117 @@
     let demoMemoryOnlyDepth = 0;
     let demoLoadInProgress = false;
     let currentTrackIsDemo = false;
+    let preDemoSettingsSnapshot = null;
 
-    function markCartoLinkaDemoDismissed() {
-        if (demoMemoryOnlyDepth > 0) return;
+    function isDemoSandboxActive() {
+        return Boolean(demoMemoryOnlyDepth > 0 || currentTrackIsDemo);
+    }
+
+    function markCartoLinkaDemoDismissed(force = false) {
+        if (!force && (demoMemoryOnlyDepth > 0 || currentTrackIsDemo)) return;
         try {
             if (localStorage.getItem(DEMO_DISMISSED_STORAGE_KEY) !== '1') {
                 localStorage.setItem(DEMO_DISMISSED_STORAGE_KEY, '1');
             }
         } catch (err) {}
+    }
+
+    function buildFreshFactorySettingsClone() {
+        const base = (typeof DEFAULT_USER_SETTINGS === 'object' && DEFAULT_USER_SETTINGS)
+            ? JSON.parse(JSON.stringify(DEFAULT_USER_SETTINGS))
+            : {};
+        if (typeof createDefaultGradConfigByActivity === 'function') {
+            base.gradConfigByActivity = createDefaultGradConfigByActivity();
+        }
+        return base;
+    }
+
+    function capturePreDemoSettingsSnapshotIfNeeded() {
+        if (currentTrackIsDemo || preDemoSettingsSnapshot) return;
+        let savedObj = null;
+        try {
+            const raw = localStorage.getItem(USER_SETTINGS_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    savedObj = parsed;
+                }
+            }
+        } catch (err) {
+            savedObj = null;
+        }
+        const factoryBase = buildFreshFactorySettingsClone();
+        const mergedSettings = savedObj ? { ...factoryBase, ...savedObj } : factoryBase;
+        preDemoSettingsSnapshot = {
+            hadSavedUserSettings: Boolean(savedObj),
+            settings: mergedSettings,
+            viewMode: (typeof currentViewMode === 'string' && currentViewMode === '3d') ? '3d' : '2d',
+            pitchUnlocked: Boolean(typeof pitchLimitUnlocked !== 'undefined' && pitchLimitUnlocked)
+        };
+    }
+
+    function restorePreDemoSettingsIfLeavingDemo(opts = {}) {
+        if (!currentTrackIsDemo && !preDemoSettingsSnapshot) return false;
+        const snap = preDemoSettingsSnapshot;
+        currentTrackIsDemo = false;
+        preDemoSettingsSnapshot = null;
+
+        if (!IS_MOBILE_BROWSER) {
+            if (typeof customCamState !== 'undefined' && customCamState) {
+                customCamState.showOverlay = true;
+            }
+            if (typeof setCustomCamBarCollapsed === 'function') {
+                setCustomCamBarCollapsed(false);
+            }
+        }
+
+        if (opts.restoreSettings !== false) {
+            if (opts.resetCustomCam !== false && typeof resetCustomCamWaypointsOnlyForNewTrack === 'function') {
+                resetCustomCamWaypointsOnlyForNewTrack();
+            }
+            if (typeof setPitchUnlockMode === 'function') {
+                setPitchUnlockMode(Boolean(snap && snap.pitchUnlocked), false);
+            }
+            if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
+                clearMobileClinkPitchOverride(true);
+            }
+            if (typeof sunSyncState !== 'undefined' && sunSyncState) {
+                sunSyncState.previewFrac = 0;
+                sunSyncState.lastAppliedElevDeg = NaN;
+            }
+            if (typeof cam3dSunSyncPreviewInput !== 'undefined' && cam3dSunSyncPreviewInput) {
+                cam3dSunSyncPreviewInput.value = '0';
+            }
+
+            const rawRestore = (snap && snap.settings && typeof snap.settings === 'object')
+                ? JSON.parse(JSON.stringify(snap.settings))
+                : buildFreshFactorySettingsClone();
+            const safeRestore = (typeof sanitizeClinkStyleForApply === 'function')
+                ? sanitizeClinkStyleForApply(rawRestore)
+                : rawRestore;
+            if (safeRestore.cameraMode === 'custom' || safeRestore.cameraMode === 'tripod') {
+                safeRestore.cameraMode = 'follow';
+            }
+            if (typeof applyUserSettingsObject === 'function') {
+                applyUserSettingsObject(safeRestore);
+            }
+            if (
+                opts.restoreViewMode !== false &&
+                snap &&
+                snap.viewMode === '2d' &&
+                typeof is3DModeActive === 'function' &&
+                is3DModeActive() &&
+                typeof setViewDimMode === 'function'
+            ) {
+                setViewDimMode('2d');
+            } else if (typeof is3DModeActive === 'function' && is3DModeActive()) {
+                if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
+                if (typeof sync3DEnvironmentEffects === 'function') sync3DEnvironmentEffects();
+                if (typeof sync3DRouteStyles === 'function') sync3DRouteStyles();
+            }
+            if (typeof syncCanvasStyles === 'function') syncCanvasStyles();
+        }
+        return true;
     }
 
     function hasAnySavedTrackInTrackStore() {
@@ -26316,15 +26419,15 @@
         return trackMetaIndexCache;
     }
 
-    function saveTrackMetaIndex() {
+    function saveTrackMetaIndex(force = false) {
         try {
             const data = trackMetaIndexCache || {};
-            trackStoreSetItem(TRACK_META_INDEX_KEY, JSON.stringify(data), 'index trás', { silent: true, skipMetaTouch: true });
+            trackStoreSetItem(TRACK_META_INDEX_KEY, JSON.stringify(data), 'index trás', { silent: true, skipMetaTouch: true, force: Boolean(force) });
         } catch (err) {}
     }
 
     function touchTrackMeta(groupId, info = {}) {
-        if (demoMemoryOnlyDepth > 0) return;
+        if (demoMemoryOnlyDepth > 0 || currentTrackIsDemo) return;
         if (!groupId || groupId === 'default' || groupId === 'legacy:default') return;
         const idx = getTrackMetaIndex();
         const prev = (idx[groupId] && typeof idx[groupId] === 'object') ? idx[groupId] : {};
@@ -26444,7 +26547,7 @@
 
         const purgeGroup = (grp) => {
             for (let i = 0; i < grp.keys.length; i++) {
-                trackStoreRemoveItem(grp.keys[i]);
+                trackStoreRemoveItem(grp.keys[i], { force: true });
             }
             if (Object.prototype.hasOwnProperty.call(metaIdx, grp.id)) {
                 delete metaIdx[grp.id];
@@ -26797,7 +26900,7 @@
 
     function trackStoreSetItem(key, value, label = 'dáta', opts = {}) {
         if (!key) return false;
-        if (demoMemoryOnlyDepth > 0) return true;
+        if ((demoMemoryOnlyDepth > 0 || currentTrackIsDemo) && !(opts && opts.force)) return true;
         if (key !== TRACK_META_INDEX_KEY) markCartoLinkaDemoDismissed();
         const strVal = String(value);
         let ok = true;
@@ -26836,8 +26939,9 @@
         return ok;
     }
 
-    function trackStoreRemoveItem(key) {
+    function trackStoreRemoveItem(key, opts = {}) {
         if (!key) return;
+        if ((demoMemoryOnlyDepth > 0 || currentTrackIsDemo) && !(opts && opts.force)) return;
         trackStoreCache.delete(key);
         if (trackStoreMode === 'ls') {
             try { localStorage.removeItem(key); } catch (err) {}
@@ -51474,7 +51578,10 @@
 
     async function importClinkFile(file, opts = {}) {
         const isDemo = Boolean(opts && opts.isDemo);
-        if (isDemo) demoMemoryOnlyDepth++;
+        if (isDemo) {
+            capturePreDemoSettingsSnapshotIfNeeded();
+            demoMemoryOnlyDepth++;
+        }
         try {
             await ensureTrackStoreReady();
             const buf = await file.arrayBuffer();
@@ -51483,9 +51590,10 @@
             const targetViewMode = ((data.style && data.style.viewMode === '3d') || isClinkPureDem) ? '3d' : '2d';
 
             if (data.exportType === 'project') {
-                if (!isDemo && currentTrackIsDemo && !IS_MOBILE_BROWSER) {
-                    customCamState.showOverlay = true;
-                    if (typeof setCustomCamBarCollapsed === 'function') setCustomCamBarCollapsed(false);
+                if (!isDemo && currentTrackIsDemo) {
+                    // Pred načítaním používateľovho .clink projektu vrátime čistý pre-demo základ,
+                    // aby do staršieho .clink projektu nepretiekli špecifické nastavenia dema (napr. Sun-Sync).
+                    restorePreDemoSettingsIfLeavingDemo({ restoreSettings: true, restoreViewMode: false, resetCustomCam: true });
                 }
                 const hasBpMultiData = Boolean(
                     data.bikepacking &&
@@ -52311,6 +52419,9 @@
                     return true;
                 }
 
+                if (demoMemoryOnlyDepth === 0 && currentTrackIsDemo) {
+                    restorePreDemoSettingsIfLeavingDemo({ restoreSettings: true, restoreViewMode: true, resetCustomCam: true });
+                }
                 if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
                     clearMobileClinkPitchOverride(true);
                 }
@@ -56325,7 +56436,7 @@
             if (trackFiles.length === 0) return;
 
             const hasIgcInSelection = trackFiles.some(f => String(f.name || '').toLowerCase().endsWith('.igc'));
-            const hasExistingTrack = Boolean(originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
+            const hasExistingTrack = Boolean(!currentTrackIsDemo && originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
             if (hasExistingTrack && !hasIgcInSelection && !isAirActivity()) {
                 if (bikepackingState.stages.length === 0) {
                     try {
@@ -78118,7 +78229,7 @@
                         }
                     }
                     if (removedCount > 0) {
-                        trackStoreSetItem(entry.poisKey, JSON.stringify(arr), 'body záujmu (POI)', { silent: true, skipMetaTouch: true });
+                        trackStoreSetItem(entry.poisKey, JSON.stringify(arr), 'body záujmu (POI)', { silent: true, skipMetaTouch: true, force: true });
                     }
                 }
             }
@@ -78183,12 +78294,12 @@
         if (!entry) return;
 
         for (let i = 0; i < entry.keys.length; i++) {
-            trackStoreRemoveItem(entry.keys[i]);
+            trackStoreRemoveItem(entry.keys[i], { force: true });
         }
         const metaIdx = getTrackMetaIndex();
         if (metaIdx && Object.prototype.hasOwnProperty.call(metaIdx, entry.id)) {
             delete metaIdx[entry.id];
-            saveTrackMetaIndex();
+            saveTrackMetaIndex(true);
         }
         trackMetaLastTouchMs.delete(entry.id);
 
@@ -78484,7 +78595,7 @@
                     CUSTOM_GRAD_DEFAULTS_STORAGE_KEY,
                     CARTOLINKA_LANG_STORAGE_KEY
                 ]);
-                markCartoLinkaDemoDismissed();
+                markCartoLinkaDemoDismissed(true);
                 const keysToRemove = [];
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i);
@@ -79189,7 +79300,7 @@
     };
 
     function saveUserSettingsToStorage(markDirty = true) {
-        if (isRestoringUserSettings || demoMemoryOnlyDepth > 0) return;
+        if (isRestoringUserSettings || demoMemoryOnlyDepth > 0 || currentTrackIsDemo) return;
         syncCurrentActivityGradFromDom();
         try {
             const settings = {
@@ -79993,7 +80104,9 @@
         } catch (err) {
             console.warn('LocalStorage nie je dostupné:', err);
         }
-        markCartoLinkaDemoDismissed();
+        currentTrackIsDemo = false;
+        preDemoSettingsSnapshot = null;
+        markCartoLinkaDemoDismissed(true);
         if (is3DModeActive()) {
             setViewDimMode('2d');
         }
