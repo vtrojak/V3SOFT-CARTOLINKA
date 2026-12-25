@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Spanish Language Pack (ES)
-// Build: v2.637 (Route Ahead + Color Picker, 🌞 Sun-Sync Day Progression & ☀️ Sky Sun) + v2.636
+// Build: v2.638 (15 Native White 🏛️ 3D POI Objects, 2-Beat 3D PIN Choreography & 2-Row POI Editor) + v2.637
 // Place this file in: lang/es.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2052,7 +2052,79 @@
             "🌙 Noc": "🌙 Noche",
             "🌄 Úsvit": "🌄 Amanecer",
             "🌆 Súmrak": "🌆 Anochecer",
-            "☀️ Deň": "☀️ Día"
+            "☀️ Deň": "☀️ Día",
+            // v2.638 15 Native White 3D POI Objects, Exaggeration Cap & 2-Row POI Editor
+            "🏛️ 3D Objekty": "🏛️ Objetos 3D",
+            "🏛️ 3D Objekty (≤ 1.5×)": "🏛️ Objetos 3D (≤ 1.5×)",
+            "3D objekt": "Objeto 3D",
+            "3D OBJEKT (≤ 1.5×)": "OBJETO 3D (≤ 1.5×)",
+            "2. riadok:": "2.ª línea:",
+            "VLASTNÝ TEXT (MAX 20)": "TEXTO PROPIO (MÁX. 20)",
+            "Veľkosť (": "Tamaño (",
+            "Globálne nastavenia bielych 3D makiet pri POI bodoch (dostupné do prevýšenia terénu 1.5×)": "Ajustes globales de modelos 3D blancos en POIs (disponible hasta 1.5× de relieve)",
+            "Prečo sú 3D objekty neaktívne?": "¿Por qué están inactivos los objetos 3D?",
+            "Dôvod obmedzenia 3D objektov": "Motivo de la restricción de objetos 3D",
+            "Efekt zobrazenia a zmiznutia 3D objektov pre celú trasu": "Efecto de aparición y desaparición de los objetos 3D en toda la ruta",
+            "⬆️ Efekt: Zo zeme (Pop-up)": "⬆️ Efecto: Emergente (Pop-up)",
+            "🧱 Efekt: Poskladanie (Build-up)": "🧱 Efecto: Montaje (Build-up)",
+            "Globálna veľkosť bielych 3D objektov nad terénom (60 % – 500 %, predvolene 100 %)": "Escala global de los objetos 3D blancos sobre el terreno (60 % – 500 %, predeterminado 100 %)",
+            "Voliteľný biely 3D objekt pre nový bod záujmu (dostupné do prevýšenia terénu 1.5×)": "Objeto 3D blanco opcional para el nuevo POI (hasta 1.5× de relieve)",
+            "Voliteľný biely 3D objekt pre nový bod záujmu (dostupné do prevýšenia 1.5×)": "Objeto 3D blanco opcional para el nuevo POI (hasta 1.5×)",
+            "Biely 3D objekt nad týmto POI bodom (v 3D režime do prevýšenia 1.5×; funguje s 3D PIN aj bez neho)": "Objeto 3D blanco sobre este POI (en modo 3D hasta 1.5×; funciona con o sin 3D PIN)",
+            "Biely 3D objekt nad týmto POI bodom (v 3D režime do prevýšenia 1.5×)": "Objeto 3D blanco sobre este POI (en modo 3D hasta 1.5×)",
+            "Obmedzenie 3D objektov": "Restricción de objetos 3D",
+            "⚠️ 3D Objekty neaktívne": "⚠️ Objetos 3D inactivos",
+            "3D objekty sú dostupné len pri prevýšení terénu": "Los objetos 3D solo están disponibles con relieve",
+            "do 1.5×": "hasta 1.5×",
+            "(aktuálne:": "(actual:",
+            "), aby stavby na príliš strmých svahoch nelevitovali a zachovali si prirodzené proporcie.": "), para que las estructuras no floten en pendientes muy pronunciadas y mantengan proporciones naturales.",
+            "Priradené objekty ostávajú uložené a po znížení prevýšenia sa automaticky znova aktivujú.": "Los objetos asignados permanecen guardados y se reactivan automáticamente al reducir el relieve.",
+            "⬇️ Znížiť prevýšenie na 1.5×": "⬇️ Reducir relieve a 1.5×",
+            "✅ Prevýšenie znížené na 1.5× – 3D objekty sú aktívne": "✅ Relieve reducido a 1.5× – objetos 3D activos",
+            "Tento 3D objekt je symetrický – natočenie netreba": "Este objeto 3D es simétrico – no necesita rotación",
+            "Vrátiť škálovaciu veľkosť 3D objektov na 100 %": "Restablecer la escala de objetos 3D al 100 %",
+            "Škálovacia veľkosť všetkých 3D objektov v percentách (60 – 500 %)": "Escala de todos los objetos 3D en porcentaje (60 – 500 %)",
+            "Nastaviť zvolenú škálovaciu veľkosť (%) pre všetky 3D objekty": "Aplicar la escala elegida (%) a todos los objetos 3D",
+            "✓ Použiť (%)": "✓ Aplicar (%)",
+            "Vypnúť a odstrániť všetky 3D objekty zo všetkých POI naraz (vrátane resetu natočenia)": "Desactivar y quitar todos los objetos 3D de todos los POIs a la vez (incl. reinicio de giro)",
+            "🚫 Vypnúť všetky": "🚫 Desactivar todos",
+            "↺ Škálovacia veľkosť 3D objektov vrátená na 100 %": "↺ Escala de objetos 3D restablecida al 100 %",
+            "Vyskúšať živý náhľad tohto POI (dočasne skryje okno POI editora na dobu trvania POI · Esc = okamžitý návrat)": "Probar vista previa de este POI (oculta temporalmente el Editor POI durante su duración · Esc = volver)",
+            "Živý náhľad tohto POI (2D banner, 3D tabuľa alebo 3D objekt)": "Vista previa en vivo de este POI (banda 2D, placa 3D u objeto 3D)",
+            "🚫 Bez 3D": "🚫 Sin 3D",
+            "Rozhľadne": "Miradores",
+            "Chaty & služby": "Refugios y servicios",
+            "Vysielače": "Antenas",
+            "Pamiatky & body": "Monumentos e hitos",
+            "🗼 Rozhľadňa (drevená)": "🗼 Mirador (madera)",
+            "🗼 Drevená": "🗼 Madera",
+            "🗼 Rozhľadňa (kovová)": "🗼 Mirador (acero)",
+            "🗼 Kovová": "🗼 Acero",
+            "🗼 Rozhľadňa (murovaná)": "🗼 Mirador (piedra)",
+            "🗼 Murovaná": "🗼 Piedra",
+            "🏠 Chata (drevená)": "🏠 Refugio (madera)",
+            "🏠 Drevená": "🏠 Madera",
+            "🏠 Chata (murovaná)": "🏠 Refugio (piedra)",
+            "🏠 Murovaná": "🏠 Piedra",
+            "🍺 Bufet / maringotka": "🍺 Quiosco / bar móvil",
+            "🍺 Bufet": "🍺 Quiosco",
+            "🚡 Sedačková lanovka": "🚡 Telesilla",
+            "🚡 Lanovka": "🚡 Telesilla",
+            "📡 Vysielač (kovový)": "📡 Antena (acero)",
+            "📡 Kovový": "📡 Acero",
+            "📡 Vysielač (budova + stožiar)": "📡 Antena (edificio + mástil)",
+            "📡 Budova+stož.": "📡 Edif.+mástil",
+            "🗿 Obelisk": "🗿 Obelisco",
+            "🏰 Hrad / zrúcanina": "🏰 Castillo / ruina",
+            "🏰 Hrad": "🏰 Castillo",
+            "🏯 Zámok / kaštieľ": "🏯 Palacio / mansión",
+            "🏯 Zámok": "🏯 Palacio",
+            "⛪ Kostolík / kaplnka": "⛪ Iglesia / ermita",
+            "⛪ Kostolík": "⛪ Iglesia",
+            "✝️ Vrcholový kríž": "✝️ Cruz de cima",
+            "✝️ Kríž": "✝️ Cruz",
+            "🏁 Oblúk Štart / Cieľ": "🏁 Arco Salida / Meta",
+            "🏁 Oblúk": "🏁 Arco"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2484,7 +2556,15 @@
             [/^(\d+)° \((S|SV|V|JV|J|JZ|Z|SZ)\) • ([+-]?\d+° • \d{2}:\d{2})$/, (_, deg, dir, rest) => {
                 const dMap = { S: 'N', SV: 'NE', V: 'E', JV: 'SE', J: 'S', JZ: 'SO', Z: 'O', SZ: 'NO' };
                 return `${deg}° (${dMap[dir] || dir}) • ${rest}`;
-            }]
+            }],
+            // v2.638 15 Native White 3D POI Objects, Rotation & Bulk Controls
+            [/^3D objekty sú neaktívne pri prevýšení terénu ([0-9.]+×) \(max\. 1\.5×\) – kliknite ⓘ pre podrobnosti$/, 'Objetos 3D inactivos con relieve $1 (máx. 1.5×) – haz clic en ⓘ para detalles'],
+            [/^3D objekty sú neaktívne pri prevýšení terénu ([0-9.]+×) \(max\. 1\.5×\)$/, 'Objetos 3D inactivos con relieve $1 (máx. 1.5×)'],
+            [/^Natočenie oblúka: auto kolmo na trasu (\(\+\d+°\) )?• Klik = \+15°, pravý klik = reset na auto$/, (_, off) => `Giro del arco: auto perpendicular a la ruta ${off || ''}• Clic = +15°, clic derecho = restablecer a auto`],
+            [/^Natočenie 3D objektu: (\d+°) • Klik = \+15°, pravý klik = reset na 0°$/, 'Giro del objeto 3D: $1 • Clic = +15°, clic derecho = restablecer a 0°'],
+            [/^Aktívne: (\d+)\/(\d+) • (\d+) %$/, 'Activos: $1/$2 • $3 %'],
+            [/^🏛️ Škálovacia veľkosť 3D objektov nastavená na (\d+) %$/, '🏛️ Escala de objetos 3D ajustada al $1 %'],
+            [/^🚫 3D objekty vypnuté pre (\d+) POI$/, '🚫 Objetos 3D desactivados en $1 POIs']
         ]
     };
 })();
