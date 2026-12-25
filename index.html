@@ -8729,7 +8729,7 @@
         .ccam-tripod-air-orb.is-static {
             background: radial-gradient(circle at 35% 35%, #fff8e1, #ffca28 55%, #ef6c00);
             box-shadow: 0 0 12px rgba(255, 193, 7, 0.85);
-            cursor: pointer;
+            cursor: ns-resize;
         }
         .ccam-sep {
             width: 100%;
@@ -11812,6 +11812,7 @@
         }
         body:not(.is-mobile-browser) #custom-cam-bar.ccam-collapsed .ccam-stats-badge,
         body:not(.is-mobile-browser) #custom-cam-bar.ccam-collapsed .ccam-submode-group,
+        body:not(.is-mobile-browser) #custom-cam-bar.ccam-collapsed #ccam-tripod-panel,
         body:not(.is-mobile-browser) #custom-cam-bar.ccam-collapsed .ccam-sep,
         body:not(.is-mobile-browser) #custom-cam-bar.ccam-collapsed .ccam-sliders-stack,
         body:not(.is-mobile-browser) #custom-cam-bar.ccam-collapsed .ccam-ghost-group,
@@ -23212,8 +23213,8 @@
         <!-- Interaktívna PC vrstva pre ručné tvarovanie presunovej trasy (uzly so zaoblením – 2D aj 3D) -->
         <div id="bp-arc-edit-overlay" aria-hidden="true">
             <svg id="bp-arc-edit-svg" xmlns="http://www.w3.org/2000/svg">
-                <polyline id="bp-arc-edit-helper-casing" fill="none" points="" />
-                <polyline id="bp-arc-edit-helper-line" fill="none" points="" />
+                <path id="bp-arc-edit-helper-casing" fill="none" d="" />
+                <path id="bp-arc-edit-helper-line" fill="none" d="" />
             </svg>
             <div id="bp-arc-edit-handles-layer"></div>
         </div>
@@ -23224,8 +23225,8 @@
         <!-- Interaktívna vrstva pre orezanie trasy v mape (ťahanie ŠTART / CIEĽ – PC aj mobil) -->
         <div id="trim-map-overlay" aria-hidden="true">
             <svg id="trim-map-svg" xmlns="http://www.w3.org/2000/svg">
-                <polyline id="trim-orig-casing" fill="none" points="" />
-                <polyline id="trim-orig-line" fill="none" points="" />
+                <path id="trim-orig-casing" fill="none" d="" />
+                <path id="trim-orig-line" fill="none" d="" />
             </svg>
             <div id="trim-map-handles-layer">
                 <div id="trim-handle-start" class="trim-handle-wrap is-start">
@@ -27551,6 +27552,9 @@
     let gl3dLastTerrainExag = 1.4;
     let gl3dInvEarthCirc = 1.0 / (2.0 * Math.PI * 6371008.8);
     const gl3dShiftedMatrix = new Float32Array(16);
+    const gl3dLastRawMatrix = new Float64Array(16);
+    let gl3dHasRawMatrix = false;
+    let gl3dLastRawMatrixPoseSig = '';
     const MAP3D_LUT_STEPS = 128;
     const MAP3D_BAKED_STEPS = 18;
     const map3dBakedLut = new Array(MAP3D_BAKED_STEPS * 2 + 1);
@@ -54789,8 +54793,8 @@
         if (!arc) {
             ovEl.classList.remove('bp-edit-visible');
             if (banEl) banEl.classList.remove('visible');
-            if (casEl) casEl.setAttribute('points', '');
-            if (lnEl) lnEl.setAttribute('points', '');
+            if (casEl) casEl.setAttribute('d', '');
+            if (lnEl) lnEl.setAttribute('d', '');
             layerEl.innerHTML = '';
             return;
         }
@@ -54806,9 +54810,9 @@
             ? projectTempoRoutePoint(p.lat, p.lon, cam3dCtx)
             : null);
 
-        const polyStr = projPts.filter(Boolean).map(sp => `${sp.x.toFixed(1)},${sp.y.toFixed(1)}`).join(' ');
-        if (casEl) casEl.setAttribute('points', polyStr);
-        if (lnEl) lnEl.setAttribute('points', polyStr);
+        const polyD = (typeof buildProjectedGeoPathD === 'function') ? buildProjectedGeoPathD(ctrl, cam3dCtx) : '';
+        if (casEl) casEl.setAttribute('d', polyD);
+        if (lnEl) lnEl.setAttribute('d', polyD);
 
         layerEl.innerHTML = '';
         const frag = document.createDocumentFragment();
@@ -62232,6 +62236,8 @@
                 this._airCurtainVboCapFloats = 0;
                 this._airCurtainProg = null;
                 this._airCurtainLocs = null;
+                gl3dHasRawMatrix = false;
+                gl3dLastRawMatrixPoseSig = '';
                 map3dCustomGlReady = false;
             },
 
@@ -62349,6 +62355,13 @@
                         ? options.defaultProjectionData.mainMatrix
                         : ((options && options.modelViewProjectionMatrix) ? options.modelViewProjectionMatrix : options);
                     if (!rawMatrix || rawMatrix.length < 16) return;
+
+                    for (let mk = 0; mk < 16; mk++) gl3dLastRawMatrix[mk] = rawMatrix[mk];
+                    gl3dHasRawMatrix = true;
+                    if (map3d && typeof map3d.getCenter === 'function') {
+                        const cM = map3d.getCenter();
+                        gl3dLastRawMatrixPoseSig = `${cM.lng.toFixed(6)},${cM.lat.toFixed(6)},${map3d.getZoom().toFixed(4)},${map3d.getPitch().toFixed(2)},${map3d.getBearing().toFixed(2)}`;
+                    }
 
                     // 0. 3D Slnko a smerová žiara na oblohe (vykreslí sa za horami cez DEPTH_TEST a pred trasou aj neónovým Bloomom)
                     this._renderSkySun(glCtx, rawMatrix);
@@ -81835,18 +81848,45 @@
     function synthesizeTripodStaticPoseFromAnchor(cfg3d) {
         const tp = ensureTripodStateObj();
         if (!hasValidTripodAnchor()) return null;
-        const tgt = getTripodDefaultTargetGeo();
-        if (!tgt) return null;
         const exag = Math.max(1.0, (cfg3d && cfg3d.exaggeration) ? cfg3d.exaggeration : 1.4);
         const hasTerrain = Boolean(map3d && map3dReady && typeof map3d.getTerrain === 'function' && map3d.getTerrain());
-        const tEle = resolveCustomCamTargetWorldEleM(tgt.lon, tgt.lat, tgt.ele || 0, exag, hasTerrain);
+        const prevSp = tp.staticPose;
+        let tgtLat = null;
+        let tgtLon = null;
+        let tEle = null;
+        if (prevSp && Number.isFinite(prevSp.centerLat) && Number.isFinite(prevSp.centerLon)) {
+            const avgLatC = (tp.lat + prevSp.centerLat) * 0.5;
+            const cosAvgC = Math.max(0.08, Math.cos(avgLatC * DEG_TO_RAD));
+            const hDistC = Math.hypot(
+                (prevSp.centerLon - tp.lon) * 111320.0 * cosAvgC,
+                (prevSp.centerLat - tp.lat) * 111320.0
+            );
+            if (hDistC >= 15.0) {
+                tgtLat = prevSp.centerLat;
+                tgtLon = prevSp.centerLon;
+                if (hasTerrain && prevSp.hasEle && Number.isFinite(prevSp.centerEle)) {
+                    tEle = prevSp.centerEle;
+                } else {
+                    const demT = hasTerrain ? safeQuery3DTerrainElevation(tgtLon, tgtLat) : null;
+                    tEle = (demT !== null && Number.isFinite(demT)) ? demT : (Number.isFinite(prevSp.centerEle) ? prevSp.centerEle : 0);
+                }
+            }
+        }
+        if (tgtLat === null || tgtLon === null) {
+            const tgt = getTripodDefaultTargetGeo();
+            if (!tgt) return null;
+            tgtLat = tgt.lat;
+            tgtLon = tgt.lon;
+            tEle = resolveCustomCamTargetWorldEleM(tgtLon, tgtLat, tgt.ele || 0, exag, hasTerrain);
+        }
         const demD = hasTerrain ? safeQuery3DTerrainElevation(tp.lon, tp.lat) : null;
         const dGround = (demD !== null && Number.isFinite(demD)) ? demD : tEle;
         const dAltWorld = dGround + Math.max(CCAM_DRONE_MIN_CLEARANCE_M, clampCustomCamDroneAltM(tp.baseAltM)) * exag;
+        const fallbackB = (prevSp && Number.isFinite(prevSp.bearing)) ? prevSp.bearing : 0;
         const solved = solve3DDroneCameraPose(
             tp.lat, tp.lon, dAltWorld,
-            tgt.lat, tgt.lon, tEle,
-            exag, 0, MAP3D_DRONE_FLIGHT_MAX_PITCH
+            tgtLat, tgtLon, tEle,
+            exag, fallbackB, MAP3D_DRONE_FLIGHT_MAX_PITCH
         );
         if (!solved) return null;
         return {
@@ -82100,6 +82140,8 @@
             centerEle: centerEle,
             hasEle: hasTerrain
         };
+        customCamState.showOverlay = true;
+        customCamState.isEditing = true;
 
         analyzeTripodRouteEnvelope();
         if (typeof sync3DCameraControlsUI === 'function') sync3DCameraControlsUI();
@@ -82255,12 +82297,12 @@
         if (btnTripodCaptureEl) btnTripodCaptureEl.disabled = !active3d;
         if (btnCcamTripodCaptureEl) btnCcamTripodCaptureEl.disabled = !active3d;
 
-        if (tripodAltWrapEl) tripodAltWrapEl.classList.toggle('group-disabled', !active3d || isStatic);
+        if (tripodAltWrapEl) tripodAltWrapEl.classList.toggle('group-disabled', !active3d);
         if (tripodBaseAltInputEl) {
             tripodBaseAltInputEl.max = String(maxAlt);
             tripodBaseAltInputEl.step = String(stepAlt);
             tripodBaseAltInputEl.value = String(clampedAlt);
-            tripodBaseAltInputEl.disabled = !active3d || isStatic;
+            tripodBaseAltInputEl.disabled = !active3d;
         }
         if (lblTripodBaseAltEl) lblTripodBaseAltEl.textContent = String(clampedAlt);
 
@@ -82346,7 +82388,7 @@
     }
 
     function beginTripodGroundDrag(startEvent) {
-        if (IS_MOBILE_BROWSER || !isTripodEditorVisiblePC() || !isCustomCamEditActive()) return;
+        if (IS_MOBILE_BROWSER || !isTripodEditorVisiblePC() || !shouldShowCustomCamOverlay()) return;
         startEvent.preventDefault();
         startEvent.stopPropagation();
         ccamTripodDraggingGround = true;
@@ -82383,9 +82425,8 @@
     }
 
     function beginTripodAltDrag(startEvent) {
-        if (IS_MOBILE_BROWSER || !isTripodEditorVisiblePC() || !isCustomCamEditActive()) return;
+        if (IS_MOBILE_BROWSER || !isTripodEditorVisiblePC() || !shouldShowCustomCamOverlay()) return;
         const tp = ensureTripodStateObj();
-        if (tp.mode === 'static') return;
         startEvent.preventDefault();
         startEvent.stopPropagation();
         ccamTripodDraggingAlt = true;
@@ -82975,8 +83016,10 @@
             void main() {
                 vec4 c0 = u_matrix * vec4(a_p0, 1.0);
                 vec4 c1 = u_matrix * vec4(a_p1, 1.0);
-                float nearW = 0.0005;
-                if (c0.w < nearW && c1.w < nearW) {
+                // Exaktné orezanie na prednú rovinu kamery WebGL (z + w >= 0) -> eliminuje prestrelenia 3D trajektórií dronu pri rotácii a zoome
+                float np0 = c0.z + c0.w - 0.0002;
+                float np1 = c1.z + c1.w - 0.0002;
+                if ((np0 <= 0.0 && np1 <= 0.0) || (c0.w <= 1e-6 && c1.w <= 1e-6)) {
                     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
                     v_color = vec4(0.0);
                     v_perp = 0.0;
@@ -82984,16 +83027,35 @@
                     v_dashPeriod = 0.0;
                     return;
                 }
-                if (c0.w < nearW) {
-                    float tc = (nearW - c0.w) / max(1e-6, c1.w - c0.w);
+                if (np0 < 0.0) {
+                    float tc = np0 / (np0 - np1);
                     c0 = mix(c0, c1, tc);
-                } else if (c1.w < nearW) {
-                    float tc = (nearW - c1.w) / max(1e-6, c0.w - c1.w);
+                } else if (np1 < 0.0) {
+                    float tc = np1 / (np1 - np0);
                     c1 = mix(c1, c0, tc);
                 }
+                if (c0.w <= 1e-6 || c1.w <= 1e-6) {
+                    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+                    v_color = vec4(0.0);
+                    v_perp = 0.0;
+                    v_segPx = 0.0;
+                    v_dashPeriod = 0.0;
+                    return;
+                }
 
-                vec2 s0 = (c0.xy / c0.w) * u_res * 0.5;
-                vec2 s1 = (c1.xy / c1.w) * u_res * 0.5;
+                vec2 ndc0 = c0.xy / c0.w;
+                vec2 ndc1 = c1.xy / c1.w;
+                if (max(ndc0.x, ndc1.x) < -1.65 || min(ndc0.x, ndc1.x) > 1.65 ||
+                    max(ndc0.y, ndc1.y) < -1.65 || min(ndc0.y, ndc1.y) > 1.65) {
+                    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+                    v_color = vec4(0.0);
+                    v_perp = 0.0;
+                    v_segPx = 0.0;
+                    v_dashPeriod = 0.0;
+                    return;
+                }
+                vec2 s0 = ndc0 * u_res * 0.5;
+                vec2 s1 = ndc1 * u_res * 0.5;
                 vec2 dir = s1 - s0;
                 float segLen = length(dir);
                 if (segLen < 0.05) {
@@ -84968,27 +85030,215 @@
     function getCustomCam3DCameraRayContext() {
         if (!is3DModeActive() || !map3d || !map3dReady) return null;
         try {
-            if (typeof map3d.getFreeCameraOptions !== 'function') return null;
-            const opts = map3d.getFreeCameraOptions();
-            if (!opts || !opts.position) return null;
+            const cEl = (typeof map3d.getContainer === 'function') ? map3d.getContainer() : null;
+            const cssW = (cEl && cEl.clientWidth > 0) ? cEl.clientWidth : (window.innerWidth || 1280);
+            const cssH = (cEl && cEl.clientHeight > 0) ? cEl.clientHeight : (window.innerHeight || 720);
+            const hasTerrain = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+            const exag = Math.max(1.0, (cached3DCamSettings && cached3DCamSettings.exaggeration) ? cached3DCamSettings.exaggeration : 1.4);
+            let freshMat = null;
+            if (gl3dHasRawMatrix && typeof map3d.getCenter === 'function') {
+                const cNow = map3d.getCenter();
+                const sigNow = `${cNow.lng.toFixed(6)},${cNow.lat.toFixed(6)},${map3d.getZoom().toFixed(4)},${map3d.getPitch().toFixed(2)},${map3d.getBearing().toFixed(2)}`;
+                if (sigNow === gl3dLastRawMatrixPoseSig) {
+                    freshMat = gl3dLastRawMatrix;
+                }
+            }
+            let camPos = null;
+            if (typeof map3d.getFreeCameraOptions === 'function') {
+                const opts = map3d.getFreeCameraOptions();
+                if (opts && opts.position) camPos = opts.position;
+            }
             const bearingRad = (map3d.getBearing() || 0) * DEG_TO_RAD;
             const pitchRad = (map3d.getPitch() || 0) * DEG_TO_RAD;
             const sinP = Math.sin(pitchRad);
             return {
-                camPos: opts.position,
+                camPos,
                 fwdX: Math.sin(bearingRad) * sinP,
                 fwdY: -Math.cos(bearingRad) * sinP,
                 fwdZ: -Math.cos(pitchRad),
-                hasTerrain: Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain())
+                hasTerrain,
+                exag,
+                matrix: freshMat,
+                cssW,
+                cssH
             };
         } catch (err) {
             return null;
         }
     }
 
+    function evalGeo3DClipCoords(lat, lon, fallbackEleM, cam3dCtx) {
+        if (!cam3dCtx || !cam3dCtx.matrix) return null;
+        const M = cam3dCtx.matrix;
+        const mx = lonToMerc0X(lon) / 256.0;
+        const my = latToMerc0Y(lat) / 256.0;
+        let mz = 0.0;
+        if (cam3dCtx.hasTerrain) {
+            const demEle = safeQuery3DTerrainElevation(lon, lat);
+            const worldEle = (demEle !== null) ? demEle : ((Number.isFinite(fallbackEleM) ? fallbackEleM : 0) * (cam3dCtx.exag || 1.4));
+            mz = compute3DMercZForVertex(worldEle, lat);
+        }
+        const cx = M[0] * mx + M[4] * my + M[8] * mz + M[12];
+        const cy = M[1] * mx + M[5] * my + M[9] * mz + M[13];
+        const cz = M[2] * mx + M[6] * my + M[10] * mz + M[14];
+        const cw = M[3] * mx + M[7] * my + M[11] * mz + M[15];
+        if (!Number.isFinite(cw)) return null;
+        return { cx, cy, cz, cw };
+    }
+
+    function clipNdcSegmentLiangBarsky(x0, y0, x1, y1, bound = 1.55) {
+        let t0 = 0.0, t1 = 1.0;
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const p = [-dx, dx, -dy, dy];
+        const q = [x0 + bound, bound - x0, y0 + bound, bound - y0];
+        for (let k = 0; k < 4; k++) {
+            if (Math.abs(p[k]) < 1e-12) {
+                if (q[k] < 0.0) return null;
+            } else {
+                const r = q[k] / p[k];
+                if (p[k] < 0.0) {
+                    if (r > t1) return null;
+                    if (r > t0) t0 = r;
+                } else {
+                    if (r < t0) return null;
+                    if (r < t1) t1 = r;
+                }
+            }
+        }
+        return {
+            x0: x0 + t0 * dx,
+            y0: y0 + t0 * dy,
+            x1: x0 + t1 * dx,
+            y1: y0 + t1 * dy
+        };
+    }
+
+    function clipAndProject3DClipSegmentToCss(c0, c1, cssW, cssH) {
+        if (!c0 || !c1) return null;
+        const s0 = c0.cz + c0.cw - 0.0002;
+        const s1 = c1.cz + c1.cw - 0.0002;
+        if ((s0 <= 0.0 && s1 <= 0.0) || (c0.cw <= 1e-6 && c1.cw <= 1e-6)) return null;
+        let ax = c0.cx, ay = c0.cy, aw = c0.cw;
+        let bx = c1.cx, by = c1.cy, bw = c1.cw;
+        if (s0 < 0.0) {
+            const cf = s0 / (s0 - s1);
+            ax = c0.cx + (c1.cx - c0.cx) * cf;
+            ay = c0.cy + (c1.cy - c0.cy) * cf;
+            aw = c0.cw + (c1.cw - c0.cw) * cf;
+        } else if (s1 < 0.0) {
+            const cf = s1 / (s1 - s0);
+            bx = c1.cx + (c0.cx - c1.cx) * cf;
+            by = c1.cy + (c0.cy - c1.cy) * cf;
+            bw = c1.cw + (c0.cw - c1.cw) * cf;
+        }
+        if (aw <= 1e-6 || bw <= 1e-6) return null;
+        const ndc = clipNdcSegmentLiangBarsky(ax / aw, ay / aw, bx / bw, by / bw, 1.55);
+        if (!ndc) return null;
+        return {
+            x0: (ndc.x0 * 0.5 + 0.5) * cssW,
+            y0: (0.5 - ndc.y0 * 0.5) * cssH,
+            x1: (ndc.x1 * 0.5 + 0.5) * cssW,
+            y1: (0.5 - ndc.y1 * 0.5) * cssH
+        };
+    }
+
+    function projectClippedGeoSegmentToCss(latA, lonA, latB, lonB, cam3dCtx, eleA = 0, eleB = 0) {
+        if (is3DModeActive()) {
+            const ctx = cam3dCtx || getCustomCam3DCameraRayContext();
+            if (ctx && ctx.matrix) {
+                const c0 = evalGeo3DClipCoords(latA, lonA, eleA, ctx);
+                const c1 = evalGeo3DClipCoords(latB, lonB, eleB, ctx);
+                return clipAndProject3DClipSegmentToCss(c0, c1, ctx.cssW, ctx.cssH);
+            }
+            const pA = projectCustomCamGeoPoint(latA, lonA, ctx);
+            const pB = projectCustomCamGeoPoint(latB, lonB, ctx);
+            return (pA && pB) ? { x0: pA.x, y0: pA.y, x1: pB.x, y1: pB.y } : null;
+        }
+        const pA = projectCustomCamGeoPoint(latA, lonA, null);
+        const pB = projectCustomCamGeoPoint(latB, lonB, null);
+        return (pA && pB) ? { x0: pA.x, y0: pA.y, x1: pB.x, y1: pB.y } : null;
+    }
+
+    function buildProjectedGeoPathD(geoPts, cam3dCtx) {
+        if (!geoPts || geoPts.length < 2) return '';
+        const is3D = is3DModeActive();
+        if (is3D) {
+            const ctx = cam3dCtx || getCustomCam3DCameraRayContext();
+            if (ctx && ctx.matrix) {
+                const n = geoPts.length;
+                const clips = new Array(n);
+                for (let i = 0; i < n; i++) {
+                    const gp = geoPts[i];
+                    clips[i] = gp ? evalGeo3DClipCoords(gp.lat, gp.lon, gp.ele || 0, ctx) : null;
+                }
+                const cmds = [];
+                let lastX = NaN;
+                let lastY = NaN;
+                for (let i = 0; i < n - 1; i++) {
+                    const seg = clipAndProject3DClipSegmentToCss(clips[i], clips[i + 1], ctx.cssW, ctx.cssH);
+                    if (!seg) {
+                        lastX = NaN;
+                        lastY = NaN;
+                        continue;
+                    }
+                    if (!Number.isFinite(lastX) || Math.abs(seg.x0 - lastX) > 0.35 || Math.abs(seg.y0 - lastY) > 0.35) {
+                        cmds.push(`M${seg.x0.toFixed(1)},${seg.y0.toFixed(1)}L${seg.x1.toFixed(1)},${seg.y1.toFixed(1)}`);
+                    } else {
+                        cmds.push(`L${seg.x1.toFixed(1)},${seg.y1.toFixed(1)}`);
+                    }
+                    lastX = seg.x1;
+                    lastY = seg.y1;
+                }
+                return cmds.join('');
+            }
+            const cmds = [];
+            let inSub = false;
+            const maxSpanW = (ctx ? ctx.cssW : (window.innerWidth || 1280)) * 2.4;
+            const maxSpanH = (ctx ? ctx.cssH : (window.innerHeight || 720)) * 2.4;
+            for (let i = 0; i < geoPts.length; i++) {
+                const gp = geoPts[i];
+                const sp = gp ? projectCustomCamGeoPoint(gp.lat, gp.lon, ctx) : null;
+                const ok = Boolean(sp && Math.abs(sp.x) <= maxSpanW && Math.abs(sp.y) <= maxSpanH);
+                if (!ok) {
+                    inSub = false;
+                    continue;
+                }
+                cmds.push(`${inSub ? 'L' : 'M'}${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
+                inSub = true;
+            }
+            return cmds.join('');
+        }
+        const cmds2d = [];
+        let inSub2d = false;
+        for (let i = 0; i < geoPts.length; i++) {
+            const gp = geoPts[i];
+            if (!gp) { inSub2d = false; continue; }
+            const pt2d = map.latLngToContainerPoint([gp.lat, gp.lon]);
+            if (!pt2d || !Number.isFinite(pt2d.x) || !Number.isFinite(pt2d.y)) {
+                inSub2d = false;
+                continue;
+            }
+            cmds2d.push(`${inSub2d ? 'L' : 'M'}${pt2d.x.toFixed(1)},${pt2d.y.toFixed(1)}`);
+            inSub2d = true;
+        }
+        return cmds2d.join('');
+    }
+
     function projectCustomCamGeoPoint(lat, lon, cam3dCtx) {
         if (is3DModeActive()) {
             if (!map3d || !map3dReady) return null;
+            if (cam3dCtx && cam3dCtx.matrix) {
+                const c = evalGeo3DClipCoords(lat, lon, 0, cam3dCtx);
+                if (!c || (c.cz + c.cw) <= 0.0002 || c.cw <= 1e-6) return null;
+                const nx = c.cx / c.cw;
+                const ny = c.cy / c.cw;
+                if (!Number.isFinite(nx) || !Number.isFinite(ny) || Math.abs(nx) > 3.5 || Math.abs(ny) > 3.5) return null;
+                return {
+                    x: (nx * 0.5 + 0.5) * cam3dCtx.cssW,
+                    y: (0.5 - ny * 0.5) * cam3dCtx.cssH
+                };
+            }
             if (cam3dCtx && cam3dCtx.camPos) {
                 const mx = lonToMerc0X(lon) / 256.0;
                 const my = latToMerc0Y(lat) / 256.0;
@@ -84998,10 +85248,14 @@
                 const dy = my - cam3dCtx.camPos.y;
                 const dz = mz - cam3dCtx.camPos.z;
                 const dotFwd = dx * cam3dCtx.fwdX + dy * cam3dCtx.fwdY + dz * cam3dCtx.fwdZ;
-                if (dotFwd <= 1e-7) return null;
+                const dist3 = Math.hypot(dx, dy, dz);
+                if (dotFwd <= Math.max(1e-6, dist3 * 0.02)) return null;
             }
             const pt = map3d.project([lon, lat]);
             if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return null;
+            const limW = (cam3dCtx && cam3dCtx.cssW ? cam3dCtx.cssW : (window.innerWidth || 1280)) * 3.0;
+            const limH = (cam3dCtx && cam3dCtx.cssH ? cam3dCtx.cssH : (window.innerHeight || 720)) * 3.0;
+            if (Math.abs(pt.x) > limW || Math.abs(pt.y) > limH) return null;
             return { x: pt.x, y: pt.y };
         }
         const pt2d = map.latLngToContainerPoint([lat, lon]);
@@ -86561,7 +86815,7 @@
         }
         const droneMaxNow = getCustomCamDroneAltMaxM();
         const droneStepNow = getCustomCamDroneAltStepM();
-        const altControlForTripod = Boolean(isTripodTab && customCamState.tripod && customCamState.tripod.mode !== 'static');
+        const altControlForTripod = Boolean(isTripodTab && customCamState.tripod);
         const altControlEnabled = Boolean(isDrone || altControlForTripod);
         const droneAltClampedNow = clampCustomCamDroneAltM(
             isTripodTab ? ensureTripodStateObj().baseAltM : customCamState.droneAltitudeM,
@@ -86735,6 +86989,8 @@
                 const camSelNow = document.getElementById('camera-mode');
                 if (camSelNow) camSelNow.value = 'tripod';
                 ensureTripodStateObj().editorOpen = true;
+                customCamState.showOverlay = true;
+                customCamState.isEditing = true;
                 analyzeTripodRouteEnvelope();
                 syncZoomControlForCameraMode();
                 sync3DCameraControlsUI();
@@ -86820,7 +87076,7 @@
             ccamTripodGroundPinEl.addEventListener('mousedown', beginTripodGroundDrag);
             ccamTripodGroundPinEl.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
             ccamTripodGroundPinEl.addEventListener('wheel', e => {
-                if (!isTripodEditorVisiblePC() || ensureTripodStateObj().mode === 'static') return;
+                if (!isTripodEditorVisiblePC() || !shouldShowCustomCamOverlay()) return;
                 e.preventDefault();
                 e.stopPropagation();
                 const step = e.shiftKey ? 5 : getCustomCamDroneAltStepM();
@@ -86832,7 +87088,7 @@
             el.addEventListener('mousedown', beginTripodAltDrag);
             el.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
             el.addEventListener('wheel', e => {
-                if (!isTripodEditorVisiblePC() || ensureTripodStateObj().mode === 'static') return;
+                if (!isTripodEditorVisiblePC() || !shouldShowCustomCamOverlay()) return;
                 e.preventDefault();
                 e.stopPropagation();
                 const step = e.shiftKey ? 5 : getCustomCamDroneAltStepM();
@@ -88437,9 +88693,12 @@
                     refs.trigEl.style.display = 'none';
                 }
 
-                if (pNode && pTrig && (nodeInView || trigInView)) {
-                    const x1 = pNode.x.toFixed(1), y1 = pNode.y.toFixed(1);
-                    const x2 = pTrig.x.toFixed(1), y2 = pTrig.y.toFixed(1);
+                const lassoSeg = (dispGeo && trigGeo && (nodeInView || trigInView))
+                    ? projectClippedGeoSegmentToCss(dispGeo.lat, dispGeo.lon, trigGeo.lat, trigGeo.lon, cam3dCtx)
+                    : null;
+                if (lassoSeg) {
+                    const x1 = lassoSeg.x0.toFixed(1), y1 = lassoSeg.y0.toFixed(1);
+                    const x2 = lassoSeg.x1.toFixed(1), y2 = lassoSeg.y1.toFixed(1);
                     refs.lassoCasingEl.setAttribute('x1', x1);
                     refs.lassoCasingEl.setAttribute('y1', y1);
                     refs.lassoCasingEl.setAttribute('x2', x2);
@@ -88476,10 +88735,12 @@ Klik = presunúť POI na presné súradnice fotky`;
                     refs.photoTargetEl.style.display = 'none';
                 }
 
-                const showPhotoLasso = Boolean((poi.id === poiMapSelectedId || poi.id === poiMapDraggingPoiId) && pNode && pPhoto && (nodeInView || photoInView));
-                if (showPhotoLasso) {
-                    const px1 = pNode.x.toFixed(1), py1 = pNode.y.toFixed(1);
-                    const px2 = pPhoto.x.toFixed(1), py2 = pPhoto.y.toFixed(1);
+                const photoLassoSeg = ((poi.id === poiMapSelectedId || poi.id === poiMapDraggingPoiId) && dispGeo && (nodeInView || photoInView))
+                    ? projectClippedGeoSegmentToCss(dispGeo.lat, dispGeo.lon, poi.photoLat, poi.photoLon, cam3dCtx)
+                    : null;
+                if (photoLassoSeg) {
+                    const px1 = photoLassoSeg.x0.toFixed(1), py1 = photoLassoSeg.y0.toFixed(1);
+                    const px2 = photoLassoSeg.x1.toFixed(1), py2 = photoLassoSeg.y1.toFixed(1);
                     refs.photoLassoCasingEl.setAttribute('x1', px1);
                     refs.photoLassoCasingEl.setAttribute('y1', py1);
                     refs.photoLassoCasingEl.setAttribute('x2', px2);
@@ -88856,26 +89117,20 @@ Klik = presunúť POI na presné súradnice fotky`;
         const ovW = trimMapOverlayEl.clientWidth || window.innerWidth || 1280;
         const ovH = trimMapOverlayEl.clientHeight || window.innerHeight || 720;
 
-        // 1. Jemná prerušovaná čiara celej pôvodnej trasy (decimovaná na max ~260 bodov pre 60 fps)
+        // 1. Jemná prerušovaná čiara celej pôvodnej trasy (3D frustum-clipped SVG <path>, nulové prestrelenia za kamerou)
         if (trimOrigCasingEl && trimOrigLineEl && originalRawPoints && originalRawPoints.length >= 2) {
             const n = originalRawPoints.length;
             const step = Math.max(1, Math.floor((n - 1) / 260));
-            const ptsStr = [];
+            const sampledGeo = [];
             for (let i = 0; i < n; i += step) {
-                const sp = projectCustomCamGeoPoint(originalRawPoints[i].lat, originalRawPoints[i].lon, cam3dCtx);
-                if (sp && Number.isFinite(sp.x) && Number.isFinite(sp.y)) {
-                    ptsStr.push(`${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
-                }
+                sampledGeo.push(originalRawPoints[i]);
             }
             if ((n - 1) % step !== 0) {
-                const spLast = projectCustomCamGeoPoint(originalRawPoints[n - 1].lat, originalRawPoints[n - 1].lon, cam3dCtx);
-                if (spLast && Number.isFinite(spLast.x) && Number.isFinite(spLast.y)) {
-                    ptsStr.push(`${spLast.x.toFixed(1)},${spLast.y.toFixed(1)}`);
-                }
+                sampledGeo.push(originalRawPoints[n - 1]);
             }
-            const joined = ptsStr.join(' ');
-            trimOrigCasingEl.setAttribute('points', joined);
-            trimOrigLineEl.setAttribute('points', joined);
+            const pathD = buildProjectedGeoPathD(sampledGeo, cam3dCtx);
+            trimOrigCasingEl.setAttribute('d', pathD);
+            trimOrigLineEl.setAttribute('d', pathD);
         }
 
         // 2. Projekcia uzlov ŠTART a CIEĽ
@@ -94644,15 +94899,10 @@ Klik = presunúť POI na presné súradnice fotky`;
 
     function projectTempoRoutePoint(lat, lon, cam3dCtx = null) {
         if (is3DModeActive()) {
-            if (!map3d || !map3dReady) return null;
-            if (cam3dCtx) {
-                const mx = lonToMerc0X(lon) / 256.0;
-                const my = latToMerc0Y(lat) / 256.0;
-                const dotFwd = (mx - cam3dCtx.camX) * cam3dCtx.fwdX + (my - cam3dCtx.camY) * cam3dCtx.fwdY;
-                if (dotFwd <= 1e-7) return null;
-            }
-            const pt = map3d.project([lon, lat]);
-            return (pt && Number.isFinite(pt.x) && Number.isFinite(pt.y)) ? { x: pt.x, y: pt.y } : null;
+            const ctx = cam3dCtx || (typeof getCustomCam3DCameraRayContext === 'function' ? getCustomCam3DCameraRayContext() : null);
+            return (typeof projectCustomCamGeoPoint === 'function')
+                ? projectCustomCamGeoPoint(lat, lon, ctx)
+                : null;
         }
         if (!map) return null;
         const pt2 = map.latLngToContainerPoint([lat, lon]);
@@ -95020,22 +95270,24 @@ Klik = presunúť POI na presné súradnice fotky`;
         if (!pts || pts.length < 2 || relEnd <= relStart + 1e-4) return '';
         const pS = findIndexByDistance(pts, relStart, 0);
         const pE = findIndexByDistance(pts, relEnd, pS.index);
-        const coords = [];
-        const pushInterp = (posObj) => {
+        const geoPts = [];
+        const pushInterpGeo = (posObj) => {
             const a = pts[posObj.index];
             const b = pts[Math.min(pts.length - 1, posObj.index + 1)];
-            const sp = projectTempoRoutePoint(a.lat + (b.lat - a.lat) * posObj.frac, a.lon + (b.lon - a.lon) * posObj.frac, cam3dCtx);
-            if (sp) coords.push(`${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
+            geoPts.push({
+                lat: a.lat + (b.lat - a.lat) * posObj.frac,
+                lon: a.lon + (b.lon - a.lon) * posObj.frac,
+                ele: (a.ele || 0) + ((b.ele || 0) - (a.ele || 0)) * posObj.frac
+            });
         };
-        pushInterp(pS);
+        pushInterpGeo(pS);
         const span = Math.max(1, pE.index - pS.index);
         const step = Math.max(1, Math.floor(span / 80));
         for (let i = pS.index + 1; i <= pE.index; i += step) {
-            const sp = projectTempoRoutePoint(pts[i].lat, pts[i].lon, cam3dCtx);
-            if (sp) coords.push(`${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
+            geoPts.push(pts[i]);
         }
-        pushInterp(pE);
-        return coords.length >= 2 ? coords.join(' ') : '';
+        pushInterpGeo(pE);
+        return (typeof buildProjectedGeoPathD === 'function') ? buildProjectedGeoPathD(geoPts, cam3dCtx) : '';
     }
 
     function getOrCreateTempoMapDomEntry(zoneId) {
@@ -95160,18 +95412,20 @@ Klik = presunúť POI na presné súradnice fotky`;
             if (rIn > 0.01) {
                 const rInPts = buildProjectedSubRoutePolylinePoints(pts, Math.max(0, relS - rIn), relS, cam3dCtx);
                 if (rInPts) {
-                    const pl = document.createElementNS(svgNS, 'polyline');
+                    const pl = document.createElementNS(svgNS, 'path');
+                    pl.setAttribute('fill', 'none');
                     pl.setAttribute('class', 'tempo-ramp-line is-' + spdKind);
-                    pl.setAttribute('points', rInPts);
+                    pl.setAttribute('d', rInPts);
                     svgFrag.appendChild(pl);
                 }
             }
             if (rOut > 0.01) {
                 const rOutPts = buildProjectedSubRoutePolylinePoints(pts, relE, Math.min(totalKm, relE + rOut), cam3dCtx);
                 if (rOutPts) {
-                    const pl = document.createElementNS(svgNS, 'polyline');
+                    const pl = document.createElementNS(svgNS, 'path');
+                    pl.setAttribute('fill', 'none');
                     pl.setAttribute('class', 'tempo-ramp-line is-' + spdKind);
-                    pl.setAttribute('points', rOutPts);
+                    pl.setAttribute('d', rOutPts);
                     svgFrag.appendChild(pl);
                 }
             }
@@ -95179,12 +95433,14 @@ Klik = presunúť POI na presné súradnice fotky`;
             // 2. Hlavná farebná zvýraznená čiara zóny
             const mainPts = buildProjectedSubRoutePolylinePoints(pts, relS, relE, cam3dCtx);
             if (mainPts) {
-                const cas = document.createElementNS(svgNS, 'polyline');
+                const cas = document.createElementNS(svgNS, 'path');
+                cas.setAttribute('fill', 'none');
                 cas.setAttribute('class', 'tempo-seg-casing');
-                cas.setAttribute('points', mainPts);
-                const ln = document.createElementNS(svgNS, 'polyline');
+                cas.setAttribute('d', mainPts);
+                const ln = document.createElementNS(svgNS, 'path');
+                ln.setAttribute('fill', 'none');
                 ln.setAttribute('class', 'tempo-seg-' + spdKind);
-                ln.setAttribute('points', mainPts);
+                ln.setAttribute('d', mainPts);
                 svgFrag.appendChild(cas);
                 svgFrag.appendChild(ln);
             }
@@ -95268,12 +95524,14 @@ Klik = presunúť POI na presné súradnice fotky`;
                         const seg = draftRes.segments[si];
                         const segPts = buildProjectedSubRoutePolylinePoints(pts, seg.relStart, seg.relEnd, cam3dCtx);
                         if (!segPts) continue;
-                        const casD = document.createElementNS(svgNS, 'polyline');
+                        const casD = document.createElementNS(svgNS, 'path');
+                        casD.setAttribute('fill', 'none');
                         casD.setAttribute('class', 'seg-pending-line-casing');
-                        casD.setAttribute('points', segPts);
-                        const lnD = document.createElementNS(svgNS, 'polyline');
+                        casD.setAttribute('d', segPts);
+                        const lnD = document.createElementNS(svgNS, 'path');
+                        lnD.setAttribute('fill', 'none');
                         lnD.setAttribute('class', 'seg-pending-line-tempo-' + getTempoSpeedKind(seg.speedMult));
-                        lnD.setAttribute('points', segPts);
+                        lnD.setAttribute('d', segPts);
                         svgFrag.appendChild(casD);
                         svgFrag.appendChild(lnD);
                     }
@@ -95281,12 +95539,14 @@ Klik = presunúť POI na presné súradnice fotky`;
                     const spdDraft = draftRes.speedMult;
                     const draftPts = buildProjectedSubRoutePolylinePoints(pts, aRel, bRel, cam3dCtx);
                     if (draftPts) {
-                        const casD = document.createElementNS(svgNS, 'polyline');
+                        const casD = document.createElementNS(svgNS, 'path');
+                        casD.setAttribute('fill', 'none');
                         casD.setAttribute('class', 'seg-pending-line-casing');
-                        casD.setAttribute('points', draftPts);
-                        const lnD = document.createElementNS(svgNS, 'polyline');
+                        casD.setAttribute('d', draftPts);
+                        const lnD = document.createElementNS(svgNS, 'path');
+                        lnD.setAttribute('fill', 'none');
                         lnD.setAttribute('class', 'seg-pending-line-tempo-' + getTempoSpeedKind(spdDraft));
-                        lnD.setAttribute('points', draftPts);
+                        lnD.setAttribute('d', draftPts);
                         svgFrag.appendChild(casD);
                         svgFrag.appendChild(lnD);
                     }
@@ -98854,12 +99114,7 @@ Klik = presunúť POI na presné súradnice fotky`;
 
         const buildShapedCurveSvgPoints = (curve) => {
             if (!curve || !curve.pts || curve.pts.length < 2) return '';
-            const out = [];
-            for (let k = 0; k < curve.pts.length; k++) {
-                const sp = projectTempoRoutePoint(curve.pts[k].lat, curve.pts[k].lon, cam3dCtx);
-                if (sp) out.push(`${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
-            }
-            return out.length >= 2 ? out.join(' ') : '';
+            return (typeof buildProjectedGeoPathD === 'function') ? buildProjectedGeoPathD(curve.pts, cam3dCtx) : '';
         };
 
         for (let i = 0; i < portalItems.length; i++) {
@@ -98880,17 +99135,20 @@ Klik = presunúť POI na presné súradnice fotky`;
 
             if (mainPts) {
                 if (isBridge && is3DNow && p.enabled && portalGlobalEnabled) {
-                    const lnFloor = document.createElementNS(svgNS, 'polyline');
+                    const lnFloor = document.createElementNS(svgNS, 'path');
+                    lnFloor.setAttribute('fill', 'none');
                     lnFloor.setAttribute('class', 'portal-seg-bridge-3d-floor');
-                    lnFloor.setAttribute('points', mainPts);
+                    lnFloor.setAttribute('d', mainPts);
                     svgFrag.appendChild(lnFloor);
                 } else {
-                    const cas = document.createElementNS(svgNS, 'polyline');
+                    const cas = document.createElementNS(svgNS, 'path');
+                    cas.setAttribute('fill', 'none');
                     cas.setAttribute('class', 'portal-seg-casing');
-                    cas.setAttribute('points', mainPts);
-                    const ln = document.createElementNS(svgNS, 'polyline');
+                    cas.setAttribute('d', mainPts);
+                    const ln = document.createElementNS(svgNS, 'path');
+                    ln.setAttribute('fill', 'none');
                     ln.setAttribute('class', (isBridge ? 'portal-seg-bridge' : 'portal-seg-tunnel') + (p.enabled ? '' : ' portal-seg-disabled'));
-                    ln.setAttribute('points', mainPts);
+                    ln.setAttribute('d', mainPts);
                     svgFrag.appendChild(cas);
                     svgFrag.appendChild(ln);
                 }
@@ -98958,11 +99216,12 @@ Klik = presunúť POI na presné súradnice fotky`;
 
                     // Jemný vodiaci polygón pri zobrazených uzlíkoch
                     if (wps.length > 0) {
-                        const helperStr = projCtrl.filter(Boolean).map(s => `${s.x.toFixed(1)},${s.y.toFixed(1)}`).join(' ');
-                        if (helperStr) {
-                            const hPl = document.createElementNS(svgNS, 'polyline');
+                        const helperD = (typeof buildProjectedGeoPathD === 'function') ? buildProjectedGeoPathD(ctrl, cam3dCtx) : '';
+                        if (helperD) {
+                            const hPl = document.createElementNS(svgNS, 'path');
+                            hPl.setAttribute('fill', 'none');
                             hPl.setAttribute('class', 'portal-seg-helper');
-                            hPl.setAttribute('points', helperStr);
+                            hPl.setAttribute('d', helperD);
                             svgFrag.appendChild(hPl);
                         }
                     }
@@ -99047,13 +99306,15 @@ Klik = presunúť POI na presné súradnice fotky`;
                 const r1 = Math.max(portalPendingStartRelKm, portalHoverPreviewRelKm);
                 const prevPts = buildProjectedSubRoutePolylinePoints(pts, r0, r1, cam3dCtx);
                 if (prevPts) {
-                    const cas = document.createElementNS(svgNS, 'polyline');
+                    const cas = document.createElementNS(svgNS, 'path');
+                    cas.setAttribute('fill', 'none');
                     cas.setAttribute('class', 'seg-pending-line-casing');
-                    cas.setAttribute('points', prevPts);
-                    const ln = document.createElementNS(svgNS, 'polyline');
+                    cas.setAttribute('d', prevPts);
+                    const ln = document.createElementNS(svgNS, 'path');
+                    ln.setAttribute('fill', 'none');
                     const isBr = (portalInputTypeEl && portalInputTypeEl.value === 'bridge');
                     ln.setAttribute('class', isBr ? 'portal-seg-bridge' : 'portal-seg-tunnel');
-                    ln.setAttribute('points', prevPts);
+                    ln.setAttribute('d', prevPts);
                     svgFrag.appendChild(cas);
                     svgFrag.appendChild(ln);
                 }
@@ -99818,13 +100079,15 @@ Klik = presunúť POI na presné súradnice fotky`;
 
             const mainPts = buildProjectedSubRoutePolylinePoints(pts, relS, relE, cam3dCtx);
             if (mainPts) {
-                const cas = document.createElementNS(svgNS, 'polyline');
+                const cas = document.createElementNS(svgNS, 'path');
+                cas.setAttribute('fill', 'none');
                 cas.setAttribute('class', 'climb-seg-casing');
-                cas.setAttribute('points', mainPts);
+                cas.setAttribute('d', mainPts);
                 const isDescSeg = Boolean(st && st.isDescent);
-                const ln = document.createElementNS(svgNS, 'polyline');
+                const ln = document.createElementNS(svgNS, 'path');
+                ln.setAttribute('fill', 'none');
                 ln.setAttribute('class', 'climb-seg-line' + (isDescSeg ? ' is-descent' : '') + (c.locked ? ' is-locked' : '') + (!c.enabled ? ' is-disabled' : ''));
-                ln.setAttribute('points', mainPts);
+                ln.setAttribute('d', mainPts);
                 svgFrag.appendChild(cas);
                 svgFrag.appendChild(ln);
             }
@@ -99905,12 +100168,14 @@ Klik = presunúť POI na presné súradnice fotky`;
                 const bRel = Math.max(pS, climbHoverPreviewRelKm);
                 const draftPts = buildProjectedSubRoutePolylinePoints(pts, aRel, bRel, cam3dCtx);
                 if (draftPts) {
-                    const casD = document.createElementNS(svgNS, 'polyline');
+                    const casD = document.createElementNS(svgNS, 'path');
+                    casD.setAttribute('fill', 'none');
                     casD.setAttribute('class', 'seg-pending-line-casing');
-                    casD.setAttribute('points', draftPts);
-                    const lnD = document.createElementNS(svgNS, 'polyline');
+                    casD.setAttribute('d', draftPts);
+                    const lnD = document.createElementNS(svgNS, 'path');
+                    lnD.setAttribute('fill', 'none');
                     lnD.setAttribute('class', 'seg-pending-line-climb');
-                    lnD.setAttribute('points', draftPts);
+                    lnD.setAttribute('d', draftPts);
                     svgFrag.appendChild(casD);
                     svgFrag.appendChild(lnD);
                 }
@@ -100895,15 +101160,15 @@ Klik = presunúť POI na presné súradnice fotky`;
             if (comboMapDraggingState && (comboMapDraggingState.leftId === z.id || comboMapDraggingState.rightId === z.id)) {
                 const polyPts = buildProjectedSubRoutePolylinePoints(pts, relS, relE, cam3dCtx);
                 if (polyPts) {
-                    const cas = document.createElementNS(svgNS, 'polyline');
+                    const cas = document.createElementNS(svgNS, 'path');
                     cas.setAttribute('class', 'combo-seg-casing');
                     cas.setAttribute('fill', 'none');
-                    cas.setAttribute('points', polyPts);
-                    const ln = document.createElementNS(svgNS, 'polyline');
+                    cas.setAttribute('d', polyPts);
+                    const ln = document.createElementNS(svgNS, 'path');
                     ln.setAttribute('class', 'combo-seg-line');
                     ln.setAttribute('fill', 'none');
                     ln.setAttribute('stroke', col);
-                    ln.setAttribute('points', polyPts);
+                    ln.setAttribute('d', polyPts);
                     svgFrag.appendChild(cas);
                     svgFrag.appendChild(ln);
                 }
@@ -101021,15 +101286,15 @@ Potiahnite po trase pre posunutie`;
             if (Math.abs(pE - pS) >= 0.01) {
                 const draftPts = buildProjectedSubRoutePolylinePoints(pts, Math.min(pS, pE), Math.max(pS, pE), cam3dCtx);
                 if (draftPts) {
-                    const casD = document.createElementNS(svgNS, 'polyline');
+                    const casD = document.createElementNS(svgNS, 'path');
                     casD.setAttribute('class', 'combo-seg-casing');
                     casD.setAttribute('fill', 'none');
-                    casD.setAttribute('points', draftPts);
-                    const lnD = document.createElementNS(svgNS, 'polyline');
+                    casD.setAttribute('d', draftPts);
+                    const lnD = document.createElementNS(svgNS, 'path');
                     lnD.setAttribute('class', 'combo-seg-draft-line');
                     lnD.setAttribute('fill', 'none');
                     lnD.setAttribute('stroke', brushCol);
-                    lnD.setAttribute('points', draftPts);
+                    lnD.setAttribute('d', draftPts);
                     svgFrag.appendChild(casD);
                     svgFrag.appendChild(lnD);
                 }
@@ -105118,6 +105383,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>1) Oprava preblikávajúcich čiar pri rotácii a zoome v 3D editoroch:</strong> exaktné 3D orezanie na prednú rovinu kamery (WebGL frustum + Liang-Barsky) pre všetky interaktívne 3D prekryvy (<em>Orezanie trasy</em>, <em>Tempo</em>, <em>Climber</em>, <em>Kombo</em>, <em>Portal</em>, <em>Bikepacking presuny</em>, <em>POI lasá</em>) aj vzdušný shader <em>3D Dronu / Statívu</em> (<code>VS_AIR</code>).<br><strong>2) Odomknuté dolaďovanie <code>📍 Statívu</code> po „📸 Použiť aktuálny pohľad“:</strong> polohu aj výšku statívu (posuvník, ťahanie pinu/guľky aj koliesko myši) možno teraz voľne upravovať aj v režime <em>🔒 Statický</em> so zachovaním zachyteného bodu pohľadu (plus čisté zbalenie panela Statívu do 1 riadku).'
+                },
                 items: [
                     '<strong>Nová funkcia <code>Trasa vopred</code> (<code>Vypnutá</code> / <code>Plná línia</code> / <code>Prerušovaná</code> + výber farby, 2D &amp; 3D, PC &amp; Mobil):</strong> nová voľba v karte <em>Stopa &amp; Kométa</em> zobrazí ešte neprejdenú časť trasy vopred pred hlavičkou ako statickú tenkú líniu s voliteľnou farbou a automatickým kontrastným lemom (po prejazde sa za hlavičkou ani za chvostom kométy už nevykresľuje). Rešpektuje <em>Dvojkoľajku</em>, skryté tunely <em>Portal</em>, <em>Bikepacking</em> presuny aj <em>Let</em>, beží plne na GPU a ukladá sa do <code>localStorage</code> aj <code>.clink</code>.',
                     '<strong>Dynamický priebeh dňa <code>🌞 Priebeh dňa (Sun-Sync)</code> &amp; <code>☀️ Slnko na oblohe</code> (3D, PC &amp; Mobil):</strong> nová položka v roletke <em>Nálada oblohy &amp; podkladu</em> vypočítava reálnu polohu slnka (azimut a výšku nad obzorom) z <em>GPS času trasy</em> alebo z <em>vlastného času (Od – Do)</em> s posuvníkom <em>Náhľad dňa</em> a plynulo mení oblohu, horizont, hmlu, jas podkladu aj tieňovanie 3D svahov (noc → úsvit → zlatá hodinka → deň → súmrak; medzi viacdňovými etapami vždy prebehne najviac jedna noc). Prepínačom <strong>☀️ Slnko na oblohe (ZAP / VYP)</strong> možno zobraziť reálne animované GPU slnko s korónou, farebným prechodom pri horizonte (biela → žltá → oranžová) a presným 3D zákrytom za horami.'
@@ -105188,6 +105457,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>1) 3D Editor Line Clipping Fix (Rotation &amp; Zoom):</strong> exact WebGL near-plane frustum and Liang-Barsky clipping across all 3D interactive SVG overlays (<em>Route Trim</em>, <em>Tempo</em>, <em>Climber</em>, <em>Combo</em>, <em>Portal</em>, <em>Bikepacking Transfers</em>, <em>POI Lassos</em>) and the <em>3D Drone / Tripod</em> air shader (<code>VS_AIR</code>).<br><strong>2) Unlocked <code>📍 Tripod</code> Fine-Tuning after “📸 Use Current View”:</strong> tripod anchor position and altitude (slider, pin/orb drag, and mouse wheel) now stay unlocked even in <em>🔒 Static</em> mode while preserving the captured look-at target (plus clean 1-row collapse of the Tripod panel).'
+                },
                 items: [
                     '<strong>New <code>Route Ahead</code> Guide Line (<code>Off</code> / <code>Solid</code> / <code>Dashed</code> + Color Picker, 2D &amp; 3D, PC &amp; Mobile):</strong> new option under <em>Trail &amp; Comet</em> renders only the upcoming route ahead of the head marker as a static thin guide rail with a custom color picker and automatic contrast casing (never redrawn behind the head or comet tail). Respects <em>Dual Lane</em>, hidden <em>Portal</em> tunnels, <em>Bikepacking</em> transfers, and <em>Flight</em> mode, runs fully on the GPU, and persists in <code>localStorage</code> and <code>.clink</code>.',
                     '<strong>Dynamic <code>🌞 Day Progression (Sun-Sync)</code> &amp; <code>☀️ Sky Sun</code> (3D, PC &amp; Mobile):</strong> new option in <em>Sky &amp; Basemap Mood</em> computes real astronomical solar elevation and azimuth from <em>GPS Track Time</em> or a <em>Custom Range (Start – End)</em> with a live <em>Day Preview</em> slider, smoothly transitioning sky, horizon, fog, basemap lighting, and 3D hillshade across night, dawn, golden hour, daylight, and dusk (always at most one smooth night across multi-day stage breaks). Toggleable <strong>☀️ Sky Sun (ON / OFF)</strong> renders an animated procedural GPU sun with corona, horizon color shift (white → yellow → orange), and exact 3D mountain depth occlusion.'
