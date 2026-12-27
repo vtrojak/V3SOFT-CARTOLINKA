@@ -43633,7 +43633,8 @@
         if (typeof restore3DRouteOpacity === 'function') restore3DRouteOpacity();
     }
 
-    function fadeOutAllActiveWindowsEffect() {
+    function fadeOutAllActiveWindowsEffect(opts = null) {
+        const keepActivePois = Boolean(opts && opts.keepActivePois);
         clearHudEntranceTimers();
         const hudEl = document.getElementById('hud');
         const miniHudEl = document.getElementById('mini-hud');
@@ -43646,12 +43647,14 @@
         const comboLegendElF = document.getElementById('combo-legend-hud');
         if (comboLegendElF) { comboLegendElF.classList.remove('hud-fx-entering'); comboLegendElF.classList.add('hud-fade-out'); }
 
-        // Efektne schováme aj všetky práve zobrazené 2D POI okná, 3D dopravné značky POI a ich fotky
-        for (let i = 0; i < activePoiWindows.length; i++) {
-            closePoiWindowEntry(activePoiWindows[i]);
-        }
-        if (typeof fadeOutAll3DPoiPins === 'function') {
-            fadeOutAll3DPoiPins();
+        // V scénických 3D záveroch (keepActivePois) necháme aktívne POI dobehnúť celý ich nastavený čas
+        if (!keepActivePois) {
+            for (let i = 0; i < activePoiWindows.length; i++) {
+                closePoiWindowEntry(activePoiWindows[i]);
+            }
+            if (typeof fadeOutAll3DPoiPins === 'function') {
+                fadeOutAll3DPoiPins();
+            }
         }
         if (!IS_MOBILE_BROWSER && typeof cancelMiniHudClimbReturnTimer === 'function') {
             cancelMiniHudClimbReturnTimer();
@@ -45438,6 +45441,12 @@
         lastFinalSummaryRenderState = { items: Array.isArray(itemsToShow) ? itemsToShow : null, autoHide: Boolean(autoHide), opts: opts || null };
 
         const isSide3D = Boolean(opts && opts.sideDocked3D);
+        if (isSide3D && typeof poiPhotoHudEl !== 'undefined' && poiPhotoHudEl) {
+            const rightZonePhotos = poiPhotoHudEl.querySelectorAll('.poi-photo-zone-profile .poi-photo-window.poi-photo-visible');
+            for (let ri = 0; ri < rightZonePhotos.length; ri++) {
+                rightZonePhotos[ri].classList.remove('poi-photo-visible');
+            }
+        }
         const hasStats = activeList.length > 0;
         const showVisual = isSide3D ? false : Boolean(summaryVisualCardEnabled && rawPoints && rawPoints.length >= 2);
 
@@ -74110,9 +74119,10 @@
                 : 0;
 
             if (cameraMode === 'follow') {
-                const instSpeedKmPerSec = Math.max(0.05, (stepInterpDist - prevStepDistKm) / dt);
+                const instSpeedKmPerSec = Math.max(0.005, (stepInterpDist - prevStepDistKm) / dt);
                 prevStepDistKm = stepInterpDist;
-                smoothedSpeedKmPerSec += (instSpeedKmPerSec - smoothedSpeedKmPerSec) * Math.min(1, dt * 4.0);
+                const spdSmoothRate = (instSpeedKmPerSec < smoothedSpeedKmPerSec) ? 10.0 : 4.0;
+                smoothedSpeedKmPerSec += (instSpeedKmPerSec - smoothedSpeedKmPerSec) * Math.min(1, dt * spdSmoothRate);
 
                 if (useCustomDrone) {
                     // Krok 4b (Filmový gimbal s vôľou – len PC, len 3D):
@@ -74216,7 +74226,7 @@
                     const stageEndRailDist = cameraRailPoints[curRailRange.endIdx] ? (cameraRailPoints[curRailRange.endIdx].cumDist || totalDistKm) : totalDistKm;
                     const lookAheadKm = isAirFollowXY
                         ? Math.max(0.18, Math.min(0.65, smoothedSpeedKmPerSec * 0.42))
-                        : Math.max(0.5, Math.min(1.5, smoothedSpeedKmPerSec * 0.85));
+                        : Math.max(0.03, Math.min(1.5, smoothedSpeedKmPerSec * 0.85));
                     const lookAheadTargetDist = Math.min(stageEndRailDist, stepInterpDist + lookAheadKm);
 
                     const railPos = findRailPointInStageRange(cameraRailPoints, lookAheadTargetDist, curRailRange.startIdx, curRailRange.endIdx, currentRailSearchIndex);
@@ -74242,11 +74252,11 @@
                     const dx = lookX - currCamX;
                     const dy = lookY - currCamY;
 
-                    const remainingLookMeters = Math.max(isAirFollowXY ? 140 : 200, (lookAheadTargetDist - stepInterpDist) * 1000);
-                    const trackSpeedMps = Math.max(50, smoothedSpeedKmPerSec * 1000);
+                    const remainingLookMeters = Math.max(isAirFollowXY ? 140 : 30, (lookAheadTargetDist - stepInterpDist) * 1000);
+                    const trackSpeedMps = Math.max(8, smoothedSpeedKmPerSec * 1000);
                     let horizonSec = isAirFollowXY
                         ? Math.max(0.45, Math.min(2.2, remainingLookMeters / trackSpeedMps))
-                        : Math.max(0.85, Math.min(8.0, remainingLookMeters / trackSpeedMps));
+                        : Math.max(0.85, Math.min(3.5, remainingLookMeters / trackSpeedMps));
 
                     if (isAirFollowXY) {
                         const headXAir = ((pCurr.lon + (pNext.lon - pCurr.lon) * stepFrac) - refLon) * mPerLon;
@@ -74264,7 +74274,15 @@
                     const desiredVx = dx / horizonSec;
                     const desiredVy = dy / horizonSec;
 
-                    const inertiaTimeConstant = isAirFollowXY ? 0.42 : 0.85;
+                    let inertiaTimeConstant = isAirFollowXY ? 0.42 : 0.85;
+                    if (!isAirFollowXY) {
+                        const instMpsFollow = instSpeedKmPerSec * 1000.0;
+                        const camSpdMpsNow = Math.hypot(camVx, camVy);
+                        if (camSpdMpsNow > instMpsFollow * 1.35) {
+                            const brakeRatio = Math.min(1.0, (camSpdMpsNow / Math.max(10.0, instMpsFollow) - 1.35) / 3.5);
+                            inertiaTimeConstant = 0.85 - brakeRatio * 0.68;
+                        }
+                    }
                     const steeringAlpha = 1 - Math.exp(-dt / inertiaTimeConstant);
 
                     camVx += (desiredVx - camVx) * steeringAlpha;
@@ -74909,11 +74927,17 @@
                         continue;
                     }
                 }
-                const trigDispKm = use3DPin ? (poi.km - leadKmR) : poi.km;
-                const trigFrac = (typeof getTimelineFracForDisplayedKm === 'function')
-                    ? getTimelineFracForDisplayedKm(trigDispKm)
-                    : ((totalDistKm > 1e-6) ? Math.max(0, Math.min(1, (trigDispKm - startDisplayedDist) / totalDistKm)) : 0);
-                const tTrigSec = trigFrac * totalEstAnimSec;
+                let tTrigSec;
+                if (use3DPin && cameraMode === 'follow' && useTempoTimeMap && tempoTimeMap && tempoTimeMap.valid && typeof mapRelDistKmToTempoTimeFrac === 'function') {
+                    const poiRelR = Math.max(0, Math.min(totalDistKm, poi.km - startDisplayedDist));
+                    tTrigSec = Math.max(0, mapRelDistKmToTempoTimeFrac(poiRelR) * totalEstAnimSec - 1.2);
+                } else {
+                    const trigDispKm = use3DPin ? (poi.km - leadKmR) : poi.km;
+                    const trigFrac = (typeof getTimelineFracForDisplayedKm === 'function')
+                        ? getTimelineFracForDisplayedKm(trigDispKm)
+                        : ((totalDistKm > 1e-6) ? Math.max(0, Math.min(1, (trigDispKm - startDisplayedDist) / totalDistKm)) : 0);
+                    tTrigSec = trigFrac * totalEstAnimSec;
+                }
                 const durSec = Math.max(0.5, parseFloat(poi.duration) || 4.0);
                 if (rElapsedSec >= tTrigSec) {
                     poi.triggered = true;
@@ -75871,8 +75895,17 @@
                         shouldTriggerPoi = false;
                     }
                 } else {
-                    const triggerDistKm = use3DPin ? (poi.km - pin3DLeadKm) : poi.km;
-                    shouldTriggerPoi = (displayedDist >= triggerDistKm);
+                    const finishSnapOk = Boolean(physicsFinished && poi.km <= displayedDist + 0.06);
+                    if (use3DPin && cameraMode === 'follow' && useTempoTimeMap && tempoTimeMap && tempoTimeMap.valid && typeof mapRelDistKmToTempoTimeFrac === 'function') {
+                        const poiRelKmNow = Math.max(0, Math.min(totalDistKm, poi.km - startDisplayedDist));
+                        const curU = mapRelDistKmToTempoTimeFrac(interpDist);
+                        const poiU = mapRelDistKmToTempoTimeFrac(poiRelKmNow);
+                        const exactRemSecToPoi = Math.max(0, (poiU - curU) * totalEstAnimSec);
+                        shouldTriggerPoi = finishSnapOk || (displayedDist >= poi.km) || (exactRemSecToPoi <= 1.2);
+                    } else {
+                        const triggerDistKm = use3DPin ? (poi.km - pin3DLeadKm) : poi.km;
+                        shouldTriggerPoi = finishSnapOk || (displayedDist >= triggerDistKm);
+                    }
                 }
 
                 if (shouldTriggerPoi) {
@@ -76009,6 +76042,19 @@
                         }, remainingMs);
                     }
                 }
+                if (typeof active3DPoiObjects !== 'undefined' && Array.isArray(active3DPoiObjects)) {
+                    for (let oi = 0; oi < active3DPoiObjects.length; oi++) {
+                        const obj = active3DPoiObjects[oi];
+                        if (obj && !obj.closing && !obj.holdIndefinite && !obj.isHawkOutroObj && obj.endTimeMs > now) {
+                            const remainingObjMs = obj.endTimeMs - now;
+                            obj.endTimeMs = 0;
+                            if (obj.timeoutId) clearTimeout(obj.timeoutId);
+                            obj.timeoutId = setTimeout(() => {
+                                if (typeof close3DPoiObjectEntry === 'function') close3DPoiObjectEntry(obj);
+                            }, remainingObjMs);
+                        }
+                    }
+                }
                 isAnimating = false;
                 hasCustomSubPixelOrigin = false;
 
@@ -76049,7 +76095,7 @@
                             };
                         }
                         endCleanupTimeout = setTimeout(() => {
-                            fadeOutAllActiveWindowsEffect();
+                            fadeOutAllActiveWindowsEffect({ keepActivePois: true });
                         }, 450);
                         const startedOk = start3DOutroSequence(summary3DOutroMode, activeSummaryFinal, {
                             preState: handedPreState,
@@ -76069,7 +76115,7 @@
                         is3DOutroRunning = true;
                         updatePlayStopButtonState();
                         endCleanupTimeout = setTimeout(() => {
-                            fadeOutAllActiveWindowsEffect();
+                            fadeOutAllActiveWindowsEffect({ keepActivePois: true });
                         }, 450);
                         finalSummaryShowTimeout = setTimeout(() => {
                             const startedOk = start3DOutroSequence(summary3DOutroMode, activeSummaryFinal);
@@ -94357,8 +94403,13 @@ Klik = presunúť POI na presné súradnice fotky`;
                     }
                 }
             }
-            const trigKm = use3DPin ? (poi.km - leadKm) : poi.km;
-            const tTrigSec = getTimelineFracForDisplayedKm(trigKm) * m.totalSec;
+            let tTrigSec;
+            if (use3DPin && rawCamMode !== 'static' && typeof hasActiveTempoTimeMap === 'function' && hasActiveTempoTimeMap()) {
+                tTrigSec = Math.max(0, getTimelineFracForDisplayedKm(poi.km) * m.totalSec - 1.2);
+            } else {
+                const trigKm = use3DPin ? (poi.km - leadKm) : poi.km;
+                tTrigSec = getTimelineFracForDisplayedKm(trigKm) * m.totalSec;
+            }
             const durSec = Math.max(0.5, parseFloat(poi.duration) || 4.0);
             if (elapsedSec >= tTrigSec && elapsedSec < (tTrigSec + durSec)) {
                 activeNowPois.push({ poi, use3DPin });
@@ -110063,7 +110114,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Predchádzajúce verzie',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: '<strong>3D → 2D Outro (Vyčistiť) &amp; presný pomer strán <code>16:9</code> (<code>1920×1080</code>) v <code>CINEMA → Record</code>:</strong> Opravené prerušovanie tenkej bielej čiary pri stúpaní kamery v závere <em>3D → 2D</em> (plynulá kompenzácia hrubších DEM dlaždíc a čisté 2D vykreslenie bez hĺbkového orezu terénu pri pohľade zhora <code>≤ 14°</code> so zachovaním skrytých tunelov <em>Portal</em>). V <em>CINEMA → Record</em> (PC Chrome/Edge) bol opravený nežiaduci výstup <code>1920×1010</code> — Fullscreen sa teraz žiada pred <code>cropTo</code> bez tichého preskočenia 1-klikového potvrdenia, pri lište zdieľania alebo inom pomere displeja sa aktivuje presný <code>16:9</code> WYSIWYG rám a WebGL2 GPU Worker / MediaRecorder vždy garantujú čistých <code>1920×1080</code> (<code>1280×720</code>) bez čiernych okrajov v strihu.'
+                    text: '<strong>3D → 2D Outro, <code>16:9</code> v <code>CINEMA → Record</code>, POI v 3D záveroch &amp; kamera pri <code>🐢 0.05×</code>:</strong> Opravené prerušovanie bielej čiary v závere <em>3D → 2D</em> (plynulá kompenzácia DEM dlaždíc a čisté vykreslenie pri pohľade zhora <code>≤ 14°</code> so zachovaním tunelov <em>Portal</em>) aj nežiaduci výstup <code>1920×1010</code> v <em>CINEMA → Record</em> (presný <code>16:9</code> WYSIWYG rám a čistých <code>1920×1080</code> / <code>1280×720</code> bez čiernych okrajov). Aktívne <strong>POI (3D PIN, 3D objekt, 2D baner aj fotka)</strong> na konci trasy teraz plynulo dobehnú celý svoj nastavený čas aj počas scénických 3D záverov (oblety, oddialenie, <em>3D → 2D</em>, <em>🦅 Jastrab</em>) s ochranou pravej foto-zóny pred prekrytím so Súhrnom. Sledovacia kamera pri extrémnom <code>🐢 0.15× / 0.05×</code> spomalení dynamicky brzdí spolu s hlavičkou (POI už neujde zo záberu) a 3D PIN/objekt sa cez <code>tempoTimeMap</code> spúšťa presne <code>1,2 s</code> pred príchodom.'
                 },
                 items: [
                     '<strong>Adaptívne <code>✨ Auto tempo</code> podľa 4 metrík (PC karta Tempo):</strong> Nová roletka <strong>Určiť auto tempo podľa</strong> umožňuje automaticky segmentovať celú trasu aj nové úseky nielen podľa <strong>⛰️ Sklonu a dĺžky</strong>, ale aj podľa <strong>⚡ Rýchlosti (km/h)</strong>, <strong>🔥 Výkonu (W)</strong> a <strong>❤️ Tepu (bpm)</strong> (chýbajúce senzory sú automaticky zablokované s bezpečným návratom na <em>Sklon</em>). Rýchlosť, Výkon a Tep používajú adaptívne 6-stupňové kvantily (P10–P90) s ochranou proti 0 W pri zjazdoch bez šliapania.',
@@ -110155,7 +110206,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Previous versions',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: '<strong>3D → 2D Outro (Clean Route) &amp; Exact <code>16:9</code> (<code>1920×1080</code>) Aspect Ratio in <code>CINEMA → Record</code>:</strong> Fixed intermittent gaps in the thin white route line as the camera rises during the <em>3D → 2D</em> outro (smooth coarse-DEM tile compensation and clean flat rendering without terrain depth cuts at top-down pitch <code>≤ 14°</code> while preserving hidden <em>Portal</em> tunnels). Fixed the <code>1920×1010</code> output issue in <em>CINEMA → Record</em> (PC Chrome/Edge) — Fullscreen is now requested before <code>cropTo</code> without silently skipping 1-click confirmation, a clean <code>16:9</code> WYSIWYG frame protects HUD margins whenever a browser sharing bar or non-16:9 display is active, and the WebGL2 GPU Worker / MediaRecorder always guarantee exact <code>1920×1080</code> (<code>1280×720</code>) output with zero black bars in video editors.'
+                    text: '<strong>3D → 2D Outro, Exact <code>16:9</code> in <code>CINEMA → Record</code>, POIs in 3D Outros &amp; <code>🐢 0.05×</code> Follow Camera:</strong> Fixed intermittent white route-line gaps in the <em>3D → 2D</em> outro (smooth DEM tile compensation and clean flat rendering at pitch <code>≤ 14°</code> while preserving hidden <em>Portal</em> tunnels) and the <code>1920×1010</code> output issue in <em>CINEMA → Record</em> (exact <code>16:9</code> WYSIWYG frame guaranteeing clean <code>1920×1080</code> / <code>1280×720</code> with zero black bars). Active finish-line <strong>POIs (3D PIN, 3D object, 2D banner &amp; photo)</strong> now complete their full configured duration during scenic 3D outros (orbits, zoom-out, <em>3D → 2D</em>, <em>🦅 Hawk</em>) while protecting right-zone photos from overlapping the Summary card. During strong <code>🐢 0.15× / 0.05×</code> slowdowns, the follow camera dynamically brakes with the route head so POIs stay centered in frame, and 3D PINs/objects trigger at an exact <code>1.2 s</code> lead via <code>tempoTimeMap</code>.'
                 },
                 items: [
                     '<strong>Adaptive <code>✨ Auto Tempo</code> across 4 Metrics (PC Tempo Panel):</strong> New <strong>Determine auto tempo by</strong> selector automatically segments the entire route or new ranges by <strong>⛰️ Slope &amp; Length</strong>, <strong>⚡ Speed (km/h)</strong>, <strong>🔥 Power (W)</strong>, or <strong>❤️ Heart Rate (bpm)</strong> (missing sensors are automatically disabled with safe fallback to <em>Slope</em>). Speed, Power, and HR use adaptive 6-tier quantiles (P10–P90) with coasting protection for 0 W descents.',
