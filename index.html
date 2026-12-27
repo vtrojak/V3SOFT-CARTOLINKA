@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.638</title>
+    <title>V3SOFT CartoLinka v2.639</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -12905,7 +12905,7 @@
             position: fixed;
             left: 20px;
             top: 150px;
-            width: 580px;
+            width: 626px;
             max-width: 94vw;
             background: var(--normal-panel-bg, #1d1d1d);
             border: 1px solid var(--normal-panel-border, #4a4a4a);
@@ -13017,6 +13017,69 @@
             border-color: #555;
             color: #aaa;
         }
+        .tempo-metric-bar {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: end;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .tempo-metric-lbl-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .tempo-metric-polarity-hint {
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.25px;
+            color: #9ef3ff;
+            text-transform: none;
+            white-space: nowrap;
+        }
+        .tempo-metric-polarity-hint.is-inverted {
+            color: #ffd54f;
+        }
+        #btn-tempo-metric-invert {
+            height: 30px;
+            padding: 0 11px;
+            font-size: 11px;
+            font-weight: 800;
+            justify-content: center;
+            background: linear-gradient(180deg, #3c424d 0%, #272b33 100%);
+            border: 1px solid #525b6a;
+            border-bottom-color: #191c22;
+            color: #dce4f0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+        }
+        #btn-tempo-metric-invert:hover:not(:disabled):not(.active-toggle) {
+            background: linear-gradient(180deg, #4b5260 0%, #323741 100%);
+            border-color: #707c90;
+            color: #ffffff;
+        }
+        #btn-tempo-metric-invert.active-toggle {
+            background: linear-gradient(180deg, #f59e0b 0%, #c2410c 100%);
+            border-color: #fcd34d;
+            border-bottom-color: #7c2d12;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 10px rgba(245, 158, 11, 0.45);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+        }
+        #btn-tempo-metric-invert:disabled {
+            background: #2b2f36;
+            border-color: #3f4550;
+            color: #788292;
+            opacity: 0.50;
+            cursor: not-allowed;
+            box-shadow: none;
+            text-shadow: none;
+        }
         .tempo-settings-bar {
             display: grid;
             grid-template-columns: 1fr 1.25fr;
@@ -13080,7 +13143,7 @@
         }
         .tempo-row-item {
             display: grid;
-            grid-template-columns: 46px 64px 64px 92px 1fr 28px 28px 28px;
+            grid-template-columns: 46px 60px 60px 90px 1fr 28px 28px 28px;
             gap: 6px;
             align-items: center;
             background: #262626;
@@ -13121,6 +13184,10 @@
             text-overflow: ellipsis;
             text-align: right;
             padding-right: 2px;
+        }
+        .tempo-meta-metric {
+            color: #7eeeff;
+            font-weight: 800;
         }
 
         /* Interaktívna PC mapová vrstva pre zóny tempa (#tempo-map-overlay) */
@@ -16712,6 +16779,14 @@
         body.pc-studio-cp.pc-portrait-9x16 #cp-cinema-fs-shell:-webkit-full-screen #map-container {
             box-shadow: none !important;
         }
+        /* PC presný 16:9 WYSIWYG box pri zázname na ne-16:9 viewport (napr. Chrome lišta zdieľania 1920x1010, 16:10, 21:9) */
+        body.pc-studio-cp.pc-landscape-16x9-crop #cp-cinema-fs-shell {
+            background: #000000 !important;
+        }
+        body.pc-studio-cp.pc-landscape-16x9-crop #map-container {
+            flex: 0 0 auto !important;
+            box-shadow: none !important;
+        }
         #cp-aspect-switch .cp-dim-opt {
             min-width: 46px;
             padding: 0 10px;
@@ -17706,6 +17781,7 @@
         body.pc-studio-cp.cp-theme-ice .climb-settings-bar-2,
         body.pc-studio-cp.cp-theme-ice .climb-add-form,
         body.pc-studio-cp.cp-theme-ice .climb-row-item,
+        body.pc-studio-cp.cp-theme-ice .tempo-metric-bar,
         body.pc-studio-cp.cp-theme-ice .tempo-settings-bar,
         body.pc-studio-cp.cp-theme-ice .tempo-add-form,
         body.pc-studio-cp.cp-theme-ice .tempo-row-item,
@@ -17733,6 +17809,16 @@
         body.pc-studio-cp.cp-theme-ice .combo-brush-lbl {
             color: #475569 !important;
         }
+        body.pc-studio-cp.cp-theme-ice .tempo-metric-polarity-hint {
+            color: #0369a1 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice .tempo-metric-polarity-hint.is-inverted {
+            color: #b45309 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice .tempo-meta-metric {
+            color: #0284c7 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #btn-tempo-metric-invert:not(.active-toggle),
         body.pc-studio-cp.cp-theme-ice .combo-brush-btn:not(.selected),
         body.pc-studio-cp.cp-theme-ice #btn-reset-combo-config,
         body.pc-studio-cp.cp-theme-ice .btn-combo-opt.inactive,
@@ -18474,6 +18560,7 @@
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel .climb-custom-scale-bar,
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel .climb-add-form,
         body.pc-studio-cp.cp-theme-retro #poi-editor-panel .climb-row-item,
+        body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-metric-bar,
         body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-settings-bar,
         body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-add-form,
         body.pc-studio-cp.cp-theme-retro #tempo-editor-popover .tempo-row-item,
@@ -22599,7 +22686,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.638</span>
+                <span class="app-version-num">v2.639</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -24534,8 +24621,26 @@
             <button type="button" id="btn-tempo-map-edit" class="btn-poi-small active-toggle" title="Zobraziť zóny tempa na mape: 1. klik na trasu = OD, 2. klik = DO • Ťahajte uzly OD/DO • Zámok 🔒 chráni pred posunom">🗺️ Úprava v mape: ZAP</button>
         </div>
         <div class="tempo-tools-right">
-            <button type="button" id="btn-tempo-auto-reset" class="btn-poi-small" title="Prepočítať a resetovať násobky všetkých odomknutých zón tempa podľa sklonu a dĺžky (zamknuté 🔒 ostanú bez zmeny)">✨ Auto tempo</button>
+            <button type="button" id="btn-tempo-auto-reset" class="btn-poi-small" title="Automaticky vysegmentovať celú trasu podľa zvolenej metriky (zamknuté 🔒 zóny ostanú bez zmeny)">✨ Auto tempo</button>
             <button type="button" id="btn-tempo-clear-all" class="btn-poi-small btn-poi-clear" title="Vymazať všetky zóny tempa pre túto trasu">🗑️ Vymazať všetky</button>
+        </div>
+    </div>
+    <div class="tempo-metric-bar" id="tempo-metric-bar">
+        <div class="poi-field-col">
+            <label for="tempo-metric-select" class="tempo-metric-lbl-row">
+                <span>Určiť auto tempo podľa</span>
+                <span id="tempo-metric-polarity-hint" class="tempo-metric-polarity-hint">⛰️ stúpanie → 🐢 · zjazd → ⚡</span>
+            </label>
+            <select id="tempo-metric-select" title="Metrika, podľa ktorej sa automaticky určujú zóny a násobky tempa (chýbajúce senzory sú zablokované)">
+                <option value="slope" selected>⛰️ Sklon a dĺžka</option>
+                <option value="speed">⚡ Rýchlosť (km/h)</option>
+                <option value="power">🔥 Výkon (W)</option>
+                <option value="hr">❤️ Tep (bpm)</option>
+            </select>
+        </div>
+        <div class="poi-field-col">
+            <label for="btn-tempo-metric-invert">Polarita</label>
+            <button type="button" id="btn-tempo-metric-invert" class="btn-poi-small" disabled title="Obrátiť smer zrýchlenia a spomalenia (dostupné pre Rýchlosť, Výkon a Tep)">⇄ Obrátiť</button>
         </div>
     </div>
     <div class="tempo-settings-bar">
@@ -24655,7 +24760,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.638</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.639</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -24700,7 +24805,7 @@
                 <!-- 1. Rýchly štart & 4 zóny -->
                 <div class="help-section" id="hp-start">
                     <div class="help-sec-hdr">
-                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.638)</h3>
+                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.639)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
@@ -25044,8 +25149,9 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">⏩ Tempo (N) – Zóny tempa / Slow-Mo a zrýchlenie <span class="help-badge-pc">PC</span>:</span>
-                        (Prehráva sa cez <code>.clink</code> aj na mobile.) Funguje v režimoch rýchlosti <em>Konštantná (km/s)</em> a <em>Presná dĺžka (sek)</em>. V okne máte: <strong>ZAP/VYP</strong>, <strong>Úprava v mape</strong>, <strong>✨ Auto tempo</strong> (resetuje odomknuté zóny na 6-stupňový návrh podľa sklonu a dĺžky) a <strong>🗑️ Vymazať všetky</strong>.
-                        <br>• <em>Ako použiť:</em> Kliknite <strong>2× na trasu</strong> (<code>1. klik = OD</code>, <code>2. klik = DO</code>; <code>Esc</code>/pravý klik zruší). Uzly <strong>OD / DO</strong> posúvate myšou, ikonou <strong>🔒</strong> zamknete. Modré pásy = spomalenie (<code>0.10× – 0.90×</code>), sivé = <code>1.00×</code>, oranžové = zrýchlenie (<code>1.10× – 3.00×</code>) s plynulou S-krivkou nábehu (<em>Auto / 100 / 250 / 500 m</em>). Klik na bublinku/hodnotu otvorí 2-stĺpcovú roletku. V <em>Presnej dĺžke</em> drží čas hybridný prepočet (<code>~</code> značí kĺzavo upravené auto-zóny; ručné a 🔒 zóny majú prioritu; samostatné spomalenie <strong>🐢</strong> pri POI sa pri prehrávaní aplikuje ako neinvazívna nadstavba bez prepisu uložených zón).
+                        (Prehráva sa cez <code>.clink</code> aj na mobile.) Funguje v režimoch rýchlosti <em>Konštantná (km/s)</em> a <em>Presná dĺžka (sek)</em>. V okne máte: <strong>ZAP/VYP</strong>, <strong>Úprava v mape</strong>, <strong>✨ Auto tempo</strong> (funguje aj na prázdnej trase — jedným klikom vysegmentuje celú trasu a pri zmene metriky nanovo rozdelí všetky odomknuté zóny pri 100 % ochrane <strong>🔒 zamknutých</strong> zón) a <strong>🗑️ Vymazať všetky</strong>.
+                        <br>• <em>Výber metriky &amp; polarita (<code>⇄ Obrátiť</code>):</em> V lište <strong>Určiť auto tempo podľa</strong> vyberiete jednu zo <strong>4 metrík</strong> — <strong>⛰️ Sklon a dĺžka</strong> (6-stupňová klasifikácia terénu), <strong>⚡ Rýchlosť (km/h)</strong>, <strong>🔥 Výkon (W)</strong> alebo <strong>❤️ Tep (bpm)</strong> (adaptívne 6-stupňové kvantily P10–P90 s ochranou proti 0 W pri zjazde bez šliapania; chýbajúce senzory sú automaticky zablokované s návratom na <em>Sklon</em>). Tlačidlom <strong><code>⇄ Obrátiť</code></strong> jedným klikom otočíte smer spomalenia a zrýchlenia (napr. vysoký výkon/tep = <code>🐢</code> dramatické spomalenie alebo <code>⚡</code> dynamické zrýchlenie).
+                        <br>• <em>Úprava na mape &amp; namerané hodnoty:</em> Kliknite <strong>2× na trasu</strong> (<code>1. klik = OD</code>, <code>2. klik = DO</code>; <code>Esc</code>/pravý klik zruší). Uzly <strong>OD / DO</strong> posúvate myšou, ikonou <strong>🔒</strong> zamknete (zamknutá zóna si zachová aj svoju pôvodnú metriku). Každá auto-zóna zobrazuje reálnu priemernú hodnotu (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) v zozname, v mapových bublinkách aj pri ťahaní uzlov. Modré pásy = spomalenie (<code>0.10× – 0.90×</code>), sivé = <code>1.00×</code>, oranžové = zrýchlenie (<code>1.10× – 3.00×</code>) s plynulou S-krivkou nábehu (<em>Auto / 100 / 250 / 500 m</em>). V <em>Presnej dĺžke</em> drží čas hybridný prepočet (<code>~</code> značí kĺzavo upravené auto-zóny; ručné a 🔒 zóny majú prioritu; metrika aj inverzia sa ukladajú do <code>IndexedDB</code>, <code>.clink</code>, <em>Späť/Znova</em> aj <em>Etáp</em>; samostatné spomalenie <strong>🐢</strong> pri POI sa aplikuje ako neinvazívna nadstavba).
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">⛰️ Climber (N) – Profil stúpaní a zjazdov <span class="help-badge-pc">PC</span>:</span>
@@ -25142,7 +25248,7 @@
                         <br>• <strong>⏺️ Record (Priamy záznam 16:9 aj 9:16 na disk – cez HTTPS):</strong> Zvoľte v hornej lište <strong><code>16:9</code></strong> alebo <strong><code>9:16</code></strong>, potom v okne Record:
                         <br>&nbsp;&nbsp;1. <em>Rozlíšenie, snímkovanie a WebGL2 Worker:</em> Okno samo zmeria Hz monitora a overí celočíselnú zhodu s <strong>25 fps (PAL)</strong>, <strong>30 fps</strong>, <strong>50 fps (PAL)</strong>, <strong>60 fps</strong> alebo <strong>HFR 100 / 120 fps</strong>. Vyberiete <strong>rozlíšenie</strong> (<strong>Natívne / Full HD 1920×1080 (1080×1920) / HD 1280×720 (720×1280)</strong>), dátový tok (<strong>15 / 30 / 60 / 100 Mbps</strong>) a formát (<strong>MP4 H.264 CFR</strong> alebo <strong>WebM VP9</strong>). Pre <strong>100 / 120 fps</strong> zlaďte monitor na <strong>100 / 120 Hz</strong> a zvoľte <em>Natívne 9:16</em> alebo ~30 Mbps, aby sa nezahltila fronta enkódera. V Chrome/Edge beží orez a škálovanie v samostatnom <strong>Web Workeri cez WebGL2 GPU blit</strong> s hardvérovým <code>WebCodecs</code> (Level 4.0/4.2 pre 25/30 fps, Level 5.2 pre HFR), adaptívnou VSync CFR bránou (čisté delenie <code>1× / 2× / 3× / 4×</code> Hz) a nefragmentovaným MP4 (0 B-frames, Rec.709, 1 s kľúčové snímky — natívne pre <em>PowerDirector 15, DaVinci Resolve, Premiere Pro</em>).
                         <br>&nbsp;&nbsp;2. <em>Cieľový priečinok &amp; zdieľanie karty:</em> Vyberiete priečinok a názov (v Chrome/Edge priamy stream na disk s 0 MB záťažou RAM; inde stiahnutie do <em>Stiahnutých súborov</em>) a potvrdíte zdieľanie aktuálnej <strong>karty</strong> (nie celého okna).
-                        <br>&nbsp;&nbsp;3. <em>Chrome / Edge vs. Firefox:</em> Chrome/Edge automaticky orežú plochu mapy (<code>CropTarget</code>), skryjú kurzor a začnú až po prednačítaní (s 0,35 s úvodnou pauzou). Firefox predvolí <strong>WebM (30 Mbps)</strong> a živého strážcu celej obrazovky — pred záznamom stlačte <code>F11</code>.
+                        <br>&nbsp;&nbsp;3. <em>Chrome / Edge vs. Firefox &amp; presných 16:9:</em> Chrome/Edge vstúpia pred <code>CropTarget</code> do plného Fullscreenu (pri zablokovaní vyskočí 1-klikové potvrdenie), skryjú kurzor a začnú až po prednačítaní (s 0,35 s úvodnou pauzou). Ak má viewport iný pomer strán (napr. lišta zdieľania karty <code>1920×1010</code> alebo monitor <code>16:10 / 21:9</code>), aktivuje sa čistý <strong>16:9 WYSIWYG rám</strong> a WebGL2 GPU Worker / MediaRecorder vyexportujú presných <strong><code>1920×1080</code></strong> (resp. <code>1280×720</code>) bez čiernych okrajov v strihu. Firefox predvolí <strong>WebM (30 Mbps)</strong> a živého strážcu celej obrazovky — pred záznamom stlačte <code>F11</code>.
                         <br>&nbsp;&nbsp;4. <em>Ukončenie &amp; HTTPS:</em> Záznam sa sám ukončí a uzavrie súbor po záverečnom súhrne (2D / Classic: +4,5 s; 3D záver: +3,5 s; Oblet/Jastrab: +8 s) alebo kedykoľvek cez <strong><code>Esc</code></strong>. Vyžaduje <strong>HTTPS</strong> (napr. GitHub Pages alebo <code>localhost</code>); pri <code>file:///</code> ostáva funkčný režim <em>Preview</em>.
                         <div class="help-warning-guide">
                             <h4>⚠️ Dôležitý tip pred nahrávaním videa (CINEMA)</h4>
@@ -25168,11 +25274,11 @@
                 <!-- 12. Mobilná verzia -->
                 <div class="help-section" id="hp-mobile">
                     <div class="help-sec-hdr">
-                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.638M)</h3>
+                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.639M)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.638M</em>):
+                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.639M</em>):
                         <br>• <strong>Horná lišta:</strong> Logo <em>CartoLinka</em>, <strong>📂 Otvoriť</strong>, <strong>↩ Späť</strong>, <strong>💾 Uložiť</strong> (zelený indikátor zmien), jazyk a <strong>⚙️</strong> (<em>Tmavý / ❄️ Denný režim ICE, prepínač rozhrania Auto | Mobil | PC, INFO, HELP, RESET</em> — na výkonných tabletoch ako iPad Pro tak môžete po potvrdení varovania prepnúť aj do plného PC rozhrania a kedykoľvek sa vrátiť späť).
                         <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> Prepínač <strong>2D | 3D</strong>, <strong>▶ AI</strong>, <strong>▶ PLAY / ■ STOP</strong>, červená ikona kamery <strong>🎥</strong> a 5 záložiek (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                         <br>• <strong>Výsuvný Bottom Sheet:</strong> Nad hárkom ostáva 100 % živá mapa (zatvoríte cez ✕, kliknutím na záložku alebo stiahnutím tiahla nadol; pri <em>PLAY</em> a <em>🎥</em> sa zbalí sám). Na šírku (landscape) sa dock zlúči a panel ukotví vľavo (340 px). Posuvníky majú krokovacie tlačidlá <strong>− / +</strong>.
@@ -25355,7 +25461,7 @@
                     <div class="help-item">
                         <span class="help-item-title">Sekcia 📍 Obsah:</span>
                         <br>• <strong>📍 POI / POI Editor:</strong> Auto body + vlastné miesta (67 ikon, fotky max. <strong>20 ks</strong> s vlastnou veľkosťou a 4 zónami cez <strong>🖼️</strong>; prázdny názov = čistá fotka bez štítku). V 3D režime môžete bodom priradiť <strong>3D PIN</strong> (dopravná tabuľa na nožičke + <strong>🎉 konfety</strong>) aj jeden z <strong>15 bielych 🏛️ 3D objektov</strong> (3 rozhľadne, 2 chaty, bufet-maringotka s pivným pohárom, sedačková lanovka, 2 vysielače, obelisk, hrad, zámok, kostolík, kríž, oblúk Štart/Cieľ — efekty <em>Pop-up / Build-up</em>, veľkosť <code>60 – 500 %</code>, otáčanie po <code>+15°</code>; platí do prevýšenia terénu <code>≤ 1.5×</code>). Ikonou <strong>🐢</strong> pri bode zapnete spomalenie (<code>0.5× – 0.05×</code>), cez <strong>⚡ Hromadne</strong> upravíte všetky body naraz, <strong>👁️</strong> na PC dočasne skryje okno editora pre čistý náhľad (<code>Esc</code> vráti späť) a <strong>🎯</strong> (zlatý terčík z GPS fotky) presunie bod na miesto záberu. Na mobile slúži <strong>🎯 POI v mape</strong>.
-                        <br>• <strong>⏩ Tempo (PC):</strong> Plynulé spomalenie/zrýchlenie úsekov 2 klikmi na trasu (<em>OD → DO</em>, predvolene <em>✨ Auto</em>).
+                        <br>• <strong>⏩ Tempo (PC):</strong> Plynulé spomalenie/zrýchlenie úsekov 2 klikmi na trasu (<em>OD → DO</em>) alebo 1 klikom na celú trasu cez <strong>✨ Auto tempo</strong> podľa <strong>4 metrík</strong> (<em>⛰️ Sklon, ⚡ Rýchlosť, 🔥 Výkon, ❤️ Tep</em>) s prepínačom <strong><code>⇄ Obrátiť</code></strong>, zobrazením nameraných hodnôt v riadkoch aj bublinkách a ochranou zamknutých <strong>🔒</strong> zón.
                         <br>• <strong>⛰️ Climber (úprava PC, prehrávanie aj na mobile z .clink):</strong> Automatické kategórie kopcov aj ručné označenie <em>Zjazdov</em> (2 klikmi + <code>TAB</code> na dvojkoľajke).
                         <br>• <strong>🚇 Portal (úprava PC, prehrávanie aj na mobile z .clink):</strong> Tunely (skryté / prerušované) a vzdušné mosty s piliermi a 3D závojom. <em>Pozor:</em> automatické <strong>🔎 Skontrolovať</strong> môže robiť chyby — úseky si vždy ručne overte na 3D mape.
                         <br>• <strong>📋 SÚHRN:</strong> Výsledková karta na konci (poradie <strong>▲ / ▼</strong>, prepínač <strong>🗺️ Profil &amp; Silueta</strong>, vlastné riadky).
@@ -25380,7 +25486,7 @@
                     </div>
                     <div class="help-item">
                         <strong>Časová os (PC):</strong> Potiahnite bežec na spodnej lište s profilom pre rýchly skok na ľubovoľnú sekundu. <code>Medzerník</code> = pauza, <code>← / →</code> = krok, <code>R</code> / <strong>〰️ Celá</strong> = zobraziť celú trasu bez posunu mapy, <code>Esc</code> = zavrieť okno / ukončiť záznam.
-                        <br><strong>Mobil (v2.638M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
+                        <br><strong>Mobil (v2.639M):</strong> 5 záložiek dole, výsuvný panel (na šírku vľavo), tlačidlá <code>− / +</code> pri posuvníkoch, <strong>🎯 POI v mape</strong> a automatické read-only prehrávanie PC <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em> z <code>.clink</code>.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
@@ -25416,7 +25522,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.638</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.639</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -25448,13 +25554,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.638</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.639</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.638</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.639</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -25680,7 +25786,7 @@
     <div class="cinema-fs-confirm-box">
         <div class="cinema-fs-confirm-title" id="cinema-fs-confirm-title">🖥️ Potvrdiť celú obrazovku</div>
         <div class="cinema-fs-confirm-text" id="cinema-fs-confirm-text">
-            Prehliadač po výbere okna nepovolil automatický prechod na celú obrazovku. Kliknite nižšie (alebo stlačte <strong>F11</strong>) pre čistý záznam bez líšt prehliadača.
+            Prehliadač po zdieľaní karty nepovolil automatický prechod na celú obrazovku. Kliknite nižšie (alebo stlačte <strong>F11</strong>) pre čistý záznam v plnom rozlíšení 16:9 (napr. 1920×1080) bez líšt prehliadača.
         </div>
         <div class="cinema-fs-confirm-actions">
             <button type="button" id="btn-cinema-fs-confirm-go">🖥️ Celá obrazovka a spustiť záznam</button>
@@ -25921,7 +26027,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.638';
+    const CARTOLINKA_I18N_BUILD = '2.639';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -27964,10 +28070,13 @@
     // Stavové premenné a DOM referencie pre Zóny tempa (Slow-Mo / Zrýchlenie – v2.293)
     const TEMPO_SPEED_OPTIONS = [0.10, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.75, 0.80, 0.90, 1.00, 1.10, 1.20, 1.25, 1.30, 1.40, 1.45, 1.50, 1.60, 1.70, 1.75, 1.80, 2.00, 2.50, 3.00];
     const TEMPO_RAMP_MODES = new Set(['auto', 'short', 'medium', 'long']);
+    const TEMPO_AUTO_METRICS = new Set(['slope', 'speed', 'power', 'hr']);
     let tempoZones = []; // [{ id, origStartKm, origEndKm, startKm, endKm, speedMult, enabled }]
     let tempoNextId = 1;
     let tempoZonesGlobalEnabled = true;
     let tempoRampMode = 'auto';
+    let tempoAutoMetric = 'slope'; // 'slope' | 'speed' | 'power' | 'hr'
+    let tempoAutoInvert = false;   // Invertuje polaritu pre speed / power / hr
     let currentTempoStorageKey = 'gpx_v2_tempo_default';
     let tempoMapEditMode = false;
     let tempoMapDraggingState = null; // { zoneId, which: 'start' | 'end' }
@@ -28005,6 +28114,9 @@
     const tempoPillMenuPopoverEl = document.getElementById('tempo-pill-menu-popover');
     let tempoPillMenuOpenZoneId = null;
     let tempoPillMenuOpenKey = null;
+    const tempoMetricSelectEl = document.getElementById('tempo-metric-select');
+    const tempoMetricPolarityHintEl = document.getElementById('tempo-metric-polarity-hint');
+    const btnTempoMetricInvertEl = document.getElementById('btn-tempo-metric-invert');
     const tempoRampSelectEl = document.getElementById('tempo-ramp-select');
     const tempoSummaryPillEl = document.getElementById('tempo-summary-pill');
     const tempoInputStartKmEl = document.getElementById('tempo-input-start-km');
@@ -38005,10 +38117,10 @@
         };
     }
 
-    // Cieľový DOM prvok pre Fullscreen API: v 9:16 na PC čierny obal #cp-cinema-fs-shell, v 16:9/mobile priamo #map-container
+    // Cieľový DOM prvok pre Fullscreen API: na PC vždy #cp-cinema-fs-shell (16:9 aj 9:16 pre presný WYSIWYG pomer strán), na mobile #map-container
     function getCinemaFullscreenTargetElement() {
         const mapCont = document.getElementById('map-container');
-        if (isPcPortrait9x16Active()) {
+        if (!IS_MOBILE_BROWSER) {
             return document.getElementById('cp-cinema-fs-shell') || mapCont;
         }
         return mapCont;
@@ -38038,7 +38150,9 @@
         if (!mapCont) return;
 
         let dimsChanged = false;
+        let appliedLandscape16x9Crop = false;
         if (portrait && fsShell) {
+            document.body.classList.remove('pc-landscape-16x9-crop');
             const availW = Math.floor(fsShell.clientWidth || window.innerWidth || 0);
             const availH = Math.floor(fsShell.clientHeight || window.innerHeight || 0);
             if (availW > 0 && availH > 0) {
@@ -38061,14 +38175,47 @@
                 }
             }
         } else {
-            if (mapCont.style.width !== '' || mapCont.style.height !== '') {
-                mapCont.style.width = '';
-                mapCont.style.height = '';
-                dimsChanged = true;
+            // Pri PC 16:9 zázname, ak viewport nemá presných 16:9 (napr. Chrome lišta zdieľania 1920×1010, 16:10, 21:9),
+            // vycentrujeme #map-container na presný 16:9 rám, aby HUD/atribúty neboli orezané a výstup bol čistých 16:9
+            const isRec16x9Lock = Boolean(fsShell && typeof cinemaRecState !== 'undefined' && cinemaRecState && cinemaRecState.active);
+            if (isRec16x9Lock) {
+                const availW = Math.floor(fsShell.clientWidth || window.innerWidth || 0);
+                const availH = Math.floor(fsShell.clientHeight || window.innerHeight || 0);
+                if (availW > 0 && availH > 0) {
+                    const availRatio = availW / availH;
+                    if (Math.abs(availRatio - (16 / 9)) > 0.008) {
+                        let targetW = availW;
+                        let targetH = Math.round(targetW * (9 / 16));
+                        if (targetH > availH) {
+                            targetH = availH;
+                            targetW = Math.round(targetH * (16 / 9));
+                        }
+                        targetW = Math.max(320, targetW & ~1);
+                        targetH = Math.max(180, targetH & ~1);
+                        document.body.classList.add('pc-landscape-16x9-crop');
+                        if (mapCont.style.width !== `${targetW}px` || mapCont.style.height !== `${targetH}px`) {
+                            mapCont.style.width = `${targetW}px`;
+                            mapCont.style.height = `${targetH}px`;
+                        }
+                        if (lastPcPortraitStageDims.w !== targetW || lastPcPortraitStageDims.h !== targetH) {
+                            lastPcPortraitStageDims = { w: targetW, h: targetH };
+                            dimsChanged = true;
+                        }
+                        appliedLandscape16x9Crop = true;
+                    }
+                }
             }
-            if (lastPcPortraitStageDims.w !== 0 || lastPcPortraitStageDims.h !== 0) {
-                lastPcPortraitStageDims = { w: 0, h: 0 };
-                dimsChanged = true;
+            if (!appliedLandscape16x9Crop) {
+                document.body.classList.remove('pc-landscape-16x9-crop');
+                if (mapCont.style.width !== '' || mapCont.style.height !== '') {
+                    mapCont.style.width = '';
+                    mapCont.style.height = '';
+                    dimsChanged = true;
+                }
+                if (lastPcPortraitStageDims.w !== 0 || lastPcPortraitStageDims.h !== 0) {
+                    lastPcPortraitStageDims = { w: 0, h: 0 };
+                    dimsChanged = true;
+                }
             }
         }
 
@@ -38169,6 +38316,9 @@
         }
 
         if (isFsNow) {
+            if (document.body.classList.contains('pc-landscape-16x9-crop') && curContW >= 320 && curContH >= 180) {
+                return { w: curContW, h: curContH, isFullscreenNow: true };
+            }
             const fsW = Math.max(curContW, window.innerWidth || 0);
             const fsH = Math.max(curContH, window.innerHeight || 0);
             lastObservedPcFullscreenSize = { w: fsW, h: fsH, scrW, scrH };
@@ -48913,7 +49063,11 @@
         document.getElementById('points-speed-group').classList.toggle('group-disabled', !isPts);
         document.getElementById('anim-points-speed').disabled = !isPts;
         if (typeof rebuildTempoTimeMap === 'function') rebuildTempoTimeMap(true);
-        if (!IS_MOBILE_BROWSER && typeof syncTempoEditorUI === 'function') syncTempoEditorUI();
+        if (!IS_MOBILE_BROWSER) {
+            if (typeof renderTempoZonesList === 'function' && tempoZones.length > 0) renderTempoZonesList();
+            else if (typeof syncTempoEditorUI === 'function') syncTempoEditorUI();
+            if (typeof renderTempoMapOverlayPositions === 'function' && tempoMapEditMode) renderTempoMapOverlayPositions();
+        }
         if (IS_MOBILE_BROWSER && typeof syncMobAutoTempoUI === 'function') syncMobAutoTempoUI();
         if (typeof hasAnyEnabledPoiSlowdown === 'function' && hasAnyEnabledPoiSlowdown() && typeof renderPoiList === 'function') {
             renderPoiList();
@@ -52014,7 +52168,13 @@
 
             // 7. Zóny tempa
             if (snap.tempoZones && typeof applyTempoTrackDataObject === 'function') {
+                if (!IS_MOBILE_BROWSER && typeof closeTempoPillMenu === 'function') closeTempoPillMenu();
                 applyTempoTrackDataObject(snap.tempoZones);
+                const effUndoMetric = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+                if (effUndoMetric !== tempoAutoMetric) {
+                    tempoAutoMetric = effUndoMetric;
+                    if (!isTempoAutoMetricInvertible(tempoAutoMetric)) tempoAutoInvert = false;
+                }
                 if (!IS_MOBILE_BROWSER) saveTempoZonesToStorage();
                 rebuildTempoTimeMap(true);
                 if (!IS_MOBILE_BROWSER) {
@@ -52402,7 +52562,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.638M' : 'v2.638',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.639M' : 'v2.639',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -54767,7 +54927,7 @@
                 summary: null,
                 customCam: null,
                 climbs: [],
-                tempoZones: { enabled: true, rampMode: 'auto', zones: [] },
+                tempoZones: { enabled: true, rampMode: 'auto', autoMetric: 'slope', autoInvert: false, zones: [] },
                 comboZones: null,
                 hawkOutro: null,
                 _bpAutoPoisUninit: true
@@ -54978,9 +55138,13 @@
             const stSnap = ensureBpStageSnapshotObj(st);
             stSnap.pois = stagePoisMap.get(st.id) || [];
             stSnap.climbs = stageClimbsMap.get(st.id) || [];
+            const mAutoMetric = (masterTempoObj && masterTempoObj.autoMetric && TEMPO_AUTO_METRICS.has(masterTempoObj.autoMetric)) ? masterTempoObj.autoMetric : 'slope';
+            const mAutoInvert = Boolean(masterTempoObj && isTempoAutoMetricInvertible(mAutoMetric) && masterTempoObj.autoInvert);
             stSnap.tempoZones = {
                 enabled: (masterTempoObj && typeof masterTempoObj.enabled === 'boolean') ? masterTempoObj.enabled : true,
                 rampMode: (masterTempoObj && masterTempoObj.rampMode) ? masterTempoObj.rampMode : 'auto',
+                autoMetric: mAutoMetric,
+                autoInvert: mAutoInvert,
                 zones: stageTempoMap.get(st.id) || []
             };
         }
@@ -54995,6 +55159,8 @@
         let hasAnyStageTempoSnap = false;
         let tempoEnabled = true;
         let tempoRamp = 'auto';
+        let tempoAutoMet = 'slope';
+        let tempoAutoInv = false;
 
         for (let i = 0; i < layouts.length; i++) {
             const L = layouts[i];
@@ -55048,6 +55214,12 @@
                 hasAnyStageTempoSnap = true;
                 if (typeof stSnap.tempoZones.enabled === 'boolean') tempoEnabled = stSnap.tempoZones.enabled;
                 if (stSnap.tempoZones.rampMode) tempoRamp = stSnap.tempoZones.rampMode;
+                if (stSnap.tempoZones.autoMetric && TEMPO_AUTO_METRICS.has(stSnap.tempoZones.autoMetric)) {
+                    if (stSnap.tempoZones.autoMetric !== 'slope' || tempoAutoMet === 'slope') {
+                        tempoAutoMet = stSnap.tempoZones.autoMetric;
+                        tempoAutoInv = isTempoAutoMetricInvertible(tempoAutoMet) && Boolean(stSnap.tempoZones.autoInvert);
+                    }
+                }
                 for (let ti = 0; ti < stSnap.tempoZones.zones.length; ti++) {
                     const z = stSnap.tempoZones.zones[ti];
                     if (!z) continue;
@@ -55076,7 +55248,11 @@
                 const prev = mergedTempo[mergedTempo.length - 1];
                 if (Math.abs(z.origStartKm - prev.origEndKm) <= 0.05 &&
                     Math.abs(z.speedMult - prev.speedMult) < 0.005 &&
-                    Boolean(z.enabled) === Boolean(prev.enabled)) {
+                    Boolean(z.enabled) === Boolean(prev.enabled) &&
+                    Boolean(z.locked) === Boolean(prev.locked) &&
+                    Boolean(z.autoSpeed || z.isAuto) === Boolean(prev.autoSpeed || prev.isAuto) &&
+                    (z.autoMetric || 'slope') === (prev.autoMetric || 'slope') &&
+                    Boolean(z.autoInverted) === Boolean(prev.autoInverted)) {
                     prev.origEndKm = Math.max(prev.origEndKm, z.origEndKm);
                     continue;
                 }
@@ -55087,7 +55263,7 @@
         return {
             customPois,
             climbs: hasAnyStageClimbsSnap ? climbs : null,
-            tempoZones: hasAnyStageTempoSnap ? { enabled: tempoEnabled, rampMode: tempoRamp, zones: mergedTempo } : null
+            tempoZones: hasAnyStageTempoSnap ? { enabled: tempoEnabled, rampMode: tempoRamp, autoMetric: tempoAutoMet, autoInvert: tempoAutoInv, zones: mergedTempo } : null
         };
     }
 
@@ -63783,8 +63959,16 @@
                     const vpHeightCss = Math.max(320, (vpH / Math.max(1.0, dpr)));
                     // Kompenzácia vzdialenosti kamery podľa CSS výšky viewportu (PC 1080p = 1.0x, mobil na výšku ~1.35x, mobil na šírku až 2.2x)
                     const vpBiasScale = Math.max(1.0, Math.min(2.2, 1080.0 / vpHeightCss));
-                    const baseLiftM = Math.max(3.6, Math.min(30.0, 3.8 * Math.pow(2, Math.max(0, 15.0 - zoomNow))));
                     const isAirRender3D = Boolean(typeof isAirActivity === 'function' && isAirActivity());
+                    const isTopDownFlatView = Boolean(hasTerrain && !isAirRender3D && pitchDegNow <= 14.0);
+                    const useTerrainDepthTest = Boolean(hasTerrain && !isTopDownFlatView);
+                    // Plynulá kompenzácia hrubších DEM dlaždíc pri stúpaní kamery a preklopení 3D -> 2D (34° -> 14°):
+                    // zachováva zákryt za kopcami v bežnom 3D lete, ale eliminuje Z-fighting zárezy tenkej čiary pri pohľade zhora
+                    const topDownBlend = Math.max(0.0, Math.min(1.0, (34.0 - pitchDegNow) / 20.0));
+                    const tdSmooth = topDownBlend * topDownBlend * (3.0 - 2.0 * topDownBlend);
+                    const zoomOutFactor = Math.max(0.0, Math.min(1.0, (13.0 - zoomNow) / 3.5));
+                    const liftCapM = 30.0 + 42.0 * zoomOutFactor + 110.0 * tdSmooth;
+                    const baseLiftM = Math.max(3.6, Math.min(liftCapM, 3.8 * Math.pow(2, Math.max(0, 15.0 - zoomNow))));
                     const liftMeters = hasTerrain ? (baseLiftM * Math.pow(exag, 0.85)) : 0.0;
                     const groundLiftMercZ = liftMeters > 0 ? compute3DMercZForVertex(liftMeters, refLat) : 0.0;
                     const liftMercZ = isAirRender3D ? 0.0 : groundLiftMercZ;
@@ -63793,11 +63977,14 @@
                     const widthFactor3D = Math.max(1.0, effLineWeight / 6.0);
                     // Adaptívny depthBias pre VŠETKY 3D režimy (Celá trasa, Prepísať, Dvojkoľajka, Kométa):
                     // zosúladený v metroch medzi PC a mobilom (na výšku aj na šírku), zachováva skutočný zákryt za kopcami
-                    const depthBias = hasTerrain
-                        ? Math.min(0.022, (0.0038 + 0.0022 * widthFactor3D * sinPitchNow) * Math.pow(exag, 0.7) * vpBiasScale)
+                    const baseDepthBias = (0.0038 + 0.0022 * widthFactor3D * sinPitchNow) * Math.pow(exag, 0.7) * vpBiasScale;
+                    const topDownExtraBias = (0.026 * tdSmooth + 0.0055 * zoomOutFactor * (0.45 + 0.55 * tdSmooth)) * Math.pow(exag, 0.65) * vpBiasScale;
+                    const depthBiasCap = 0.022 + 0.038 * tdSmooth + 0.008 * zoomOutFactor;
+                    const depthBias = useTerrainDepthTest
+                        ? Math.min(depthBiasCap, baseDepthBias + topDownExtraBias)
                         : 0.0;
                     // Zdroj neónu musí mať prísne rovnaký hĺbkový test ako jadro čiary, aby nikdy neprerazil cez predný kopec
-                    const bloomDepthBias = hasTerrain ? depthBias : 0.0;
+                    const bloomDepthBias = useTerrainDepthTest ? depthBias : 0.0;
 
                     // Výpočet referenčnej clip-space hĺbky W v ohnisku kamery pre perspektívne zjemnenie vzdialeného neónu
                     let refClipW = 1.0;
@@ -64443,8 +64630,12 @@
                                     glCtx.stencilMask(0xFF);
                                     glCtx.clearStencil(0);
                                     glCtx.clear(glCtx.STENCIL_BUFFER_BIT);
-                                    glCtx.enable(glCtx.DEPTH_TEST);
-                                    glCtx.depthFunc(glCtx.LEQUAL);
+                                    if (useTerrainDepthTest) {
+                                        glCtx.enable(glCtx.DEPTH_TEST);
+                                        glCtx.depthFunc(glCtx.LEQUAL);
+                                    } else {
+                                        glCtx.disable(glCtx.DEPTH_TEST);
+                                    }
                                     glCtx.disable(glCtx.BLEND);
                                     glCtx.enable(glCtx.STENCIL_TEST);
                                     glCtx.stencilFunc(glCtx.ALWAYS, 1, 0xFF);
@@ -64802,8 +64993,12 @@
                         glCtx.enable(glCtx.BLEND);
                         glCtx.blendEquation(glCtx.FUNC_ADD);
                         glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
-                        glCtx.enable(glCtx.DEPTH_TEST);
-                        glCtx.depthFunc(glCtx.LEQUAL);
+                        if (useTerrainDepthTest) {
+                            glCtx.enable(glCtx.DEPTH_TEST);
+                            glCtx.depthFunc(glCtx.LEQUAL);
+                        } else {
+                            glCtx.disable(glCtx.DEPTH_TEST);
+                        }
                         glCtx.disable(glCtx.STENCIL_TEST);
                         bindLineGeometry();
                         setCommonLineUniforms();
@@ -64851,7 +65046,7 @@
                         glCtx.enable(glCtx.BLEND);
                         glCtx.blendEquation(glCtx.FUNC_ADD);
                         glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
-                        if (hasTerrain) {
+                        if (useTerrainDepthTest) {
                             glCtx.enable(glCtx.DEPTH_TEST);
                             glCtx.depthFunc(glCtx.LEQUAL);
                         } else {
@@ -64914,11 +65109,11 @@
                         }
                     }
 
-                    // 2b. Ostré 3D jadro čiary s presným hardvérovým hĺbkovým testom terénu
+                    // 2b. Ostré 3D jadro čiary s presným hardvérovým hĺbkovým testom terénu (v 2D pohľade zhora <=14° bez zárezov DEM)
                     glCtx.enable(glCtx.BLEND);
                     glCtx.blendEquation(glCtx.FUNC_ADD);
                     glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
-                    if (hasTerrain) {
+                    if (useTerrainDepthTest) {
                         glCtx.enable(glCtx.DEPTH_TEST);
                         glCtx.depthFunc(glCtx.LEQUAL);
                     } else {
@@ -64940,7 +65135,7 @@
                             bindLineGeometry();
                         }
                         setCommonLineUniforms();
-                        const coreDepthBias = (hasTerrain && isCometMode) ? Math.min(0.024, depthBias * 1.15) : depthBias;
+                        const coreDepthBias = (useTerrainDepthTest && isCometMode) ? Math.min(depthBiasCap + 0.004, depthBias * 1.15) : depthBias;
                         glCtx.uniform2f(L.u_resolution, vpW, vpH);
                         glCtx.uniform1f(L.u_lineWidth, lineWidthPx);
                         glCtx.uniform1f(L.u_halfSpanExtra, 0.0);
@@ -64986,7 +65181,7 @@
                         glCtx.enable(glCtx.BLEND);
                         glCtx.blendEquation(glCtx.FUNC_ADD);
                         glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
-                        if (hasTerrain) {
+                        if (useTerrainDepthTest) {
                             glCtx.enable(glCtx.DEPTH_TEST);
                             glCtx.depthFunc(glCtx.LEQUAL);
                         } else {
@@ -65308,7 +65503,7 @@
                                 glCtx.enable(glCtx.BLEND);
                                 glCtx.blendEquation(glCtx.FUNC_ADD);
                                 glCtx.blendFunc(glCtx.ONE, glCtx.ONE_MINUS_SRC_ALPHA);
-                                if (hasTerrain) {
+                                if (useTerrainDepthTest) {
                                     glCtx.enable(glCtx.DEPTH_TEST);
                                     glCtx.depthFunc(glCtx.LEQUAL);
                                 } else {
@@ -65653,6 +65848,12 @@
                     }
 
                     if (drawStartCircle || drawHeadCircle || drawAirHeadShadow3D) {
+                        if (useTerrainDepthTest) {
+                            glCtx.enable(glCtx.DEPTH_TEST);
+                            glCtx.depthFunc(glCtx.LEQUAL);
+                        } else {
+                            glCtx.disable(glCtx.DEPTH_TEST);
+                        }
                         const C = this._circleLocs;
                         glCtx.useProgram(this._circleProg);
                         if (this._isWebGL2) {
@@ -72570,6 +72771,9 @@
                 outro3DRaf = null;
                 is3DOutroRunning = false;
                 set3DCenterClamped(true);
+                if (has3DTerrain && typeof refresh3DCustomGlTerrainElevations === 'function') {
+                    refresh3DCustomGlTerrainElevations(false);
+                }
                 updatePlayStopButtonState();
                 if (cinemaRecState.active && cinemaRecState.recording && typeof scheduleCinemaRecordAutoStop === 'function') {
                     scheduleCinemaRecordAutoStop(3500);
@@ -77036,9 +77240,10 @@
                         const tsUs = msg.tsUs;
                         const durUs = msg.durationUs;
                         let sx = 0, sy = 0, sw = fw, sh = fh;
+                        const srcRatio = fw / Math.max(1, fh);
+                        const dstRatio = encW / Math.max(1, encH);
                         if (isPortrait9x16) {
-                            const srcRatio = fw / Math.max(1, fh);
-                            if (srcRatio > (9 / 16) + 0.04) {
+                            if (srcRatio > (9 / 16) + 0.015) {
                                 if (cropNorm) {
                                     sx = Math.max(0, Math.min(fw - 2, Math.round(cropNorm.x * fw)));
                                     sy = Math.max(0, Math.min(fh - 2, Math.round(cropNorm.y * fh)));
@@ -77049,9 +77254,24 @@
                                     sh = fh;
                                     sx = Math.max(0, Math.round((fw - sw) * 0.5));
                                 }
-                            } else if (srcRatio < (9 / 16) - 0.04) {
+                            } else if (srcRatio < (9 / 16) - 0.015) {
                                 sw = fw;
                                 sh = Math.min(fh, Math.max(2, Math.round(fw * (16 / 9)) & ~1));
+                                sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                            }
+                        } else if (cropNorm && (cropNorm.w < 0.995 || cropNorm.h < 0.995)) {
+                            sx = Math.max(0, Math.min(fw - 2, Math.round(cropNorm.x * fw)));
+                            sy = Math.max(0, Math.min(fh - 2, Math.round(cropNorm.y * fh)));
+                            sw = Math.max(2, Math.min(fw - sx, Math.round(cropNorm.w * fw)));
+                            sh = Math.max(2, Math.min(fh - sy, Math.round(cropNorm.h * fh)));
+                        } else if (Math.abs(srcRatio - dstRatio) > 0.012) {
+                            if (srcRatio > dstRatio) {
+                                sw = Math.min(fw, Math.max(2, Math.round(fh * dstRatio) & ~1));
+                                sh = fh;
+                                sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                            } else {
+                                sw = fw;
+                                sh = Math.min(fh, Math.max(2, Math.round(fw / dstRatio) & ~1));
                                 sy = Math.max(0, Math.round((fh - sh) * 0.5));
                             }
                         }
@@ -77200,7 +77420,7 @@
         // úplne mimo orezu 9:16. Rozširujú Viz damage_rect z ~27 % na 100 % obrazovky (ako pri 16:9),
         // čím zabraňujú 250 ms pauzám Chromium VideoCaptureOracle.
         ctx.damageKeepAliveEls = null;
-        if (ctx.isPortrait9x16) {
+        if (ctx.isPortrait9x16 || document.body.classList.contains('pc-landscape-16x9-crop')) {
             const fsShellKeep = document.getElementById('cp-cinema-fs-shell');
             if (fsShellKeep) {
                 const dTL = document.createElement('div');
@@ -77344,18 +77564,42 @@
             if (!fw || !fh) return false;
 
             let sx = 0, sy = 0, sw = fw, sh = fh;
+            const srcRatio = fw / Math.max(1, fh);
+            const dstRatio = encW / Math.max(1, encH);
+            const activeCropNorm = ctx.cropNorm || null;
             if (ctx.isPortrait9x16) {
-                const srcRatio = fw / Math.max(1, fh);
-                if (srcRatio > (9 / 16) + 0.04) {
-                    // Zdrojový frame je širší (napr. bez CropTarget v 16:9 fullscreene) -> vyrežeme presný stredný 9:16 pás
-                    sw = Math.min(fw, Math.max(2, Math.round(fh * (9 / 16))));
-                    sh = fh;
-                    sx = Math.max(0, Math.round((fw - sw) * 0.5));
-                    sy = 0;
-                } else if (srcRatio < (9 / 16) - 0.04) {
+                if (srcRatio > (9 / 16) + 0.015) {
+                    if (activeCropNorm) {
+                        sx = Math.max(0, Math.min(fw - 2, Math.round(activeCropNorm.x * fw)));
+                        sy = Math.max(0, Math.min(fh - 2, Math.round(activeCropNorm.y * fh)));
+                        sw = Math.max(2, Math.min(fw - sx, Math.round(activeCropNorm.w * fw)));
+                        sh = Math.max(2, Math.min(fh - sy, Math.round(activeCropNorm.h * fh)));
+                    } else {
+                        // Zdrojový frame je širší (napr. bez CropTarget v 16:9 fullscreene) -> vyrežeme presný stredný 9:16 pás
+                        sw = Math.min(fw, Math.max(2, Math.round(fh * (9 / 16))));
+                        sh = fh;
+                        sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                        sy = 0;
+                    }
+                } else if (srcRatio < (9 / 16) - 0.015) {
                     sw = fw;
                     sh = Math.min(fh, Math.max(2, Math.round(fw * (16 / 9))));
                     sx = 0;
+                    sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                }
+            } else if (activeCropNorm && (activeCropNorm.w < 0.995 || activeCropNorm.h < 0.995)) {
+                sx = Math.max(0, Math.min(fw - 2, Math.round(activeCropNorm.x * fw)));
+                sy = Math.max(0, Math.min(fh - 2, Math.round(activeCropNorm.y * fh)));
+                sw = Math.max(2, Math.min(fw - sx, Math.round(activeCropNorm.w * fw)));
+                sh = Math.max(2, Math.min(fh - sy, Math.round(activeCropNorm.h * fh)));
+            } else if (Math.abs(srcRatio - dstRatio) > 0.012) {
+                if (srcRatio > dstRatio) {
+                    sw = Math.min(fw, Math.max(2, Math.round(fh * dstRatio) & ~1));
+                    sh = fh;
+                    sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                } else {
+                    sw = fw;
+                    sh = Math.min(fh, Math.max(2, Math.round(fw / dstRatio) & ~1));
                     sy = Math.max(0, Math.round((fh - sh) * 0.5));
                 }
             }
@@ -77643,6 +77887,23 @@
         ctx.height = encH;
         cinemaRecState.recordedWidth = encW;
         cinemaRecState.recordedHeight = encH;
+        ctx.cropNorm = null;
+        {
+            const shellElC = document.getElementById('cp-cinema-fs-shell');
+            const mapElC = document.getElementById('map-container');
+            if (shellElC && mapElC) {
+                const sr = shellElC.getBoundingClientRect();
+                const mr = mapElC.getBoundingClientRect();
+                if (sr.width > 50 && sr.height > 50 && mr.width > 50 && mr.height > 50 && (mr.width < sr.width - 4 || mr.height < sr.height - 4)) {
+                    ctx.cropNorm = {
+                        x: Math.max(0, (mr.left - sr.left) / sr.width),
+                        y: Math.max(0, (mr.top - sr.top) / sr.height),
+                        w: Math.min(1, mr.width / sr.width),
+                        h: Math.min(1, mr.height / sr.height)
+                    };
+                }
+            }
+        }
 
         const encConfig = await selectWebCodecsH264Config(encW, encH, ctx.fps, ctx.bitrateMbps);
         if (!encConfig) {
@@ -77781,23 +78042,7 @@
                             finishCinemaRecording('error');
                         }
                     };
-                    let cropNormForWorker = null;
-                    if (ctx.isPortrait9x16) {
-                        const shellElW = document.getElementById('cp-cinema-fs-shell');
-                        const mapElW = document.getElementById('map-container');
-                        if (shellElW && mapElW) {
-                            const sr = shellElW.getBoundingClientRect();
-                            const mr = mapElW.getBoundingClientRect();
-                            if (sr.width > 50 && sr.height > 50 && mr.width > 50 && mr.height > 50 && mr.width < sr.width - 8) {
-                                cropNormForWorker = {
-                                    x: Math.max(0, (mr.left - sr.left) / sr.width),
-                                    y: Math.max(0, (mr.top - sr.top) / sr.height),
-                                    w: Math.min(1, mr.width / sr.width),
-                                    h: Math.min(1, mr.height / sr.height)
-                                };
-                            }
-                        }
-                    }
+                    const cropNormForWorker = ctx.cropNorm || null;
                     ctx.worker.postMessage({
                         type: 'init',
                         encConfig,
@@ -78025,29 +78270,77 @@
             };
         }
 
-        const capH = (resolutionKey === '720p') ? 720 : ((resolutionKey === '1080p') ? 1080 : 0);
-        const label = (resolutionKey === '720p')
-            ? 'HD 720p'
-            : ((resolutionKey === '1080p') ? 'Full HD 1080p' : 'natívne');
-        if (capH > 0 && safeH > capH) {
-            const scaledW = Math.max(2, Math.round(safeW * (capH / safeH)) & ~1);
-            const scaledH = Math.max(2, capH & ~1);
-            return { width: scaledW, height: scaledH, label, capped: true, upscaled: false, needsCenterCrop: false };
+        // Režim 16:9 na šírku: vždy garantovať čistý pomer strán 16:9 (nikdy nie 1920×1010 s čiernymi okrajmi v strihu)
+        let effSrcW = safeW;
+        let effSrcH = safeH;
+        let needsCenterCrop = false;
+        const srcRatio16 = safeW / Math.max(1, safeH);
+        if (srcRatio16 > (16 / 9) + 0.015) {
+            effSrcH = safeH;
+            effSrcW = Math.max(2, Math.round(safeH * (16 / 9)) & ~1);
+            needsCenterCrop = true;
+        } else if (srcRatio16 < (16 / 9) - 0.015) {
+            effSrcW = safeW;
+            effSrcH = Math.max(2, Math.round(safeW * (9 / 16)) & ~1);
+            needsCenterCrop = true;
+        }
+        if (resolutionKey === '720p') {
+            return {
+                width: 1280,
+                height: 720,
+                label: 'HD 720p',
+                capped: effSrcH > 720,
+                upscaled: effSrcH < 720,
+                needsCenterCrop,
+                nativeSrcW: Math.max(2, effSrcW & ~1),
+                nativeSrcH: Math.max(2, effSrcH & ~1)
+            };
+        }
+        if (resolutionKey === '1080p') {
+            return {
+                width: 1920,
+                height: 1080,
+                label: 'Full HD 1080p',
+                capped: effSrcH > 1080,
+                upscaled: effSrcH < 1080,
+                needsCenterCrop,
+                nativeSrcW: Math.max(2, effSrcW & ~1),
+                nativeSrcH: Math.max(2, effSrcH & ~1)
+            };
+        }
+        // 'native' 16:9: ak je samotný monitor 16:9 (napr. 1920×1080), ale lišta Chrome ubrala výšku (1920×1010),
+        // dorovnáme výstup na štandardné 16:9 rozlíšenie monitora (1920×1080) bez deformácie a čiernych pruhov
+        const natEst = getEstimatedCinemaNativeDimensions(false);
+        const monIs16x9 = Boolean(natEst.monW > 0 && natEst.monH > 0 && Math.abs((natEst.monW / natEst.monH) - (16 / 9)) <= 0.02);
+        if (monIs16x9 && needsCenterCrop && safeW >= natEst.monW - 24 && effSrcH < natEst.monH && effSrcH >= natEst.monH * 0.72) {
+            return {
+                width: Math.max(2, natEst.monW & ~1),
+                height: Math.max(2, natEst.monH & ~1),
+                label: 'natívne 16:9',
+                capped: false,
+                upscaled: true,
+                needsCenterCrop: true,
+                nativeSrcW: Math.max(2, effSrcW & ~1),
+                nativeSrcH: Math.max(2, effSrcH & ~1)
+            };
         }
         return {
-            width: Math.max(2, safeW & ~1),
-            height: Math.max(2, safeH & ~1),
-            label,
+            width: Math.max(2, effSrcW & ~1),
+            height: Math.max(2, effSrcH & ~1),
+            label: 'natívne 16:9',
             capped: false,
             upscaled: false,
-            needsCenterCrop: false
+            needsCenterCrop,
+            nativeSrcW: Math.max(2, effSrcW & ~1),
+            nativeSrcH: Math.max(2, effSrcH & ~1)
         };
     }
 
-    // Čistý 9:16 stredový orez + škálovanie pre MediaRecorder (WebM / Firefox bez CropTarget)
-    async function createCinemaPortraitCanvasRelay(rawStream, targetW, targetH, fps) {
+    // Čistý 16:9 / 9:16 orez + škálovanie pre MediaRecorder (WebM / Firefox bez WebCodecs)
+    async function createCinemaPortraitCanvasRelay(rawStream, targetW, targetH, fps, isPortrait9x16 = true) {
         const w = Math.max(2, targetW & ~1);
         const h = Math.max(2, targetH & ~1);
+        const targetRatio = w / Math.max(1, h);
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
@@ -78075,15 +78368,31 @@
             const fh = video.videoHeight || 0;
             if (fw > 0 && fh > 0) {
                 let sx = 0, sy = 0, sw = fw, sh = fh;
-                const ratio = fw / Math.max(1, fh);
-                if (ratio > (9 / 16) + 0.04) {
-                    sw = Math.min(fw, Math.max(2, Math.round(fh * (9 / 16))));
-                    sh = fh;
-                    sx = Math.max(0, Math.round((fw - sw) * 0.5));
-                } else if (ratio < (9 / 16) - 0.04) {
-                    sw = fw;
-                    sh = Math.min(fh, Math.max(2, Math.round(fw * (16 / 9))));
-                    sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                let usedDomCrop = false;
+                const shellElR = document.getElementById('cp-cinema-fs-shell');
+                const mapElR = document.getElementById('map-container');
+                if (shellElR && mapElR) {
+                    const sr = shellElR.getBoundingClientRect();
+                    const mr = mapElR.getBoundingClientRect();
+                    if (sr.width > 50 && sr.height > 50 && mr.width > 50 && mr.height > 50 && (mr.width < sr.width - 4 || mr.height < sr.height - 4)) {
+                        sx = Math.max(0, Math.min(fw - 2, Math.round(((mr.left - sr.left) / sr.width) * fw)));
+                        sy = Math.max(0, Math.min(fh - 2, Math.round(((mr.top - sr.top) / sr.height) * fh)));
+                        sw = Math.max(2, Math.min(fw - sx, Math.round((mr.width / sr.width) * fw)));
+                        sh = Math.max(2, Math.min(fh - sy, Math.round((mr.height / sr.height) * fh)));
+                        usedDomCrop = true;
+                    }
+                }
+                if (!usedDomCrop) {
+                    const ratio = fw / Math.max(1, fh);
+                    if (ratio > targetRatio + 0.015) {
+                        sw = Math.min(fw, Math.max(2, Math.round(fh * targetRatio) & ~1));
+                        sh = fh;
+                        sx = Math.max(0, Math.round((fw - sw) * 0.5));
+                    } else if (ratio < targetRatio - 0.015) {
+                        sw = fw;
+                        sh = Math.min(fh, Math.max(2, Math.round(fw / targetRatio) & ~1));
+                        sy = Math.max(0, Math.round((fh - sh) * 0.5));
+                    }
                 }
                 try {
                     c2d.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
@@ -79122,8 +79431,11 @@
                 }
             }
         }
-        // V 9:16 režime žiadame z celej karty plné natívne rozlíšenie monitora (bez max limitu pred cropTo), aby orez 9:16 mal maximum ostrých pixelov
-        const videoConstraints = portraitMode
+        // Žiadame plnú ostrosť snímania z karty bez predčasného orezu šírky (aby Chrome nezmenšil 1920×1010 na 1280×674 pred naším GPU 16:9/9:16 orezom)
+        const needHighResCap16 = Boolean(!portraitMode && profile.resolution !== 'native' && natInfo.monH > idealH * 1.25);
+        const capMaxW16 = needHighResCap16 ? Math.max(idealW, Math.round(idealW * 1.20) & ~1) : natInfo.monW;
+        const capMaxH16 = needHighResCap16 ? Math.max(idealH, Math.round(idealH * 1.20) & ~1) : natInfo.monH;
+        const videoConstraints = (portraitMode || !needHighResCap16)
             ? {
                 frameRate: { ideal: captureIdealFps },
                 width: { ideal: natInfo.monW },
@@ -79133,8 +79445,8 @@
             }
             : {
                 frameRate: { ideal: captureIdealFps },
-                width: (profile.resolution === 'native') ? { ideal: idealW } : { ideal: idealW, max: idealW },
-                height: (profile.resolution === 'native') ? { ideal: idealH } : { ideal: idealH, max: idealH },
+                width: { ideal: capMaxW16, max: capMaxW16 },
+                height: { ideal: capMaxH16, max: capMaxH16 },
                 cursor: 'never',
                 displaySurface: 'browser'
             };
@@ -79192,36 +79504,8 @@
             return;
         }
 
-        // KROK 2c: Plnoplošný orez na fullscreen kontajner (16:9 -> #map-container, 9:16 -> #cp-cinema-fs-shell).
-        // V 9:16 sa zámerne vyhýbame pod-oblastnému cropTo(#map-container), ktorý v Chromiu vyvolával výpadky snímok (motionDups);
-        // presný stredný 9:16 výrez robí priamo náš WebGL2 GPU Worker bez straty jedinej snímky.
+        // KROK 3 (VSTUP DO FULLSCREENU PRVÝ — hneď za getDisplayMedia, ešte pred cropTo, kým je user activation čerstvá)
         const elem = getCinemaFullscreenTargetElement();
-        const cropElem = elem || document.getElementById('map-container');
-        let cropApplied = false;
-        if (cropElem && profile.sup.hasCropTarget && typeof videoTrack.cropTo === 'function') {
-            try {
-                const cropTarget = await CropTarget.fromElement(cropElem);
-                await videoTrack.cropTo(cropTarget);
-                cropApplied = true;
-            } catch (cropErr) {
-                console.warn('CropTarget fallback:', cropErr);
-            }
-        }
-
-        // Ak prehliadač ignoroval max rozlíšenie v getDisplayMedia (len pre 16:9; v 9:16 potrebujeme plnú výšku monitora pred WebGL2 výrezom)
-        if (profile.resolution !== 'native' && !portraitMode && typeof videoTrack.applyConstraints === 'function') {
-            const stAfter = (typeof videoTrack.getSettings === 'function') ? videoTrack.getSettings() : {};
-            if (stAfter.height && stAfter.height > idealH + 8) {
-                try {
-                    await videoTrack.applyConstraints({
-                        width: { ideal: idealW, max: idealW },
-                        height: { ideal: idealH, max: idealH }
-                    });
-                } catch (_) {}
-            }
-        }
-
-        // KROK 3 (SKORŠÍ VSTUP DO FULLSCREENU — hneď za getDisplayMedia, kým je user activation čerstvá)
         closeCinemaModeModal(false);
         let enteredNativeFs = isCinemaBrowserFullscreenActive();
         if (!enteredNativeFs) {
@@ -79238,8 +79522,8 @@
             }
         }
 
-        // Poistka pri odmietnutí fullscreenu bez aktívneho CropTarget (napr. Firefox bez F11): 1-klikové potvrdenie
-        if (!enteredNativeFs && !cropApplied && !isCinemaBrowserFullscreenActive()) {
+        // Poistka pri odmietnutí automatického fullscreenu (aj v Chrome/Edge po zdieľaní karty): 1-klikové potvrdenie pre plných 1920×1080
+        if (!enteredNativeFs && !isCinemaBrowserFullscreenActive()) {
             const fsChoice = await waitForCinemaFullscreenConfirmation(elem, stream, videoTrack);
             if (fsChoice === 'cancel') {
                 try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
@@ -79251,6 +79535,33 @@
             }
             if (fsChoice === 'fullscreen') {
                 enteredNativeFs = true;
+            }
+        }
+
+        // KROK 3b: Plnoplošný CropTarget na #cp-cinema-fs-shell až po vstupe do fullscreenu (0 vplyv na user activation a 0 výpadky snímok);
+        // prípadný presný 16:9 alebo 9:16 výrez robí priamo WebGL2 GPU Worker bez čiernych okrajov.
+        const cropElem = elem || document.getElementById('map-container');
+        let cropApplied = false;
+        if (cropElem && profile.sup.hasCropTarget && typeof videoTrack.cropTo === 'function') {
+            try {
+                const cropTarget = await CropTarget.fromElement(cropElem);
+                await videoTrack.cropTo(cropTarget);
+                cropApplied = true;
+            } catch (cropErr) {
+                console.warn('CropTarget fallback:', cropErr);
+            }
+        }
+
+        // Ak je monitor oveľa väčší než cieľové rozlíšenie (napr. 4K -> 720p/1080p), bezpečne znížime snímanie s rezervou pre 16:9 výrez
+        if (needHighResCap16 && typeof videoTrack.applyConstraints === 'function') {
+            const stAfter = (typeof videoTrack.getSettings === 'function') ? videoTrack.getSettings() : {};
+            if (stAfter.height && stAfter.height > capMaxH16 + 16) {
+                try {
+                    await videoTrack.applyConstraints({
+                        width: { ideal: capMaxW16, max: capMaxW16 },
+                        height: { ideal: capMaxH16, max: capMaxH16 }
+                    });
+                } catch (_) {}
             }
         }
 
@@ -79294,15 +79605,17 @@
         let mrRelay = null;
         if (!useWebCodecsEngine) {
             let mrInputStream = stream;
-            const needsPortraitRelay = Boolean(portraitMode);
-            if (needsPortraitRelay) {
+            const stMr = (typeof videoTrack.getSettings === 'function') ? videoTrack.getSettings() : {};
+            const mrRatioMismatch = Boolean(stMr.width && stMr.height && Math.abs((stMr.width / stMr.height) - (idealW / Math.max(1, idealH))) > 0.015);
+            const needsAspectRelay = Boolean(portraitMode || profile.resolution !== 'native' || mrRatioMismatch || !enteredNativeFs);
+            if (needsAspectRelay) {
                 try {
-                    mrRelay = await createCinemaPortraitCanvasRelay(stream, idealW, idealH, profile.fps);
+                    mrRelay = await createCinemaPortraitCanvasRelay(stream, idealW, idealH, profile.fps, portraitMode);
                     if (mrRelay && mrRelay.stream) {
                         mrInputStream = mrRelay.stream;
                     }
                 } catch (relErr) {
-                    console.warn('9:16 canvas relay fallback:', relErr);
+                    console.warn('Aspect canvas relay fallback:', relErr);
                     mrRelay = null;
                 }
             }
@@ -79421,6 +79734,9 @@
 
         document.body.classList.add('cinema-rec-hide-cursor');
         hideUiForCinemaMode();
+        if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
+            syncPcCanvasAspectLayout(true);
+        }
         stopCurrentAnimation();
         scheduleCinemaPlaybackStart(250);
     }
@@ -79778,7 +80094,13 @@
                 enabled: true,
                 locked: false,
                 autoSpeed: true,
-                isAuto: true
+                isAuto: true,
+                terrainTier: seg.terrainTier,
+                avgSlopePct: seg.avgSlopePct,
+                autoMetric: seg.metric,
+                autoInverted: Boolean(seg.inverted),
+                autoMetricVal: seg.metricValue,
+                autoMetricFormatted: seg.metricFormatted
             };
         });
         tempoZonesGlobalEnabled = true;
@@ -80568,7 +80890,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.638',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.639',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -96976,7 +97298,185 @@ Klik = presunúť POI na presné súradnice fotky`;
         { id: 4, key: 'med_up',     label: 'Stredné stúpanie', baseMult: 0.60 },
         { id: 5, key: 'steep_up',   label: 'Stojka / stena',   baseMult: 0.40 }
     ];
+    // 6-stupňové prahy na normalizovanej intenzite drive ∈ [0..1] (drive = 1 -> najrýchlejšia animácia tier 0, drive = 0 -> najsilnejšie Slow-Mo tier 5)
+    const TEMPO_METRIC_DRIVE_THRESHOLDS = [0.06, 0.22, 0.42, 0.70, 0.90];
+    const TEMPO_METRIC_STOP_SPEED_KMH = 2.5;
+    const TEMPO_METRIC_ACTIVE_PWR_W = 15.0;
+    const TEMPO_METRIC_MIN_HR_BPM = 25.0;
     let tempoAutoSegPreviewCache = { key: '', segments: null };
+    let tempoAutoMetricProfileCache = { key: '', profile: null };
+
+    function normalizeTempoAutoMetric(rawVal) {
+        return (typeof rawVal === 'string' && TEMPO_AUTO_METRICS.has(rawVal)) ? rawVal : 'slope';
+    }
+
+    function isTempoAutoMetricInvertible(metric) {
+        const m = normalizeTempoAutoMetric(metric);
+        return (m === 'speed' || m === 'power' || m === 'hr');
+    }
+
+    function invalidateTempoAutoCaches() {
+        tempoAutoSegPreviewCache = { key: '', segments: null };
+        tempoAutoMetricProfileCache = { key: '', profile: null };
+    }
+
+    function getTempoAutoMetricMeta(metric = tempoAutoMetric, invert = tempoAutoInvert) {
+        const m = normalizeTempoAutoMetric(metric);
+        const inv = isTempoAutoMetricInvertible(m) && Boolean(invert);
+        if (m === 'speed') {
+            return {
+                key: 'speed',
+                icon: '⚡',
+                label: 'Rýchlosť (km/h)',
+                shortLabel: 'rýchlosť',
+                unit: 'km/h',
+                inverted: inv
+            };
+        }
+        if (m === 'power') {
+            return {
+                key: 'power',
+                icon: '🔥',
+                label: 'Výkon (W)',
+                shortLabel: 'výkon',
+                unit: 'W',
+                inverted: inv
+            };
+        }
+        if (m === 'hr') {
+            return {
+                key: 'hr',
+                icon: '❤️',
+                label: 'Tep (bpm)',
+                shortLabel: 'tep',
+                unit: 'bpm',
+                inverted: inv
+            };
+        }
+        return {
+            key: 'slope',
+            icon: '⛰️',
+            label: 'Sklon a dĺžka',
+            shortLabel: 'sklon a dĺžka',
+            unit: '%',
+            inverted: false
+        };
+    }
+
+    function formatTempoAutoMetricValue(metric, value) {
+        const m = normalizeTempoAutoMetric(metric);
+        const v = Number(value);
+        if (!Number.isFinite(v)) return '';
+        if (m === 'speed') return `${v.toFixed(1)} km/h`;
+        if (m === 'power') return `${Math.round(v)} W`;
+        if (m === 'hr') return `${Math.round(v)} bpm`;
+        return `${v >= 0 ? '+' : ''}${v.toFixed(1)} %`;
+    }
+
+    function getTempoAutoButtonLabel(metric = tempoAutoMetric, invert = tempoAutoInvert) {
+        const meta = getTempoAutoMetricMeta(resolveEffectiveTempoAutoMetric(metric), invert);
+        return `✨ Auto (${meta.shortLabel}${meta.inverted ? ' ⇄' : ''})`;
+    }
+
+    function getTempoPolarityHintText(metric = tempoAutoMetric, invert = tempoAutoInvert) {
+        const effM = resolveEffectiveTempoAutoMetric(metric);
+        const inv = isTempoAutoMetricInvertible(effM) && Boolean(invert);
+        if (effM === 'speed') {
+            return inv ? '⚡ rýchlo → 🐢 · pomaly → ⚡' : '⚡ pomaly → 🐢 · rýchlo → ⚡';
+        }
+        if (effM === 'power') {
+            return inv ? '🔥 vysoké W → ⚡ · nízke W → 🐢' : '🔥 vysoké W → 🐢 · zjazd → ⚡';
+        }
+        if (effM === 'hr') {
+            return inv ? '❤️ vysoký tep → ⚡ · nízky → 🐢' : '❤️ vysoký tep → 🐢 · nízky → ⚡';
+        }
+        return '⛰️ stúpanie → 🐢 · zjazd → ⚡';
+    }
+
+    function getTempoZoneMeasuredMetricInfo(zone) {
+        if (!zone) return { text: '', metric: 'slope', icon: '⛰️', value: NaN };
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return { text: '', metric: 'slope', icon: '⛰️', value: NaN };
+        const zMetric = (zone.autoSpeed || zone.isAuto)
+            ? resolveEffectiveTempoAutoMetric(zone.autoMetric || tempoAutoMetric, pts)
+            : resolveEffectiveTempoAutoMetric(tempoAutoMetric, pts);
+        const zInv = (zone.autoSpeed || zone.isAuto)
+            ? (zone.autoInverted !== undefined ? Boolean(zone.autoInverted) : Boolean(tempoAutoInvert))
+            : Boolean(tempoAutoInvert);
+        const meta = getTempoAutoMetricMeta(zMetric, zInv);
+        const relS = Math.max(0, zone.origStartKm - trimOffsetDist);
+        const relE = Math.max(relS, zone.origEndKm - trimOffsetDist);
+        const sig = `${pts.length}|${trimOffsetDist.toFixed(2)}|${relS.toFixed(3)}|${relE.toFixed(3)}|${zMetric}|${zInv ? 1 : 0}`;
+        if ((zone.autoSpeed || zone.isAuto) && zone._metricSig === sig && zone.autoMetricFormatted) {
+            return { text: zone.autoMetricFormatted, metric: zMetric, icon: meta.icon, value: zone.autoMetricVal };
+        }
+        const res = computeAutoTempoForRelRange(relS, relE, null, { metric: zMetric, invert: zInv });
+        if (!res || !res.valid) return { text: '', metric: zMetric, icon: meta.icon, value: NaN };
+        if (zone.autoSpeed || zone.isAuto) {
+            zone.autoMetric = res.metric;
+            zone.autoInverted = res.inverted;
+            zone.autoMetricVal = res.metricValue;
+            zone.autoMetricFormatted = res.metricFormatted;
+            zone.avgSlopePct = res.avgSlopePct;
+            zone._metricSig = sig;
+        }
+        return { text: res.metricFormatted, metric: res.metric, icon: getTempoAutoMetricMeta(res.metric, res.inverted).icon, value: res.metricValue };
+    }
+
+    function getTempoAutoMetricAvailability(ptsOverride = null) {
+        const pts = (ptsOverride && ptsOverride.length >= 2)
+            ? ptsOverride
+            : ((activePoints && activePoints.length >= 2) ? activePoints : rawPoints);
+        if (!pts || pts.length < 2) {
+            return { slope: false, speed: false, power: false, hr: false, counts: { speed: 0, power: 0, hr: 0 } };
+        }
+        let speedCount = 0;
+        let pwrCount = 0;
+        let pwrActiveCount = 0;
+        let hrCount = 0;
+        const canSpeed = Boolean(typeof hasTimeData !== 'undefined' && hasTimeData);
+        const canPwr = Boolean(typeof hasPwrData !== 'undefined' && hasPwrData);
+        const canHr = Boolean(typeof hasHrData !== 'undefined' && hasHrData);
+        for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (!p) continue;
+            if (canSpeed && Number.isFinite(p.speedKmh) && p.speedKmh >= TEMPO_METRIC_STOP_SPEED_KMH) {
+                speedCount++;
+            }
+            if (canPwr && p.pwr !== null && Number.isFinite(p.pwr) && p.pwr >= 0) {
+                pwrCount++;
+                if (p.pwr >= TEMPO_METRIC_ACTIVE_PWR_W) pwrActiveCount++;
+            }
+            if (canHr && p.hr !== null && Number.isFinite(p.hr) && p.hr >= TEMPO_METRIC_MIN_HR_BPM) {
+                hrCount++;
+            }
+        }
+        return {
+            slope: true,
+            speed: Boolean(canSpeed && speedCount >= 8),
+            power: Boolean(canPwr && pwrCount >= 8 && pwrActiveCount >= 5),
+            hr: Boolean(canHr && hrCount >= 8),
+            counts: { speed: speedCount, power: pwrCount, hr: hrCount }
+        };
+    }
+
+    function resolveEffectiveTempoAutoMetric(requestedMetric = tempoAutoMetric, ptsOverride = null) {
+        const req = normalizeTempoAutoMetric(requestedMetric);
+        if (req === 'slope') return 'slope';
+        const avail = getTempoAutoMetricAvailability(ptsOverride);
+        return avail[req] ? req : 'slope';
+    }
+
+    function computeSortedQuantileTempo(sortedArr, q) {
+        const n = sortedArr ? sortedArr.length : 0;
+        if (n === 0) return 0;
+        if (n === 1) return sortedArr[0];
+        const pos = Math.max(0, Math.min(1, q)) * (n - 1);
+        const lo = Math.floor(pos);
+        const hi = Math.min(n - 1, lo + 1);
+        const frac = pos - lo;
+        return sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * frac;
+    }
 
     function classifyTempoSlopeTier(slopePct, prevTier = null, hystPct = 0.6) {
         const s = Number.isFinite(slopePct) ? slopePct : 0;
@@ -96994,8 +97494,46 @@ Klik = presunúť POI na presné súradnice fotky`;
         return t;
     }
 
-    function getTempoTerrainLabelByTier(tier) {
-        const idx = Math.max(0, Math.min(TEMPO_TERRAIN_TIERS.length - 1, Number(tier) || 2));
+    // 6-stupňová klasifikácia normalizovanej intenzity drive (tier 0 = najrýchlejšia animácia, tier 5 = najsilnejšie Slow-Mo) s hysteréziou
+    function classifyTempoDriveTier(driveVal, prevTier = null, hyst = 0.07) {
+        const d = Number.isFinite(driveVal) ? driveVal : 0.5;
+        // Mapovanie: tier = 5 - idx, kde idx rastie s drive (0..5)
+        if (prevTier === null || prevTier === undefined) {
+            if (d < TEMPO_METRIC_DRIVE_THRESHOLDS[0]) return 5;
+            if (d < TEMPO_METRIC_DRIVE_THRESHOLDS[1]) return 4;
+            if (d < TEMPO_METRIC_DRIVE_THRESHOLDS[2]) return 3;
+            if (d < TEMPO_METRIC_DRIVE_THRESHOLDS[3]) return 2;
+            if (d < TEMPO_METRIC_DRIVE_THRESHOLDS[4]) return 1;
+            return 0;
+        }
+        let idx = Math.max(0, Math.min(5, 5 - prevTier));
+        while (idx < 5 && d >= TEMPO_METRIC_DRIVE_THRESHOLDS[idx] + hyst) idx++;
+        while (idx > 0 && d < TEMPO_METRIC_DRIVE_THRESHOLDS[idx - 1] - hyst) idx--;
+        return 5 - idx;
+    }
+
+    function getTempoTerrainLabelByTier(tier, metric = 'slope', invert = false) {
+        const idx = Math.max(0, Math.min(5, Number(tier) || 2));
+        const m = normalizeTempoAutoMetric(metric);
+        const inv = isTempoAutoMetricInvertible(m) && Boolean(invert);
+        if (m === 'speed') {
+            const labels = inv
+                ? ['Veľmi pomalé (inv.)', 'Pomalé (inv.)', 'Stredná rýchlosť', 'Svižné (inv.)', 'Rýchle (inv.)', 'Šprint / zjazd (inv.)']
+                : ['Maximálna rýchlosť', 'Rýchly úsek', 'Stredná rýchlosť', 'Miernejšie tempo', 'Pomalý úsek', 'Veľmi pomalý úsek'];
+            return labels[idx];
+        }
+        if (m === 'power') {
+            const labels = inv
+                ? ['Špičkový výkon (inv.)', 'Vysoký výkon (inv.)', 'Stredný výkon', 'Nižší výkon (inv.)', 'Zotavenie (inv.)', 'Zjazd / 0 W (inv.)']
+                : ['Zjazd / voľnobeh', 'Nízky výkon', 'Stredný výkon', 'Vyšší výkon', 'Silný výkon', 'Špičkový výkon'];
+            return labels[idx];
+        }
+        if (m === 'hr') {
+            const labels = inv
+                ? ['Maximálny tep (inv.)', 'Vysoký tep (inv.)', 'Stredný tep', 'Nižší tep (inv.)', 'Ľahký tep (inv.)', 'Zotavenie (inv.)']
+                : ['Zotavenie / nízky tep', 'Ľahký tep', 'Stredný tep', 'Zvýšený tep', 'Vysoký tep', 'Maximálny tep'];
+            return labels[idx];
+        }
         return TEMPO_TERRAIN_TIERS[idx].label;
     }
 
@@ -97014,10 +97552,242 @@ Klik = presunúť POI na presné súradnice fotky`;
         };
     }
 
+    // Zostaví vyhladený priestorový profil a percentilovú kalibráciu (P15 – P85) pre rýchlosť, výkon alebo tep
+    // - Rýchlosť: filtruje prestávky (< 2.5 km/h), premostí zastávky a vyhladí šum
+    // - Výkon: filtruje zastávky, premostí krátky coasting (< 80 m v zákrutách), P15–P85 z aktívnych wattov (>= 15 W) + dlhšie okno (200–350 m)
+    // - Tep: filtruje zastávky a neplatné hodnoty (< 25 bpm), P15–P85 + vyhladenie
+    function buildTempoMetricTrackProfile(pts, metric) {
+        const m = normalizeTempoAutoMetric(metric);
+        if (!pts || pts.length < 2 || m === 'slope') return null;
+        const n = pts.length;
+        const totalKm = pts[n - 1].cumDist || 0;
+        const key = `${m}|${n}|${(pts[0].cumDist || 0).toFixed(3)}|${totalKm.toFixed(3)}|${trimOffsetDist.toFixed(2)}|${hasTimeData ? 1 : 0}|${hasPwrData ? 1 : 0}|${hasHrData ? 1 : 0}`;
+        if (tempoAutoMetricProfileCache.key === key && tempoAutoMetricProfileCache.profile) {
+            return tempoAutoMetricProfileCache.profile;
+        }
+
+        const isStop = new Uint8Array(n);
+        const rawVals = new Float64Array(n);
+        const hasVal = new Uint8Array(n);
+        const calSamples = [];
+
+        for (let i = 0; i < n; i++) {
+            const p = pts[i];
+            const spd = (hasTimeData && Number.isFinite(p.speedKmh)) ? p.speedKmh : NaN;
+            const stopped = Boolean(hasTimeData && Number.isFinite(spd) && spd < TEMPO_METRIC_STOP_SPEED_KMH);
+            isStop[i] = stopped ? 1 : 0;
+
+            if (m === 'speed') {
+                if (!stopped && Number.isFinite(spd) && spd >= TEMPO_METRIC_STOP_SPEED_KMH) {
+                    rawVals[i] = spd;
+                    hasVal[i] = 1;
+                    calSamples.push(spd);
+                }
+            } else if (m === 'power') {
+                const pw = (p.pwr !== null && Number.isFinite(p.pwr) && p.pwr >= 0) ? p.pwr : NaN;
+                if (!stopped && Number.isFinite(pw)) {
+                    rawVals[i] = pw;
+                    hasVal[i] = 1;
+                    if (pw >= TEMPO_METRIC_ACTIVE_PWR_W) calSamples.push(pw);
+                }
+            } else if (m === 'hr') {
+                const hr = (p.hr !== null && Number.isFinite(p.hr) && p.hr >= TEMPO_METRIC_MIN_HR_BPM) ? p.hr : NaN;
+                if (!stopped && Number.isFinite(hr)) {
+                    rawVals[i] = hr;
+                    hasVal[i] = 1;
+                    calSamples.push(hr);
+                }
+            }
+        }
+
+        if (calSamples.length < 5) {
+            return null;
+        }
+
+        calSamples.sort((a, b) => a - b);
+        const p05 = computeSortedQuantileTempo(calSamples, 0.05);
+        const p15 = computeSortedQuantileTempo(calSamples, 0.15);
+        const p50 = computeSortedQuantileTempo(calSamples, 0.50);
+        const p85 = computeSortedQuantileTempo(calSamples, 0.85);
+        const p95 = computeSortedQuantileTempo(calSamples, 0.95);
+
+        // Minimálne rozpätie proti prehnanej citlivosti na monotónnych rovinatých trasách
+        let minSpan = 4.0;
+        if (m === 'speed') minSpan = Math.max(4.0, p50 * 0.22);
+        else if (m === 'power') minSpan = Math.max(35.0, p50 * 0.25);
+        else if (m === 'hr') minSpan = Math.max(12.0, p50 * 0.08);
+
+        const minHalfSpan = minSpan * 0.45;
+        let lowSpan = Math.max(minHalfSpan, p50 - p15);
+        let highSpan = Math.max(minHalfSpan, p85 - p50);
+        let effLow = p50 - lowSpan;
+        let effHigh = p50 + highSpan;
+        if (m === 'speed') effLow = Math.max(TEMPO_METRIC_STOP_SPEED_KMH, effLow);
+        if (m === 'power') effLow = Math.max(0, effLow);
+        if (m === 'hr') effLow = Math.max(TEMPO_METRIC_MIN_HR_BPM, effLow);
+        lowSpan = Math.max(1e-3, p50 - effLow);
+        highSpan = Math.max(1e-3, effHigh - p50);
+        const span = Math.max(1e-3, effHigh - effLow);
+
+        // Premostenie zastávok a chýbajúcich vzoriek (lineárna interpolácia medzi najbližšími aktívnymi bodmi)
+        const filled = new Float64Array(n);
+        let firstValid = -1;
+        for (let i = 0; i < n; i++) {
+            if (hasVal[i]) { firstValid = i; break; }
+        }
+        const fallbackVal = firstValid >= 0 ? rawVals[firstValid] : p50;
+        let lastValidIdx = -1;
+        for (let i = 0; i < n; i++) {
+            if (hasVal[i]) {
+                filled[i] = rawVals[i];
+                if (lastValidIdx < 0) {
+                    for (let k = 0; k < i; k++) filled[k] = rawVals[i];
+                } else if (i > lastValidIdx + 1) {
+                    const v0 = rawVals[lastValidIdx];
+                    const v1 = rawVals[i];
+                    const d0 = pts[lastValidIdx].cumDist || 0;
+                    const d1 = pts[i].cumDist || 0;
+                    const dd = Math.max(1e-6, d1 - d0);
+                    for (let k = lastValidIdx + 1; k < i; k++) {
+                        const fk = Math.max(0, Math.min(1, ((pts[k].cumDist || 0) - d0) / dd));
+                        filled[k] = v0 + (v1 - v0) * fk;
+                    }
+                }
+                lastValidIdx = i;
+            }
+        }
+        if (lastValidIdx < 0) {
+            filled.fill(fallbackVal);
+        } else {
+            for (let k = lastValidIdx + 1; k < n; k++) filled[k] = rawVals[lastValidIdx];
+        }
+
+        // Špeciálna ochrana pre Výkon: premostí len krátke prestanie šliapať v zákrutách (< 80 m coasting), dlhé zjazdy s 0 W zachová
+        if (m === 'power') {
+            const SHORT_COAST_MAX_KM = 0.08;
+            let i = 0;
+            while (i < n) {
+                if (filled[i] < TEMPO_METRIC_ACTIVE_PWR_W) {
+                    const startC = i;
+                    while (i < n && filled[i] < TEMPO_METRIC_ACTIVE_PWR_W) i++;
+                    const endC = i - 1;
+                    const dStart = pts[startC].cumDist || 0;
+                    const dEnd = pts[endC].cumDist || 0;
+                    if ((dEnd - dStart) <= SHORT_COAST_MAX_KM && startC > 0 && i < n) {
+                        const vL = filled[startC - 1];
+                        const vR = filled[i];
+                        const dL = pts[startC - 1].cumDist || 0;
+                        const dR = pts[i].cumDist || 0;
+                        const dd = Math.max(1e-6, dR - dL);
+                        for (let k = startC; k <= endC; k++) {
+                            const fk = Math.max(0, Math.min(1, ((pts[k].cumDist || 0) - dL) / dd));
+                            filled[k] = vL + (vR - vL) * fk;
+                        }
+                    }
+                } else {
+                    i++;
+                }
+            }
+        }
+
+        // Priestorové vyhladenie podľa vzdialenosti (rýchlosť ~180–260 m, výkon 200–350 m, tep 200–300 m)
+        const smoothWinKm = (m === 'power')
+            ? Math.max(0.20, Math.min(0.35, 0.20 + totalKm * 0.0025))
+            : (m === 'hr'
+                ? Math.max(0.20, Math.min(0.30, 0.18 + totalKm * 0.002))
+                : Math.max(0.16, Math.min(0.26, 0.15 + totalKm * 0.002)));
+        const halfSmoothKm = smoothWinKm * 0.5;
+
+        // Prefixový integrál cez vzdialenosť pre O(n) presné kĺzavé priemery (aj pri nerovnomerných odstupoch bodov)
+        const prefInt = new Float64Array(n);
+        prefInt[0] = 0;
+        for (let i = 1; i < n; i++) {
+            const segDist = Math.max(0, (pts[i].cumDist || 0) - (pts[i - 1].cumDist || 0));
+            prefInt[i] = prefInt[i - 1] + 0.5 * (filled[i - 1] + filled[i]) * segDist;
+        }
+
+        const evalPrefIntAt = (rk) => {
+            const pos = findIndexByDistance(pts, rk, 0);
+            const i0 = pos.index;
+            const i1 = Math.min(n - 1, i0 + 1);
+            if (i0 === i1 || pos.frac <= 0) return prefInt[i0];
+            const segDist = Math.max(0, (pts[i1].cumDist || 0) - (pts[i0].cumDist || 0));
+            const subDist = segDist * pos.frac;
+            const vAt = filled[i0] + (filled[i1] - filled[i0]) * pos.frac;
+            return prefInt[i0] + 0.5 * (filled[i0] + vAt) * subDist;
+        };
+
+        const rangeMean = (sKm, eKm) => {
+            const a = Math.max(0, Math.min(totalKm, Math.min(sKm, eKm)));
+            const b = Math.max(0, Math.min(totalKm, Math.max(sKm, eKm)));
+            const spanKm = b - a;
+            if (spanKm < 1e-5) {
+                const pos = findIndexByDistance(pts, a, 0);
+                const i0 = pos.index;
+                const i1 = Math.min(n - 1, i0 + 1);
+                return filled[i0] + (filled[i1] - filled[i0]) * pos.frac;
+            }
+            return (evalPrefIntAt(b) - evalPrefIntAt(a)) / spanKm;
+        };
+
+        const sampleSmoothAt = (rk, winOverrideKm = null) => {
+            const hw = (Number.isFinite(winOverrideKm) && winOverrideKm > 0) ? (winOverrideKm * 0.5) : halfSmoothKm;
+            const a = Math.max(0, rk - hw);
+            const b = Math.min(totalKm, rk + hw);
+            return rangeMean(a, b);
+        };
+
+        const profile = {
+            metric: m,
+            totalKm,
+            p05, p15, p50, p85, p95,
+            effLow, effHigh, lowSpan, highSpan, span,
+            smoothWinKm,
+            sampleSmoothAt,
+            rangeMean
+        };
+        tempoAutoMetricProfileCache = { key, profile };
+        return profile;
+    }
+
+    // Premietne nameranú hodnotu (km/h, W, bpm) cez P15–P85 na intenzitu drive a násobok tempa [0.25× – 2.50×] (P15..P85 -> 0.35×..2.20×)
+    function computeAutoTempoFromMetricValue(metricVal, profile, invert = false) {
+        const m = profile ? profile.metric : 'slope';
+        const inv = isTempoAutoMetricInvertible(m) && Boolean(invert);
+        // Mediánovo kotvená normalizácia P15 -> 0.0, P50 -> 0.5, P85 -> 1.0 (bežná jazda na mediáne vždy zodpovedá 1.00×)
+        const rawNorm = (metricVal <= profile.p50)
+            ? (0.5 - ((profile.p50 - metricVal) / profile.lowSpan) * 0.5)
+            : (0.5 + ((metricVal - profile.p50) / profile.highSpan) * 0.5);
+        const clampedNorm = Math.max(-0.25, Math.min(1.25, Number.isFinite(rawNorm) ? rawNorm : 0.5));
+
+        // Predvolená polarita:
+        // - Rýchlosť: pomalo (0) -> Slow-Mo (0.35×), rýchlo (1) -> Zrýchlenie (2.20×)
+        // - Výkon & Tep: vysoká námaha (1) -> Slow-Mo (0.35×), nízka námaha / zjazd (0) -> Zrýchlenie (2.20×)
+        // - Obrátiť (invert): zrkadlovo preklopí okolo 1.00×
+        let drive = (m === 'speed') ? clampedNorm : (1.0 - clampedNorm);
+        if (inv) drive = 1.0 - drive;
+
+        const minSlow = 0.35;
+        const maxFast = 2.20;
+        let rawMult = 1.0;
+        if (drive <= 0.5) {
+            const t = drive / 0.5; // 0 -> 0.35×, 0.5 -> 1.00×, -0.25 -> ~0.21×
+            rawMult = minSlow * Math.pow(1.0 / minSlow, t);
+        } else {
+            const t = (drive - 0.5) / 0.5; // 0.5 -> 1.00×, 1.0 -> 2.20×, 1.25 -> ~3.26×
+            rawMult = Math.pow(maxFast, t);
+        }
+        const clampedMult = Math.max(0.25, Math.min(2.50, rawMult));
+        const speedMult = normalizeTempoSpeedMult(clampedMult);
+        const tier = classifyTempoDriveTier(drive, null, 0);
+        const terrainLabel = getTempoTerrainLabelByTier(tier, m, inv);
+        return { speedMult, drive, terrainTier: tier, terrainLabel };
+    }
+
     function computeAutoTempoFromSlopeAndLen(avgSlopePct, lenKm) {
         const s = Math.max(-45, Math.min(45, Number.isFinite(avgSlopePct) ? avgSlopePct : 0));
         const tier = classifyTempoSlopeTier(s, null, 0);
-        const terrainLabel = getTempoTerrainLabelByTier(tier);
+        const terrainLabel = getTempoTerrainLabelByTier(tier, 'slope', false);
         const L = Math.max(0.08, lenKm);
         const log2L = Math.log(L) / Math.LN2;
 
@@ -97074,28 +97844,72 @@ Klik = presunúť POI na presné súradnice fotky`;
         return { speedMult, terrainTier: tier, terrainLabel };
     }
 
-    function computeAutoTempoForRelRange(relA, relB, prebuiltSampler = null) {
+    function computeAutoTempoForRelRange(relA, relB, prebuiltSampler = null, opts = null) {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
         if (!pts || pts.length < 2) {
-            return { valid: false, speedMult: 1.00, avgSlopePct: 0, netElevM: 0, lenKm: 0, terrainTier: 2, terrainLabel: 'Rovina' };
+            return {
+                valid: false, speedMult: 1.00,
+                metric: 'slope', inverted: false, metricValue: 0, metricFormatted: '+0.0 %',
+                avgSlopePct: 0, netElevM: 0, lenKm: 0, terrainTier: 2, terrainLabel: 'Rovina'
+            };
         }
         const totalKm = pts[pts.length - 1].cumDist || 0;
         const rStart = Math.max(0, Math.min(totalKm, Math.min(Number(relA) || 0, Number(relB) || 0)));
         const rEnd = Math.max(0, Math.min(totalKm, Math.max(Number(relA) || 0, Number(relB) || 0)));
         const lenKm = rEnd - rStart;
         if (lenKm < 0.05) {
-            return { valid: false, speedMult: 1.00, avgSlopePct: 0, netElevM: 0, lenKm, terrainTier: 2, terrainLabel: 'Rovina' };
+            return {
+                valid: false, speedMult: 1.00,
+                metric: 'slope', inverted: false, metricValue: 0, metricFormatted: '+0.0 %',
+                avgSlopePct: 0, netElevM: 0, lenKm, terrainTier: 2, terrainLabel: 'Rovina'
+            };
         }
-        const sampleEle = prebuiltSampler || buildTempoEleSampler(pts);
+
+        const reqMetric = (opts && opts.metric) ? opts.metric : tempoAutoMetric;
+        const effMetric = resolveEffectiveTempoAutoMetric(reqMetric, pts);
+        const effInvert = isTempoAutoMetricInvertible(effMetric) && Boolean((opts && opts.invert !== undefined) ? opts.invert : tempoAutoInvert);
+
+        const sampleEle = (typeof prebuiltSampler === 'function')
+            ? prebuiltSampler
+            : ((prebuiltSampler && typeof prebuiltSampler.sampleEle === 'function') ? prebuiltSampler.sampleEle : buildTempoEleSampler(pts));
         const eleStart = sampleEle(rStart);
         const eleEnd = sampleEle(rEnd);
         const netElevM = eleEnd - eleStart;
         const rawSlope = (netElevM / (lenKm * 1000)) * 100;
         const avgSlopePct = Math.max(-45, Math.min(45, Number.isFinite(rawSlope) ? rawSlope : 0));
+
+        if (effMetric !== 'slope') {
+            const profile = (prebuiltSampler && prebuiltSampler.profile && prebuiltSampler.profile.metric === effMetric)
+                ? prebuiltSampler.profile
+                : buildTempoMetricTrackProfile(pts, effMetric);
+            if (profile) {
+                const metricValue = profile.rangeMean(rStart, rEnd);
+                const mappedM = computeAutoTempoFromMetricValue(metricValue, profile, effInvert);
+                return {
+                    valid: true,
+                    speedMult: mappedM.speedMult,
+                    metric: effMetric,
+                    inverted: effInvert,
+                    metricValue,
+                    metricFormatted: formatTempoAutoMetricValue(effMetric, metricValue),
+                    drive: mappedM.drive,
+                    avgSlopePct,
+                    netElevM,
+                    lenKm,
+                    terrainTier: mappedM.terrainTier,
+                    terrainLabel: mappedM.terrainLabel
+                };
+            }
+        }
+
         const mapped = computeAutoTempoFromSlopeAndLen(avgSlopePct, lenKm);
         return {
             valid: true,
             speedMult: mapped.speedMult,
+            metric: 'slope',
+            inverted: false,
+            metricValue: avgSlopePct,
+            metricFormatted: formatTempoAutoMetricValue('slope', avgSlopePct),
             avgSlopePct,
             netElevM,
             lenKm,
@@ -97104,8 +97918,8 @@ Klik = presunúť POI na presné súradnice fotky`;
         };
     }
 
-    // 6-stupňová auto-segmentácia veľkého úseku (vyhladenie 150–250 m, hysterézia ±0.6 %, zlučovanie mikrozón + ochrana stojok)
-    function segmentAutoTempoForRelRange(relA, relB) {
+    // 6-stupňová auto-segmentácia veľkého úseku pre Sklon, Rýchlosť, Výkon alebo Tep (vyhladenie, hysterézia, zlučovanie mikrozón + ochrana extrémov)
+    function segmentAutoTempoForRelRange(relA, relB, opts = null) {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
         if (!pts || pts.length < 2) return [];
         const totalKm = pts[pts.length - 1].cumDist || 0;
@@ -97114,15 +97928,24 @@ Klik = presunúť POI na presné súradnice fotky`;
         const lenKm = rEnd - rStart;
         if (lenKm < 0.08) return [];
 
+        const reqMetric = (opts && opts.metric) ? opts.metric : tempoAutoMetric;
+        const effMetric = resolveEffectiveTempoAutoMetric(reqMetric, pts);
+        const effInvert = isTempoAutoMetricInvertible(effMetric) && Boolean((opts && opts.invert !== undefined) ? opts.invert : tempoAutoInvert);
         const sampleEle = buildTempoEleSampler(pts);
+        const profile = (effMetric !== 'slope') ? buildTempoMetricTrackProfile(pts, effMetric) : null;
+        const samplerCtx = { sampleEle, profile };
+        const calcOpts = { metric: profile ? effMetric : 'slope', invert: effInvert };
 
         // Krátky výber pod 600 m nedelíme na pod-zóny – vrátime 1 čistú zónu
         if (lenKm < 0.60) {
-            const single = computeAutoTempoForRelRange(rStart, rEnd, sampleEle);
+            const single = computeAutoTempoForRelRange(rStart, rEnd, samplerCtx, calcOpts);
             return single.valid ? [{ relStart: rStart, relEnd: rEnd, ...single }] : [];
         }
 
-        const winKm = Math.max(0.15, Math.min(0.25, 0.14 + lenKm * 0.004));
+        const isSlopeMode = (calcOpts.metric === 'slope' || !profile);
+        const winKm = isSlopeMode
+            ? Math.max(0.15, Math.min(0.25, 0.14 + lenKm * 0.004))
+            : profile.smoothWinKm;
         const halfW = winKm * 0.5;
         const stepKm = Math.max(0.025, lenKm / 2000);
         const numSamples = Math.max(12, Math.round(lenKm / stepKm));
@@ -97131,19 +97954,36 @@ Klik = presunúť POI na presné súradnice fotky`;
         let prevTier = null;
         for (let i = 0; i < numSamples; i++) {
             const d = rStart + (i + 0.5) * (lenKm / numSamples);
-            const d0 = Math.max(rStart, d - halfW);
-            const d1 = Math.min(rEnd, d + halfW);
-            const spanM = Math.max(10, (d1 - d0) * 1000);
-            const sl = ((sampleEle(d1) - sampleEle(d0)) / spanM) * 100;
-            const t = classifyTempoSlopeTier(sl, prevTier, 0.6);
-            tiers[i] = t;
-            prevTier = t;
+            if (isSlopeMode) {
+                const d0 = Math.max(rStart, d - halfW);
+                const d1 = Math.min(rEnd, d + halfW);
+                const spanM = Math.max(10, (d1 - d0) * 1000);
+                const sl = ((sampleEle(d1) - sampleEle(d0)) / spanM) * 100;
+                const t = classifyTempoSlopeTier(sl, prevTier, 0.6);
+                tiers[i] = t;
+                prevTier = t;
+            } else {
+                const mv = profile.sampleSmoothAt(d, winKm);
+                const mappedS = computeAutoTempoFromMetricValue(mv, profile, effInvert);
+                const t = classifyTempoDriveTier(mappedS.drive, prevTier, 0.07);
+                tiers[i] = t;
+                prevTier = t;
+            }
         }
 
-        const calcSlope = (sKm, eKm) => {
-            const l = Math.max(1e-4, eKm - sKm);
-            const raw = ((sampleEle(eKm) - sampleEle(sKm)) / (l * 1000)) * 100;
-            return Math.max(-45, Math.min(45, Number.isFinite(raw) ? raw : 0));
+        const calcSegMetric = (sKm, eKm) => {
+            if (isSlopeMode) {
+                const l = Math.max(1e-4, eKm - sKm);
+                const raw = ((sampleEle(eKm) - sampleEle(sKm)) / (l * 1000)) * 100;
+                return Math.max(-45, Math.min(45, Number.isFinite(raw) ? raw : 0));
+            }
+            return profile.rangeMean(sKm, eKm);
+        };
+
+        const classifySegTier = (val) => {
+            if (isSlopeMode) return classifyTempoSlopeTier(val, null, 0);
+            const mRes = computeAutoTempoFromMetricValue(val, profile, effInvert);
+            return classifyTempoDriveTier(mRes.drive, null, 0);
         };
 
         let runs = [];
@@ -97152,11 +97992,12 @@ Klik = presunúť POI na presné súradnice fotky`;
             if (i === numSamples || tiers[i] !== tiers[runStartIdx]) {
                 const sKm = rStart + (runStartIdx / numSamples) * lenKm;
                 const eKm = rStart + (i / numSamples) * lenKm;
+                const val = calcSegMetric(sKm, eKm);
                 runs.push({
                     relStart: sKm,
                     relEnd: eKm,
                     lenKm: Math.max(1e-4, eKm - sKm),
-                    avgSlopePct: calcSlope(sKm, eKm),
+                    metricVal: val,
                     tier: tiers[runStartIdx]
                 });
                 runStartIdx = i;
@@ -97171,7 +98012,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                     const prev = out[out.length - 1];
                     prev.relEnd = cur.relEnd;
                     prev.lenKm = Math.max(1e-4, prev.relEnd - prev.relStart);
-                    prev.avgSlopePct = calcSlope(prev.relStart, prev.relEnd);
+                    prev.metricVal = calcSegMetric(prev.relStart, prev.relEnd);
                 } else {
                     out.push({ ...cur });
                 }
@@ -97181,14 +98022,16 @@ Klik = presunúť POI na presné súradnice fotky`;
 
         // Dynamická minimálna dĺžka zóny (~300 m pre kopec až ~950 m pre celú dlhú trasu)
         const minZoneKm = Math.max(0.30, Math.min(0.95, 0.26 + lenKm * 0.016));
-        const isProtectedWall = (seg) => (seg.avgSlopePct >= 8.5 && seg.lenKm >= 0.20);
+        const isProtectedPeak = (seg) => isSlopeMode
+            ? (seg.metricVal >= 8.5 && seg.lenKm >= 0.20)
+            : (seg.tier === 5 && seg.lenKm >= 0.20);
 
         while (runs.length > 1) {
             let bestIdx = -1;
             let bestLen = Infinity;
             for (let i = 0; i < runs.length; i++) {
                 const seg = runs[i];
-                if (isProtectedWall(seg)) continue;
+                if (isProtectedPeak(seg)) continue;
                 if (seg.lenKm < minZoneKm && seg.lenKm < bestLen) {
                     bestLen = seg.lenKm;
                     bestIdx = i;
@@ -97201,7 +98044,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             const right = bestIdx < runs.length - 1 ? runs[bestIdx + 1] : null;
             let mergeLeft = false;
             if (left && right) {
-                mergeLeft = Math.abs(left.avgSlopePct - seg.avgSlopePct) <= Math.abs(right.avgSlopePct - seg.avgSlopePct);
+                mergeLeft = Math.abs(left.metricVal - seg.metricVal) <= Math.abs(right.metricVal - seg.metricVal);
             } else if (left) {
                 mergeLeft = true;
             }
@@ -97210,15 +98053,15 @@ Klik = presunúť POI na presné súradnice fotky`;
                 const target = runs[bestIdx - 1];
                 target.relEnd = seg.relEnd;
                 target.lenKm = Math.max(1e-4, target.relEnd - target.relStart);
-                target.avgSlopePct = calcSlope(target.relStart, target.relEnd);
-                target.tier = classifyTempoSlopeTier(target.avgSlopePct, null, 0);
+                target.metricVal = calcSegMetric(target.relStart, target.relEnd);
+                target.tier = classifySegTier(target.metricVal);
                 runs.splice(bestIdx, 1);
             } else {
                 const target = runs[bestIdx + 1];
                 target.relStart = seg.relStart;
                 target.lenKm = Math.max(1e-4, target.relEnd - target.relStart);
-                target.avgSlopePct = calcSlope(target.relStart, target.relEnd);
-                target.tier = classifyTempoSlopeTier(target.avgSlopePct, null, 0);
+                target.metricVal = calcSegMetric(target.relStart, target.relEnd);
+                target.tier = classifySegTier(target.metricVal);
                 runs.splice(bestIdx, 1);
             }
             runs = coalesceSameTier(runs);
@@ -97228,11 +98071,11 @@ Klik = presunúť POI na presné súradnice fotky`;
         const finalSegs = [];
         for (let i = 0; i < runs.length; i++) {
             const r = runs[i];
-            const info = computeAutoTempoForRelRange(r.relStart, r.relEnd, sampleEle);
+            const info = computeAutoTempoForRelRange(r.relStart, r.relEnd, samplerCtx, calcOpts);
             if (!info.valid) continue;
             if (finalSegs.length > 0 && Math.abs(finalSegs[finalSegs.length - 1].speedMult - info.speedMult) < 0.005) {
                 const prev = finalSegs[finalSegs.length - 1];
-                const merged = computeAutoTempoForRelRange(prev.relStart, r.relEnd, sampleEle);
+                const merged = computeAutoTempoForRelRange(prev.relStart, r.relEnd, samplerCtx, calcOpts);
                 finalSegs[finalSegs.length - 1] = { relStart: prev.relStart, relEnd: r.relEnd, ...merged };
             } else {
                 finalSegs.push({ relStart: r.relStart, relEnd: r.relEnd, ...info });
@@ -97241,10 +98084,10 @@ Klik = presunúť POI na presné súradnice fotky`;
         return finalSegs;
     }
 
-    // Vynechá existujúce zóny a vráti iba voľné pod-úseky v pôvodných kilometroch [origS, origE]
-    function computeFreeTempoSubRangesOrig(origS, origE) {
+    // Vynechá existujúce zóny (alebo len zamknuté zóny, ak onlyLocked === true) a vráti voľné pod-úseky v pôvodných km [origS, origE]
+    function computeFreeTempoSubRangesOrig(origS, origE, onlyLocked = false) {
         const existing = tempoZones
-            .filter(z => z && z.origEndKm > origS + 0.005 && z.origStartKm < origE - 0.005)
+            .filter(z => z && (!onlyLocked || z.locked) && z.origEndKm > origS + 0.005 && z.origStartKm < origE - 0.005)
             .map(z => ({ s: z.origStartKm, e: z.origEndKm }))
             .sort((a, b) => a.s - b.s);
         const free = [];
@@ -97262,6 +98105,73 @@ Klik = presunúť POI na presné súradnice fotky`;
         return free;
     }
 
+    // Presegmentuje celú trasu podľa zvolenej metriky a inverzie pri plnom rešpektovaní zamknutých 🔒 zón (funguje aj na prázdnej trase)
+    function resegmentAllAutoTempoZones(opts = null) {
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return { generated: 0, lockedKept: 0, metric: 'slope', inverted: false };
+        const totalKm = pts[pts.length - 1].cumDist || 0;
+        if (totalKm < 0.08) return { generated: 0, lockedKept: 0, metric: 'slope', inverted: false };
+
+        const effMetric = resolveEffectiveTempoAutoMetric((opts && opts.metric) ? opts.metric : tempoAutoMetric, pts);
+        const effInvert = isTempoAutoMetricInvertible(effMetric) && Boolean((opts && opts.invert !== undefined) ? opts.invert : tempoAutoInvert);
+        const origStartFull = Math.round(trimOffsetDist * 100) / 100;
+        const origEndFull = Math.round((trimOffsetDist + totalKm) * 100) / 100;
+
+        const lockedZones = tempoZones.filter(z => z && z.locked);
+        const freeRanges = computeFreeTempoSubRangesOrig(origStartFull, origEndFull, true);
+        const nextZones = lockedZones.slice();
+        let generatedCount = 0;
+        let minSpd = Infinity;
+        let maxSpd = -Infinity;
+
+        for (let i = 0; i < freeRanges.length; i++) {
+            const subRelS = Math.max(0, freeRanges[i].origStartKm - trimOffsetDist);
+            const subRelE = Math.min(totalKm, freeRanges[i].origEndKm - trimOffsetDist);
+            if (subRelE - subRelS < 0.08) continue;
+            const segs = segmentAutoTempoForRelRange(subRelS, subRelE, { metric: effMetric, invert: effInvert });
+            for (let j = 0; j < segs.length; j++) {
+                const seg = segs[j];
+                const segOrigS = Math.round((seg.relStart + trimOffsetDist) * 100) / 100;
+                const segOrigE = Math.round((seg.relEnd + trimOffsetDist) * 100) / 100;
+                if (segOrigE - segOrigS < 0.08) continue;
+                const spdNorm = normalizeTempoSpeedMult(seg.speedMult);
+                if (spdNorm < minSpd) minSpd = spdNorm;
+                if (spdNorm > maxSpd) maxSpd = spdNorm;
+                nextZones.push({
+                    id: tempoNextId++,
+                    origStartKm: segOrigS,
+                    origEndKm: segOrigE,
+                    startKm: getDisplayDist(seg.relStart),
+                    endKm: getDisplayDist(seg.relEnd),
+                    speedMult: spdNorm,
+                    enabled: true,
+                    locked: false,
+                    autoSpeed: true,
+                    isAuto: true,
+                    terrainTier: seg.terrainTier,
+                    avgSlopePct: seg.avgSlopePct,
+                    autoMetric: seg.metric,
+                    autoInverted: seg.inverted,
+                    autoMetricVal: seg.metricValue,
+                    autoMetricFormatted: seg.metricFormatted
+                });
+                generatedCount++;
+            }
+        }
+
+        tempoZones = nextZones;
+        invalidateTempoAutoCaches();
+        sortAndSanitizeTempoZones();
+        return {
+            generated: generatedCount,
+            lockedKept: lockedZones.length,
+            metric: effMetric,
+            inverted: effInvert,
+            minSpeedMult: Number.isFinite(minSpd) ? minSpd : 1.0,
+            maxSpeedMult: Number.isFinite(maxSpd) ? maxSpd : 1.0
+        };
+    }
+
     // Rýchly kešovaný náhľad auto-segmentácie pre živé ťahanie OD → DO na mape
     function previewAutoTempoSegmentsForRelRange(relA, relB) {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
@@ -97272,7 +98182,9 @@ Klik = presunúť POI na presné súradnice fotky`;
         if (rEnd - rStart < 0.08) return [];
         const origS = Math.round((rStart + trimOffsetDist) * 100) / 100;
         const origE = Math.round((rEnd + trimOffsetDist) * 100) / 100;
-        const key = `${pts.length}|${trimOffsetDist.toFixed(2)}|${tempoZones.length}|${origS.toFixed(2)}|${origE.toFixed(2)}`;
+        const effMetric = resolveEffectiveTempoAutoMetric(tempoAutoMetric, pts);
+        const effInvert = isTempoAutoMetricInvertible(effMetric) && Boolean(tempoAutoInvert);
+        const key = `${pts.length}|${trimOffsetDist.toFixed(2)}|${tempoZones.length}|${effMetric}|${effInvert ? 1 : 0}|${origS.toFixed(2)}|${origE.toFixed(2)}`;
         if (tempoAutoSegPreviewCache.key === key && Array.isArray(tempoAutoSegPreviewCache.segments)) {
             return tempoAutoSegPreviewCache.segments;
         }
@@ -97282,7 +98194,7 @@ Klik = presunúť POI na presné súradnice fotky`;
             const subRelS = Math.max(0, freeRanges[i].origStartKm - trimOffsetDist);
             const subRelE = Math.min(totalKm, freeRanges[i].origEndKm - trimOffsetDist);
             if (subRelE - subRelS < 0.08) continue;
-            const part = segmentAutoTempoForRelRange(subRelS, subRelE);
+            const part = segmentAutoTempoForRelRange(subRelS, subRelE, { metric: effMetric, invert: effInvert });
             for (let j = 0; j < part.length; j++) segs.push(part[j]);
         }
         tempoAutoSegPreviewCache = { key, segments: segs };
@@ -97323,6 +98235,10 @@ Klik = presunúť POI na presné súradnice fotky`;
             avgSlopePct: autoRes.valid ? autoRes.avgSlopePct : null,
             netElevM: autoRes.valid ? autoRes.netElevM : null,
             terrainLabel: autoRes.valid ? autoRes.terrainLabel : null,
+            metric: autoRes.valid ? autoRes.metric : 'slope',
+            inverted: autoRes.valid ? Boolean(autoRes.inverted) : false,
+            metricValue: autoRes.valid ? autoRes.metricValue : null,
+            metricFormatted: autoRes.valid ? autoRes.metricFormatted : '',
             segments: segs && segs.length > 0 ? segs : null
         };
     }
@@ -97928,35 +98844,56 @@ Klik = presunúť POI na presné súradnice fotky`;
     }
 
     function serializeTempoTrackData() {
+        const normMetric = normalizeTempoAutoMetric(tempoAutoMetric);
+        const normInvert = isTempoAutoMetricInvertible(normMetric) && Boolean(tempoAutoInvert);
         return {
             enabled: Boolean(tempoZonesGlobalEnabled),
             rampMode: normalizeTempoRampMode(tempoRampMode),
-            zones: tempoZones.map(z => ({
-                origStartKm: Math.round((Number(z.origStartKm) || 0) * 10000) / 10000,
-                origEndKm: Math.round((Number(z.origEndKm) || 0) * 10000) / 10000,
-                speedMult: normalizeTempoSpeedMult(z.speedMult),
-                enabled: z.enabled !== false,
-                locked: Boolean(z.locked),
-                autoSpeed: Boolean(z.autoSpeed || z.isAuto),
-                isAuto: Boolean(z.isAuto !== undefined ? z.isAuto : z.autoSpeed)
-            }))
+            autoMetric: normMetric,
+            autoInvert: normInvert,
+            zones: tempoZones.map(z => {
+                const isAutoFlag = Boolean(z.autoSpeed || z.isAuto);
+                const out = {
+                    origStartKm: Math.round((Number(z.origStartKm) || 0) * 10000) / 10000,
+                    origEndKm: Math.round((Number(z.origEndKm) || 0) * 10000) / 10000,
+                    speedMult: normalizeTempoSpeedMult(z.speedMult),
+                    enabled: z.enabled !== false,
+                    locked: Boolean(z.locked),
+                    autoSpeed: isAutoFlag,
+                    isAuto: Boolean(z.isAuto !== undefined ? z.isAuto : z.autoSpeed)
+                };
+                if (isAutoFlag && z.autoMetric && TEMPO_AUTO_METRICS.has(z.autoMetric)) {
+                    out.autoMetric = z.autoMetric;
+                    if (isTempoAutoMetricInvertible(z.autoMetric) && z.autoInverted) {
+                        out.autoInverted = true;
+                    }
+                }
+                return out;
+            })
         };
     }
 
     function applyTempoTrackDataObject(raw) {
         tempoZones = [];
+        invalidateTempoAutoCaches();
         if (!raw) {
             tempoZonesGlobalEnabled = true;
             tempoRampMode = 'auto';
+            tempoAutoMetric = 'slope';
+            tempoAutoInvert = false;
             return;
         }
         const arr = Array.isArray(raw) ? raw : (Array.isArray(raw.zones) ? raw.zones : []);
         if (!Array.isArray(raw) && typeof raw === 'object') {
-            if (typeof raw.enabled === 'boolean') tempoZonesGlobalEnabled = raw.enabled;
+            tempoZonesGlobalEnabled = (typeof raw.enabled === 'boolean') ? raw.enabled : true;
             tempoRampMode = normalizeTempoRampMode(raw.rampMode);
+            tempoAutoMetric = normalizeTempoAutoMetric(raw.autoMetric);
+            tempoAutoInvert = isTempoAutoMetricInvertible(tempoAutoMetric) && Boolean(raw.autoInvert);
         } else {
             tempoZonesGlobalEnabled = true;
             tempoRampMode = 'auto';
+            tempoAutoMetric = 'slope';
+            tempoAutoInvert = false;
         }
         for (let i = 0; i < arr.length; i++) {
             const item = arr[i];
@@ -97964,7 +98901,14 @@ Klik = presunúť POI na presné súradnice fotky`;
             const s = Number(item.origStartKm);
             const e = Number(item.origEndKm);
             if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s + 0.02) continue;
-            tempoZones.push({
+            const isAutoFlag = Boolean(item.autoSpeed || item.isAuto);
+            const zMetric = (isAutoFlag && item.autoMetric && TEMPO_AUTO_METRICS.has(item.autoMetric))
+                ? item.autoMetric
+                : (isAutoFlag ? tempoAutoMetric : undefined);
+            const zInverted = (isAutoFlag && zMetric && isTempoAutoMetricInvertible(zMetric))
+                ? Boolean(item.autoInverted !== undefined ? item.autoInverted : (zMetric === tempoAutoMetric ? tempoAutoInvert : false))
+                : false;
+            const zObj = {
                 id: tempoNextId++,
                 origStartKm: s,
                 origEndKm: e,
@@ -97973,9 +98917,14 @@ Klik = presunúť POI na presné súradnice fotky`;
                 speedMult: normalizeTempoSpeedMult(item.speedMult),
                 enabled: item.enabled !== false,
                 locked: Boolean(item.locked),
-                autoSpeed: Boolean(item.autoSpeed || item.isAuto),
+                autoSpeed: isAutoFlag,
                 isAuto: Boolean(item.isAuto !== undefined ? item.isAuto : item.autoSpeed)
-            });
+            };
+            if (isAutoFlag && zMetric) {
+                zObj.autoMetric = zMetric;
+                zObj.autoInverted = zInverted;
+            }
+            tempoZones.push(zObj);
         }
         sortAndSanitizeTempoZones();
     }
@@ -98014,6 +98963,8 @@ Klik = presunúť POI na presné súradnice fotky`;
             tempoZones = [];
             tempoZonesGlobalEnabled = true;
             tempoRampMode = 'auto';
+            tempoAutoMetric = 'slope';
+            tempoAutoInvert = false;
             if (!IS_MOBILE_BROWSER) saveTempoZonesToStorage();
         } else if (!IS_MOBILE_BROWSER) {
             const hadSaved = loadTempoZonesFromStorage(currentTempoStorageKey);
@@ -98021,11 +98972,21 @@ Klik = presunúť POI na presné súradnice fotky`;
                 tempoZones = [];
                 tempoZonesGlobalEnabled = true;
                 tempoRampMode = 'auto';
+                tempoAutoMetric = 'slope';
+                tempoAutoInvert = false;
             }
         } else {
             tempoZones = [];
             tempoZonesGlobalEnabled = true;
             tempoRampMode = 'auto';
+            tempoAutoMetric = 'slope';
+            tempoAutoInvert = false;
+        }
+        invalidateTempoAutoCaches();
+        const effMetricOnLoad = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+        if (effMetricOnLoad !== tempoAutoMetric) {
+            tempoAutoMetric = effMetricOnLoad;
+            if (!isTempoAutoMetricInvertible(tempoAutoMetric)) tempoAutoInvert = false;
         }
         sortAndSanitizeTempoZones();
         rebuildTempoTimeMap(true);
@@ -98060,6 +99021,15 @@ Klik = presunúť POI na presné súradnice fotky`;
                 return;
             }
         }
+        invalidateTempoAutoCaches();
+        for (let zi = 0; zi < tempoZones.length; zi++) {
+            if (tempoZones[zi]) tempoZones[zi]._metricSig = '';
+        }
+        const effTrimMetric = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+        if (effTrimMetric !== tempoAutoMetric) {
+            tempoAutoMetric = effTrimMetric;
+            if (!isTempoAutoMetricInvertible(tempoAutoMetric)) tempoAutoInvert = false;
+        }
         sortAndSanitizeTempoZones();
         rebuildTempoTimeMap(true);
         if (!IS_MOBILE_BROWSER) {
@@ -98076,6 +99046,9 @@ Klik = presunúť POI na presné súradnice fotky`;
         tempoZones = [];
         tempoZonesGlobalEnabled = true;
         tempoRampMode = 'auto';
+        tempoAutoMetric = 'slope';
+        tempoAutoInvert = false;
+        invalidateTempoAutoCaches();
         tempoTimeMap = null;
         tempoTimeMapSig = '';
         if (!IS_MOBILE_BROWSER) {
@@ -98508,13 +99481,19 @@ Klik = presunúť POI na presné súradnice fotky`;
             if (which === 'start') zone.origStartKm = nextOrig;
             else zone.origEndKm = nextOrig;
             sortAndSanitizeTempoZones();
-            let autoSlopeInfo = '';
+            let autoMetricInfo = '';
             if (zone.autoSpeed) {
                 const autoRes = computeAutoTempoForRelRange(Math.max(0, zone.origStartKm - trimOffsetDist), Math.max(0, zone.origEndKm - trimOffsetDist));
                 if (autoRes.valid) {
                     zone.speedMult = autoRes.speedMult;
-                    const sgn = autoRes.avgSlopePct >= 0 ? '+' : '';
-                    autoSlopeInfo = ` • ${sgn}${autoRes.avgSlopePct.toFixed(1)} %`;
+                    zone.terrainTier = autoRes.terrainTier;
+                    zone.avgSlopePct = autoRes.avgSlopePct;
+                    zone.autoMetric = autoRes.metric;
+                    zone.autoInverted = autoRes.inverted;
+                    zone.autoMetricVal = autoRes.metricValue;
+                    zone.autoMetricFormatted = autoRes.metricFormatted;
+                    zone._metricSig = '';
+                    autoMetricInfo = autoRes.metricFormatted ? ` • ${autoRes.metricFormatted}` : '';
                 }
             }
             rebuildTempoTimeMap(true);
@@ -98534,7 +99513,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                 if (sp) {
                     const spdKind = getTempoSpeedKind(zone.speedMult);
                     const ico = getTempoSpeedIcon(zone.speedMult);
-                    tempoLiveBadgeEl.textContent = `${which === 'start' ? 'OD' : 'DO'}: ${dispKm.toFixed(1)} km • ${lenKm.toFixed(1)} km${autoSlopeInfo} → ${ico} ${zone.speedMult.toFixed(2)}×`;
+                    tempoLiveBadgeEl.textContent = `${which === 'start' ? 'OD' : 'DO'}: ${dispKm.toFixed(1)} km • ${lenKm.toFixed(1)} km${autoMetricInfo} → ${ico} ${zone.speedMult.toFixed(2)}×`;
                     tempoLiveBadgeEl.classList.toggle('is-fast', spdKind === 'fast');
                     tempoLiveBadgeEl.classList.toggle('is-norm', spdKind === 'norm');
                     tempoLiveBadgeEl.style.left = `${sp.x.toFixed(1)}px`;
@@ -98754,12 +99733,15 @@ Klik = presunúť POI na presné súradnice fotky`;
             if (spMid) {
                 const nextPillCls = 'tempo-mid-pill is-' + spdKind + (z.locked ? ' is-locked' : '') + (activeTempoEditId === z.id ? ' is-active-row' : '');
                 if (entry.pill.className !== nextPillCls) entry.pill.className = nextPillCls;
-                const nextPillTxt = `${z.locked ? '🔒 ' : ''}${dispIco} ${wasGlided ? '~' : ''}${dispMult.toFixed(2)}×`;
+                const zMet = getTempoZoneMeasuredMetricInfo(z);
+                const pillMetSuffix = ((z.autoSpeed || z.isAuto) && zMet.text) ? ` • ${zMet.text}` : '';
+                const nextPillTxt = `${z.locked ? '🔒 ' : ''}${dispIco} ${wasGlided ? '~' : ''}${dispMult.toFixed(2)}×${pillMetSuffix}`;
                 if (entry.pill.textContent !== nextPillTxt) entry.pill.textContent = nextPillTxt;
                 const glideHint = wasGlided ? ` (kĺzavo zo základu ${z.speedMult.toFixed(2)}× pre presný čas)` : '';
+                const titleMetTxt = zMet.text ? ` • ${zMet.icon} ${zMet.text}` : '';
                 const nextPillTitle = z.locked
-                    ? `Zamknutá zóna ${z.startKm.toFixed(1)} – ${z.endKm.toFixed(1)} km (prioritná rýchlosť ${z.speedMult.toFixed(2)}× • odomknite cez 🔒)`
-                    : `Zóna ${z.startKm.toFixed(1)} – ${z.endKm.toFixed(1)} km${glideHint} • Kliknutím rozbalíte ponuku násobkov tempa`;
+                    ? `Zamknutá zóna ${z.startKm.toFixed(1)} – ${z.endKm.toFixed(1)} km${titleMetTxt} (prioritná rýchlosť ${z.speedMult.toFixed(2)}× • odomknite cez 🔒)`
+                    : `Zóna ${z.startKm.toFixed(1)} – ${z.endKm.toFixed(1)} km${titleMetTxt}${glideHint} • Kliknutím rozbalíte ponuku násobkov tempa`;
                 if (entry.pill.title !== nextPillTitle) entry.pill.title = nextPillTitle;
                 entry.pill.style.display = '';
                 entry.pill.style.left = `${spMid.x.toFixed(1)}px`;
@@ -98938,7 +99920,11 @@ Klik = presunúť POI na presné súradnice fotky`;
                     autoSpeed: true,
                     isAuto: true,
                     terrainTier: seg.terrainTier,
-                    avgSlopePct: seg.avgSlopePct
+                    avgSlopePct: seg.avgSlopePct,
+                    autoMetric: seg.metric,
+                    autoInverted: seg.inverted,
+                    autoMetricVal: seg.metricValue,
+                    autoMetricFormatted: seg.metricFormatted
                 });
             }
             if (firstAddedId === null) return false;
@@ -98957,12 +99943,14 @@ Klik = presunúť POI na presné súradnice fotky`;
                 if (generatedSegs.length === 1) {
                     const seg = generatedSegs[0];
                     const ico = getTempoSpeedIcon(seg.speedMult);
-                    const slopeStr = `${seg.avgSlopePct >= 0 ? '+' : ''}${seg.avgSlopePct.toFixed(1)} %`;
-                    showClinkToast(`⏩ Pridaná zóna ${getDisplayDist(seg.relStart).toFixed(1)} – ${getDisplayDist(seg.relEnd).toFixed(1)} km (${seg.terrainLabel} ${slopeStr} → ${ico} ${seg.speedMult.toFixed(2)}×)`, 3000);
+                    const metStr = seg.metricFormatted || `${seg.avgSlopePct >= 0 ? '+' : ''}${seg.avgSlopePct.toFixed(1)} %`;
+                    showClinkToast(`⏩ Pridaná zóna ${getDisplayDist(seg.relStart).toFixed(1)} – ${getDisplayDist(seg.relEnd).toFixed(1)} km (${seg.terrainLabel} ${metStr} → ${ico} ${seg.speedMult.toFixed(2)}×)`, 3000);
                 } else {
                     const skippedExisting = (freeRanges.length > 1 || Math.abs(freeRanges[0].origStartKm - origS) > 0.02 || Math.abs(freeRanges[freeRanges.length - 1].origEndKm - origE) > 0.02);
                     const skipNote = skippedExisting ? ' • existujúce ponechané' : '';
-                    showClinkToast(`✨ Auto-profil: ${generatedSegs.length} zón (${getDisplayDist(rStart).toFixed(1)} – ${getDisplayDist(rEnd).toFixed(1)} km • ${minSpd.toFixed(2)}× až ${maxSpd.toFixed(2)}×${skipNote})`, 3400);
+                    const metaInfo = getTempoAutoMetricMeta(generatedSegs[0].metric, generatedSegs[0].inverted);
+                    const invTag = metaInfo.inverted ? ' ⇄' : '';
+                    showClinkToast(`✨ Auto-profil (${metaInfo.icon} ${metaInfo.shortLabel}${invTag}): ${generatedSegs.length} zón (${getDisplayDist(rStart).toFixed(1)} – ${getDisplayDist(rEnd).toFixed(1)} km • ${minSpd.toFixed(2)}× až ${maxSpd.toFixed(2)}×${skipNote})`, 3400);
                 }
             }
             return true;
@@ -99121,11 +100109,62 @@ Klik = presunúť POI na presné súradnice fotky`;
             btnTempoMapEditEl.classList.toggle('active-toggle', tempoMapEditMode);
             btnTempoMapEditEl.classList.toggle('inactive', !tempoMapEditMode);
         }
-        if (btnTempoAutoResetEl) btnTempoAutoResetEl.disabled = (tempoZones.length === 0 || !hasTrack);
+        const avail = getTempoAutoMetricAvailability();
+        const effMetric = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+        if (hasTrack && effMetric !== tempoAutoMetric) {
+            tempoAutoMetric = effMetric;
+            if (!isTempoAutoMetricInvertible(tempoAutoMetric)) tempoAutoInvert = false;
+        }
+        const canInvert = Boolean(hasTrack && isTempoAutoMetricInvertible(effMetric));
+        const isInvNow = Boolean(canInvert && tempoAutoInvert);
+        if (tempoMetricSelectEl) {
+            tempoMetricSelectEl.disabled = !hasTrack;
+            const optDefs = [
+                { val: 'slope', ok: avail.slope, base: '⛰️ Sklon a dĺžka', miss: '⛰️ Sklon a dĺžka' },
+                { val: 'speed', ok: avail.speed, base: '⚡ Rýchlosť (km/h)', miss: '⚡ Rýchlosť (bez GPS času)' },
+                { val: 'power', ok: avail.power, base: '🔥 Výkon (W)', miss: '🔥 Výkon (bez dát W)' },
+                { val: 'hr',    ok: avail.hr,    base: '❤️ Tep (bpm)', miss: '❤️ Tep (bez dát bpm)' }
+            ];
+            for (let oi = 0; oi < optDefs.length; oi++) {
+                const od = optDefs[oi];
+                const optEl = tempoMetricSelectEl.querySelector(`option[value="${od.val}"]`);
+                if (!optEl) continue;
+                optEl.disabled = hasTrack ? !od.ok : (od.val !== 'slope');
+                optEl.textContent = (!hasTrack || od.ok) ? od.base : od.miss;
+            }
+            if (tempoMetricSelectEl.value !== effMetric) {
+                tempoMetricSelectEl.value = effMetric;
+            }
+        }
+        if (tempoMetricPolarityHintEl) {
+            tempoMetricPolarityHintEl.textContent = getTempoPolarityHintText(effMetric, isInvNow);
+            tempoMetricPolarityHintEl.classList.toggle('is-inverted', isInvNow);
+        }
+        if (btnTempoMetricInvertEl) {
+            btnTempoMetricInvertEl.disabled = !canInvert;
+            btnTempoMetricInvertEl.classList.toggle('active-toggle', isInvNow);
+            btnTempoMetricInvertEl.setAttribute('aria-pressed', String(isInvNow));
+            if (!canInvert) {
+                btnTempoMetricInvertEl.title = 'Obrátiť smer zrýchlenia a spomalenia (dostupné pre Rýchlosť, Výkon a Tep)';
+            } else {
+                const mMeta = getTempoAutoMetricMeta(effMetric, isInvNow);
+                btnTempoMetricInvertEl.title = isInvNow
+                    ? `Obrátená polarita aktívna (${mMeta.label}: ${getTempoPolarityHintText(effMetric, true)}) • Kliknutím vrátite predvolený smer`
+                    : `Obrátiť polaritu pre ${mMeta.label} (aktuálne: ${getTempoPolarityHintText(effMetric, false)})`;
+            }
+        }
+        if (btnTempoAutoResetEl) {
+            btnTempoAutoResetEl.disabled = !hasTrack;
+            const mMeta = getTempoAutoMetricMeta(effMetric, isInvNow);
+            btnTempoAutoResetEl.title = tempoZones.length === 0
+                ? `Automaticky vysegmentovať celú trasu podľa: ${mMeta.icon} ${mMeta.label}${isInvNow ? ' (obrátené)' : ''}`
+                : `Nanovo vysegmentovať celú trasu podľa: ${mMeta.icon} ${mMeta.label}${isInvNow ? ' (obrátené)' : ''} (zamknuté 🔒 zóny ostanú zachované)`;
+        }
         if (btnTempoClearAllEl) btnTempoClearAllEl.disabled = (tempoZones.length === 0);
         if (tempoRampSelectEl && tempoRampSelectEl.value !== tempoRampMode) {
             tempoRampSelectEl.value = tempoRampMode;
         }
+        if (typeof syncTempoInputSpeedBtnUI === 'function') syncTempoInputSpeedBtnUI();
         syncTempoSummaryPill();
     }
 
@@ -99199,7 +100238,16 @@ Klik = presunúť POI na presné súradnice fotky`;
                     sortAndSanitizeTempoZones();
                     if (z.autoSpeed) {
                         const autoRes = computeAutoTempoForRelRange(Math.max(0, z.origStartKm - trimOffsetDist), Math.max(0, z.origEndKm - trimOffsetDist));
-                        if (autoRes.valid) z.speedMult = autoRes.speedMult;
+                        if (autoRes.valid) {
+                            z.speedMult = autoRes.speedMult;
+                            z.terrainTier = autoRes.terrainTier;
+                            z.avgSlopePct = autoRes.avgSlopePct;
+                            z.autoMetric = autoRes.metric;
+                            z.autoInverted = autoRes.inverted;
+                            z.autoMetricVal = autoRes.metricValue;
+                            z.autoMetricFormatted = autoRes.metricFormatted;
+                            z._metricSig = '';
+                        }
                     }
                     rebuildTempoTimeMap(true);
                     saveTempoZonesToStorage();
@@ -99228,7 +100276,16 @@ Klik = presunúť POI na presné súradnice fotky`;
                     sortAndSanitizeTempoZones();
                     if (z.autoSpeed) {
                         const autoRes = computeAutoTempoForRelRange(Math.max(0, z.origStartKm - trimOffsetDist), Math.max(0, z.origEndKm - trimOffsetDist));
-                        if (autoRes.valid) z.speedMult = autoRes.speedMult;
+                        if (autoRes.valid) {
+                            z.speedMult = autoRes.speedMult;
+                            z.terrainTier = autoRes.terrainTier;
+                            z.avgSlopePct = autoRes.avgSlopePct;
+                            z.autoMetric = autoRes.metric;
+                            z.autoInverted = autoRes.inverted;
+                            z.autoMetricVal = autoRes.metricValue;
+                            z.autoMetricFormatted = autoRes.metricFormatted;
+                            z._metricSig = '';
+                        }
                     }
                     rebuildTempoTimeMap(true);
                     saveTempoZonesToStorage();
@@ -99273,13 +100330,24 @@ Klik = presunúť POI na presné súradnice fotky`;
                 }
             });
 
+            const zMet = getTempoZoneMeasuredMetricInfo(z);
+            const zMetMeta = getTempoAutoMetricMeta(zMet.metric, z.autoInverted);
+            if (!z.locked && !wasGlided && z.autoSpeed) {
+                selSpd.title = `Auto výber (${zMetMeta.icon} ${zMetMeta.label}${zMetMeta.inverted ? ' ⇄' : ''}${zMet.text ? ': ' + zMet.text : ''}) • Kliknutím otvoríte roletku všetkých násobkov`;
+            }
             const lenKm = Math.max(0, z.origEndKm - z.origStartKm);
             const dtDelta = (baseSpd > 1e-4) ? ((lenKm / (baseSpd * dispMult)) - (lenKm / baseSpd)) : 0;
             const meta = document.createElement('div');
             meta.className = 'tempo-row-meta';
             meta.dataset.field = 'meta';
-            meta.textContent = `${lenKm.toFixed(1)} km • ${dtDelta >= 0 ? '+' : ''}${dtDelta.toFixed(1)} s`;
-            meta.title = `Dĺžka úseku: ${lenKm.toFixed(2)} km • Približný vplyv na čas: ${dtDelta >= 0 ? '+' : ''}${dtDelta.toFixed(1)} s`;
+            const dtStr = `${dtDelta >= 0 ? '+' : ''}${dtDelta.toFixed(1)} s`;
+            if ((z.autoSpeed || z.isAuto) && zMet.text) {
+                meta.innerHTML = `${lenKm.toFixed(1)} km • <span class="tempo-meta-metric">${zMet.text}</span> • ${dtStr}`;
+            } else {
+                meta.textContent = `${lenKm.toFixed(1)} km • ${dtStr}`;
+            }
+            const metTitlePart = zMet.text ? ` • ${zMetMeta.icon} ${zMetMeta.label}: ${zMet.text}` : '';
+            meta.title = `Dĺžka úseku: ${lenKm.toFixed(2)} km${metTitlePart} • Približný vplyv na čas: ${dtStr}`;
 
             const btnFocus = document.createElement('button');
             btnFocus.type = 'button';
@@ -99485,43 +100553,78 @@ Klik = presunúť POI na presné súradnice fotky`;
             });
         }
 
+        const runFullAutoTempoResegment = (reasonLabel = 'Auto tempo') => {
+            if (!rawPoints || rawPoints.length < 2) return;
+            if (typeof closeTempoPillMenu === 'function') closeTempoPillMenu();
+            const res = resegmentAllAutoTempoZones();
+            tempoZonesGlobalEnabled = true;
+            if (tempoInputSpeedEl) tempoInputSpeedEl.value = 'auto';
+            if (typeof syncTempoInputSpeedBtnUI === 'function') syncTempoInputSpeedBtnUI();
+            rebuildTempoTimeMap(true);
+            saveTempoZonesToStorage();
+            renderTempoZonesList();
+            syncTempoEditorUI();
+            renderTempoMapOverlayPositions();
+            if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(true);
+            if (typeof showClinkToast === 'function') {
+                const mMeta = getTempoAutoMetricMeta(res.metric, res.inverted);
+                const invTag = mMeta.inverted ? ' ⇄' : '';
+                const lockNote = res.lockedKept > 0 ? ` • ${res.lockedKept} 🔒 ponechaných` : '';
+                if (res.generated > 0) {
+                    showClinkToast(`✨ ${reasonLabel} (${mMeta.icon} ${mMeta.shortLabel}${invTag}): ${res.generated} zón (${res.minSpeedMult.toFixed(2)}× – ${res.maxSpeedMult.toFixed(2)}×${lockNote})`, 3200);
+                } else if (res.lockedKept > 0) {
+                    showClinkToast(`🔒 Všetky zóny sú zamknuté (${res.lockedKept} 🔒) – odomknite ich pre presegmentovanie.`, 2800);
+                } else {
+                    showClinkToast('⚠️ Nepodarilo sa vygenerovať zóny tempa pre túto trasu.', 2600);
+                }
+            }
+        };
+
         if (btnTempoAutoResetEl) {
             btnTempoAutoResetEl.addEventListener('click', () => {
-                if (!tempoZones || tempoZones.length === 0) return;
-                if (typeof closeTempoPillMenu === 'function') closeTempoPillMenu();
-                let updatedCount = 0;
-                let lockedCount = 0;
-                for (let i = 0; i < tempoZones.length; i++) {
-                    const z = tempoZones[i];
-                    if (!z) continue;
-                    if (z.locked) {
-                        lockedCount++;
-                        continue;
-                    }
-                    const relS = Math.max(0, z.origStartKm - trimOffsetDist);
-                    const relE = Math.max(relS, z.origEndKm - trimOffsetDist);
-                    const autoRes = computeAutoTempoForRelRange(relS, relE);
-                    if (autoRes.valid) {
-                        z.speedMult = autoRes.speedMult;
-                        z.autoSpeed = true;
-                        z.isAuto = true;
-                        z.terrainTier = autoRes.terrainTier;
-                        z.avgSlopePct = autoRes.avgSlopePct;
-                        updatedCount++;
-                    }
-                }
-                if (tempoInputSpeedEl) tempoInputSpeedEl.value = 'auto';
-                if (typeof syncTempoInputSpeedBtnUI === 'function') syncTempoInputSpeedBtnUI();
-                rebuildTempoTimeMap(true);
-                saveTempoZonesToStorage();
-                renderTempoZonesList();
-                syncTempoEditorUI();
-                renderTempoMapOverlayPositions();
-                if (typeof syncTimelineBarUI === 'function') syncTimelineBarUI(true);
-                if (typeof showClinkToast === 'function') {
-                    const lockNote = lockedCount > 0 ? ` (${lockedCount} zamknutých 🔒 ponechaných)` : '';
-                    showClinkToast(`✨ Auto tempo prepočítané pre ${updatedCount} zón${lockNote}`, 2600);
-                }
+                runFullAutoTempoResegment('Auto tempo');
+            });
+        }
+
+        const handleTempoMetricOrInvertChange = () => {
+            invalidateTempoAutoCaches();
+            if (typeof closeTempoPillMenu === 'function') closeTempoPillMenu();
+            const hasUnlockedAuto = tempoZones.some(z => z && !z.locked && (z.autoSpeed || z.isAuto));
+            if (hasUnlockedAuto && rawPoints && rawPoints.length >= 2) {
+                runFullAutoTempoResegment('Auto tempo');
+                return;
+            }
+            saveTempoZonesToStorage();
+            syncTempoEditorUI();
+            renderTempoMapOverlayPositions();
+            if (tempoPendingStartRelKm !== null && tempoHoverPreviewRelKm !== null && typeof syncTempoDraftRowBanner === 'function') {
+                syncTempoDraftRowBanner(Math.min(tempoPendingStartRelKm, tempoHoverPreviewRelKm), Math.max(tempoPendingStartRelKm, tempoHoverPreviewRelKm));
+            }
+            if (typeof showClinkToast === 'function') {
+                const effM = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+                const mMeta = getTempoAutoMetricMeta(effM, tempoAutoInvert);
+                const invTag = mMeta.inverted ? ' (obrátené ⇄)' : '';
+                const hint = tempoZones.length === 0 ? ' • Kliknite ✨ Auto tempo pre celú trasu' : '';
+                showClinkToast(`${mMeta.icon} Metrika tempa: ${mMeta.label}${invTag}${hint}`, 2600);
+            }
+        };
+
+        if (tempoMetricSelectEl) {
+            tempoMetricSelectEl.addEventListener('change', () => {
+                const chosen = normalizeTempoAutoMetric(tempoMetricSelectEl.value);
+                const eff = resolveEffectiveTempoAutoMetric(chosen);
+                tempoAutoMetric = eff;
+                if (!isTempoAutoMetricInvertible(eff)) tempoAutoInvert = false;
+                handleTempoMetricOrInvertChange();
+            });
+        }
+
+        if (btnTempoMetricInvertEl) {
+            btnTempoMetricInvertEl.addEventListener('click', () => {
+                const eff = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+                if (!isTempoAutoMetricInvertible(eff)) return;
+                tempoAutoInvert = !tempoAutoInvert;
+                handleTempoMetricOrInvertChange();
             });
         }
 
@@ -99530,6 +100633,7 @@ Klik = presunúť POI na presné súradnice fotky`;
                 if (tempoZones.length === 0) return;
                 if (typeof closeTempoPillMenu === 'function') closeTempoPillMenu();
                 tempoZones = [];
+                invalidateTempoAutoCaches();
                 activeTempoEditId = null;
                 tempoPendingStartRelKm = null;
                 tempoHoverPreviewRelKm = null;
@@ -103672,10 +104776,10 @@ Klik = presunúť POI na presné súradnice fotky`;
                                 const spd = res.speedMult;
                                 const spdKind = getTempoSpeedKind(spd);
                                 const ico = getTempoSpeedIcon(spd);
-                                const slopeTxt = (res.isAuto && Number.isFinite(res.avgSlopePct) && len >= 0.08)
-                                    ? ` • ${res.avgSlopePct >= 0 ? '+' : ''}${res.avgSlopePct.toFixed(1)} %`
+                                const metTxt = (res.isAuto && len >= 0.08)
+                                    ? (res.metricFormatted ? ` • ${res.metricFormatted}` : (Number.isFinite(res.avgSlopePct) ? ` • ${res.avgSlopePct >= 0 ? '+' : ''}${res.avgSlopePct.toFixed(1)} %` : ''))
                                     : '';
-                                tempoLiveBadgeEl.textContent = `DO: ${aD.toFixed(1)} – ${bD.toFixed(1)} km • ${len.toFixed(1)} km${slopeTxt} → ${ico} ${spd.toFixed(2)}×`;
+                                tempoLiveBadgeEl.textContent = `DO: ${aD.toFixed(1)} – ${bD.toFixed(1)} km • ${len.toFixed(1)} km${metTxt} → ${ico} ${spd.toFixed(2)}×`;
                                 tempoLiveBadgeEl.classList.toggle('is-fast', spdKind === 'fast');
                                 tempoLiveBadgeEl.classList.toggle('is-norm', spdKind === 'norm');
                             }
@@ -104799,7 +105903,11 @@ Potiahnite po trase pre posunutie`;
         if (isAuto) {
             btnTempoInputSpeedEl.classList.add('is-auto');
             btnTempoInputSpeedEl.classList.remove('is-slow', 'is-norm', 'is-fast');
-            if (lblEl) lblEl.textContent = '✨ Auto (sklon a dĺžka)';
+            const autoLbl = (typeof getTempoAutoButtonLabel === 'function') ? getTempoAutoButtonLabel() : '✨ Auto (sklon a dĺžka)';
+            if (lblEl) lblEl.textContent = autoLbl;
+            const effM = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+            const mMeta = getTempoAutoMetricMeta(effM, tempoAutoInvert);
+            btnTempoInputSpeedEl.title = `Auto samo vyberie spomalenie a zrýchlenie podľa: ${mMeta.icon} ${mMeta.label}${mMeta.inverted ? ' (obrátené)' : ''}, alebo vyberte pevný násobok`;
         } else {
             const v = normalizeTempoSpeedMult(rawVal);
             const spdKind = getTempoSpeedKind(v);
@@ -104944,11 +106052,13 @@ Potiahnite po trase pre posunutie`;
             }
         };
 
+        const effFormM = resolveEffectiveTempoAutoMetric(tempoAutoMetric);
+        const formMeta = getTempoAutoMetricMeta(effFormM, tempoAutoInvert);
         renderUnifiedTempoSpeedMenu({
             openKey: 'form',
             titleText: 'Násobok pre nové zóny',
-            autoLabel: '✨ Auto (sklon a dĺžka)',
-            autoTitle: 'Automatický výber spomalenia do kopca a zrýchlenia v zjazde podľa sklonu a dĺžky',
+            autoLabel: getTempoAutoButtonLabel(effFormM, tempoAutoInvert),
+            autoTitle: `Automatický výber tempa podľa: ${formMeta.icon} ${formMeta.label} (${getTempoPolarityHintText(effFormM, tempoAutoInvert)})`,
             autoSelected: isAuto,
             selectedMult: curMult,
             anchorEl,
@@ -104968,12 +106078,22 @@ Potiahnite po trase pre posunutie`;
         const autoRes = computeAutoTempoForRelRange(relS, relE);
         const autoMult = autoRes.valid ? autoRes.speedMult : zone.speedMult;
         const autoIco = getTempoSpeedIcon(autoMult);
-        const slopeTxt = autoRes.valid ? ` • ${autoRes.avgSlopePct >= 0 ? '+' : ''}${autoRes.avgSlopePct.toFixed(1)} %` : '';
+        const pillMeta = getTempoAutoMetricMeta(autoRes.valid ? autoRes.metric : tempoAutoMetric, autoRes.valid ? autoRes.inverted : tempoAutoInvert);
+        const metricTxt = (autoRes.valid && autoRes.metricFormatted) ? ` • ${autoRes.metricFormatted}` : '';
 
         const applyChoice = (nextMult, nextAuto) => {
             zone.speedMult = normalizeTempoSpeedMult(nextMult);
             zone.autoSpeed = Boolean(nextAuto);
             zone.isAuto = Boolean(nextAuto);
+            if (nextAuto && autoRes.valid) {
+                zone.terrainTier = autoRes.terrainTier;
+                zone.avgSlopePct = autoRes.avgSlopePct;
+                zone.autoMetric = autoRes.metric;
+                zone.autoInverted = autoRes.inverted;
+                zone.autoMetricVal = autoRes.metricValue;
+                zone.autoMetricFormatted = autoRes.metricFormatted;
+                zone._metricSig = '';
+            }
             activeTempoEditId = zone.id;
             closeTempoPillMenu();
             rebuildTempoTimeMap(true);
@@ -104987,9 +106107,9 @@ Potiahnite po trase pre posunutie`;
 
         renderUnifiedTempoSpeedMenu({
             openKey: openKey || ('map:' + zone.id),
-            titleText: `${zone.startKm.toFixed(1)} – ${zone.endKm.toFixed(1)} km${slopeTxt}`,
+            titleText: `${zone.startKm.toFixed(1)} – ${zone.endKm.toFixed(1)} km${metricTxt}`,
             autoLabel: `✨ Auto (${autoIco} ${autoMult.toFixed(2)}×)`,
-            autoTitle: 'Resetovať túto zónu na automatický násobok podľa sklonu a dĺžky',
+            autoTitle: `Resetovať túto zónu na automatický násobok podľa: ${pillMeta.icon} ${pillMeta.label}${pillMeta.inverted ? ' ⇄' : ''}`,
             autoSelected: Boolean(zone.autoSpeed),
             selectedMult: zone.speedMult,
             anchorEl,
@@ -105056,7 +106176,13 @@ Potiahnite po trase pre posunutie`;
             const baseSpd = (mode === 'constant') ? constSpd : (totalKm / exactDur);
             const lenKm = Math.max(0, zone.origEndKm - zone.origStartKm);
             const dtDelta = (baseSpd > 1e-4) ? ((lenKm / (baseSpd * dispMult)) - (lenKm / baseSpd)) : 0;
-            meta.textContent = `${lenKm.toFixed(1)} km • ${dtDelta >= 0 ? '+' : ''}${dtDelta.toFixed(1)} s`;
+            const dtStr = `${dtDelta >= 0 ? '+' : ''}${dtDelta.toFixed(1)} s`;
+            const zMet = getTempoZoneMeasuredMetricInfo(zone);
+            if ((zone.autoSpeed || zone.isAuto) && zMet.text) {
+                meta.innerHTML = `${lenKm.toFixed(1)} km • <span class="tempo-meta-metric">${zMet.text}</span> • ${dtStr}`;
+            } else {
+                meta.textContent = `${lenKm.toFixed(1)} km • ${dtStr}`;
+            }
         }
     }
 
@@ -105075,8 +106201,8 @@ Potiahnite po trase pre posunutie`;
         const res = resolveTempoInputSpeedForRelRange(rMin, rMax);
         const spd = res.speedMult;
         const ico = getTempoSpeedIcon(spd);
-        const slopeTxt = (res.isAuto && Number.isFinite(res.avgSlopePct) && len >= 0.08)
-            ? ` • ${res.avgSlopePct >= 0 ? '+' : ''}${res.avgSlopePct.toFixed(1)} %`
+        const metTxt = (res.isAuto && len >= 0.08)
+            ? (res.metricFormatted ? ` • ${res.metricFormatted}` : (Number.isFinite(res.avgSlopePct) ? ` • ${res.avgSlopePct >= 0 ? '+' : ''}${res.avgSlopePct.toFixed(1)} %` : ''))
             : '';
         const banner = existing || document.createElement('div');
         banner.className = 'seg-draft-row-banner';
@@ -105087,7 +106213,7 @@ Potiahnite po trase pre posunutie`;
         } else if (res.isAuto && Array.isArray(res.segments) && res.segments.length > 1) {
             left.textContent = `🟢 Auto-profil: ${aD.toFixed(1)} – ${bD.toFixed(1)} km → ✨ ${res.segments.length} zón (${res.minSpeedMult.toFixed(2)}× – ${res.maxSpeedMult.toFixed(2)}×)`;
         } else {
-            left.textContent = `🟢 Nová zóna: ${aD.toFixed(1)} – ${bD.toFixed(1)} km${slopeTxt} → ${ico} ${spd.toFixed(2)}×`;
+            left.textContent = `🟢 Nová zóna: ${aD.toFixed(1)} – ${bD.toFixed(1)} km${metTxt} → ${ico} ${spd.toFixed(2)}×`;
         }
         const right = document.createElement('span');
         right.className = 'seg-draft-sub';
@@ -108687,7 +109813,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.638';
+        const CHANGELOG_VERSION = 'v2.639';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -108697,13 +109823,24 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
-                hotfix: null,
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>3D → 2D Outro (Vyčistiť) &amp; presný pomer strán <code>16:9</code> (<code>1920×1080</code>) v <code>CINEMA → Record</code>:</strong> Opravené prerušovanie tenkej bielej čiary pri stúpaní kamery v závere <em>3D → 2D</em> (plynulá kompenzácia hrubších DEM dlaždíc a čisté 2D vykreslenie bez hĺbkového orezu terénu pri pohľade zhora <code>≤ 14°</code> so zachovaním skrytých tunelov <em>Portal</em>). V <em>CINEMA → Record</em> (PC Chrome/Edge) bol opravený nežiaduci výstup <code>1920×1010</code> — Fullscreen sa teraz žiada pred <code>cropTo</code> bez tichého preskočenia 1-klikového potvrdenia, pri lište zdieľania alebo inom pomere displeja sa aktivuje presný <code>16:9</code> WYSIWYG rám a WebGL2 GPU Worker / MediaRecorder vždy garantujú čistých <code>1920×1080</code> (<code>1280×720</code>) bez čiernych okrajov v strihu.'
+                },
                 items: [
-                    '<strong>15 natívnych bielych <code>🏛️ 3D objektov</code> nad POI bodmi (WebGL, 3D režim, PC &amp; Mobil):</strong> rozhľadňa drevená / kovová / murovaná, chata drevená / murovaná, bufet / maringotka (s maketou pivného pohára na streche a výdajným okienkom), sedačková lanovka, vysielač kovový / budova + stožiar, obelisk, hrad / zrúcanina, zámok / kaštieľ, kostolík / kaplnka, vrcholový kríž a oblúk Štart / Cieľ (automaticky kolmý na trasu). Plný 3D zákryt za horami (Z-buffer), napojenie na <em>Slnko / Sun-Sync / Nočný neón</em> (teplé svietiace okná v noci), dva GPU efekty (<strong>⬆️ Zo zeme Pop-up</strong> a <strong>🧱 Poskladanie Build-up</strong>), globálna škála <strong><code>60 % – 500 %</code></strong>, jemné otáčanie <strong><code>↻ (+15°)</code></strong> a ochranný limit prevýšenia <strong><code>≤ 1.5×</code></strong> s 1-klikovou úpravou v informačnom okne <code>ⓘ</code>.',
-                    '<strong>2-taktová choreografia s 3D PINom &amp; konfety z vrcholu objektu:</strong> najprv vyrastie 3D stavba, v druhom takte sa z jej špičky vysunie skrátená nožička s 3D tabuľou a odpália sa konfety presne z vrcholu; pri odchode (aj v <em>3D Outre</em>) sa v opačnom poradí najprv stiahne tabuľa a až potom zmizne stavba. Plná podpora v <em>Timeline</em>, <em>Resume</em>, <em>CINEMA → Record (16:9 / 9:16)</em>, histórii <em>Späť / Znova</em>, <em>Bikepackingu</em>, <code>IndexedDB</code> aj v projektoch <code>.clink</code>.',
-                    '<strong>Prepracovaný 2-riadkový POI Editor (PC &amp; Mobil) + čistý živý náhľad <code>👁️</code>:</strong> ovládacie prvky každého bodu sú zoradené do dvoch lícovaných riadkov bez prekrývania, pribudol výber 3D objektu priamo vo formulári <em>Pridať POI</em> aj v hromadných úpravách <strong><code>⚡ Hromadne</code></strong> (hromadná škálovacia veľkosť <code>60 – 500 %</code> a <em>🚫 Vypnúť všetky</em>). Klik na <strong><code>👁️</code></strong> v PC POI editore dočasne zneviditeľní okno editora na dobu trvania bodu (alebo do stlačenia <code>Esc</code>) pre ničím nerušený náhľad na mape.'
+                    '<strong>Adaptívne <code>✨ Auto tempo</code> podľa 4 metrík (PC karta Tempo):</strong> Nová roletka <strong>Určiť auto tempo podľa</strong> umožňuje automaticky segmentovať celú trasu aj nové úseky nielen podľa <strong>⛰️ Sklonu a dĺžky</strong>, ale aj podľa <strong>⚡ Rýchlosti (km/h)</strong>, <strong>🔥 Výkonu (W)</strong> a <strong>❤️ Tepu (bpm)</strong> (chýbajúce senzory sú automaticky zablokované s bezpečným návratom na <em>Sklon</em>). Rýchlosť, Výkon a Tep používajú adaptívne 6-stupňové kvantily (P10–P90) s ochranou proti 0 W pri zjazdoch bez šliapania.',
+                    '<strong>Prepínač polarity <code>⇄ Obrátiť</code> &amp; živá resegmentácia s ochranou zamknutých 🔒 zón:</strong> Tlačidlom <strong><code>⇄ Obrátiť</code></strong> jedným klikom otočíte smer spomalenia a zrýchlenia pre <em>Rýchlosť</em>, <em>Výkon</em> aj <em>Tep</em> (s okamžitou nápovedou polarity). Tlačidlo <strong><code>✨ Auto tempo</code></strong> teraz funguje aj na prázdnej trase a pri zmene metriky alebo polarity automaticky nanovo vysegmentuje všetky odomknuté zóny, zatiaľ čo <strong>zamknuté 🔒 zóny</strong> a ich pôvodná metrika ostanú nedotknuté.',
+                    '<strong>Nameraná hodnota metriky v riadkoch aj bublinkách + plná perzistencia:</strong> Každá automatická zóna zobrazuje reálnu priemernú hodnotu úseku (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) priamo v zozname, v mapových bublinkách, v živom náhľade pri ťahaní <code>OD / DO</code> aj v hlavičke ponuky násobkov. Zvolená metrika, inverzia aj pôvod jednotlivých zón sa ukladajú do <code>IndexedDB</code>, projektov <code>.clink</code>, histórie <em>Späť / Znova</em> aj multi-day <em>Bikepacking</em> etáp (s 1:1 prehrávaním na mobile).'
                 ],
                 previous: [
+                    {
+                        version: 'v2.638',
+                        subtitle: '15 natívnych bielych 🏛️ 3D objektov nad POI, 2-taktová choreografia s 3D PINom & 2-riadkový POI Editor',
+                        items: [
+                            '<strong>15 natívnych bielych <code>🏛️ 3D objektov</code> (PC &amp; Mobil, WebGL):</strong> rozhľadne, chaty, bufet-maringotka s pivným pohárom, lanovka, vysielače, obelisk, hrad, zámok, kostolík, kríž a Štart/Cieľ oblúk s 3D zákrytom, svetlom zo <em>Slnka/Sun-Sync/Noci</em>, efektmi <em>Pop-up / Build-up</em>, škálou <code>60–500 %</code>, otáčaním <code>↻ +15°</code> a limitom prevýšenia <code>≤ 1.5×</code>.',
+                            '<strong>2-taktová choreografia + prepracovaný 2-riadkový POI Editor &amp; čistý náhľad <code>👁️</code>:</strong> 3D tabuľa a konfety vystupujú zo špičky 3D stavby, podpora v <code>⚡ Hromadne</code>, <em>Timeline</em>, <em>Record</em> aj <code>.clink</code>, a klik na <code>👁️</code> dočasne skryje okno editora.'
+                        ]
+                    },
                     {
                         version: 'v2.637',
                         subtitle: 'Trasa vopred, dynamický Priebeh dňa (Sun-Sync) & ☀️ Slnko na oblohe + 3D Hotfix',
@@ -108778,13 +109915,24 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
-                hotfix: null,
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>3D → 2D Outro (Clean Route) &amp; Exact <code>16:9</code> (<code>1920×1080</code>) Aspect Ratio in <code>CINEMA → Record</code>:</strong> Fixed intermittent gaps in the thin white route line as the camera rises during the <em>3D → 2D</em> outro (smooth coarse-DEM tile compensation and clean flat rendering without terrain depth cuts at top-down pitch <code>≤ 14°</code> while preserving hidden <em>Portal</em> tunnels). Fixed the <code>1920×1010</code> output issue in <em>CINEMA → Record</em> (PC Chrome/Edge) — Fullscreen is now requested before <code>cropTo</code> without silently skipping 1-click confirmation, a clean <code>16:9</code> WYSIWYG frame protects HUD margins whenever a browser sharing bar or non-16:9 display is active, and the WebGL2 GPU Worker / MediaRecorder always guarantee exact <code>1920×1080</code> (<code>1280×720</code>) output with zero black bars in video editors.'
+                },
                 items: [
-                    '<strong>15 Native White <code>🏛️ 3D Objects</code> over POIs (WebGL, 3D Mode, PC &amp; Mobile):</strong> wooden / steel / stone lookout tower, wooden / stone mountain hut, buffet trailer kiosk (with rooftop beer mug &amp; serving window), chairlift pylon, steel / building+mast TV tower, obelisk, castle ruin, chateau, chapel, summit cross, and Start / Finish arch (auto-aligned perpendicular to the route). Full 3D terrain depth occlusion (Z-buffer), synced with <em>Sun / Sun-Sync / Night Neon</em> (warm glowing windows at night), two GPU effects (<strong>⬆️ Pop-up</strong> and <strong>🧱 Build-up</strong>), global scale <strong><code>60% – 500%</code></strong>, fine rotation <strong><code>↻ (+15°)</code></strong>, and terrain exaggeration safeguard <strong><code>≤ 1.5×</code></strong> with 1-click adjustment via <code>ⓘ</code>.',
-                    '<strong>2-Stage Choreography with 3D PIN &amp; Summit Confetti:</strong> the 3D landmark rises first, followed by a shortened 3D PIN stem growing cleanly from its summit with confetti bursting directly from the top; on exit (including <em>3D Outro</em>), the PIN retracts first before the 3D object descends. Full support across <em>Timeline</em>, <em>Resume</em>, <em>CINEMA → Record (16:9 / 9:16)</em>, <em>Undo / Redo</em>, <em>Bikepacking</em>, <code>IndexedDB</code>, and <code>.clink</code> projects.',
-                    '<strong>Redesigned 2-Row POI Editor (PC &amp; Mobile) + Unobstructed <code>👁️</code> Live Preview:</strong> all per-POI controls are cleanly aligned into two non-overlapping rows, with 3D object selection added to both the <em>Add POI</em> form and <strong><code>⚡ Bulk Edit</code></strong> (bulk 3D scale <code>60–500%</code> &amp; <em>🚫 Disable All</em>). Clicking <strong><code>👁️</code></strong> in the PC POI Editor temporarily hides the editor window for the POI duration (or until <code>Esc</code>) for a clear map preview.'
+                    '<strong>Adaptive <code>✨ Auto Tempo</code> across 4 Metrics (PC Tempo Panel):</strong> New <strong>Determine auto tempo by</strong> selector automatically segments the entire route or new ranges by <strong>⛰️ Slope &amp; Length</strong>, <strong>⚡ Speed (km/h)</strong>, <strong>🔥 Power (W)</strong>, or <strong>❤️ Heart Rate (bpm)</strong> (missing sensors are automatically disabled with safe fallback to <em>Slope</em>). Speed, Power, and HR use adaptive 6-tier quantiles (P10–P90) with coasting protection for 0 W descents.',
+                    '<strong>Polarity Toggle <code>⇄ Invert</code> &amp; Live Re-Segmentation with Locked 🔒 Protection:</strong> Flip slowdown/speedup direction for <em>Speed</em>, <em>Power</em>, and <em>Heart Rate</em> in one click via <strong><code>⇄ Invert</code></strong> (with live polarity hint). <strong><code>✨ Auto Tempo</code></strong> now also works on an empty route and dynamically re-segments all unlocked zones whenever the metric or polarity changes, while <strong>locked 🔒 zones</strong> and their original metrics remain untouched.',
+                    '<strong>Measured Metric Values in Rows &amp; Map Pills + Full Persistence:</strong> Every auto zone displays its measured segment average (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) directly inside the zone list, map pills, live <code>FROM / TO</code> drag badge, and speed picker header. Selected metric, inversion, and per-zone metric origins persist across <code>IndexedDB</code>, <code>.clink</code> projects, <em>Undo / Redo</em>, and multi-day <em>Bikepacking</em> stages (with 1:1 mobile playback).'
                 ],
                 previous: [
+                    {
+                        version: 'v2.638',
+                        subtitle: '15 Native White 🏛️ 3D POI Objects, 2-Stage 3D PIN Choreography & 2-Row POI Editor',
+                        items: [
+                            '<strong>15 Native White <code>🏛️ 3D Objects</code> (PC &amp; Mobile, WebGL):</strong> lookout towers, mountain huts, buffet kiosk with beer mug, chairlift, TV towers, obelisk, castle, chateau, chapel, cross, and Start/Finish arch with terrain Z-buffer occlusion, <em>Sun/Sun-Sync/Night</em> lighting, <em>Pop-up / Build-up</em> animations, <code>60–500%</code> scale, <code>↻ +15°</code> rotation, and <code>≤ 1.5×</code> exaggeration safeguard.',
+                            '<strong>2-Stage Choreography + 2-Row POI Editor &amp; Clear <code>👁️</code> Live Preview:</strong> 3D PIN and confetti emerge cleanly from the landmark summit, full support in <code>⚡ Bulk Edit</code>, <em>Timeline</em>, <em>Record</em>, and <code>.clink</code>, and clicking <code>👁️</code> temporarily hides the editor window.'
+                        ]
+                    },
                     {
                         version: 'v2.637',
                         subtitle: 'Route Ahead Guide Line, Dynamic Day Progression (Sun-Sync) & ☀️ Sky Sun + 3D Hotfix',
