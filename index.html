@@ -13755,8 +13755,13 @@
             top: 0;
             left: 0;
             transform: translate(-50%, -50%);
-            padding: 2px 9px;
-            border-radius: 999px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            line-height: 1.18;
             font-family: 'Segoe UI', Arial, sans-serif;
             font-size: 11px;
             font-weight: 900;
@@ -13771,6 +13776,23 @@
             user-select: none;
             z-index: 4;
             transition: transform 0.12s ease;
+        }
+        .climb-mid-pill-main {
+            display: block;
+            line-height: 1.15;
+        }
+        .climb-mid-pill-sub {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.1px;
+            color: #fff3c4;
+            opacity: 0.94;
+            line-height: 1.15;
+        }
+        .climb-mid-pill.is-descent .climb-mid-pill-sub,
+        .climb-mid-pill.is-previewing .climb-mid-pill-sub {
+            color: #ccf4ff;
         }
         .climb-mid-pill:hover {
             transform: translate(-50%, -50%) scale(1.08);
@@ -13789,8 +13811,8 @@
             top: 0;
             left: 0;
             transform: translate(-50%, -100%);
-            padding: 4px 10px;
-            border-radius: 999px;
+            padding: 4px 11px;
+            border-radius: 12px;
             background: rgba(14, 18, 26, 0.96);
             border: 1.5px solid #ffab40;
             color: #ffe082;
@@ -13799,11 +13821,20 @@
             font-weight: 900;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+            text-align: center;
+            line-height: 1.25;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.90);
             pointer-events: none;
             user-select: none;
             display: none;
             z-index: 14;
+        }
+        .climb-live-badge-sub {
+            display: block;
+            margin-top: 2px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #9ef3ff;
         }
         #climb-live-badge.visible {
             display: block;
@@ -104214,6 +104245,140 @@ Klik = presunúť POI na presné súradnice fotky`;
         };
     }
 
+    // Rýchla O(log N) keš nameraných metrík (km/h, W, bpm) pre živé zobrazenie Climbera priamo v mape (0 % záťaž pri ťahaní)
+    let climbTelemetryPrefixCache = { key: '', data: null };
+
+    function getClimbTelemetryPrefixData(ptsSource = null) {
+        const pts = (ptsSource && ptsSource.length >= 2) ? ptsSource : ((activePoints && activePoints.length >= 2) ? activePoints : rawPoints);
+        if (!pts || pts.length < 2) return null;
+        const n = pts.length;
+        const totalKm = pts[n - 1].cumDist || 0;
+        const key = `${n}|${(pts[0].cumDist || 0).toFixed(3)}|${totalKm.toFixed(3)}|${trimOffsetDist.toFixed(2)}|${hasTimeData ? 1 : 0}|${hasPwrData ? 1 : 0}|${hasHrData ? 1 : 0}`;
+        if (climbTelemetryPrefixCache.key === key && climbTelemetryPrefixCache.data) {
+            return climbTelemetryPrefixCache.data;
+        }
+        const dists = new Float64Array(n);
+        const spdSum = new Float64Array(n);
+        const spdW = new Float64Array(n);
+        const pwrSum = new Float64Array(n);
+        const pwrW = new Float64Array(n);
+        const hrSum = new Float64Array(n);
+        const hrW = new Float64Array(n);
+        let anySpd = false;
+        let anyPwr = false;
+        let anyHr = false;
+
+        for (let i = 0; i < n; i++) {
+            dists[i] = pts[i].cumDist || 0;
+            if (i === 0) continue;
+            const dSeg = Math.max(0, dists[i] - dists[i - 1]);
+            const w = dSeg > 1e-6 ? dSeg : 0.001;
+            const p0 = pts[i - 1];
+            const p1 = pts[i];
+
+            spdSum[i] = spdSum[i - 1];
+            spdW[i] = spdW[i - 1];
+            pwrSum[i] = pwrSum[i - 1];
+            pwrW[i] = pwrW[i - 1];
+            hrSum[i] = hrSum[i - 1];
+            hrW[i] = hrW[i - 1];
+
+            const s0 = (hasTimeData && Number.isFinite(p0.speedKmh)) ? p0.speedKmh : NaN;
+            const s1 = (hasTimeData && Number.isFinite(p1.speedKmh)) ? p1.speedKmh : NaN;
+            const sMid = (Number.isFinite(s0) && Number.isFinite(s1)) ? (0.5 * (s0 + s1)) : (Number.isFinite(s1) ? s1 : s0);
+            const stopped = Boolean(hasTimeData && Number.isFinite(sMid) && sMid < 2.5);
+
+            if (hasTimeData && !stopped && Number.isFinite(sMid) && sMid >= 2.5) {
+                spdSum[i] += sMid * w;
+                spdW[i] += w;
+                anySpd = true;
+            }
+            if (hasPwrData && !stopped) {
+                const pw0 = (p0.pwr !== null && Number.isFinite(p0.pwr) && p0.pwr >= 0) ? p0.pwr : NaN;
+                const pw1 = (p1.pwr !== null && Number.isFinite(p1.pwr) && p1.pwr >= 0) ? p1.pwr : NaN;
+                const pwMid = (Number.isFinite(pw0) && Number.isFinite(pw1)) ? (0.5 * (pw0 + pw1)) : (Number.isFinite(pw1) ? pw1 : pw0);
+                if (Number.isFinite(pwMid)) {
+                    pwrSum[i] += pwMid * w;
+                    pwrW[i] += w;
+                    anyPwr = true;
+                }
+            }
+            if (hasHrData && !stopped) {
+                const h0 = (p0.hr !== null && Number.isFinite(p0.hr) && p0.hr >= 25) ? p0.hr : NaN;
+                const h1 = (p1.hr !== null && Number.isFinite(p1.hr) && p1.hr >= 25) ? p1.hr : NaN;
+                const hMid = (Number.isFinite(h0) && Number.isFinite(h1)) ? (0.5 * (h0 + h1)) : (Number.isFinite(h1) ? h1 : h0);
+                if (Number.isFinite(hMid)) {
+                    hrSum[i] += hMid * w;
+                    hrW[i] += w;
+                    anyHr = true;
+                }
+            }
+        }
+        const data = { pts, n, totalKm, dists, spdSum, spdW, pwrSum, pwrW, hrSum, hrW, anySpd, anyPwr, anyHr };
+        climbTelemetryPrefixCache = { key, data };
+        return data;
+    }
+
+    function computeClimbTelemetryForRelRange(relA, relB, ptsSource = null) {
+        const d = getClimbTelemetryPrefixData(ptsSource);
+        if (!d) return { speedKmh: NaN, powerW: NaN, hrBpm: NaN };
+        const a = Math.max(0, Math.min(d.totalKm, Math.min(relA, relB)));
+        const b = Math.max(a, Math.min(d.totalKm, Math.max(relA, relB)));
+        const pA = findIndexByDistance(d.pts, a, 0);
+        const pB = findIndexByDistance(d.pts, b, pA.index);
+        const interp = (arr, pos) => {
+            const i0 = pos.index;
+            const i1 = Math.min(d.n - 1, i0 + 1);
+            return arr[i0] + (arr[i1] - arr[i0]) * pos.frac;
+        };
+        const calcAvg = (sumArr, wArr, enabled) => {
+            if (!enabled) return NaN;
+            const dw = interp(wArr, pB) - interp(wArr, pA);
+            if (dw > 1e-6) {
+                return (interp(sumArr, pB) - interp(sumArr, pA)) / dw;
+            }
+            return NaN;
+        };
+        return {
+            speedKmh: calcAvg(d.spdSum, d.spdW, d.anySpd),
+            powerW: calcAvg(d.pwrSum, d.pwrW, d.anyPwr),
+            hrBpm: calcAvg(d.hrSum, d.hrW, d.anyHr)
+        };
+    }
+
+    function formatClimbTelemetryParts(tel, withIcons = true) {
+        if (!tel) return [];
+        const out = [];
+        if (Number.isFinite(tel.speedKmh) && tel.speedKmh >= 0.5) {
+            out.push(`${withIcons ? '⚡ ' : ''}${tel.speedKmh.toFixed(1)} km/h`);
+        }
+        if (Number.isFinite(tel.powerW) && tel.powerW >= 0) {
+            out.push(`${withIcons ? '🔥 ' : ''}${Math.round(tel.powerW)} W`);
+        }
+        if (Number.isFinite(tel.hrBpm) && tel.hrBpm >= 25) {
+            out.push(`${withIcons ? '❤️ ' : ''}${Math.round(tel.hrBpm)} bpm`);
+        }
+        return out;
+    }
+
+    function sampleClimbLivePointMetricsAtRelKm(relKm) {
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return null;
+        const totalKm = pts[pts.length - 1].cumDist || 0;
+        const rk = Math.max(0, Math.min(totalKm, Number(relKm) || 0));
+        const smoothEle = (typeof getSmoothedClimbElevations === 'function') ? getSmoothedClimbElevations(pts) : null;
+        const pos = findIndexByDistance(pts, rk, 0);
+        const i0 = pos.index;
+        const i1 = Math.min(pts.length - 1, i0 + 1);
+        const eleM = (smoothEle && smoothEle.length === pts.length)
+            ? (smoothEle[i0] + (smoothEle[i1] - smoothEle[i0]) * pos.frac)
+            : ((Number(pts[i0].ele) || 0) + ((Number(pts[i1].ele) || 0) - (Number(pts[i0].ele) || 0)) * pos.frac);
+        const slopePct = sampleRouteSlopePctAtRelKm(rk);
+        const halfWin = Math.min(0.06, Math.max(0.025, totalKm * 0.005));
+        const tel = computeClimbTelemetryForRelRange(Math.max(0, rk - halfWin), Math.min(totalKm, rk + halfWin), pts);
+        return { eleM, slopePct, tel };
+    }
+
     function sampleRouteSlopePctAtRelKm(relKm) {
         if (!rawPoints || rawPoints.length < 2) return 0;
         const totalKm = rawPoints[rawPoints.length - 1].cumDist || 0;
@@ -104341,9 +104506,12 @@ Klik = presunúť POI na presné súradnice fotky`;
                 const sp = projectTempoRoutePoint(p0.lat + (p1.lat - p0.lat) * pos.frac, p0.lon + (p1.lon - p0.lon) * pos.frac, null);
                 if (sp) {
                     const st = item._stats;
-                    const statTxt = (st && st.valid)
-                        ? ` • ${st.lengthKm.toFixed(1)} km • ${formatClimbSignedEle(st)} • Ø ${st.avgSlopePct.toFixed(1)} %`
-                        : '';
+                    let statTxt = '';
+                    if (st && st.valid) {
+                        const telParts = formatClimbTelemetryParts(computeClimbTelemetryForRelRange(st.relStart, st.relEnd, pts), true);
+                        const telTxt = telParts.length > 0 ? ` • ${telParts.join(' • ')}` : '';
+                        statTxt = ` • ${st.lengthKm.toFixed(1)} km • ${formatClimbSignedEle(st)} • Ø ${st.avgSlopePct.toFixed(1)} %${telTxt}`;
+                    }
                     climbLiveBadgeEl.textContent = `${which === 'start' ? 'OD' : 'DO'}: ${nextDisp.toFixed(1)} km${statTxt}${branchTag}`;
                     climbLiveBadgeEl.style.left = `${sp.x.toFixed(1)}px`;
                     climbLiveBadgeEl.style.top = `${(sp.y - 24).toFixed(1)}px`;
@@ -104511,8 +104679,38 @@ Klik = presunúť POI na presné súradnice fotky`;
                 const catTag = catShort ? `[${catShort}] ` : '';
                 const eleTxt = (st && st.valid) ? ` (${formatClimbSignedEle(st)})` : '';
                 const iconPre = c.locked ? '🔒 ' : (isDescOverlay ? '↘ ' : '⛰️ ');
-                const nextPillTxt = `${iconPre}${catTag}${c.name || (isDescOverlay ? 'Zjazd' : 'Stúpanie')}${eleTxt}`;
-                if (entry.pill.textContent !== nextPillTxt) entry.pill.textContent = nextPillTxt;
+                const nextMainTxt = `${iconPre}${catTag}${c.name || (isDescOverlay ? 'Zjazd' : 'Stúpanie')}${eleTxt}`;
+                let nextSubTxt = '';
+                if (st && st.valid) {
+                    const avgS = Object.is(Math.round(st.avgSlopePct * 10) / 10, -0) ? 0 : st.avgSlopePct;
+                    const slopeStr = `${avgS >= 0 ? '+' : ''}${avgS.toFixed(1)} %`;
+                    const telParts = formatClimbTelemetryParts(computeClimbTelemetryForRelRange(relS, relE, pts), true);
+                    const subParts = [`${st.lengthKm.toFixed(1)} km`, slopeStr].concat(telParts);
+                    nextSubTxt = subParts.join(' · ');
+                }
+                const nextPillSig = nextMainTxt + '\n' + nextSubTxt;
+                if (entry.pill.dataset.pillSig !== nextPillSig) {
+                    entry.pill.dataset.pillSig = nextPillSig;
+                    let mainEl = entry.pill.querySelector('.climb-mid-pill-main');
+                    let subEl = entry.pill.querySelector('.climb-mid-pill-sub');
+                    if (!mainEl) {
+                        entry.pill.textContent = '';
+                        mainEl = document.createElement('span');
+                        mainEl.className = 'climb-mid-pill-main';
+                        entry.pill.appendChild(mainEl);
+                    }
+                    if (mainEl.textContent !== nextMainTxt) mainEl.textContent = nextMainTxt;
+                    if (nextSubTxt) {
+                        if (!subEl) {
+                            subEl = document.createElement('span');
+                            subEl.className = 'climb-mid-pill-sub';
+                            entry.pill.appendChild(subEl);
+                        }
+                        if (subEl.textContent !== nextSubTxt) subEl.textContent = nextSubTxt;
+                    } else if (subEl) {
+                        subEl.remove();
+                    }
+                }
                 const nextPillTitle = `${c.name || (isDescOverlay ? 'Zjazd' : 'Stúpanie')} (${c.startKm.toFixed(1)} – ${c.endKm.toFixed(1)} km) • Kliknutím zobrazíte / skryjete náhľad karty Climber`;
                 if (entry.pill.title !== nextPillTitle) entry.pill.title = nextPillTitle;
                 entry.pill.style.display = '';
@@ -104829,7 +105027,9 @@ Klik = presunúť POI na presné súradnice fotky`;
                                 const edgeMode = (hit.relKm < climbPendingStartRelKm) ? 'start' : 'end';
                                 showLiveClimbMapEditCard(draftObj, edgeMode);
                                 if (draftObj._stats && draftObj._stats.valid) {
-                                    extra = ` • ${formatClimbSignedEle(draftObj._stats)} • Ø ${draftObj._stats.avgSlopePct.toFixed(1)} %`;
+                                    const telParts = formatClimbTelemetryParts(computeClimbTelemetryForRelRange(rA, rB), true);
+                                    const telTxt = telParts.length > 0 ? ` • ${telParts.join(' • ')}` : '';
+                                    extra = ` • ${formatClimbSignedEle(draftObj._stats)} • Ø ${draftObj._stats.avgSlopePct.toFixed(1)} %${telTxt}`;
                                 }
                                 if (typeof syncClimbDraftRowBanner === 'function') syncClimbDraftRowBanner(rA, rB, draftObj._stats);
                             } else {
@@ -104848,12 +105048,35 @@ Klik = presunúť POI na presné súradnice fotky`;
                         }
                     } else {
                         const picked = pickClimbRouteHitWithBranch(ev.clientX, ev.clientY, 36);
-                        if (picked.hits.length > 1 && picked.hit && picked.hit.sp) {
+                        if (picked.hit && picked.hit.sp) {
                             climbMapHoverDotPos = picked.hit.sp;
                             renderClimbMapOverlayPositions();
                             if (climbLiveBadgeEl) {
                                 const dDisp = getDisplayDist(picked.hit.relKm);
-                                climbLiveBadgeEl.textContent = `OD • Koľaj ${picked.branchIdx + 1}/${picked.hits.length}: ${dDisp.toFixed(1)} km ${picked.hit.dirArrow} (TAB = prepnúť)`;
+                                const ptM = sampleClimbLivePointMetricsAtRelKm(picked.hit.relKm);
+                                const ptParts = [];
+                                if (ptM) {
+                                    ptParts.push(`${Math.round(ptM.eleM)} m`);
+                                    ptParts.push(`${ptM.slopePct >= 0 ? '+' : ''}${ptM.slopePct.toFixed(1)} %`);
+                                    const sParts = formatClimbTelemetryParts(ptM.tel, true);
+                                    for (let si = 0; si < sParts.length; si++) ptParts.push(sParts[si]);
+                                }
+                                if (picked.hits.length > 1) {
+                                    const line1 = `OD • Koľaj ${picked.branchIdx + 1}/${picked.hits.length}: ${dDisp.toFixed(1)} km ${picked.hit.dirArrow} (TAB = prepnúť)`;
+                                    const line2 = ptParts.join(' • ');
+                                    climbLiveBadgeEl.textContent = '';
+                                    const sp1 = document.createElement('span');
+                                    sp1.textContent = line1;
+                                    climbLiveBadgeEl.appendChild(sp1);
+                                    if (line2) {
+                                        const sp2 = document.createElement('span');
+                                        sp2.className = 'climb-live-badge-sub';
+                                        sp2.textContent = line2;
+                                        climbLiveBadgeEl.appendChild(sp2);
+                                    }
+                                } else {
+                                    climbLiveBadgeEl.textContent = `📍 ${dDisp.toFixed(1)} km${ptParts.length ? ' • ' + ptParts.join(' • ') : ''}`;
+                                }
                                 climbLiveBadgeEl.style.left = `${picked.hit.sp.x.toFixed(1)}px`;
                                 climbLiveBadgeEl.style.top = `${(picked.hit.sp.y - 22).toFixed(1)}px`;
                                 climbLiveBadgeEl.classList.add('visible');
@@ -104876,6 +105099,17 @@ Klik = presunúť POI na presné súradnice fotky`;
                 lastPendingEv = ev;
                 if (pendingPreviewRaf === null) {
                     pendingPreviewRaf = requestAnimationFrame(updatePendingSegmentPreview);
+                }
+            });
+            mapContainerLiveEl.addEventListener('mouseleave', () => {
+                if (climbPendingStartRelKm === null && !climbMapDraggingState) {
+                    if (climbMapHoverDotPos) {
+                        climbMapHoverDotPos = null;
+                        if (typeof renderClimbMapOverlayPositions === 'function') renderClimbMapOverlayPositions();
+                    }
+                    if (climbLiveBadgeEl && climbLiveBadgeEl.classList.contains('visible')) {
+                        climbLiveBadgeEl.classList.remove('visible');
+                    }
                 }
             });
             mapContainerLiveEl.addEventListener('contextmenu', ev => {
@@ -106287,9 +106521,13 @@ Potiahnite po trase pre posunutie`;
                 : `🟢 Nové stúpanie: ${aD.toFixed(1)} – ${bD.toFixed(1)} km`);
         const right = document.createElement('span');
         right.className = 'seg-draft-sub';
-        right.textContent = (st && st.valid)
-            ? `${st.lengthKm.toFixed(1)} km • ${formatClimbSignedEle(st)} • ${st.avgSlopePct.toFixed(1)} %`
-            : ((len < 0.08) ? 'Esc zruší' : `${len.toFixed(1)} km`);
+        if (st && st.valid) {
+            const telParts = formatClimbTelemetryParts(computeClimbTelemetryForRelRange(Math.min(relA, relB), Math.max(relA, relB)), true);
+            const telTxt = telParts.length > 0 ? ` • ${telParts.join(' • ')}` : '';
+            right.textContent = `${st.lengthKm.toFixed(1)} km • ${formatClimbSignedEle(st)} • ${st.avgSlopePct.toFixed(1)} %${telTxt}`;
+        } else {
+            right.textContent = (len < 0.08) ? 'Esc zruší' : `${len.toFixed(1)} km`;
+        }
         banner.appendChild(left);
         banner.appendChild(right);
         if (!existing) {
@@ -109830,7 +110068,7 @@ Potiahnite po trase pre posunutie`;
                 items: [
                     '<strong>Adaptívne <code>✨ Auto tempo</code> podľa 4 metrík (PC karta Tempo):</strong> Nová roletka <strong>Určiť auto tempo podľa</strong> umožňuje automaticky segmentovať celú trasu aj nové úseky nielen podľa <strong>⛰️ Sklonu a dĺžky</strong>, ale aj podľa <strong>⚡ Rýchlosti (km/h)</strong>, <strong>🔥 Výkonu (W)</strong> a <strong>❤️ Tepu (bpm)</strong> (chýbajúce senzory sú automaticky zablokované s bezpečným návratom na <em>Sklon</em>). Rýchlosť, Výkon a Tep používajú adaptívne 6-stupňové kvantily (P10–P90) s ochranou proti 0 W pri zjazdoch bez šliapania.',
                     '<strong>Prepínač polarity <code>⇄ Obrátiť</code> &amp; živá resegmentácia s ochranou zamknutých 🔒 zón:</strong> Tlačidlom <strong><code>⇄ Obrátiť</code></strong> jedným klikom otočíte smer spomalenia a zrýchlenia pre <em>Rýchlosť</em>, <em>Výkon</em> aj <em>Tep</em> (s okamžitou nápovedou polarity). Tlačidlo <strong><code>✨ Auto tempo</code></strong> teraz funguje aj na prázdnej trase a pri zmene metriky alebo polarity automaticky nanovo vysegmentuje všetky odomknuté zóny, zatiaľ čo <strong>zamknuté 🔒 zóny</strong> a ich pôvodná metrika ostanú nedotknuté.',
-                    '<strong>Nameraná hodnota metriky v riadkoch aj bublinkách + plná perzistencia:</strong> Každá automatická zóna zobrazuje reálnu priemernú hodnotu úseku (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) priamo v zozname, v mapových bublinkách, v živom náhľade pri ťahaní <code>OD / DO</code> aj v hlavičke ponuky násobkov. Zvolená metrika, inverzia aj pôvod jednotlivých zón sa ukladajú do <code>IndexedDB</code>, projektov <code>.clink</code>, histórie <em>Späť / Znova</em> aj multi-day <em>Bikepacking</em> etáp (s 1:1 prehrávaním na mobile).'
+                    '<strong>Nameraná hodnota metriky v riadkoch aj bublinkách (Tempo &amp; Climber) + plná perzistencia:</strong> Každá automatická zóna zobrazuje reálnu priemernú hodnotu úseku (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) priamo v zozname, v mapových bublinkách, v živom náhľade pri ťahaní <code>OD / DO</code> aj v hlavičke ponuky násobkov — a rovnaká živá telemetria (<code>m</code>, <code>%</code>, <code>km/h</code>, <code>W</code>, <code>bpm</code>) sa zobrazuje aj pre <strong>⛰️ Climber</strong> priamo v mape (v bublinkách stúpaní/zjazdov, pri ťahaní <code>OD / DO</code> aj pri prechode kurzorom po trase). Zvolená metrika, inverzia aj pôvod jednotlivých zón sa ukladajú do <code>IndexedDB</code>, projektov <code>.clink</code>, histórie <em>Späť / Znova</em> aj multi-day <em>Bikepacking</em> etáp (s 1:1 prehrávaním na mobile).'
                 ],
                 previous: [
                     {
@@ -109922,7 +110160,7 @@ Potiahnite po trase pre posunutie`;
                 items: [
                     '<strong>Adaptive <code>✨ Auto Tempo</code> across 4 Metrics (PC Tempo Panel):</strong> New <strong>Determine auto tempo by</strong> selector automatically segments the entire route or new ranges by <strong>⛰️ Slope &amp; Length</strong>, <strong>⚡ Speed (km/h)</strong>, <strong>🔥 Power (W)</strong>, or <strong>❤️ Heart Rate (bpm)</strong> (missing sensors are automatically disabled with safe fallback to <em>Slope</em>). Speed, Power, and HR use adaptive 6-tier quantiles (P10–P90) with coasting protection for 0 W descents.',
                     '<strong>Polarity Toggle <code>⇄ Invert</code> &amp; Live Re-Segmentation with Locked 🔒 Protection:</strong> Flip slowdown/speedup direction for <em>Speed</em>, <em>Power</em>, and <em>Heart Rate</em> in one click via <strong><code>⇄ Invert</code></strong> (with live polarity hint). <strong><code>✨ Auto Tempo</code></strong> now also works on an empty route and dynamically re-segments all unlocked zones whenever the metric or polarity changes, while <strong>locked 🔒 zones</strong> and their original metrics remain untouched.',
-                    '<strong>Measured Metric Values in Rows &amp; Map Pills + Full Persistence:</strong> Every auto zone displays its measured segment average (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) directly inside the zone list, map pills, live <code>FROM / TO</code> drag badge, and speed picker header. Selected metric, inversion, and per-zone metric origins persist across <code>IndexedDB</code>, <code>.clink</code> projects, <em>Undo / Redo</em>, and multi-day <em>Bikepacking</em> stages (with 1:1 mobile playback).'
+                    '<strong>Measured Metric Values in Rows &amp; Map Pills (Tempo &amp; Climber) + Full Persistence:</strong> Every auto zone displays its measured segment average (<code>+7.4 %</code>, <code>12.6 km/h</code>, <code>315 W</code>, <code>168 bpm</code>) directly inside the zone list, map pills, live <code>FROM / TO</code> drag badge, and speed picker header — and the same live telemetry (<code>m</code>, <code>%</code>, <code>km/h</code>, <code>W</code>, <code>bpm</code>) is also shown for <strong>⛰️ Climber</strong> directly on the map (in climb/descent pills, during <code>FROM / TO</code> dragging, and when hovering along the route). Selected metric, inversion, and per-zone metric origins persist across <code>IndexedDB</code>, <code>.clink</code> projects, <em>Undo / Redo</em>, and multi-day <em>Bikepacking</em> stages (with 1:1 mobile playback).'
                 ],
                 previous: [
                     {
