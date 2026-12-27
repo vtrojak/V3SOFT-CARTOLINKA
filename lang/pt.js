@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Portuguese Language Pack (PT)
-// Build: v2.638 (15 Native White 🏛️ 3D POI Objects, 2-Beat 3D PIN Choreography & 2-Row POI Editor) + v2.637
+// Build: v2.639 (Adaptive ✨ Auto Tempo across 4 Metrics, ⇄ Polarity Invert & 3D→2D / 16:9 Record Hotfix) + v2.638
 // Place this file in: lang/pt.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2124,7 +2124,37 @@
             "✝️ Vrcholový kríž": "✝️ Cruz de cume",
             "✝️ Kríž": "✝️ Cruz",
             "🏁 Oblúk Štart / Cieľ": "🏁 Arco Partida / Meta",
-            "🏁 Oblúk": "🏁 Arco"
+            "🏁 Oblúk": "🏁 Arco",
+            // v2.639 Adaptive Auto Tempo (4 Metrics, Polarity Invert) & Exact 16:9 Record Hotfix
+            "Určiť auto tempo podľa": "Definir auto tempo por",
+            "Polarita": "Polaridade",
+            "⇄ Obrátiť": "⇄ Inverter",
+            "Metrika, podľa ktorej sa automaticky určujú zóny a násobky tempa (chýbajúce senzory sú zablokované)": "Métrica usada para determinar automaticamente as zonas e multiplicadores de tempo (sensores em falta ficam bloqueados)",
+            "Obrátiť smer zrýchlenia a spomalenia (dostupné pre Rýchlosť, Výkon a Tep)": "Inverter o sentido de aceleração e câmara lenta (disponível para Velocidade, Potência e Ritmo cardíaco)",
+            "Automaticky vysegmentovať celú trasu podľa zvolenej metriky (zamknuté 🔒 zóny ostanú bez zmeny)": "Segmentar automaticamente toda a rota segundo a métrica escolhida (as zonas bloqueadas 🔒 mantêm-se)",
+            "⛰️ Sklon a dĺžka": "⛰️ Declive e distância",
+            "⚡ Rýchlosť (km/h)": "⚡ Velocidade (km/h)",
+            "⚡ Rýchlosť (bez GPS času)": "⚡ Velocidade (sem hora GPS)",
+            "🔥 Výkon (W)": "🔥 Potência (W)",
+            "🔥 Výkon (bez dát W)": "🔥 Potência (sem dados W)",
+            "❤️ Tep (bpm)": "❤️ Ritmo cardíaco (bpm)",
+            "❤️ Tep (bez dát bpm)": "❤️ Ritmo cardíaco (sem bpm)",
+            "⛰️ stúpanie → 🐢 · zjazd → ⚡": "⛰️ subida → 🐢 · descida → ⚡",
+            "⚡ pomaly → 🐢 · rýchlo → ⚡": "⚡ lento → 🐢 · rápido → ⚡",
+            "⚡ rýchlo → 🐢 · pomaly → ⚡": "⚡ rápido → 🐢 · lento → ⚡",
+            "🔥 vysoké W → 🐢 · zjazd → ⚡": "🔥 W altos → 🐢 · descida → ⚡",
+            "🔥 vysoké W → ⚡ · nízke W → 🐢": "🔥 W altos → ⚡ · W baixos → 🐢",
+            "❤️ vysoký tep → 🐢 · nízky → ⚡": "❤️ FC alta → 🐢 · baixa → ⚡",
+            "❤️ vysoký tep → ⚡ · nízky → 🐢": "❤️ FC alta → ⚡ · baixa → 🐢",
+            "✨ Auto (rýchlosť)": "✨ Auto (velocidade)",
+            "✨ Auto (rýchlosť ⇄)": "✨ Auto (velocidade ⇄)",
+            "✨ Auto (výkon)": "✨ Auto (potência)",
+            "✨ Auto (výkon ⇄)": "✨ Auto (potência ⇄)",
+            "✨ Auto (tep)": "✨ Auto (ritmo card.)",
+            "✨ Auto (tep ⇄)": "✨ Auto (ritmo card. ⇄)",
+            "⚠️ Nepodarilo sa vygenerovať zóny tempa pre túto trasu.": "⚠️ Não foi possível gerar zonas de tempo para esta rota.",
+            "Prehliadač po zdieľaní karty nepovolil automatický prechod na celú obrazovku. Kliknite nižšie (alebo stlačte": "O navegador bloqueou a mudança automática para ecrã inteiro após partilhar o separador. Clique abaixo (ou prima",
+            ") pre čistý záznam v plnom rozlíšení 16:9 (napr. 1920×1080) bez líšt prehliadača.": ") para uma gravação limpa em resolução 16:9 completa (ex. 1920×1080) sem barras do navegador."
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2432,7 +2462,7 @@
             [/^⚠️ Na opačnú vetvu sa nedá prepnúť kvôli poradiu bodov(.*)\.$/, '⚠️ Não é possível mudar para o ramo oposto devido à ordem dos pontos$1.'],
             [/^🔀 Bod #(\d+) prepnutý na vetvu (\d+\/\d+) \((.+)\)$/, '🔀 Ponto #$1 mudado para o ramo $2 ($3)'],
             [/^⛰️ Nájdených (\d+) stúpaní na trase(.*)\.$/, (_, n, rest) => `⛰️ ${n} ${n === '1' ? 'subida encontrada' : 'subidas encontradas'} na rota${(rest || '').replace(/zamknutých zachovaných/g, 'bloqueadas preservadas')}.`],
-            [/^⏩ Pridaná zóna ([\d.]+ – [\d.]+ km) \((.+)\)$/, '⏩ Zona adicionada $1 ($2)'],
+            [/^⏩ Pridaná zóna ([\d.]+ – [\d.]+ km) \((.+)\)$/, (_, rng, desc) => { const tm = {"Prudký zjazd": "Descida íngreme", "Mierny zjazd": "Descida suave", "Rovina": "Plano", "Mierne stúpanie": "Subida suave", "Stredné stúpanie": "Subida média", "Stojka / stena": "Parede íngreme", "Maximálna rýchlosť": "Velocidade máxima", "Rýchly úsek": "Troço rápido", "Stredná rýchlosť": "Velocidade média", "Miernejšie tempo": "Ritmo moderado", "Pomalý úsek": "Troço lento", "Veľmi pomalý úsek": "Troço muito lento", "Veľmi pomalé (inv.)": "Muito lento (inv.)", "Pomalé (inv.)": "Lento (inv.)", "Svižné (inv.)": "Ágil (inv.)", "Rýchle (inv.)": "Rápido (inv.)", "Šprint / zjazd (inv.)": "Sprint / descida (inv.)", "Zjazd / voľnobeh": "Descida / inércia", "Nízky výkon": "Potência baixa", "Stredný výkon": "Potência média", "Vyšší výkon": "Potência elevada", "Silný výkon": "Potência forte", "Špičkový výkon": "Potência de pico", "Špičkový výkon (inv.)": "Potência de pico (inv.)", "Vysoký výkon (inv.)": "Potência alta (inv.)", "Nižší výkon (inv.)": "Potência menor (inv.)", "Zotavenie (inv.)": "Recuperação (inv.)", "Zjazd / 0 W (inv.)": "Descida / 0 W (inv.)", "Zotavenie / nízky tep": "Recuperação / FC baixa", "Ľahký tep": "FC leve", "Stredný tep": "FC média", "Zvýšený tep": "FC elevada", "Vysoký tep": "FC alta", "Maximálny tep": "FC máxima", "Maximálny tep (inv.)": "FC máxima (inv.)", "Vysoký tep (inv.)": "FC alta (inv.)", "Nižší tep (inv.)": "FC menor (inv.)", "Ľahký tep (inv.)": "FC leve (inv.)"}; const m = desc.match(/^(.+?)\s+([+-]?[\d.]+\s*(?:%|km\/h|W|bpm)\s*→\s*.+)$/); const tr = m ? `${tm[m[1]] || m[1]} ${m[2]}` : (tm[desc] || desc); return "⏩ Zona adicionada " + `${rng} (${tr})`; }],
             [/^✨ Auto-profil: (\d+) zón \((.+)\)$/, (_, n, rest) => `✨ Auto-perfil: ${n} ${n === '1' ? 'zona' : 'zonas'} (${rest.replace(' až ', ' a ')})`],
             [/^⏩ OD označené \(([\d.]+ km)\) – kliknite na trasu pre bod DO \(Esc \/ pravý klik zruší\)$/, '⏩ DE marcado ($1) – clique na rota para o ponto ATÉ (Esc / clique direito cancela)'],
             [/^✨ Auto tempo prepočítané pre (\d+) zón(.*)$/, (_, n, rest) => `✨ Auto tempo recalculado para ${n} ${n === '1' ? 'zona' : 'zonas'}${(rest || '').replace(/zamknutých 🔒 ponechaných/g, 'bloqueadas 🔒 mantidas')}`],
@@ -2564,7 +2594,22 @@
             [/^Natočenie 3D objektu: (\d+°) • Klik = \+15°, pravý klik = reset na 0°$/, 'Rotação do objeto 3D: $1 • Clique = +15°, clique direito = repor para 0°'],
             [/^Aktívne: (\d+)\/(\d+) • (\d+) %$/, 'Ativos: $1/$2 • $3 %'],
             [/^🏛️ Škálovacia veľkosť 3D objektov nastavená na (\d+) %$/, '🏛️ Escala dos objetos 3D definida para $1 %'],
-            [/^🚫 3D objekty vypnuté pre (\d+) POI$/, '🚫 Objetos 3D desativados em $1 POIs']
+            [/^🚫 3D objekty vypnuté pre (\d+) POI$/, '🚫 Objetos 3D desativados em $1 POIs'],
+            // v2.639 Adaptive Auto Tempo (4 Metrics, Polarity Invert) & Exact 16:9 Record Hotfix
+            [/^(\d+×\d+)\s*·\s*natívne 16:9(.*)$/, '$1 · nativo 16:9$2'],
+            [/^Obrátená polarita aktívna \((.+?): (.+?)\) • Kliknutím vrátite predvolený smer$/, (_, lbl, hint) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; const hm = {"⛰️ stúpanie → 🐢 · zjazd → ⚡": "⛰️ subida → 🐢 · descida → ⚡", "⚡ pomaly → 🐢 · rýchlo → ⚡": "⚡ lento → 🐢 · rápido → ⚡", "⚡ rýchlo → 🐢 · pomaly → ⚡": "⚡ rápido → 🐢 · lento → ⚡", "🔥 vysoké W → 🐢 · zjazd → ⚡": "🔥 W altos → 🐢 · descida → ⚡", "🔥 vysoké W → ⚡ · nízke W → 🐢": "🔥 W altos → ⚡ · W baixos → 🐢", "❤️ vysoký tep → 🐢 · nízky → ⚡": "❤️ FC alta → 🐢 · baixa → ⚡", "❤️ vysoký tep → ⚡ · nízky → 🐢": "❤️ FC alta → ⚡ · baixa → 🐢"}; return "Polaridade invertida ativa ({lbl}: {hint}) • Clique para repor o sentido padrão".replace('{lbl}', ml[lbl] || lbl).replace('{hint}', hm[hint] || hint); }],
+            [/^Obrátiť polaritu pre (.+?) \(aktuálne: (.+?)\)$/, (_, lbl, hint) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; const hm = {"⛰️ stúpanie → 🐢 · zjazd → ⚡": "⛰️ subida → 🐢 · descida → ⚡", "⚡ pomaly → 🐢 · rýchlo → ⚡": "⚡ lento → 🐢 · rápido → ⚡", "⚡ rýchlo → 🐢 · pomaly → ⚡": "⚡ rápido → 🐢 · lento → ⚡", "🔥 vysoké W → 🐢 · zjazd → ⚡": "🔥 W altos → 🐢 · descida → ⚡", "🔥 vysoké W → ⚡ · nízke W → 🐢": "🔥 W altos → ⚡ · W baixos → 🐢", "❤️ vysoký tep → 🐢 · nízky → ⚡": "❤️ FC alta → 🐢 · baixa → ⚡", "❤️ vysoký tep → ⚡ · nízky → 🐢": "❤️ FC alta → ⚡ · baixa → 🐢"}; return "Inverter polaridade para {lbl} (atual: {hint})".replace('{lbl}', ml[lbl] || lbl).replace('{hint}', hm[hint] || hint); }],
+            [/^Automaticky vysegmentovať celú trasu podľa: (\S+) (.+?)( \(obrátené\))?$/, (_, ico, lbl, inv) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Segmentar automaticamente toda a rota por: {ico} {lbl}{inv}".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv ? ' ' + "(invertido)" : ''); }],
+            [/^Nanovo vysegmentovať celú trasu podľa: (\S+) (.+?)( \(obrátené\))? \(zamknuté 🔒 zóny ostanú zachované\)$/, (_, ico, lbl, inv) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Voltar a segmentar toda a rota por: {ico} {lbl}{inv} (as zonas bloqueadas 🔒 mantêm-se)".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv ? ' ' + "(invertido)" : ''); }],
+            [/^Auto výber \((\S+) (.+?)( ⇄)?(: .+?)?\) • Kliknutím otvoríte roletku všetkých násobkov$/, (_, ico, lbl, inv, val) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Seleção auto ({ico} {lbl}{inv}{val}) • Clique para abrir todos os multiplicadores".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv || '').replace('{val}', val || ''); }],
+            [/^Dĺžka úseku:\s*([\d.]+ km) • (\S+) (.+?): (.+?) • Približný vplyv na čas:\s*(.+)$/, (_, len, ico, lbl, val, dt) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Distância: {len} • {ico} {lbl}: {val} • Impacto aprox. no tempo: {dt}".replace('{len}', len).replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{val}', val).replace('{dt}', dt); }],
+            [/^✨ Auto tempo \((\S+) (.+?)( ⇄)?\): (\d+) zón \(([^•]+?)(?: • (\d+) 🔒 ponechaných)?\)$/, (_, ico, sh, inv, n, rng, k) => { const ms = {"sklon a dĺžka": "declive e distância", "rýchlosť": "velocidade", "výkon": "potência", "tep": "ritmo card."}; const lk = k ? " • {k} 🔒 mantidas".replace('{k}', k) : ''; return "✨ Auto tempo ({ico} {short}{inv}): {n} zonas ({rng}{lock})".replace('{ico}', ico).replace('{short}', ms[sh] || sh).replace('{inv}', inv || '').replace('{n}', n).replace('{rng}', rng.trim()).replace('{lock}', lk); }],
+            [/^🔒 Všetky zóny sú zamknuté \((\d+) 🔒\) – odomknite ich pre presegmentovanie\.$/, (_, n) => "🔒 Todas as zonas estão bloqueadas ({n} 🔒) – desbloqueie-as para resegmentar.".replace('{n}', n)],
+            [/^(⛰️|⚡|🔥|❤️) Metrika tempa: (.+?)( \(obrátené ⇄\))?( • Kliknite ✨ Auto tempo pre celú trasu)?$/, (_, ico, lbl, inv, hint) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "{ico} Métrica de tempo: {lbl}{inv}{hint}".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv ? ' ' + "(invertido ⇄)" : '').replace('{hint}', hint ? " • Clique em ✨ Auto tempo para toda a rota" : ''); }],
+            [/^Auto samo vyberie spomalenie a zrýchlenie podľa: (\S+) (.+?)( \(obrátené\))?, alebo vyberte pevný násobok$/, (_, ico, lbl, inv) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Auto escolhe câmara lenta e aceleração por: {ico} {lbl}{inv}, ou escolha um fator fixo".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv ? ' ' + "(invertido)" : ''); }],
+            [/^Automatický výber tempa podľa: (\S+) (.+?) \((.+?)\)$/, (_, ico, lbl, hint) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; const hm = {"⛰️ stúpanie → 🐢 · zjazd → ⚡": "⛰️ subida → 🐢 · descida → ⚡", "⚡ pomaly → 🐢 · rýchlo → ⚡": "⚡ lento → 🐢 · rápido → ⚡", "⚡ rýchlo → 🐢 · pomaly → ⚡": "⚡ rápido → 🐢 · lento → ⚡", "🔥 vysoké W → 🐢 · zjazd → ⚡": "🔥 W altos → 🐢 · descida → ⚡", "🔥 vysoké W → ⚡ · nízke W → 🐢": "🔥 W altos → ⚡ · W baixos → 🐢", "❤️ vysoký tep → 🐢 · nízky → ⚡": "❤️ FC alta → 🐢 · baixa → ⚡", "❤️ vysoký tep → ⚡ · nízky → 🐢": "❤️ FC alta → ⚡ · baixa → 🐢"}; return "Seleção automática de tempo por: {ico} {lbl} ({hint})".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{hint}', hm[hint] || hint); }],
+            [/^Resetovať túto zónu na automatický násobok podľa: (\S+) (.+?)( ⇄)?$/, (_, ico, lbl, inv) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Repor esta zona para o multiplicador auto por: {ico} {lbl}{inv}".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv || ''); }],
+            [/^✨ Auto-profil \((\S+) (.+?)( ⇄)?\): (\d+) zón \((.+)\)$/, (_, ico, sh, inv, n, rest) => { const ms = {"sklon a dĺžka": "declive e distância", "rýchlosť": "velocidade", "výkon": "potência", "tep": "ritmo card."}; const rr = rest.replace(' až ', " a ").replace(/preskočených/g, "ignoradas"); return "✨ Auto-perfil ({ico} {short}{inv}): {n} zonas ({rng})".replace('{ico}', ico).replace('{short}', ms[sh] || sh).replace('{inv}', inv || '').replace('{n}', n).replace('{rng}', rr); }]
         ]
     };
 })();
