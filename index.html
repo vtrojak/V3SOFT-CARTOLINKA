@@ -72162,6 +72162,40 @@
         return val / area;
     }
 
+    // C1 spojitý prechod azimutu na sever pre 3D -> 2D bez spätného ťahania a bez prekmitu cez 0°
+    function eval3DOutroTopdownBearing(startB, deltaB, initVelDegPerSec, totalSpanSec, u, aEff = 0.22) {
+        const t = Math.max(0.0, Math.min(1.0, u));
+        const D = deltaB;
+        if (Math.abs(D) < 1e-6) return startB;
+        const v0 = Number.isFinite(initVelDegPerSec) ? initVelDegPerSec : 0.0;
+        const T = Math.max(0.1, totalSpanSec);
+        if (Math.abs(v0) < 0.35) {
+            return startB + D * ease3DOutroDrone(t, aEff, 0.36);
+        }
+        const V0 = v0 * T;
+        if (D * V0 > 0) {
+            // Rovnaký smer ako dobeh animácie: prísne monotónny Hermite bez prekmitu
+            if (Math.abs(V0) <= 2.75 * Math.abs(D)) {
+                const t2 = t * t;
+                const t3 = t2 * t;
+                return startB + V0 * t + (3.0 * D - 2.0 * V0) * t2 + (V0 - 2.0 * D) * t3;
+            }
+            // Veľmi blízko severu pri rýchlejšej rotácii: plynulé dobehnutie na 0° bez prekmitu a bez 360° otočky navyše
+            const uStop = Math.max(0.12, Math.min(1.0, (2.5 * Math.abs(D)) / Math.max(1e-4, Math.abs(V0))));
+            if (t >= uStop) return startB + D;
+            const s = t / uStop;
+            const Vsub = V0 * uStop;
+            const s2 = s * s;
+            const s3 = s2 * s;
+            return startB + Vsub * s + (3.0 * D - 2.0 * Vsub) * s2 + (Vsub - 2.0 * D) * s3;
+        }
+        // Mierny uhol v opačnom smere (< 95° od severu): C1 plynulé zotrvačné dobrzdenie a návrat na sever bez skoku rýchlosti
+        const Vcap = Math.max(-45.0, Math.min(45.0, V0));
+        const t2 = t * t;
+        const t3 = t2 * t;
+        return startB + Vcap * t + (3.0 * D - 2.0 * Vcap) * t2 + (Vcap - 2.0 * D) * t3;
+    }
+
     // Posun cieľového stredu v Web Mercator tak, aby trasa ostala vycentrovaná mimo karty súhrnu bez animovania paddingu
     function compute3DOutroOffsetCenter(pivotMx, pivotMy, zoom, pitchDeg, bearingDeg, shiftRightPx, shiftDownPx) {
         if (Math.abs(shiftRightPx) < 0.05 && Math.abs(shiftDownPx) < 0.05) {
@@ -72183,7 +72217,7 @@
 
     // Krok 2 (v2.624): Širokorádiusový intrinzický nálet Jastraba (plynulý obrat aj pri cieli za chrbtom bez ostrej vlásenky,
     // rovnomerné tempo otáčania podľa dĺžky oblúka a uhlového pokroku + preskok hrebeňov)
-    function buildHawkFlightTrajectory(startLon, startLat, startZoom, startBearing, startEle, targetLon, targetLat, targetZoom, targetPitch, targetEle, has3DTerrain) {
+    function buildHawkFlightTrajectory(startLon, startLat, startZoom, startBearing, startEle, targetLon, targetLat, targetZoom, targetPitch, targetEle, has3DTerrain, preferredOrbitDir = null, hawkOpts = null) {
         const startMx = lonToMerc0X(startLon);
         const startMy = latToMerc0Y(startLat);
         const targetMx = lonToMerc0X(targetLon);
@@ -72192,23 +72226,73 @@
         const dy = targetMy - startMy;
         const L = Math.hypot(dx, dy);
         const distKm = getDistance(startLat, startLon, targetLat, targetLon);
+        const isStaticOrbitStart = Boolean(hawkOpts && hawkOpts.isStaticOrbitStart);
+        const hasClearLiveTurn = Boolean(hawkOpts && hawkOpts.hasClearLiveTurn);
+
+        // Statické krúženie okolo celej trasy (↻ / ↺): zachová pôvodný smer rotácie a plynulo vplachtí po špirále nad cieľ bez leteckého U-obratu
+        if (isStaticOrbitStart && (preferredOrbitDir === 1 || preferredOrbitDir === -1)) {
+            let maxRidgeExcessS = 0;
+            if (has3DTerrain && distKm >= 0.15 && typeof safeQuery3DTerrainElevation === 'function') {
+                for (let si = 1; si < 20; si++) {
+                    const frac = si / 20;
+                    const sLon = merc0XToLon(startMx + dx * frac);
+                    const sLat = merc0YToLat(startMy + dy * frac);
+                    const terrEle = safeQuery3DTerrainElevation(sLon, sLat);
+                    if (terrEle !== null) {
+                        const linEle = startEle + (targetEle - startEle) * frac;
+                        const excess = terrEle - linEle;
+                        if (excess > maxRidgeExcessS) maxRidgeExcessS = excess;
+                    }
+                }
+            }
+            const ridgeLiftEleM = (maxRidgeExcessS > 15) ? Math.min(480, maxRidgeExcessS + 65) : 0;
+            const distZoomArch = Math.max(0, Math.min(0.45, (distKm - 1.4) * 0.045));
+            const ridgeZoomArch = (ridgeLiftEleM > 0) ? Math.min(0.40, ridgeLiftEleM / 680.0) : 0;
+            const transitZoomDip = Math.min(0.80, distZoomArch + ridgeZoomArch);
+            const cruisePitchDip = (distKm >= 0.5) ? Math.min(7.5, Math.max(2.5, (targetPitch - 50) * 0.45)) : 0;
+            const durationSec = Math.max(2.8, Math.min(6.8, 2.8 + Math.min(14.0, distKm) * 0.25));
+            return {
+                isShortHop: false,
+                isStaticSpiral: true,
+                distKm,
+                arcKm: distKm,
+                totalTurnDeg: 0,
+                orbitDir: preferredOrbitDir,
+                durationSec,
+                startMx,
+                startMy,
+                targetMx,
+                targetMy,
+                startBearing,
+                arriveBearing: startBearing,
+                ridgeLiftEleM,
+                transitZoomDip,
+                cruisePitchDip,
+                samplesN: 0,
+                mxArr: null,
+                myArr: null,
+                bearingArr: null
+            };
+        }
 
         const t0x = Math.sin(startBearing * DEG_TO_RAD);
         const t0y = -Math.cos(startBearing * DEG_TO_RAD);
 
-        // Veľmi blízky bod (< 80 m): jemné stočenie na mieste rovno do 1. obletu
+        // Veľmi blízky bod (< 80 m): jemné stočenie na mieste rovno do 1. obletu v zdedenom smere rotácie
         if (L < 1e-7 || distKm < 0.08) {
+            const shortDir = (preferredOrbitDir === -1) ? -1 : 1;
             return {
                 isShortHop: true,
+                isStaticSpiral: false,
                 distKm,
-                orbitDir: 1,
+                orbitDir: shortDir,
                 durationSec: 2.4,
                 startMx,
                 startMy,
                 targetMx,
                 targetMy,
                 startBearing,
-                arriveBearing: startBearing + 18.0,
+                arriveBearing: startBearing + 18.0 * shortDir,
                 ridgeLiftEleM: 0,
                 transitZoomDip: 0,
                 cruisePitchDip: 0,
@@ -72221,9 +72305,15 @@
 
         const dhx = dx / L;
         const dhy = dy / L;
-        // Automatická voľba smeru krúženia (vpravo +1 / vľavo -1) podľa strany príletu
+        // Automatická voľba smeru krúženia (vpravo +1 / vľavo -1): pri aktívnom zatáčaní kamery alebo cieli pred/za kamerou nadviaže na smer dobehu
         const cross = t0x * dhy - t0y * dhx;
-        const orbitDir = (Math.abs(cross) < 0.08 || cross >= 0) ? 1 : -1;
+        const dotFwd = t0x * dhx + t0y * dhy;
+        const prefDirThreshold = hasClearLiveTurn
+            ? ((dotFwd < 0) ? 0.50 : 0.38)
+            : ((dotFwd < 0) ? 0.30 : 0.08);
+        const orbitDir = (Math.abs(cross) < prefDirThreshold && (preferredOrbitDir === 1 || preferredOrbitDir === -1))
+            ? preferredOrbitDir
+            : ((Math.abs(cross) < 0.08 || cross >= 0) ? 1 : -1);
 
         // Lokálna ortonormálna báza (F = smer letu kamery na štarte, S = smer bočného obratu podľa orbitDir)
         const sideX = -t0y * orbitDir;
@@ -72531,17 +72621,19 @@
         };
     }
 
-    function sampleHawkFlightAtEase(hf, ease01) {
+    function sampleHawkFlightAtEase(hf, ease01, archU = ease01) {
         const u = Math.max(0.0, Math.min(1.0, ease01));
-        const arch = Math.pow(Math.sin(Math.PI * u), 1.15);
-        if (!hf || hf.isShortHop || !hf.mxArr) {
+        const uA = Math.max(0.0, Math.min(1.0, Number.isFinite(archU) ? archU : u));
+        const sinPiA = Math.sin(Math.PI * uA);
+        const arch = sinPiA * sinPiA;
+        if (!hf || hf.isShortHop || hf.isStaticSpiral || !hf.mxArr) {
             return {
                 mx: hf ? (hf.startMx + (hf.targetMx - hf.startMx) * u) : 0,
                 my: hf ? (hf.startMy + (hf.targetMy - hf.startMy) * u) : 0,
                 bearing: hf ? (hf.startBearing + (hf.arriveBearing - hf.startBearing) * u) : 0,
-                archLiftEle: 0,
-                archZoomDip: 0,
-                pitchDip: 0
+                archLiftEle: hf ? ((hf.ridgeLiftEleM || 0) * arch) : 0,
+                archZoomDip: hf ? ((hf.transitZoomDip || 0) * arch) : 0,
+                pitchDip: hf ? ((hf.cruisePitchDip || 0) * arch) : 0
             };
         }
         const fIdx = u * hf.samplesN;
@@ -72634,7 +72726,7 @@
         return { liftEleM: 0.0, zoomPull: 0.0, pitchPull: 0.0 };
     }
 
-    function updateHawkLiveTerrainRadar(radarState, centerLon, centerLat, zoom, pitchDeg, bearingDeg, centerEleM, stepDt, has3DTerrain) {
+    function updateHawkLiveTerrainRadar(radarState, centerLon, centerLat, zoom, pitchDeg, bearingDeg, centerEleM, stepDt, has3DTerrain, radarBlend = 1.0) {
         if (!radarState || !has3DTerrain || !map3d || !map3dReady || typeof safeQuery3DTerrainElevation !== 'function') {
             return { zoom, pitch: pitchDeg, ele: centerEleM };
         }
@@ -72684,15 +72776,18 @@
             }
         }
 
+        // Plynulý nábeh protikolízneho radaru (v úvode pre-outra radarBlend 0 -> 1 zabráni prudkému zvislému skoku pri svahu za kamerou)
+        const rb = Math.max(0.0, Math.min(1.0, Number.isFinite(radarBlend) ? radarBlend : 1.0));
         // Rozloženie potrebného nadvihnutia medzi jemnú korekciu výšky, sklonu a zoomu bez straty vycentrovania cieľa
-        const desiredLiftEle = Math.min(260.0, neededLiftM * 0.72);
-        const desiredPitchPull = (neededLiftM > 5.0) ? Math.min(18.0, (neededLiftM / Math.max(120.0, camAboveM)) * 20.0) : 0.0;
-        const desiredZoomPull  = (neededLiftM > 15.0) ? Math.min(1.05, (neededLiftM / Math.max(160.0, camAboveM)) * 0.85) : 0.0;
+        const desiredLiftEle = Math.min(260.0, neededLiftM * 0.72) * rb;
+        const desiredPitchPull = ((neededLiftM > 5.0) ? Math.min(18.0, (neededLiftM / Math.max(120.0, camAboveM)) * 20.0) : 0.0) * rb;
+        const desiredZoomPull  = ((neededLiftM > 15.0) ? Math.min(1.05, (neededLiftM / Math.max(160.0, camAboveM)) * 0.85) : 0.0) * rb;
 
-        // Asymetrický tlmený filter: rýchle mäkké nadvihnutie pred svahom (tau=0.28s), pomalý plynulý návrat (tau=1.65s)
+        // Asymetrický tlmený filter: v úvode náletu mäkšie nadvihnutie (tau 0.75s -> 0.32s pri prílete a oblete), pomalý plynulý návrat (tau=1.65s)
+        const tauUp = 0.75 - 0.43 * rb;
         const smoothVal = (cur, target) => {
             if (dt <= 0) return cur;
-            const tau = (target > cur) ? 0.28 : 1.65;
+            const tau = (target > cur) ? tauUp : 1.65;
             const alpha = 1.0 - Math.exp(-dt / tau);
             return cur + (target - cur) * alpha;
         };
@@ -72708,7 +72803,7 @@
     }
 
     // Jednotný výpočet cieľovej polohy pre filmový 3D záver (zdieľaný medzi plynulým pre-outro prechodom v animateFrame a stepOutro)
-    function compute3DOutroTargetPlan(mode, activeSummaryList, startLon, startLat, startZoom, startBearing, startEle, precomputedBounds = null) {
+    function compute3DOutroTargetPlan(mode, activeSummaryList, startLon, startLat, startZoom, startBearing, startEle, precomputedBounds = null, initialBearingVelDegPerSec = null) {
         const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
         if (!pts || pts.length < 2 || !map3d) return null;
 
@@ -72744,7 +72839,48 @@
         let bearingDeltaDeg = 0;
         let durationSec = clamp3DOutroDurationSec(summary3DOutroDurationSec);
         let orbitSpeedDegPerSec = Math.max(2, Math.min(12, cfg3d.orbitSpeedDegPerSec || 5));
-        let orbitDir = (cfg3d.cameraMode === 'static' && cfg3d.orientation === 'orbit_ccw') ? -1 : 1;
+
+        // Zdedenie smeru rotácie z dobehu animácie (statické krúženie -> živá uhlová rýchlosť kamery -> záverečné zahnutie trasy)
+        let orbitDir = 1;
+        let hasClearLiveRotDir = false;
+        const staticOrientDir = (cfg3d.cameraMode === 'static') ? get3DOrbitDirectionSign(cfg3d.orientation) : 0;
+        if (staticOrientDir !== 0) {
+            orbitDir = staticOrientDir;
+            hasClearLiveRotDir = true;
+        } else if (Number.isFinite(initialBearingVelDegPerSec) && Math.abs(initialBearingVelDegPerSec) >= 0.35) {
+            orbitDir = (initialBearingVelDegPerSec < 0) ? -1 : 1;
+            hasClearLiveRotDir = true;
+        } else {
+            const curvePts = (cfg3d.cameraMode === 'custom' && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC() && customCamState && Array.isArray(customCamState.sampledCurve) && customCamState.sampledCurve.length >= 3)
+                ? customCamState.sampledCurve
+                : pts;
+            const endCurvePt = curvePts[curvePts.length - 1];
+            const getDistC = (p) => Number.isFinite(p.cumDist) ? p.cumDist : (Number.isFinite(p.cumDistKm) ? p.cumDistKm : 0);
+            const cTotalKm = getDistC(endCurvePt) || totalDistKm;
+            if (cTotalKm > 0.08 && curvePts.length >= 3) {
+                const backFarKm = Math.max(0, cTotalKm - Math.min(0.65, cTotalKm * 0.28));
+                const backMidKm = Math.max(0, cTotalKm - Math.min(0.26, cTotalKm * 0.11));
+                let pFar = curvePts[0];
+                let pMid = curvePts[Math.max(0, curvePts.length - 2)];
+                for (let ci = curvePts.length - 2; ci >= 0; ci--) {
+                    if (getDistC(curvePts[ci]) <= backMidKm) { pMid = curvePts[ci]; break; }
+                }
+                for (let ci = curvePts.length - 2; ci >= 0; ci--) {
+                    if (getDistC(curvePts[ci]) <= backFarKm) { pFar = curvePts[ci]; break; }
+                }
+                const d1M = getDistance(pFar.lat, pFar.lon, pMid.lat, pMid.lon) * 1000;
+                const d2M = getDistance(pMid.lat, pMid.lon, endCurvePt.lat, endCurvePt.lon) * 1000;
+                if (d1M > 18 && d2M > 18) {
+                    const b1 = computeGeoBearingDeg(pFar.lat, pFar.lon, pMid.lat, pMid.lon);
+                    const b2 = computeGeoBearingDeg(pMid.lat, pMid.lon, endCurvePt.lat, endCurvePt.lon);
+                    const endTurnDeg = normalize3DAngleDeltaDeg(b1, b2);
+                    if (Math.abs(endTurnDeg) >= 3.0) {
+                        orbitDir = (endTurnDeg < 0) ? -1 : 1;
+                    }
+                }
+            }
+        }
+        const preferredHawkOrbitDir = orbitDir;
 
         let baseTargetZoom = startZoom;
         let hawkValidationSnapshot = null;
@@ -72760,21 +72896,28 @@
             baseTargetZoom = hawkVal.recZoom;
             targetPitch = Math.min(MAP3D_MAX_PITCH, hawkVal.recPitch);
             orbitSpeedDegPerSec = 360.0 / clampHawkPeriodSec(summaryHawkPeriodSec);
-            bearingDeltaDeg = 18.0;
+            bearingDeltaDeg = 18.0 * orbitDir;
         } else if (mode === 'summit_orbit') {
             targetLon = lastPt.lon;
             targetLat = lastPt.lat;
             baseTargetZoom = Math.max(12.8, Math.min(15.6, startZoom - 0.45));
             targetPitch = Math.min(MAP3D_MAX_PITCH, Math.max(52, cfg3d.pitch));
-            bearingDeltaDeg = 22.0 * orbitDir;
+            bearingDeltaDeg = 0.0;
         } else {
             if (mode === 'topdown') {
                 targetPitch = 0;
-                bearingDeltaDeg = normalize3DAngleDeltaDeg(startBearing, 0);
+                let tdDelta = normalize3DAngleDeltaDeg(startBearing, 0);
+                // Pri zreteľnej rotácii a odklone >= 95° od severu pokračujeme na sever v smere dobehu kamery bez reverzu
+                if (hasClearLiveRotDir && tdDelta !== 0 && Math.sign(tdDelta) !== orbitDir && Math.abs(tdDelta) >= 95) {
+                    tdDelta += orbitDir * 360;
+                }
+                bearingDeltaDeg = tdDelta;
             } else {
                 targetPitch = Math.min(MAP3D_MAX_PITCH, Math.max(46, Math.min(60, cfg3d.pitch)));
-                // Pri špirálovom Oddialenie + Pomalý oblet riadi otáčanie plynulý špirálový nábeh orbitAccDeg už od začiatku oddialenia
-                bearingDeltaDeg = (mode === 'pullback_orbit') ? 0.0 : (14.0 * orbitDir);
+                // Pri Plynulom oddialení tlmíme extra pootočenie podľa aktuálnej rotácie kamery, aby kamera pred zastavením nezrýchľovala
+                const absInitRot = Number.isFinite(initialBearingVelDegPerSec) ? Math.abs(initialBearingVelDegPerSec) : 0;
+                const pullExtraDeg = Math.max(0.0, 14.0 - absInitRot * 2.2);
+                bearingDeltaDeg = (mode === 'pullback_orbit') ? 0.0 : (pullExtraDeg * orbitDir);
             }
             const targetBearingForBounds = (mode === 'pullback_orbit')
                 ? (startBearing + orbitDir * orbitSpeedDegPerSec * durationSec * 0.85)
@@ -72808,7 +72951,11 @@
         if (mode === 'hawk_orbit') {
             hawkFlight = buildHawkFlightTrajectory(
                 startLon, startLat, startZoom, startBearing, startEle,
-                targetLon, targetLat, baseTargetZoom, targetPitch, targetEle, has3DTerrain
+                targetLon, targetLat, baseTargetZoom, targetPitch, targetEle, has3DTerrain, preferredHawkOrbitDir,
+                {
+                    isStaticOrbitStart: (staticOrientDir !== 0),
+                    hasClearLiveTurn: Boolean(Number.isFinite(initialBearingVelDegPerSec) && Math.abs(initialBearingVelDegPerSec) >= 1.5)
+                }
             );
             durationSec = hawkFlight.durationSec;
             orbitDir = hawkFlight.orbitDir;
@@ -72876,6 +73023,10 @@
             const c = Math.max(0.0, Math.min(1.0, x));
             return c * c * (3.0 - 2.0 * c);
         };
+        const smoother01 = (x) => {
+            const c = Math.max(0.0, Math.min(1.0, x));
+            return c * c * c * (c * (c * 6.0 - 15.0) + 10.0);
+        };
 
         let plan = null;
         let liveMx = 0;
@@ -72890,6 +73041,11 @@
         let liveVPitch = 0;
         let liveVEle = 0;
         let targetBearingAbs = 0;
+        let curOutroBearing = 0;
+        let prevEase = 0;
+        let prevBfBearing = 0;
+        let topdownStartBearing = 0;
+        let topdownInitVel = 0;
         let outroElapsedSec = 0;
         let totalOutroSpanSec = 8;
         let aEff = 0.22;
@@ -72912,6 +73068,15 @@
             totalOutroSpanSec = preState.totalSpanSec;
             aEff = preState.aEff;
             orbitAccDeg = preState.orbitAccDeg || 0;
+            curOutroBearing = Number.isFinite(preState.curOutroBearing) ? preState.curOutroBearing : unwrappedLiveBearing;
+            prevEase = Number.isFinite(preState.prevEase)
+                ? preState.prevEase
+                : ease3DOutroDrone(Math.min(1.0, outroElapsedSec / Math.max(0.1, totalOutroSpanSec)), aEff, 0.36);
+            prevBfBearing = Number.isFinite(preState.prevBfBearing)
+                ? preState.prevBfBearing
+                : ((plan.hawkFlight) ? sampleHawkFlightAtEase(plan.hawkFlight, prevEase).bearing : unwrappedLiveBearing);
+            topdownStartBearing = Number.isFinite(preState.topdownStartBearing) ? preState.topdownStartBearing : unwrappedLiveBearing;
+            topdownInitVel = Number.isFinite(preState.topdownInitVel) ? preState.topdownInitVel : 0;
             if (preState.hawkRadarState) {
                 hawkRadarState = {
                     liftEleM: preState.hawkRadarState.liftEleM || 0,
@@ -72938,6 +73103,10 @@
             liveZoom = map3d.getZoom();
             livePitch = map3d.getPitch();
             unwrappedLiveBearing = map3d.getBearing();
+            curOutroBearing = unwrappedLiveBearing;
+            topdownStartBearing = unwrappedLiveBearing;
+            topdownInitVel = 0;
+            prevEase = 0;
             liveMx = lonToMerc0X(startLon);
             liveMy = latToMerc0Y(startLat);
             if (has3DTerrainNow) {
@@ -72951,11 +73120,16 @@
                     liveEle = (qStart !== null) ? qStart : 0;
                 }
             }
-            plan = compute3DOutroTargetPlan(mode, activeSummaryList, startLon, startLat, liveZoom, unwrappedLiveBearing, liveEle, null);
+            const cfg3dDirect = get3DCameraSettings(true);
+            const directInitBearingVel = (cfg3dDirect.cameraMode === 'static')
+                ? (get3DOrbitDirectionSign(cfg3dDirect.orientation) * (cfg3dDirect.orbitSpeedDegPerSec || 0))
+                : null;
+            plan = compute3DOutroTargetPlan(mode, activeSummaryList, startLon, startLat, liveZoom, unwrappedLiveBearing, liveEle, null, directInitBearingVel);
             if (!plan) return false;
             targetBearingAbs = unwrappedLiveBearing + plan.bearingDeltaDeg;
+            prevBfBearing = plan.hawkFlight ? plan.hawkFlight.startBearing : unwrappedLiveBearing;
             totalOutroSpanSec = plan.durationSec;
-            aEff = 0.22;
+            aEff = (mode === 'hawk_orbit') ? 0.28 : 0.22;
         }
 
         const has3DTerrain = plan.has3DTerrain;
@@ -72999,7 +73173,7 @@
         const summaryRevealSec = isHawkFlight
             ? (totalOutroSpanSec * 0.92)
             : (preState ? (preState.elapsedSec + durationSec * 0.78) : (durationSec * 0.82));
-        let phase2Bearing = targetBearingAbs + orbitAccDeg;
+        let phase2Bearing = (mode === 'topdown') ? (targetBearingAbs + orbitAccDeg) : curOutroBearing;
 
         // VSync snapping s okamžitým zdedením uzamknutej frekvencie aj timestampu poslednej snímky (0 zamrznutých snímok)
         const OUTRO_VSYNC_RATES = [50, 60, 75, 90, 100, 120, 144, 165, 240];
@@ -73112,6 +73286,7 @@
             cleanElapsedSec += stepDt;
 
             // Exponenciálny dobeh zotrvačnosti pôvodnej kamery po preťatí cieľa (zachováva 100 % C1 plynulosť bez dupnutia na brzdu)
+            let dLiveBearingStep = 0;
             if (stepDt > 0) {
                 const tauPos = 0.55;
                 const tauAng = 0.50;
@@ -73125,9 +73300,10 @@
                 liveVxMerc *= dampP;
                 liveVyMerc *= dampP;
                 liveVEle *= dampP;
-                unwrappedLiveBearing += liveVBearing * intA;
+                // Živú uhlovú rýchlosť držíme bez predčasného exponenciálneho prepadu — plynulo ju preberá váha prechodu (nulové kolísanie tempa)
+                dLiveBearingStep = liveVBearing * stepDt;
+                unwrappedLiveBearing += dLiveBearingStep;
                 livePitch = Math.max(0, Math.min(MAP3D_DRONE_FLIGHT_MAX_PITCH, livePitch + liveVPitch * intA));
-                liveVBearing *= dampA;
                 liveVPitch *= dampA;
             }
 
@@ -73139,6 +73315,8 @@
             if (outroElapsedSec < totalOutroSpanSec) {
                 const uCam = outroElapsedSec / Math.max(0.1, totalOutroSpanSec);
                 const ease = ease3DOutroDrone(uCam, aEff, 0.36);
+                const dEase = Math.max(0.0, ease - prevEase);
+                prevEase = ease;
                 const uClean = Math.min(1.0, cleanElapsedSec / Math.max(0.1, durationSec));
 
                 const dynTargetZoom = getEffectiveOutroZoom();
@@ -73153,11 +73331,9 @@
 
                 let curPivotMx, curPivotMy, curPitch, curBearing, curEle, curShiftRight, curShiftDown, effZoomFrame = curZoom;
                 if (isHawkFlight) {
-                    const bf = sampleHawkFlightAtEase(plan.hawkFlight, ease);
-                    // Plynulé odpútanie zo živej trajektórie dronu na Bézierov oblúk (0..22 % bez trhnutia)
-                    const wCurve = smooth01(uCam / 0.22);
-                    curPivotMx = liveMx + (bf.mx - liveMx) * wCurve;
-                    curPivotMy = liveMy + (bf.my - liveMy) * wCurve;
+                    const bf = sampleHawkFlightAtEase(plan.hawkFlight, ease, uCam);
+                    const dBfBearing = bf.bearing - prevBfBearing;
+                    prevBfBearing = bf.bearing;
                     // Prílet plynulo dosadá rovno na zväčšený vstupný rádius a náklon 1. eliptického obletu (0 skok na začiatku Fázy 2)
                     const hawkEntryTargetZoom = Math.max(4.0, dynTargetZoom + HAWK_ENTRY_ZOOM_OFFSET);
                     const hawkEntryCurZoom = liveZoom + (hawkEntryTargetZoom - liveZoom) * ease;
@@ -73165,13 +73341,34 @@
                     liveOrbitZoom = dynTargetZoom;
                     const hawkEntryTargetPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, targetPitch + HAWK_ENTRY_PITCH_OFFSET));
                     curPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, (livePitch + (hawkEntryTargetPitch - livePitch) * ease) - bf.pitchDip));
-                    if (stepDt > 0) {
-                        const orbitRamp = smooth01((uCam - 0.62) / 0.38);
-                        orbitAccDeg += orbitDir * orbitSpeedDegPerSec * orbitRamp * stepDt;
+
+                    if (plan.hawkFlight.isStaticSpiral) {
+                        // Statické krúženie -> Jastrab: opticky rovnomerný priamy presun na vrchol + prísne monotónny C2 prechod uhlovej rýchlosti v tom istom smere
+                        const hInv0 = Math.pow(2, -liveZoom);
+                        const hInv1 = Math.pow(2, -hawkEntryTargetZoom);
+                        const hUseScale = Math.abs(hawkEntryTargetZoom - liveZoom) > 0.05 && Math.abs(hInv1 - hInv0) > 1e-12;
+                        const hAlphaPos = hUseScale
+                            ? Math.max(0.0, Math.min(1.0, (Math.pow(2, -hawkEntryCurZoom) - hInv0) / (hInv1 - hInv0)))
+                            : ease;
+                        curPivotMx = liveMx + (targetPivotMx - liveMx) * hAlphaPos;
+                        curPivotMy = liveMy + (targetPivotMy - liveMy) * hAlphaPos;
+                        const wOrbHawk = smoother01(uCam / 0.88);
+                        const dOrbHawk = (stepDt > 0) ? (orbitDir * orbitSpeedDegPerSec * stepDt) : 0;
+                        curOutroBearing += (1.0 - wOrbHawk) * dLiveBearingStep + wOrbHawk * dOrbHawk;
+                        curBearing = curOutroBearing;
+                        curEle = liveEle + (targetEle - liveEle) * hAlphaPos + bf.archLiftEle;
+                    } else {
+                        // Let -> Jastrab: pozvoľné C2 kvintické odlepenie od živej polohy (0..72 %) bez krátkodobého zrýchlenia
+                        const wCurve = smoother01(uCam / 0.72);
+                        curPivotMx = bf.mx + (liveMx - plan.hawkFlight.startMx) * (1.0 - wCurve);
+                        curPivotMy = bf.my + (liveMy - plan.hawkFlight.startMy) * (1.0 - wCurve);
+                        const wStart = 0.5 * (1.0 - Math.cos(Math.PI * Math.min(1.0, uCam / Math.max(0.02, aEff))));
+                        const wEnd = 0.5 * (1.0 - Math.cos(Math.PI * Math.max(0.0, Math.min(1.0, (uCam - 0.64) / 0.36))));
+                        const dOrbHawk = (stepDt > 0) ? (orbitDir * orbitSpeedDegPerSec * stepDt) : 0;
+                        curOutroBearing += (1.0 - wStart) * dLiveBearingStep + dBfBearing + wEnd * dOrbHawk;
+                        curBearing = curOutroBearing;
+                        curEle = liveEle + (targetEle - liveEle) * ease + bf.archLiftEle;
                     }
-                    // Pohľad v smere letu Jastraba s plynulým vtočením do 1. obletu
-                    curBearing = unwrappedLiveBearing + (bf.bearing - unwrappedLiveBearing) * wCurve + orbitAccDeg;
-                    curEle = liveEle + (targetEle - liveEle) * ease + bf.archLiftEle;
                     // Bočný posun (karta súhrnu + jemné bočné obzeranie sa Jastraba za bodom) nastúpi plynulo pri prílete
                     const shiftEase = smooth01((uCam - 0.68) / 0.32);
                     curShiftRight = (fullShiftRightPx + hawkGlanceRightPx) * shiftEase;
@@ -73180,15 +73377,21 @@
                     curPivotMx = liveMx + (targetPivotMx - liveMx) * alphaPos;
                     curPivotMy = liveMy + (targetPivotMy - liveMy) * alphaPos;
                     curPitch = livePitch + (targetPitch - livePitch) * ease;
-                    if (isOrbitMode && stepDt > 0) {
-                        // Pri Oddialenie + Pomalý oblet tvorí špirálu: plynulo sa roztočí hneď od začiatku oddialenia (prvých 30 % nábeh -> 100 % plynulý oblet)
-                        // Pri Oblete cieľa sa rotácia primiešava v záverečných 45 % priblíženia
-                        const orbitRamp = (mode === 'pullback_orbit')
-                            ? smooth01(uCam / 0.30)
-                            : smooth01((uCam - 0.55) / 0.45);
-                        orbitAccDeg += orbitDir * orbitSpeedDegPerSec * orbitRamp * stepDt;
+                    if (mode === 'topdown') {
+                        curBearing = eval3DOutroTopdownBearing(topdownStartBearing, plan.bearingDeltaDeg, topdownInitVel, totalOutroSpanSec, uCam, aEff);
+                        curOutroBearing = curBearing;
+                    } else if (isOrbitMode) {
+                        // C2 kvintický monotónny prechod uhlovej rýchlosti dobehu animácie na rýchlosť obletu v rovnakom smere
+                        const rampSpan = (mode === 'pullback_orbit') ? 0.45 : 0.55;
+                        const wOrb = smoother01(uCam / rampSpan);
+                        const dOrb = (stepDt > 0) ? (orbitDir * orbitSpeedDegPerSec * stepDt) : 0;
+                        curOutroBearing += (1.0 - wOrb) * dLiveBearingStep + wOrb * dOrb;
+                        curBearing = curOutroBearing;
+                    } else {
+                        // Plynulé oddialenie: dobeh pôvodnej rotácie plynulo a monotónne doznieva až do zastavenia
+                        curOutroBearing += (1.0 - ease) * dLiveBearingStep + plan.bearingDeltaDeg * dEase;
+                        curBearing = curOutroBearing;
                     }
-                    curBearing = unwrappedLiveBearing + (targetBearingAbs - unwrappedLiveBearing) * ease + orbitAccDeg;
                     curEle = liveEle + (targetEle - liveEle) * alphaPos;
                     curShiftRight = fullShiftRightPx * ease;
                     curShiftDown = fullShiftDownPx * ease;
@@ -73235,7 +73438,8 @@
                 if (isHawkFlight) {
                     const p1Lon = merc0XToLon(curPivotMx);
                     const p1Lat = merc0YToLat(curPivotMy);
-                    const radRes = updateHawkLiveTerrainRadar(hawkRadarState, p1Lon, p1Lat, effZoomFrame, curPitch, curBearing, curEle, stepDt, has3DTerrain);
+                    const p1RadarBlend = smoother01(uCam / 0.30);
+                    const radRes = updateHawkLiveTerrainRadar(hawkRadarState, p1Lon, p1Lat, effZoomFrame, curPitch, curBearing, curEle, stepDt, has3DTerrain, p1RadarBlend);
                     finalP1Zoom = radRes.zoom;
                     finalP1Pitch = radRes.pitch;
                     finalP1Ele = radRes.ele;
@@ -73339,7 +73543,11 @@
                 outro3DRaf = requestAnimationFrame(stepOutro);
             } else {
                 const finalZ = getEffectiveOutroZoom();
-                const finalBearing = targetBearingAbs;
+                if (mode === 'pullback' && prevEase < 1.0) {
+                    curOutroBearing += plan.bearingDeltaDeg * (1.0 - prevEase);
+                    prevEase = 1.0;
+                }
+                const finalBearing = (mode === 'topdown') ? targetBearingAbs : curOutroBearing;
                 const finalCenter = compute3DOutroOffsetCenter(targetPivotMx, targetPivotMy, finalZ, targetPitch, finalBearing, fullShiftRightPx, fullShiftDownPx);
                 applyOutroCamera(finalCenter, finalZ, targetPitch, finalBearing, targetEle);
                 outro3DRaf = null;
@@ -75822,8 +76030,12 @@
                     liveCamPitch = cfg3d.pitch;
                     liveCamBearing = renderBearing;
                     if (has3DTerrain) {
-                        const curStaticEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
-                        liveCamEle = Number.isFinite(curStaticEle) ? curStaticEle : 0;
+                        if (outro3DPreBlendState && Number.isFinite(outro3DPreBlendState.staticStartEle)) {
+                            liveCamEle = outro3DPreBlendState.staticStartEle;
+                        } else {
+                            const curStaticEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
+                            liveCamEle = Number.isFinite(curStaticEle) ? curStaticEle : 0;
+                        }
                     }
                     hasValidLiveCam = true;
                 }
@@ -75842,6 +76054,16 @@
                                 : Math.max(0, ((activePoints.length - 1) - currFloatIndex) / Math.max(1e-6, pointsRatePerSec));
                     if (remSec <= preOutroLeadSec) {
                         const activeSummaryPre = summaryItems.filter(s => s.enabled);
+                        let liveInitBearingVel = 0;
+                        let isStaticOrbitPre = false;
+                        if (cameraMode === 'follow') {
+                            liveInitBearingVel = Number.isFinite(cam3dBearingVel) ? cam3dBearingVel : 0;
+                        } else if (!useTripodStatic) {
+                            const cfgPre3d = get3DCameraSettings();
+                            const preSign = get3DOrbitDirectionSign(cfgPre3d.orientation);
+                            isStaticOrbitPre = (preSign !== 0);
+                            liveInitBearingVel = preSign * (cfgPre3d.orbitSpeedDegPerSec || 0);
+                        }
                         const prePlan = compute3DOutroTargetPlan(
                             summary3DOutroMode,
                             activeSummaryPre,
@@ -75850,12 +76072,15 @@
                             liveCamZoom,
                             liveCamBearing,
                             liveCamEle,
-                            precomputedRouteBounds
+                            precomputedRouteBounds,
+                            liveInitBearingVel
                         );
                         if (prePlan) {
                             const effPreLead = Math.max(0.25, remSec);
                             const effTotalSpan = prePlan.durationSec + effPreLead;
-                            const aEff = Math.min(0.22, Math.max(0.11, 2.2 / effTotalSpan));
+                            const aEff = (prePlan.mode === 'hawk_orbit')
+                                ? Math.min(0.32, Math.max(0.24, 2.5 / effTotalSpan))
+                                : Math.min(0.22, Math.max(0.11, 2.2 / effTotalSpan));
                             outro3DPreBlendState = {
                                 plan: prePlan,
                                 activeSummaryList: activeSummaryPre,
@@ -75863,6 +76088,12 @@
                                 totalSpanSec: effTotalSpan,
                                 aEff,
                                 orbitAccDeg: 0,
+                                prevEase: 0,
+                                prevBfBearing: prePlan.hawkFlight ? prePlan.hawkFlight.startBearing : liveCamBearing,
+                                topdownStartBearing: liveCamBearing,
+                                topdownInitVel: liveInitBearingVel,
+                                curOutroBearing: liveCamBearing,
+                                staticStartEle: (cameraMode !== 'follow' && !useTripodStatic && cam3dStaticCenter && has3DTerrain) ? liveCamEle : null,
                                 hawkRadarState: createHawkRadarState(),
                                 targetBearingAbs: liveCamBearing + prePlan.bearingDeltaDeg,
                                 lastLiveBearing: liveCamBearing,
@@ -75892,7 +76123,8 @@
 
                     const liveMxNow = lonToMerc0X(liveCamLon);
                     const liveMyNow = latToMerc0Y(liveCamLat);
-                    po.unwrappedLiveBearing += normalize3DAngleDeltaDeg(po.lastLiveBearing, liveCamBearing);
+                    const dLiveBearingPre = normalize3DAngleDeltaDeg(po.lastLiveBearing, liveCamBearing);
+                    po.unwrappedLiveBearing += dLiveBearingPre;
                     po.lastLiveBearing = liveCamBearing;
                     po.liveMx = liveMxNow;
                     po.liveMy = liveMyNow;
@@ -75903,6 +76135,8 @@
 
                     const uCam = Math.min(1.0, po.elapsedSec / Math.max(0.1, po.totalSpanSec));
                     const ease = ease3DOutroDrone(uCam, po.aEff, 0.36);
+                    const dEasePre = Math.max(0.0, ease - po.prevEase);
+                    po.prevEase = ease;
                     const isHawkPre = Boolean(plan.mode === 'hawk_orbit' && plan.hawkFlight);
                     const hawkPreMaxZ = (isHawkPre && plan.hawkValidation && Number.isFinite(plan.hawkValidation.minSafeZoom))
                         ? Math.min(16.6, plan.hawkValidation.minSafeZoom + 0.6)
@@ -75917,26 +76151,48 @@
                         : ease;
                     const preOrbitDir = (plan.orbitDir === -1) ? -1 : 1;
 
+                    const smootherPre = (x) => {
+                        const c = Math.max(0.0, Math.min(1.0, x));
+                        return c * c * c * (c * (c * 6.0 - 15.0) + 10.0);
+                    };
                     let curPivotMx, curPivotMy, curShiftRight, curShiftDown;
                     if (isHawkPre) {
-                        const bfPre = sampleHawkFlightAtEase(plan.hawkFlight, ease);
-                        const wc = Math.max(0.0, Math.min(1.0, uCam / 0.22));
-                        const wCurve = wc * wc * (3.0 - 2.0 * wc);
-                        curPivotMx = liveMxNow + (bfPre.mx - liveMxNow) * wCurve;
-                        curPivotMy = liveMyNow + (bfPre.my - liveMyNow) * wCurve;
+                        const bfPre = sampleHawkFlightAtEase(plan.hawkFlight, ease, uCam);
+                        const dBfBearingPre = bfPre.bearing - po.prevBfBearing;
+                        po.prevBfBearing = bfPre.bearing;
                         const hawkPreEntryZoom = Math.max(4.0, dynTargetZoom + HAWK_ENTRY_ZOOM_OFFSET);
                         const hawkPreCurZoom = liveCamZoom + (hawkPreEntryZoom - liveCamZoom) * ease;
                         finalCamZoom = Math.max(4.0, Math.min(17.5, hawkPreCurZoom - bfPre.archZoomDip));
                         const hawkPreEntryPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, plan.targetPitch + HAWK_ENTRY_PITCH_OFFSET));
                         finalCamPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, (liveCamPitch + (hawkPreEntryPitch - liveCamPitch) * ease) - bfPre.pitchDip));
-                        if (stepDt > 0) {
-                            const rc = Math.max(0.0, Math.min(1.0, (uCam - 0.62) / 0.38));
-                            const orbitRamp = rc * rc * (3.0 - 2.0 * rc);
-                            po.orbitAccDeg += preOrbitDir * plan.orbitSpeedDegPerSec * orbitRamp * stepDt;
+
+                        if (plan.hawkFlight.isStaticSpiral) {
+                            const hInv0 = Math.pow(2, -liveCamZoom);
+                            const hInv1 = Math.pow(2, -hawkPreEntryZoom);
+                            const hUseScale = Math.abs(hawkPreEntryZoom - liveCamZoom) > 0.05 && Math.abs(hInv1 - hInv0) > 1e-12;
+                            const hAlphaPos = hUseScale
+                                ? Math.max(0.0, Math.min(1.0, (Math.pow(2, -hawkPreCurZoom) - hInv0) / (hInv1 - hInv0)))
+                                : ease;
+                            curPivotMx = liveMxNow + (plan.targetPivotMx - liveMxNow) * hAlphaPos;
+                            curPivotMy = liveMyNow + (plan.targetPivotMy - liveMyNow) * hAlphaPos;
+                            const wOrbHawkPre = smootherPre(uCam / 0.88);
+                            const dOrbHawkPre = (stepDt > 0) ? (preOrbitDir * plan.orbitSpeedDegPerSec * stepDt) : 0;
+                            po.curOutroBearing += (1.0 - wOrbHawkPre) * dLiveBearingPre + wOrbHawkPre * dOrbHawkPre;
+                            finalCamBearing = po.curOutroBearing;
+                            finalCamEle = liveCamEle + (plan.targetEle - liveCamEle) * hAlphaPos + bfPre.archLiftEle;
+                        } else {
+                            const wCurve = smootherPre(uCam / 0.72);
+                            curPivotMx = bfPre.mx + (liveMxNow - plan.hawkFlight.startMx) * (1.0 - wCurve);
+                            curPivotMy = bfPre.my + (liveMyNow - plan.hawkFlight.startMy) * (1.0 - wCurve);
+                            const wStartPre = 0.5 * (1.0 - Math.cos(Math.PI * Math.min(1.0, uCam / Math.max(0.02, po.aEff))));
+                            const wEndPre = 0.5 * (1.0 - Math.cos(Math.PI * Math.max(0.0, Math.min(1.0, (uCam - 0.64) / 0.36))));
+                            const dOrbHawkPre = (stepDt > 0) ? (preOrbitDir * plan.orbitSpeedDegPerSec * stepDt) : 0;
+                            po.curOutroBearing += (1.0 - wStartPre) * dLiveBearingPre + dBfBearingPre + wEndPre * dOrbHawkPre;
+                            finalCamBearing = po.curOutroBearing;
+                            finalCamEle = liveCamEle + (plan.targetEle - liveCamEle) * ease + bfPre.archLiftEle;
                         }
-                        finalCamBearing = po.unwrappedLiveBearing + (bfPre.bearing - po.unwrappedLiveBearing) * wCurve + po.orbitAccDeg;
-                        finalCamEle = liveCamEle + (plan.targetEle - liveCamEle) * ease + bfPre.archLiftEle;
                         if (po.hawkRadarState) {
+                            const preRadarBlend = smootherPre(uCam / 0.30);
                             const preRad = updateHawkLiveTerrainRadar(
                                 po.hawkRadarState,
                                 merc0XToLon(curPivotMx),
@@ -75946,7 +76202,8 @@
                                 finalCamBearing,
                                 finalCamEle,
                                 stepDt,
-                                has3DTerrain
+                                has3DTerrain,
+                                preRadarBlend
                             );
                             finalCamZoom = preRad.zoom;
                             finalCamPitch = preRad.pitch;
@@ -75962,14 +76219,19 @@
                         curPivotMx = liveMxNow + (plan.targetPivotMx - liveMxNow) * alphaPos;
                         curPivotMy = liveMyNow + (plan.targetPivotMy - liveMyNow) * alphaPos;
                         finalCamPitch = liveCamPitch + (plan.targetPitch - liveCamPitch) * ease;
-                        if (plan.isOrbitMode && stepDt > 0) {
-                            const rc = (plan.mode === 'pullback_orbit')
-                                ? Math.max(0.0, Math.min(1.0, uCam / 0.30))
-                                : Math.max(0.0, Math.min(1.0, (uCam - 0.55) / 0.45));
-                            const orbitRamp = rc * rc * (3.0 - 2.0 * rc);
-                            po.orbitAccDeg += preOrbitDir * plan.orbitSpeedDegPerSec * orbitRamp * stepDt;
+                        if (plan.mode === 'topdown') {
+                            finalCamBearing = eval3DOutroTopdownBearing(po.topdownStartBearing, plan.bearingDeltaDeg, po.topdownInitVel, po.totalSpanSec, uCam, po.aEff);
+                            po.curOutroBearing = finalCamBearing;
+                        } else if (plan.isOrbitMode) {
+                            const rampSpan = (plan.mode === 'pullback_orbit') ? 0.45 : 0.55;
+                            const wOrb = smootherPre(uCam / rampSpan);
+                            const dOrb = (stepDt > 0) ? (preOrbitDir * plan.orbitSpeedDegPerSec * stepDt) : 0;
+                            po.curOutroBearing += (1.0 - wOrb) * dLiveBearingPre + wOrb * dOrb;
+                            finalCamBearing = po.curOutroBearing;
+                        } else {
+                            po.curOutroBearing += (1.0 - ease) * dLiveBearingPre + plan.bearingDeltaDeg * dEasePre;
+                            finalCamBearing = po.curOutroBearing;
                         }
-                        finalCamBearing = po.unwrappedLiveBearing + (po.targetBearingAbs - po.unwrappedLiveBearing) * ease + po.orbitAccDeg;
                         finalCamZoom = curZoom;
                         finalCamEle = liveCamEle + (plan.targetEle - liveCamEle) * alphaPos;
                         curShiftRight = plan.fullShiftRightPx * ease;
@@ -76645,7 +76907,7 @@
                             liveVel = {
                                 vxMerc: 0,
                                 vyMerc: 0,
-                                vBearing: get3DOrbitDirectionSign(cfgEnd.orientation) * cfgEnd.orbitSpeedDegPerSec,
+                                vBearing: useTripodStatic ? 0 : (get3DOrbitDirectionSign(cfgEnd.orientation) * cfgEnd.orbitSpeedDegPerSec),
                                 vPitch: 0,
                                 vEle: 0
                             };
@@ -110702,7 +110964,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Predchádzajúce verzie',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: 'Drobné opravy zobrazovania mapy.'
+                    text: 'Drobné opravy zobrazovania mapy a plynulé nadviazanie smeru rotácie pri prechode do 3D outra.'
                 },
                 items: [
                     '<strong>Obojsmerné <code>Pomalé krúženie ↻ / ↺ (Celá trasa)</code> v 3D kamere (PC &amp; Mobil):</strong> V roletke <em>Orientácia 3D kamery</em> sú teraz dve nezávislé voľby smeru krúženia okolo celej trasy — <strong>v smere (<code>↻</code>)</strong> aj <strong>proti smeru hodinových ručičiek (<code>↺</code>)</strong>, aby sa okružné horské trasy dali oblietať v rovnakom smere ako jazdec bez zakrývania reliéfom. Plne podporované v 3D animácii, časovej osi (<em>Timeline</em>), plynulom prechode do 3D záverov aj v projektoch <code>.clink</code>.',
@@ -110802,7 +111064,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Previous versions',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: 'Minor map display fixes.'
+                    text: 'Minor map display fixes and seamless rotation-direction continuity into 3D outros.'
                 },
                 items: [
                     '<strong>Bidirectional <code>Slow Orbit ↻ / ↺ (Full Route)</code> in 3D Camera (PC &amp; Mobile):</strong> Two independent orbit direction options in <em>3D Camera Orientation</em> — <strong>clockwise (<code>↻</code>)</strong> and <strong>counter-clockwise (<code>↺</code>)</strong> — so circular mountain routes can be orbited in the same direction as the rider without terrain hiding the track. Fully supported in 3D playback, <em>Timeline</em> scrub/resume, smooth 3D outro transitions, and <code>.clink</code> projects.',
