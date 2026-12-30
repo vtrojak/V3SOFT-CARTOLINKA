@@ -59151,6 +59151,7 @@
                 tileSize: 256,
                 isTopoSingleLayer: Boolean(apiKey),
                 isAerialSingleLayer: Boolean(apiKey),
+                isSatelliteBasemap: true,
                 topoLockProvider: apiKey ? 'mapy_aerial' : null,
                 apiKey: apiKey
             };
@@ -59166,13 +59167,13 @@
             };
         }
         if (style === 'esri_imagery') {
-            return { tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], useDem: true, maxzoom: 19, tileSize: 256 };
+            return { tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], useDem: true, maxzoom: 19, tileSize: 256, isSatelliteBasemap: true };
         }
         if (style === 'esri_imagery_api') {
             if (!esriApiKey) {
                 return { solidColor: '#111111', tiles: null, useDem: true };
             }
-            return { tiles: [`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(esriApiKey)}`], useDem: true, maxzoom: 19, tileSize: 256 };
+            return { tiles: [`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(esriApiKey)}`], useDem: true, maxzoom: 19, tileSize: 256, isSatelliteBasemap: true };
         }
         if (style === 'esri_topo') {
             return {
@@ -59199,9 +59200,9 @@
             };
         }
         if (style === 'satellite') {
-            return { tiles: ['https://mt0.google.com/vt/lyrs=s&hl=sk&x={x}&y={y}&z={z}'], useDem: true, maxzoom: 20, tileSize: 256 };
+            return { tiles: ['https://mt0.google.com/vt/lyrs=s&hl=sk&x={x}&y={y}&z={z}'], useDem: true, maxzoom: 20, tileSize: 256, isSatelliteBasemap: true };
         }
-        return { tiles: ['https://mt0.google.com/vt/lyrs=y&hl=sk&x={x}&y={y}&z={z}'], useDem: true, maxzoom: 20, tileSize: 256 };
+        return { tiles: ['https://mt0.google.com/vt/lyrs=y&hl=sk&x={x}&y={y}&z={z}'], useDem: true, maxzoom: 20, tileSize: 256, isSatelliteBasemap: true };
     }
 
     function get3DMaxTileCacheSize(bufferVal) {
@@ -59215,53 +59216,59 @@
     }
 
     // Zamknutie stropu detailu rastrového podkladu:
-    // - Sledovať čiaru / Koľajnica: presný letový zoom Math.ceil(z3d) (zhoda s prewarmom = nulové doskakovanie dlaždíc pri objektíve)
+    // - V editore (forPlayback = false): satelitné a letecké podklady držia min. Z16 na PC (Z15 na mobile) pre ostrý náhľad aj pri nízkom zoome posuvníka
+    // - Pri prehrávaní (forPlayback = true): presný letový zoom Math.ceil(z3d) zladený s prewarmom (nulové doskakovanie dlaždíc pri objektíve)
     // - Mapy.com Letecká (topolock://): jednotná 1-vrstvová paleta od objektívu až za hrebeň bez prechodu Z15 <-> Z16
-    // - Celá trasa (static): ostré popredie s garantovaným rozsahom dz <= 2 pri jednovrstvových mapách
-    function get3DLockedBasemapMaxZoom(cfg) {
+    function get3DLockedBasemapMaxZoom(cfg, forPlayback = false) {
         const srcMax = (cfg && typeof cfg.maxzoom === 'number') ? cfg.maxzoom : 19;
         const isTopoLock = Boolean(cfg && cfg.isTopoSingleLayer);
         const isAerialLock = Boolean(cfg && cfg.isAerialSingleLayer);
+        const isSatOrAerial = Boolean(cfg && cfg.isSatelliteBasemap);
         const cameraMode = document.getElementById('camera-mode')?.value || 'follow';
+
+        let playbackMaxZ;
         if (cameraMode === 'tripod' && typeof isTripodCameraActivePC === 'function' && isTripodCameraActivePC()) {
-            if (typeof estimateTripodLockedMaxZoom === 'function') {
-                return estimateTripodLockedMaxZoom(srcMax);
-            }
-            return Math.min(srcMax, 16);
-        }
-        if (cameraMode === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC()) {
-            if (typeof estimate3DDroneLockedMaxZoom === 'function') {
-                return estimate3DDroneLockedMaxZoom(srcMax);
-            }
-            return Math.min(srcMax, 16);
-        }
-        if (cameraMode === 'follow' || cameraMode === 'custom') {
+            playbackMaxZ = (typeof estimateTripodLockedMaxZoom === 'function')
+                ? estimateTripodLockedMaxZoom(srcMax)
+                : Math.min(srcMax, 16);
+        } else if (cameraMode === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC()) {
+            playbackMaxZ = (typeof estimate3DDroneLockedMaxZoom === 'function')
+                ? estimate3DDroneLockedMaxZoom(srcMax)
+                : Math.min(srcMax, 16);
+        } else if (cameraMode === 'follow' || cameraMode === 'custom') {
             const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14') || 14;
             const z3d = Math.max(8, targetZoom - 0.8);
-            return Math.min(srcMax, Math.max(12, Math.ceil(z3d)));
+            playbackMaxZ = Math.min(srcMax, Math.max(12, Math.ceil(z3d)));
+        } else {
+            const staticZ = (typeof cam3dStaticZoom === 'number' && Number.isFinite(cam3dStaticZoom)) ? cam3dStaticZoom : 13;
+            if (isAerialLock) {
+                // Mapy.com Letecká v režime Celá trasa: max. +2 úrovne nad stredom na PC (dz <= 2 -> celá trasa z jednej palety)
+                const aerialStaticZ = IS_MOBILE_BROWSER
+                    ? Math.max(12, Math.min(15, Math.round(staticZ) + 1))
+                    : Math.max(13, Math.min(16, Math.round(staticZ) + 2));
+                playbackMaxZ = Math.min(srcMax, aerialStaticZ);
+            } else if (!isTopoLock) {
+                // Ostatné satelitné mapy (Google / Esri): ostré popredie v režime Celá trasa bez extrémnych Z18+ dlaždíc
+                const satFloor = IS_MOBILE_BROWSER ? 14 : 15;
+                const satCap = IS_MOBILE_BROWSER ? 15 : 16;
+                const satPad = IS_MOBILE_BROWSER ? 1.5 : 2.0;
+                playbackMaxZ = Math.min(srcMax, Math.max(satFloor, Math.min(satCap, Math.ceil(staticZ + satPad))));
+            } else {
+                const topoPad = IS_MOBILE_BROWSER ? 1.0 : 1.5;
+                playbackMaxZ = Math.min(srcMax, Math.max(12, Math.ceil(staticZ + topoPad)));
+            }
         }
-        const staticZ = (typeof cam3dStaticZoom === 'number' && Number.isFinite(cam3dStaticZoom)) ? cam3dStaticZoom : 13;
-        if (isAerialLock) {
-            // Mapy.com Letecká v režime Celá trasa: max. +2 úrovne nad stredom na PC (dz <= 2 -> celá trasa z jednej palety)
-            const aerialStaticZ = IS_MOBILE_BROWSER
-                ? Math.max(12, Math.min(15, Math.round(staticZ) + 1))
-                : Math.max(13, Math.min(16, Math.round(staticZ) + 2));
-            return Math.min(srcMax, aerialStaticZ);
+
+        if (!forPlayback && isSatOrAerial) {
+            const editorSatFloor = IS_MOBILE_BROWSER ? 15 : 16;
+            return Math.min(srcMax, Math.max(editorSatFloor, playbackMaxZ));
         }
-        if (!isTopoLock) {
-            // Ostatné satelitné mapy (Google / Esri): ostré popredie v režime Celá trasa bez extrémnych Z18+ dlaždíc
-            const satFloor = IS_MOBILE_BROWSER ? 14 : 15;
-            const satCap = IS_MOBILE_BROWSER ? 15 : 16;
-            const satPad = IS_MOBILE_BROWSER ? 1.5 : 2.0;
-            return Math.min(srcMax, Math.max(satFloor, Math.min(satCap, Math.ceil(staticZ + satPad))));
-        }
-        const topoPad = IS_MOBILE_BROWSER ? 1.0 : 1.5;
-        return Math.min(srcMax, Math.max(12, Math.ceil(staticZ + topoPad)));
+        return playbackMaxZ;
     }
 
-    // Cieľový zoom pre predhrievanie koridoru dlaždíc (zladený so stropom zdroja pre nulové doskakovanie v Preview/CINEMA)
+    // Cieľový zoom pre predhrievanie koridoru dlaždíc (vždy zladený s letovým stropom pre nulové doskakovanie v Preview/CINEMA)
     function get3DPrewarmTargetZoom(cfg) {
-        const lockedZ = map3dAppliedBasemapMaxZoom || get3DLockedBasemapMaxZoom(cfg);
+        const lockedZ = get3DLockedBasemapMaxZoom(cfg, true);
         if (cfg && cfg.isTopoSingleLayer) {
             return lockedZ;
         }
@@ -59274,11 +59281,11 @@
         return lockedZ;
     }
 
-    function sync3DBasemapMaxZoomIfNeeded() {
+    function sync3DBasemapMaxZoomIfNeeded(forPlayback = false) {
         if (!map3d || !map3dReady) return;
         const cfg = get3DBasemapConfig();
         if (!cfg || !cfg.tiles) return;
-        const targetMaxZ = get3DLockedBasemapMaxZoom(cfg);
+        const targetMaxZ = get3DLockedBasemapMaxZoom(cfg, Boolean(forPlayback));
         if (map3dAppliedBasemapMaxZoom === targetMaxZ && map3d.getSource('basemap-3d')) return;
 
         map3dAppliedBasemapMaxZoom = targetMaxZ;
@@ -60276,7 +60283,7 @@
             if (tileBounds3D) sources['dem-3d'].bounds = tileBounds3D;
 
             if (cfg.tiles) {
-                const lockedMaxZ = get3DLockedBasemapMaxZoom(cfg);
+                const lockedMaxZ = get3DLockedBasemapMaxZoom(cfg, Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning));
                 map3dAppliedBasemapMaxZoom = lockedMaxZ;
                 sources['basemap-3d'] = {
                     type: 'raster',
@@ -70680,7 +70687,7 @@
                     cam3dSmoothedTargetEle = sp.centerEle;
                     cam3dLastRawGroundEle = sp.centerEle;
                     cam3dEleInitialized = Boolean(sp.hasEle);
-                    sync3DBasemapMaxZoomIfNeeded();
+                    sync3DBasemapMaxZoomIfNeeded(true);
                     if (sp.hasEle) {
                         set3DCenterClamped(false);
                         jump3DCameraWithElevation([sp.centerLon, sp.centerLat], sp.zoom, sp.pitch, sp.bearing, sp.centerEle);
@@ -70702,7 +70709,7 @@
                     cam3dTargetPitchDeg = initTp.pitchDeg;
                     cam3dDynPitchVel = 0;
                     cam3dDroneStartZoom = initTp.zoom;
-                    sync3DBasemapMaxZoomIfNeeded();
+                    sync3DBasemapMaxZoomIfNeeded(true);
                     const useIntroTp = Boolean(cfg3d.introMode && cfg3d.introMode !== 'off');
                     if (useIntroTp) {
                         const startPitchTp = Math.max(24, Math.min(54, initTp.pitchDeg - 7));
@@ -70789,7 +70796,7 @@
             cam3dTargetPitchDeg = endPitch;
             cam3dDynPitchVel = 0;
 
-            sync3DBasemapMaxZoomIfNeeded();
+            sync3DBasemapMaxZoomIfNeeded(true);
             set3DCenterClamped(true);
 
             const useIntroFlyIn = Boolean((cfg3d.cameraMode === 'follow' || cfg3d.cameraMode === 'custom') && cfg3d.introMode && cfg3d.introMode !== 'off');
@@ -70897,7 +70904,7 @@
             cam3dBearingVel = 0;
             set3DCenterClamped(true);
             fit3DBoundsToPoints(activePoints);
-            sync3DBasemapMaxZoomIfNeeded();
+            sync3DBasemapMaxZoomIfNeeded(true);
         }
         sync3DHeadMarkerScreenPos();
     }
@@ -71028,12 +71035,12 @@
         document.getElementById('camera-mode')?.addEventListener('change', () => {
             sync3DCameraControlsUI();
             if (is3DModeActive() && !isAnimating) {
-                sync3DBasemapMaxZoomIfNeeded();
+                sync3DBasemapMaxZoomIfNeeded(false);
             }
         });
         document.getElementById('camera-zoom')?.addEventListener('change', () => {
             if (is3DModeActive() && !isAnimating) {
-                sync3DBasemapMaxZoomIfNeeded();
+                sync3DBasemapMaxZoomIfNeeded(false);
             }
         });
         if (cam3dOrientationSel) {
@@ -73562,8 +73569,13 @@
         // Obnovenie pohľadu celej (prípadne orezanej) trasy ako bezprostredne po načítaní GPX / TCX
         const latLngs = rawPoints.map(p => [p.lat, p.lon]);
         map.fitBounds(L.latLngBounds(latLngs), { padding: [80, 80], animate: false });
-        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof fit3DBoundsToPoints === 'function') {
-            fit3DBoundsToPoints(rawPoints);
+        if (typeof is3DModeActive === 'function' && is3DModeActive()) {
+            if (typeof fit3DBoundsToPoints === 'function') {
+                fit3DBoundsToPoints(rawPoints);
+            }
+            if (typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+                sync3DBasemapMaxZoomIfNeeded(false);
+            }
         }
         timelineCurrentFrac = 0;
         timelineScrubMode = false;
@@ -73582,6 +73594,9 @@
         if (document.fullscreenElement || document.webkitFullscreenElement) return;
 
         stopCurrentAnimation();
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+            sync3DBasemapMaxZoomIfNeeded(false);
+        }
         timelineCurrentFrac = 0;
         timelineScrubMode = false;
         timelineLastPoiSig = '';
@@ -73798,6 +73813,9 @@
         if (!skipPrepare || !activePoints || activePoints.length < 2 || !cameraRailPoints || cameraRailPoints.length < 2) {
             prepareSceneBeforeStart();
         } else if (is3DModeActive() && map3d && map3dReady) {
+            if (!handoffOpts && typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+                sync3DBasemapMaxZoomIfNeeded(true);
+            }
             const cfgStart3d = get3DCameraSettings();
             const exagStartNow = Math.max(1.0, (cfgStart3d && cfgStart3d.exaggeration) ? cfgStart3d.exaggeration : 1.4);
             if (!handoffOpts && (Math.abs(exagStartNow - gl3dLastTerrainExag) > 1e-4 || (performance.now() - gl3dLastDemRefreshMs > 1800))) {
