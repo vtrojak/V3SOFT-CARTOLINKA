@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – German Language Pack (DE)
-// Build: v2.639 (Adaptive ✨ Auto Tempo across 4 Metrics, ⇄ Polarity Invert & 3D→2D / 16:9 Record Hotfix) + v2.638
+// Build: v2.640 (Bidirectional Slow Orbit ↻/↺, Ctrl+Wheel 3D Map Rotation & Controls Help Section) + v2.639
 // Place this file in: lang/de.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -200,6 +200,7 @@
             "Zmeniť": "Ändern",
             "✅ Hotovo": "✅ Fertig",
             "✕ Zavrieť": "✕ Schließen",
+            "Zavrieť": "Schließen",
             "✕ Zrušiť (Esc)": "✕ Abbrechen (Esc)",
             "✕ Nadhľad (Esc)": "✕ Übersicht (Esc)",
             "◀ Späť": "◀ Zurück",
@@ -432,6 +433,8 @@
             "Za smerom jazdy (sledovanie)": "In Fahrtrichtung (Folgen)",
             "Pevný sever (0°)": "Fester Norden (0°)",
             "Pomalé krúženie (Celá trasa)": "Langsamer Umflug (Ganze Route)",
+            "Pomalé krúženie ↻ (Celá trasa)": "Langsamer Umflug ↻ (Ganze Route)",
+            "Pomalé krúženie ↺ (Celá trasa)": "Langsamer Umflug ↺ (Ganze Route)",
             "Šikmý bočný uhol": "Seitlicher Winkel",
             "Náklon kamery (Pitch)": "Kameraneigung (Pitch)",
             "⛰️ Reakcia na sklon: ZAP": "⛰️ Steigungsreaktion: EIN",
@@ -1764,9 +1767,11 @@
             // v2.627/v2.628: 4th HUD row, Flight (Let), Vario/AGL, 3D Curtain & 3D Drone 2500/12000 m
             "FIT / GPX / TCX / IGC / CLINK": "FIT / GPX / TCX / IGC / CLINK",
             "Nahrať záznam trasy (.fit – odporúčaný, .gpx, .tcx, .igc na PC) alebo uložený projekt / štýl (.clink)": "Streckenaufzeichnung (.fit – empfohlen, .gpx, .tcx, .igc am PC) oder gespeichertes Projekt / Stil (.clink) laden",
+            "Nahrať záznam trasy (.fit – odporúčaný, .gpx, .tcx, .igc na PC) alebo uložený projekt / štýl CartoLinky (.clink)": "Streckenaufzeichnung (.fit – empfohlen, .gpx, .tcx, .igc am PC) oder gespeichertes CartoLinka-Projekt / Stil (.clink) laden",
             "Let": "Flug",
             "Vzduch": "Luft",
             "Let (Paragliding / Vetroň / Lietadlo – len PC, prehrávanie na mobile cez .clink): prepne do 3D letového režimu bez skreslenia terénu": "Flug (Gleitschirm / Segelflugzeug / Flugzeug – nur PC, mobile Wiedergabe per .clink): wechselt in den 3D-Flugmodus mit 1,0× Gelände",
+            "Let (Paragliding / Vetroň / Lietadlo – len PC, prehrávanie na mobile cez .clink): prepne do 3D letového režimu a nastaví letecký HUD (km, km/h, nadmorská výška, čas)": "Flug (Gleitschirm / Segelflugzeug / Flugzeug – nur PC, mobile Wiedergabe per .clink): wechselt in den 3D-Flugmodus und stellt das Flug-HUD ein (km, km/h, Höhe ü. M., Zeit)",
             "Vário (m/s)": "Vario (m/s)",
             "🪂 Vário (m/s)": "🪂 Vario (m/s)",
             "Min: -- | Priemer: -- | Max: -- m/s": "Min: -- | Ø: -- | Max: -- m/s",
@@ -1977,6 +1982,7 @@
             // v2.634 Fixed Point (Tripod) – PC 3D
             "Režim kamery počas animácie: plynulé sledovanie hlavičky čiary, statický pohľad na celú trasu, vlastná dráha alebo pevný bod / statív v 3D (len PC)": "Kameramodus während der Animation: weiche Linienverfolgung, statische Gesamtansicht, eigener Pfad oder fester Punkt / Stativ in 3D (nur PC)",
             "📍 Pevný bod (Statív)": "📍 Fester Punkt (Stativ)",
+            "Pevný bod (Statív)": "Fester Punkt (Stativ)",
             "Pevný bod (Statív) – PC 3D": "Fester Punkt (Stativ) – PC 3D",
             "Vyžaduje 3D režim": "Erfordert 3D-Modus",
             "Prepnúť mapu do 3D režimu pre Pevný bod (Statív)": "Karte für Fester Punkt (Stativ) in den 3D-Modus umschalten",
@@ -2109,14 +2115,12 @@
             "🍺 Bufet / maringotka": "🍺 Kiosk / Imbisswagen",
             "🍺 Bufet": "🍺 Kiosk",
             "🚡 Sedačková lanovka": "🚡 Sessellift",
-            "🚡 Lanovka": "🚡 Sessellift",
             "📡 Vysielač (kovový)": "📡 Sendemast (Stahl)",
             "📡 Kovový": "📡 Stahlmast",
             "📡 Vysielač (budova + stožiar)": "📡 Sender (Gebäude + Mast)",
             "📡 Budova+stož.": "📡 Haus+Mast",
             "🗿 Obelisk": "🗿 Obelisk",
             "🏰 Hrad / zrúcanina": "🏰 Burg / Ruine",
-            "🏰 Hrad": "🏰 Burg",
             "🏯 Zámok / kaštieľ": "🏯 Schloss / Gutshof",
             "🏯 Zámok": "🏯 Schloss",
             "⛪ Kostolík / kaplnka": "⛪ Kirche / Kapelle",
