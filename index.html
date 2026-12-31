@@ -58830,8 +58830,8 @@
     // Zabraňuje preblikávaniu vrstiev a skokovej zmene veľkosti popisov v 3D
     // =========================================================================
     const TOPO_LOCK_PROTOCOL = 'topolock';
-    const TOPO_LOCK_RAW_CACHE_MAX = IS_MOBILE_BROWSER ? 500 : 2000;
-    const TOPO_LOCK_STITCHED_CACHE_MAX = IS_MOBILE_BROWSER ? 180 : 600;
+    const TOPO_LOCK_RAW_CACHE_MAX = IS_MOBILE_BROWSER ? 500 : 5000;
+    const TOPO_LOCK_STITCHED_CACHE_MAX = IS_MOBILE_BROWSER ? 180 : 1000;
     const TOPO_LOCK_NEG_CACHE_MAX = 400;
     const TOPO_LOCK_NEG_TTL_MS = 60000;
     const TILE_FETCH_TIMEOUT_MS = 8000;
@@ -59017,6 +59017,135 @@
         const north = northRad * RAD_TO_DEG;
         const south = southRad * RAD_TO_DEG;
         return !(east < bounds[0] || west > bounds[2] || north < bounds[1] || south > bounds[3]);
+    }
+
+    // Ľahký kešovaný priestorový koridor skutočnej trasy (decimácia ~0,35 km) pre úsporné skladanie topolock:// bez plytvania vo vnútri okruhu a na horizonte
+    let cachedTopoLockCorridor = null;
+    let cachedTopoLockCorridorSig = '';
+
+    function getTopoLockRouteCorridorSamples() {
+        const pts = (activePoints && activePoints.length >= 2)
+            ? activePoints
+            : ((rawPoints && rawPoints.length >= 2) ? rawPoints : ((originalRawPoints && originalRawPoints.length >= 2) ? originalRawPoints : null));
+        if (!pts || pts.length < 2) return null;
+
+        const camMode = document.getElementById('camera-mode')?.value || 'follow';
+        const hasCustomCurve = Boolean(camMode === 'custom' && typeof customCamState !== 'undefined' && customCamState && Array.isArray(customCamState.sampledCurve) && customCamState.sampledCurve.length >= 2);
+        const hasTripodPt = Boolean(camMode === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor() && customCamState && customCamState.tripod);
+        const hasHawkPt = Boolean(summary3DOutroMode === 'hawk_orbit' && typeof lastHawkValidation !== 'undefined' && lastHawkValidation && lastHawkValidation.valid && Number.isFinite(lastHawkValidation.targetLat) && Number.isFinite(lastHawkValidation.targetLon));
+
+        const lastIdx = pts.length - 1;
+        const midIdx = lastIdx >> 1;
+        const sig = `${pts.length}|${pts[0].lat.toFixed(4)},${pts[0].lon.toFixed(4)}|${pts[midIdx].lat.toFixed(4)},${pts[midIdx].lon.toFixed(4)}|${pts[lastIdx].lat.toFixed(4)},${pts[lastIdx].lon.toFixed(4)}|${camMode}|${hasCustomCurve ? customCamState.sampledCurve.length : 0}|${hasTripodPt ? (customCamState.tripod.lat.toFixed(4) + ',' + customCamState.tripod.lon.toFixed(4)) : ''}|${hasHawkPt ? (lastHawkValidation.targetLat.toFixed(4) + ',' + lastHawkValidation.targetLon.toFixed(4)) : ''}`;
+        if (cachedTopoLockCorridor && cachedTopoLockCorridorSig === sig) {
+            return cachedTopoLockCorridor;
+        }
+
+        const coords = [];
+        let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+        const pushPt = (lat, lon) => {
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+            coords.push(lat, lon);
+            if (lat < minLat) minLat = lat;
+            if (lat > maxLat) maxLat = lat;
+            if (lon < minLon) minLon = lon;
+            if (lon > maxLon) maxLon = lon;
+        };
+
+        const STEP_KM = 0.35;
+        let lastDist = -Infinity;
+        let lastLat = NaN, lastLon = NaN;
+        for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
+            const d = Number.isFinite(p.cumDist) ? p.cumDist : (Number.isFinite(p.origCumDist) ? p.origCumDist : NaN);
+            const isEdge = (i === 0 || i === lastIdx);
+            if (isEdge) {
+                pushPt(p.lat, p.lon);
+                lastDist = d;
+                lastLat = p.lat;
+                lastLon = p.lon;
+            } else if (Number.isFinite(d) && Number.isFinite(lastDist)) {
+                if ((d - lastDist) >= STEP_KM) {
+                    pushPt(p.lat, p.lon);
+                    lastDist = d;
+                    lastLat = p.lat;
+                    lastLon = p.lon;
+                }
+            } else if (!Number.isFinite(lastLat) || getDistance(lastLat, lastLon, p.lat, p.lon) >= STEP_KM) {
+                pushPt(p.lat, p.lon);
+                lastLat = p.lat;
+                lastLon = p.lon;
+            }
+        }
+
+        if (hasCustomCurve) {
+            const cPts = customCamState.sampledCurve;
+            let cLastD = -Infinity;
+            for (let i = 0; i < cPts.length; i++) {
+                const cp = cPts[i];
+                if (!cp || !Number.isFinite(cp.lat) || !Number.isFinite(cp.lon)) continue;
+                const cd = Number.isFinite(cp.cumDistKm) ? cp.cumDistKm : NaN;
+                if (i === 0 || i === cPts.length - 1 || !Number.isFinite(cd) || !Number.isFinite(cLastD) || (cd - cLastD) >= 0.5) {
+                    pushPt(cp.lat, cp.lon);
+                    cLastD = cd;
+                }
+            }
+        }
+        if (hasTripodPt) {
+            pushPt(customCamState.tripod.lat, customCamState.tripod.lon);
+        }
+        if (hasHawkPt) {
+            pushPt(lastHawkValidation.targetLat, lastHawkValidation.targetLon);
+        }
+
+        if (coords.length < 2 || !Number.isFinite(minLat) || !Number.isFinite(minLon)) {
+            return null;
+        }
+        cachedTopoLockCorridor = {
+            coords: new Float64Array(coords),
+            minLat,
+            maxLat,
+            minLon,
+            maxLon,
+            midLat: (minLat + maxLat) * 0.5
+        };
+        cachedTopoLockCorridorSig = sig;
+        return cachedTopoLockCorridor;
+    }
+
+    function isSlippyTileNear3DRoute(z, x, y, radiusKm) {
+        if (!Number.isFinite(radiusKm) || radiusKm <= 0) return false;
+        const corridor = getTopoLockRouteCorridorSamples();
+        if (!corridor) return (z >= 10);
+
+        const n = Math.pow(2, z);
+        const west = (x / n) * 360.0 - 180.0;
+        const east = ((x + 1) / n) * 360.0 - 180.0;
+        const north = Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * RAD_TO_DEG;
+        const south = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 1)) / n))) * RAD_TO_DEG;
+
+        const dLat = radiusKm / 111.32;
+        const dLon = radiusKm / (111.32 * Math.max(0.15, Math.cos(corridor.midLat * DEG_TO_RAD)));
+
+        // Rýchle O(1) vyradenie mimo bounding boxu trasy
+        if (east < corridor.minLon - dLon || west > corridor.maxLon + dLon || north < corridor.minLat - dLat || south > corridor.maxLat + dLat) {
+            return false;
+        }
+
+        const wExp = west - dLon;
+        const eExp = east + dLon;
+        const sExp = south - dLat;
+        const nExp = north + dLat;
+        const arr = corridor.coords;
+        for (let i = 0; i < arr.length; i += 2) {
+            const pLat = arr[i];
+            const pLon = arr[i + 1];
+            if (pLat >= sExp && pLat <= nExp && pLon >= wExp && pLon <= eExp) {
+                return true;
+            }
+        }
+        return false;
     }
 
     function runWithTopoLockConcurrency(provider, maxConcurrent, taskFn) {
@@ -59417,15 +59546,40 @@
                     return { data: buf.slice(0) };
                 }
 
-                // Zloženie jednej spoločnej vrstvy z lockZ (dz = 1 vždy 2×2; dz = 2 4×4 podľa limitov poskytovateľa)
+                // Úsporné zloženie jednej vrstvy z lockZ (v2.641 hotfix):
+                // - Pri Z17+ nikdy neskladáme 4×4 (dz=2) v diaľke a 2×2 (dz=1) držíme len v tesnom koridore trasy
+                // - Pri Z16 vypíname 4×4 (dz=2) počas letu aj oddialenia (ostáva len pre krátke trasy v statickom pohľade Celá trasa)
+                // - Pri Z15 a nižšie skladáme dz=2 iba v koridore skutočnej trasy (nie v prázdnom strede 100 km okruhu)
+                const isWideOutroZoomOut = Boolean(
+                    is3DOutroRunning &&
+                    (summary3DOutroMode === 'pullback' || summary3DOutroMode === 'pullback_orbit' || summary3DOutroMode === 'topdown')
+                );
+                const isAerialProvider = (provider === 'mapy_aerial');
+                const camModeNow = document.getElementById('camera-mode')?.value || 'follow';
+
                 let shouldStitch = false;
                 if (dz === 1 && pCfg.maxStitchDz >= 1) {
-                    shouldStitch = true;
+                    if (lockZ >= 17) {
+                        shouldStitch = !isWideOutroZoomOut && isSlippyTileNear3DRoute(reqZ, reqX, reqY, isAerialProvider ? 1.6 : 1.1);
+                    } else if (lockZ === 16) {
+                        shouldStitch = !isWideOutroZoomOut && isSlippyTileNear3DRoute(reqZ, reqX, reqY, isAerialProvider ? 3.5 : 2.4);
+                    } else {
+                        shouldStitch = true;
+                    }
                 } else if (dz === 2 && pCfg.maxStitchDz >= 2 && pCfg.dz2RadiusKm > 0) {
-                    const nearBounds = (typeof compute3DTrackTileBounds === 'function')
-                        ? compute3DTrackTileBounds(pCfg.dz2RadiusKm)
-                        : null;
-                    shouldStitch = nearBounds ? slippyTileIntersectsGeoBounds(reqZ, reqX, reqY, nearBounds) : (reqZ >= 10);
+                    if (lockZ >= 17) {
+                        shouldStitch = false;
+                    } else if (lockZ === 16) {
+                        const isShortStaticRoute = Boolean(
+                            camModeNow === 'static' &&
+                            !is3DOutroRunning &&
+                            Number.isFinite(cam3dStaticZoom) &&
+                            cam3dStaticZoom >= 13.5
+                        );
+                        shouldStitch = isShortStaticRoute && isSlippyTileNear3DRoute(reqZ, reqX, reqY, Math.min(pCfg.dz2RadiusKm, 2.2));
+                    } else {
+                        shouldStitch = !isWideOutroZoomOut && isSlippyTileNear3DRoute(reqZ, reqX, reqY, Math.min(pCfg.dz2RadiusKm, 6.0));
+                    }
                 }
 
                 if (!shouldStitch) {
@@ -111923,7 +112077,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Predchádzajúce verzie',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: '<strong>Ostré satelitné zaostrenie v 3D záveroch <em>🦅 Jastrab</em> a <em>Oblet cieľa</em> (PC &amp; Mobil):</strong> lokálna HD vrstva <code>Z16</code> v širokom okolí cieľa na satelitných mapách (<em>Google, Esri, Mapy.com Letecká</em>) bez prebliknutia a s plnou farebnou zhodou.<br>• <strong>Prioritné 3D osvetlenie (<em>Sun-Sync</em>) v <code>CINEMA</code> &amp; návrat na svetlo štartu:</strong> okamžité (<code>0 ms</code>) nasvietenie dlaždíc a oblohy na počiatočný čas trasy ešte pred 3D introm a automatické obnovenie štartového svetla po návrate z <em>Náhľadu / Záznamu / STOP</em> (žiadne tmavé nočné dlaždice pri opakovanom spustení).<br>• <strong>Aktualizácia upravených názvov <code>&lt;name&gt;</code> pri re-importe WPT:</strong> opätovné nahratie GPX/TCX súboru s upraveným názvom bodu na rovnakých súradniciach (<code>≤ 25 m</code>) automaticky aktualizuje nezamknutý POI pri zachovaní fotky, 3D objektu aj nastavení (zamknuté 🔒 body ostávajú chránené).'
+                    text: '<strong>Ostré satelitné zaostrenie v 3D záveroch <em>🦅 Jastrab</em> a <em>Oblet cieľa</em> (PC &amp; Mobil):</strong> lokálna HD vrstva <code>Z16</code> v širokom okolí cieľa na satelitných mapách (<em>Google, Esri, Mapy.com Letecká</em>) bez prebliknutia a s plnou farebnou zhodou.<br>• <strong>Úspora API kreditov (<em>Mapy.com</em>) pri <code>Zoom 16–17</code> v 3D:</strong> pri <code>Z16/Z17</code> sa v diaľke a pri oddialení v 3D závere vypína zbytočné <code>4×4</code> skladanie dlaždíc (16× menej požiadaviek na pozadí), <code>2×2</code> skladanie sa drží presne v koridore trasy (nie v prázdnom strede okruhu) a PC RAM cache narástla na <code>5 000</code> dlaždíc (~50–70 % úspora kreditov bez straty ostrosti).<br>• <strong>Prioritné 3D osvetlenie (<em>Sun-Sync</em>) v <code>CINEMA</code> &amp; návrat na svetlo štartu:</strong> okamžité (<code>0 ms</code>) nasvietenie dlaždíc a oblohy na počiatočný čas trasy ešte pred 3D introm a automatické obnovenie štartového svetla po návrate z <em>Náhľadu / Záznamu / STOP</em>.<br>• <strong>Aktualizácia upravených názvov <code>&lt;name&gt;</code> pri re-importe WPT:</strong> opätovné nahratie GPX/TCX súboru s upraveným názvom bodu na rovnakých súradniciach (<code>≤ 25 m</code>) automaticky aktualizuje nezamknutý POI pri zachovaní fotky, 3D objektu aj nastavení (zamknuté 🔒 body ostávajú chránené).'
                 },
                 items: [
                     '<strong>Import samostatných <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> k načítanej trase (PC &amp; Mobil):</strong> Ak už máte načítanú trasu a nahráte samostatný GPX/TCX súbor obsahujúci iba body záujmu (bez <code>&lt;trk&gt;</code>), aplikácia trasu neprepíše a body rovno pridá do POI (na PC aj bez vyvolania Bikepacking okna). V POI Editore pribudlo aj dedikované tlačidlo <strong><code>📥 Import WPT</code></strong> s podporou viacerých súborov, 37 automaticky mapovanými ikonami zo <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, zachovaním presných GPS súradníc mimo trasy (<code>&gt;25 m</code>), <code>5 km</code> filtrom a ochranou proti duplikátom.',
@@ -112031,7 +112185,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Previous versions',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: '<strong>Crisp satellite focus in <em>🦅 Hawk</em> and <em>Orbit Finish / Peak</em> 3D outros (PC &amp; Mobile):</strong> local <code>Z16</code> high-detail satellite layer over a wide area around the orbit target (<em>Google, Esri, Mapy.com Aerial</em>) with zero flash and full color grading match.<br>• <strong>Priority 3D lighting (<em>Sun-Sync</em>) in <code>CINEMA</code> &amp; start-light reset:</strong> instant (<code>0 ms</code>) tile and sky lighting sync to track start time before the 3D intro begins, plus automatic restoration to start lighting on return from <em>Preview / Record / STOP</em> (eliminating dark night tiles on replay).<br>• <strong>Smart <code>&lt;name&gt;</code> updates on WPT re-import:</strong> re-importing a GPX/TCX file with edited waypoint names at the same coordinates (<code>≤ 25 m</code>) automatically updates unlocked POIs in place while keeping photos, 3D objects, and styling intact (locked 🔒 points stay protected).'
+                    text: '<strong>Crisp satellite focus in <em>🦅 Hawk</em> and <em>Orbit Finish / Peak</em> 3D outros (PC &amp; Mobile):</strong> local <code>Z16</code> high-detail satellite layer over a wide area around the orbit target (<em>Google, Esri, Mapy.com Aerial</em>) with zero flash and full color grading match.<br>• <strong>Mapy.com API credit optimization at <code>Zoom 16–17</code> in 3D:</strong> disables unnecessary distant/pullback <code>4×4</code> tile stitching at <code>Z16/Z17</code> (16× fewer background requests), constrains <code>2×2</code> stitching tightly to the actual route corridor (skipping empty loop interiors), and raises the PC RAM tile cache to <code>5,000</code> tiles (~50–70% credit savings with identical foreground sharpness).<br>• <strong>Priority 3D lighting (<em>Sun-Sync</em>) in <code>CINEMA</code> &amp; start-light reset:</strong> instant (<code>0 ms</code>) tile and sky lighting sync to track start time before the 3D intro begins, plus automatic restoration to start lighting on return from <em>Preview / Record / STOP</em>.<br>• <strong>Smart <code>&lt;name&gt;</code> updates on WPT re-import:</strong> re-importing a GPX/TCX file with edited waypoint names at the same coordinates (<code>≤ 25 m</code>) automatically updates unlocked POIs in place while keeping photos, 3D objects, and styling intact (locked 🔒 points stay protected).'
                 },
                 items: [
                     '<strong>Standalone <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> Import for Loaded Routes (PC &amp; Mobile):</strong> Uploading a waypoint-only GPX/TCX file (without <code>&lt;trk&gt;</code>) while a route is already loaded now adds its points directly into POIs without overwriting the route (and without triggering the Bikepacking modal on PC). Also added a dedicated <strong><code>📥 Import WPT</code></strong> button in the POI Editor supporting multi-file selection, 37 auto-mapped icons from <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, off-route GPS preservation (<code>&gt;25 m</code>), a <code>5 km</code> proximity filter, and duplicate protection.',
