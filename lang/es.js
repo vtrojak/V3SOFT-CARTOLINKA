@@ -2627,7 +2627,9 @@
             [/^📥 Import WPT: pridaných (\d+) (?:bod|body|bodov) do POI(?: \((.+)\))?$/, (_, n, meta) => { const cnt = Number(n); const lbl = cnt === 1 ? '1 punto' : `${cnt} puntos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km de la ruta:') + ')' : ''; return `📥 Importar WPT: añadidos ${lbl} a POI${m}`; }],
             [/^ℹ️ Import WPT: všetky body \((\d+)\) už v POI existujú\.$/, 'ℹ️ Importar WPT: todos los puntos ($1) ya existen en POI.'],
             [/^⚠️ Import WPT: žiadny bod nebol pridaný \(všetkých (\d+) bodov je ďalej ako 5 km od trasy\)\.$/, '⚠️ Importar WPT: no se añadió ningún punto (todos los $1 puntos están a más de 5 km de la ruta).'],
-            [/^ℹ️ Import WPT: žiadne nové body \(duplicity: (\d+), >5 km od trasy: (\d+)\)\.$/, 'ℹ️ Importar WPT: no hay puntos nuevos (duplicados: $1, >5 km de la ruta: $2).']
+            [/^ℹ️ Import WPT: žiadne nové body \(duplicity: (\d+), >5 km od trasy: (\d+)\)\.$/, 'ℹ️ Importar WPT: no hay puntos nuevos (duplicados: $1, >5 km de la ruta: $2).'],
+            [/^📥 Import WPT: pridaných (\d+) (?:bod|body|bodov), aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nA, nU, meta) => { const fmt = c => c === 1 ? '1 punto' : `${c} puntos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km de la ruta:') + ')' : ''; return `📥 Importar WPT: añadidos ${fmt(Number(nA))}, actualizados ${fmt(Number(nU))} en POI${m}`; }],
+            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const c = Number(nU); const lbl = c === 1 ? '1 punto' : `${c} puntos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km de la ruta:') + ')' : ''; return `🔄 Importar WPT: actualizados ${lbl} en POI${m}`; }]
         ]
     };
 })();
