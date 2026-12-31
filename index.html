@@ -72926,10 +72926,12 @@
         const L = Math.hypot(dx, dy);
         const distKm = getDistance(startLat, startLon, targetLat, targetLon);
         const isStaticOrbitStart = Boolean(hawkOpts && hawkOpts.isStaticOrbitStart);
+        const isTripodStart = Boolean(hawkOpts && hawkOpts.isTripodStart);
         const hasClearLiveTurn = Boolean(hawkOpts && hawkOpts.hasClearLiveTurn);
 
-        // Statické krúženie okolo celej trasy (↻ / ↺): zachová pôvodný smer rotácie a plynulo vplachtí po špirále nad cieľ bez leteckého U-obratu
-        if (isStaticOrbitStart && (preferredOrbitDir === 1 || preferredOrbitDir === -1)) {
+        // Statické krúženie okolo celej trasy (↻ / ↺) alebo Pevný bod (Statív – Statický aj Gimbal):
+        // zachová pôvodný smer rotácie a plynulo vplachtí po špirále nad cieľ bez prudkého leteckého U-obratu
+        if ((isStaticOrbitStart || isTripodStart) && (preferredOrbitDir === 1 || preferredOrbitDir === -1)) {
             let maxRidgeExcessS = 0;
             if (has3DTerrain && distKm >= 0.15 && typeof safeQuery3DTerrainElevation === 'function') {
                 for (let si = 1; si < 20; si++) {
@@ -72949,10 +72951,13 @@
             const ridgeZoomArch = (ridgeLiftEleM > 0) ? Math.min(0.40, ridgeLiftEleM / 680.0) : 0;
             const transitZoomDip = Math.min(0.80, distZoomArch + ridgeZoomArch);
             const cruisePitchDip = (distKm >= 0.5) ? Math.min(7.5, Math.max(2.5, (targetPitch - 50) * 0.45)) : 0;
-            const durationSec = Math.max(2.8, Math.min(6.8, 2.8 + Math.min(14.0, distKm) * 0.25));
+            const durationSec = isTripodStart
+                ? Math.max(3.4, Math.min(7.4, 3.2 + Math.min(14.0, distKm) * 0.28))
+                : Math.max(2.8, Math.min(6.8, 2.8 + Math.min(14.0, distKm) * 0.25));
             return {
                 isShortHop: false,
                 isStaticSpiral: true,
+                isTripodStart,
                 distKm,
                 arcKm: distKm,
                 totalTurnDeg: 0,
@@ -73322,9 +73327,9 @@
 
     function sampleHawkFlightAtEase(hf, ease01, archU = ease01) {
         const u = Math.max(0.0, Math.min(1.0, ease01));
-        const uA = Math.max(0.0, Math.min(1.0, Number.isFinite(archU) ? archU : u));
-        const sinPiA = Math.sin(Math.PI * uA);
-        const arch = sinPiA * sinPiA;
+        // Mäkká obálka viazaná na C2 priebeh ease (v u=0 aj u=1 nulová 1. aj 2. derivácia -> 0 cuknutie dozadu na štarte náletu)
+        const sinPiE = Math.sin(Math.PI * u);
+        const arch = sinPiE * sinPiE;
         if (!hf || hf.isShortHop || hf.isStaticSpiral || !hf.mxArr) {
             return {
                 mx: hf ? (hf.startMx + (hf.targetMx - hf.startMx) * u) : 0,
@@ -73425,10 +73430,12 @@
         return { liftEleM: 0.0, zoomPull: 0.0, pitchPull: 0.0 };
     }
 
-    function updateHawkLiveTerrainRadar(radarState, centerLon, centerLat, zoom, pitchDeg, bearingDeg, centerEleM, stepDt, has3DTerrain, radarBlend = 1.0) {
+    function updateHawkLiveTerrainRadar(radarState, centerLon, centerLat, zoom, pitchDeg, bearingDeg, centerEleM, stepDt, has3DTerrain, radarBlend = 1.0, minPitchBound = 24.0, maxPitchBound = MAP3D_MAX_PITCH) {
         if (!radarState || !has3DTerrain || !map3d || !map3dReady || typeof safeQuery3DTerrainElevation !== 'function') {
             return { zoom, pitch: pitchDeg, ele: centerEleM };
         }
+        const safeMinPitch = Math.max(0.0, Math.min(24.0, Number.isFinite(minPitchBound) ? minPitchBound : 24.0));
+        const safeMaxPitch = Math.max(MAP3D_MAX_PITCH, Number.isFinite(maxPitchBound) ? maxPitchBound : MAP3D_MAX_PITCH);
         const dt = Math.max(0.0, Math.min(0.05, Number.isFinite(stepDt) ? stepDt : 0.016));
         const vpH = (map3d.getCanvas) ? Math.max(360, map3d.getCanvas().clientHeight || window.innerHeight || 720) : (window.innerHeight || 720);
         const camDistPx = (map3d.transform && Number.isFinite(map3d.transform.cameraToCenterDistance) && map3d.transform.cameraToCenterDistance > 50)
@@ -73437,7 +73444,7 @@
         const cosLat = Math.max(0.15, Math.cos(centerLat * DEG_TO_RAD));
         const mPerPx = (40075016.686 * cosLat) / (512.0 * Math.pow(2, zoom));
         const camDistM = camDistPx * mPerPx;
-        const pitchRad = Math.max(5, Math.min(MAP3D_MAX_PITCH, pitchDeg)) * DEG_TO_RAD;
+        const pitchRad = Math.max(5, Math.min(safeMaxPitch, pitchDeg)) * DEG_TO_RAD;
         const horizDistM = camDistM * Math.sin(pitchRad);
         const camAboveM = camDistM * Math.cos(pitchRad);
         const camEleM = centerEleM + camAboveM;
@@ -73496,7 +73503,7 @@
 
         return {
             zoom: Math.max(4.0, zoom - radarState.zoomPull),
-            pitch: Math.max(24.0, Math.min(MAP3D_MAX_PITCH, pitchDeg - radarState.pitchPull)),
+            pitch: Math.max(safeMinPitch, Math.min(safeMaxPitch, pitchDeg - radarState.pitchPull)),
             ele: centerEleM + radarState.liftEleM
         };
     }
@@ -73648,11 +73655,13 @@
         }
 
         if (mode === 'hawk_orbit') {
+            const isTripodStart = (cfg3d.cameraMode === 'tripod');
             hawkFlight = buildHawkFlightTrajectory(
                 startLon, startLat, startZoom, startBearing, startEle,
                 targetLon, targetLat, baseTargetZoom, targetPitch, targetEle, has3DTerrain, preferredHawkOrbitDir,
                 {
                     isStaticOrbitStart: (staticOrientDir !== 0),
+                    isTripodStart,
                     hasClearLiveTurn: Boolean(Number.isFinite(initialBearingVelDegPerSec) && Math.abs(initialBearingVelDegPerSec) >= 1.5)
                 }
             );
@@ -73830,7 +73839,8 @@
             targetBearingAbs = unwrappedLiveBearing + plan.bearingDeltaDeg;
             prevBfBearing = plan.hawkFlight ? plan.hawkFlight.startBearing : unwrappedLiveBearing;
             totalOutroSpanSec = plan.durationSec;
-            aEff = (mode === 'hawk_orbit') ? 0.28 : 0.22;
+            const isTripodDirect = Boolean(cfg3dDirect && cfg3dDirect.cameraMode === 'tripod');
+            aEff = (mode === 'hawk_orbit') ? (isTripodDirect ? 0.34 : 0.28) : 0.22;
         }
 
         const has3DTerrain = plan.has3DTerrain;
@@ -74054,7 +74064,9 @@
                     effZoomFrame = Math.max(4.0, Math.min(17.5, hawkEntryCurZoom - bf.archZoomDip));
                     liveOrbitZoom = dynTargetZoom;
                     const hawkEntryTargetPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, targetPitch + HAWK_ENTRY_PITCH_OFFSET));
-                    curPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, (livePitch + (hawkEntryTargetPitch - livePitch) * ease) - bf.pitchDip));
+                    const hawkP1MinPitch = Math.min(24.0, livePitch) + (24.0 - Math.min(24.0, livePitch)) * ease;
+                    const hawkP1MaxPitch = Math.max(MAP3D_MAX_PITCH, livePitch) + (MAP3D_MAX_PITCH - Math.max(MAP3D_MAX_PITCH, livePitch)) * ease;
+                    curPitch = Math.max(hawkP1MinPitch, Math.min(hawkP1MaxPitch, (livePitch + (hawkEntryTargetPitch - livePitch) * ease) - bf.pitchDip));
 
                     if (plan.hawkFlight.isStaticSpiral) {
                         // Statické krúženie -> Jastrab: opticky rovnomerný priamy presun na vrchol + prísne monotónny C2 prechod uhlovej rýchlosti v tom istom smere
@@ -74153,7 +74165,9 @@
                     const p1Lon = merc0XToLon(curPivotMx);
                     const p1Lat = merc0YToLat(curPivotMy);
                     const p1RadarBlend = smoother01(uCam / 0.30);
-                    const radRes = updateHawkLiveTerrainRadar(hawkRadarState, p1Lon, p1Lat, effZoomFrame, curPitch, curBearing, curEle, stepDt, has3DTerrain, p1RadarBlend);
+                    const p1RadMinP = Math.min(24.0, livePitch) + (24.0 - Math.min(24.0, livePitch)) * ease;
+                    const p1RadMaxP = Math.max(MAP3D_MAX_PITCH, livePitch) + (MAP3D_MAX_PITCH - Math.max(MAP3D_MAX_PITCH, livePitch)) * ease;
+                    const radRes = updateHawkLiveTerrainRadar(hawkRadarState, p1Lon, p1Lat, effZoomFrame, curPitch, curBearing, curEle, stepDt, has3DTerrain, p1RadarBlend, p1RadMinP, p1RadMaxP);
                     finalP1Zoom = radRes.zoom;
                     finalP1Pitch = radRes.pitch;
                     finalP1Ele = radRes.ele;
@@ -76825,9 +76839,19 @@
                     liveCamZoom = tripodStaticLivePose.zoom;
                     liveCamPitch = tripodStaticLivePose.pitch;
                     liveCamBearing = tripodStaticLivePose.bearing;
-                    if (tripodStaticLivePose.hasEle && has3DTerrain) {
-                        useFreeElevation = true;
-                        liveCamEle = tripodStaticLivePose.centerEle;
+                    if (has3DTerrain) {
+                        if (tripodStaticLivePose.hasEle) {
+                            useFreeElevation = true;
+                            liveCamEle = tripodStaticLivePose.centerEle;
+                        } else if (outro3DPreBlendState && Number.isFinite(outro3DPreBlendState.staticStartEle)) {
+                            liveCamEle = outro3DPreBlendState.staticStartEle;
+                        } else {
+                            const curTpStaticEle = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
+                            const fallbackTpEle = Number.isFinite(curTpStaticEle)
+                                ? curTpStaticEle
+                                : (typeof safeQuery3DTerrainElevation === 'function' ? safeQuery3DTerrainElevation(liveCamLon, liveCamLat) : null);
+                            liveCamEle = Number.isFinite(fallbackTpEle) ? fallbackTpEle : 0;
+                        }
                     }
                     hasValidLiveCam = true;
                 } else if (cam3dStaticCenter) {
@@ -76890,8 +76914,11 @@
                         if (prePlan) {
                             const effPreLead = Math.max(0.25, remSec);
                             const effTotalSpan = prePlan.durationSec + effPreLead;
+                            const isTripodPre = Boolean(useTripodStatic || useTripodGimbal);
                             const aEff = (prePlan.mode === 'hawk_orbit')
-                                ? Math.min(0.32, Math.max(0.24, 2.5 / effTotalSpan))
+                                ? (isTripodPre
+                                    ? Math.min(0.38, Math.max(0.30, 3.0 / effTotalSpan))
+                                    : Math.min(0.32, Math.max(0.24, 2.5 / effTotalSpan)))
                                 : Math.min(0.22, Math.max(0.11, 2.2 / effTotalSpan));
                             outro3DPreBlendState = {
                                 plan: prePlan,
@@ -76905,7 +76932,7 @@
                                 topdownStartBearing: liveCamBearing,
                                 topdownInitVel: liveInitBearingVel,
                                 curOutroBearing: liveCamBearing,
-                                staticStartEle: (cameraMode !== 'follow' && !useTripodStatic && cam3dStaticCenter && has3DTerrain) ? liveCamEle : null,
+                                staticStartEle: (cameraMode !== 'follow' && has3DTerrain && (cam3dStaticCenter || (useTripodStatic && tripodStaticLivePose && !tripodStaticLivePose.hasEle))) ? liveCamEle : null,
                                 hawkRadarState: createHawkRadarState(),
                                 targetBearingAbs: liveCamBearing + prePlan.bearingDeltaDeg,
                                 lastLiveBearing: liveCamBearing,
@@ -76984,7 +77011,9 @@
                         const hawkPreCurZoom = liveCamZoom + (hawkPreEntryZoom - liveCamZoom) * ease;
                         finalCamZoom = Math.max(4.0, Math.min(17.5, hawkPreCurZoom - bfPre.archZoomDip));
                         const hawkPreEntryPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, plan.targetPitch + HAWK_ENTRY_PITCH_OFFSET));
-                        finalCamPitch = Math.max(24.0, Math.min(MAP3D_MAX_PITCH, (liveCamPitch + (hawkPreEntryPitch - liveCamPitch) * ease) - bfPre.pitchDip));
+                        const hawkPreMinPitch = Math.min(24.0, liveCamPitch) + (24.0 - Math.min(24.0, liveCamPitch)) * ease;
+                        const hawkPreMaxPitch = Math.max(MAP3D_MAX_PITCH, liveCamPitch) + (MAP3D_MAX_PITCH - Math.max(MAP3D_MAX_PITCH, liveCamPitch)) * ease;
+                        finalCamPitch = Math.max(hawkPreMinPitch, Math.min(hawkPreMaxPitch, (liveCamPitch + (hawkPreEntryPitch - liveCamPitch) * ease) - bfPre.pitchDip));
 
                         if (plan.hawkFlight.isStaticSpiral) {
                             const hInv0 = Math.pow(2, -liveCamZoom);
@@ -77023,7 +77052,9 @@
                                 finalCamEle,
                                 stepDt,
                                 has3DTerrain,
-                                preRadarBlend
+                                preRadarBlend,
+                                hawkPreMinPitch,
+                                hawkPreMaxPitch
                             );
                             finalCamZoom = preRad.zoom;
                             finalCamPitch = preRad.pitch;
