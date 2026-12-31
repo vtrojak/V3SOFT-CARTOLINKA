@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CartoLinka">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>V3SOFT CartoLinka v2.640</title>
+    <title>V3SOFT CartoLinka v2.641</title>
     <meta name="description" content="Premeň svoje dobrodružstvo na pútavú 3D animáciu. Zadarmo!">
     <link rel="canonical" href="https://vtrojak.github.io/V3SOFT-CARTOLINKA/">
     <!-- Open Graph (Facebook, Messenger, WhatsApp, Discord, LinkedIn, Telegram) -->
@@ -2355,7 +2355,13 @@
         }
         /* POI Editor (PC): kompaktná šírka okna s 2-riadkovými ovládacími prvkami na pravej strane (v2.638) */
         body:not(.is-mobile-browser) #poi-editor-panel {
-            width: 1048px;
+            width: 1094px;
+        }
+        body:not(.is-mobile-browser) #poi-editor-panel .poi-editor-actions {
+            gap: 5px;
+        }
+        body:not(.is-mobile-browser) #poi-editor-panel .poi-editor-actions .btn-poi-small {
+            padding: 4px 7px;
         }
         .btn-poi-obj3d-rot {
             height: 28px;
@@ -10327,6 +10333,23 @@
             border-color: #38bdf8 !important;
             background: #f0f9ff !important;
         }
+        #btn-import-wpt {
+            background: linear-gradient(180deg, #1e88e5 0%, #1565c0 100%);
+            border: 1px solid #64b5f6;
+            border-bottom-color: #0d47a1;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+        #btn-import-wpt:hover:not(:disabled) {
+            background: linear-gradient(180deg, #42a5f5 0%, #1976d2 100%);
+            border-color: #90caf9;
+        }
+        #btn-import-wpt:disabled {
+            background: #424242;
+            border-color: #555;
+            color: #999;
+            opacity: 0.6;
+        }
         #btn-auto-pois {
             background: linear-gradient(180deg, #00acc1 0%, #00796b 100%);
             border: 1px solid #4dd0e1;
@@ -12317,6 +12340,7 @@
         body:not(.is-mobile-browser) #poi-editor-panel.poi-tab-climbs-active #btn-toggle-poi-slope-span,
         body:not(.is-mobile-browser) #poi-editor-panel.poi-tab-climbs-active #btn-poi-add-on-map,
         body:not(.is-mobile-browser) #poi-editor-panel.poi-tab-climbs-active #btn-poi-bulk-config,
+        body:not(.is-mobile-browser) #poi-editor-panel.poi-tab-climbs-active #btn-import-wpt,
         body:not(.is-mobile-browser) #poi-editor-panel.poi-tab-climbs-active #btn-auto-pois,
         body:not(.is-mobile-browser) #poi-editor-panel.poi-tab-climbs-active #btn-clear-pois {
             display: none !important;
@@ -12337,6 +12361,7 @@
         body:not(.is-mobile-browser) #poi-editor-panel.win-collapsed #btn-toggle-poi-slope-span,
         body:not(.is-mobile-browser) #poi-editor-panel.win-collapsed #btn-poi-add-on-map,
         body:not(.is-mobile-browser) #poi-editor-panel.win-collapsed #btn-poi-bulk-config,
+        body:not(.is-mobile-browser) #poi-editor-panel.win-collapsed #btn-import-wpt,
         body:not(.is-mobile-browser) #poi-editor-panel.win-collapsed #btn-auto-pois,
         body:not(.is-mobile-browser) #poi-editor-panel.win-collapsed #btn-clear-pois {
             display: none !important;
@@ -17969,7 +17994,7 @@
         body.pc-studio-cp.cp-theme-ice .clink-mode-btn:not(.selected),
         body.pc-studio-cp.cp-theme-ice .pphoto-pos-btn:not(.selected),
         body.pc-studio-cp.cp-theme-ice #custom-cam-bar button:not(.ccam-btn-active):not(.ccam-btn-edit-on):not(.ccam-btn-ghost-on):not(.ccam-btn-links-on):not(.ccam-btn-vis-on):not(.ccam-btn-danger):not(.ccam-btn-vf),
-        body.pc-studio-cp.cp-theme-ice .btn-poi-small:not(.active-toggle):not(.btn-poi-clear):not(.btn-poi-recreate):not(#btn-close-poi-editor):not(#btn-close-summary-editor):not(#btn-close-climb-editor):not(#btn-close-tempo-editor):not(#btn-close-grad-config):not(#btn-auto-grad-config):not(#btn-poi-add-on-map):not(#btn-poi-bulk-config):not(#btn-auto-pois):not(#btn-toggle-poi-slope-win):not(#btn-climb-auto-detect):not(.btn-win-collapse),
+        body.pc-studio-cp.cp-theme-ice .btn-poi-small:not(.active-toggle):not(.btn-poi-clear):not(.btn-poi-recreate):not(#btn-close-poi-editor):not(#btn-close-summary-editor):not(#btn-close-climb-editor):not(#btn-close-tempo-editor):not(#btn-close-grad-config):not(#btn-auto-grad-config):not(#btn-poi-add-on-map):not(#btn-poi-bulk-config):not(#btn-import-wpt):not(#btn-auto-pois):not(#btn-toggle-poi-slope-win):not(#btn-climb-auto-detect):not(.btn-win-collapse),
         body.pc-studio-cp.cp-theme-ice .btn-grad-row-reset:not(.fix-flash),
         body.pc-studio-cp.cp-theme-ice .btn-poi-photo:not(.has-photo):not(.has-confetti),
         body.pc-studio-cp.cp-theme-ice .btn-poi-icon-action:not(.has-photo):not(.has-confetti):not(.has-slow):not(.btn-poi-delete):not(.btn-poi-slope-calc.has-slope):not(.btn-poi-cycle-next):not(.btn-climb-preview.is-previewing) {
@@ -22722,7 +22747,7 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.640</span>
+                <span class="app-version-num">v2.641</span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -23473,6 +23498,8 @@
                                 <button type="button" id="btn-toggle-poi-slope-span" class="btn-poi-small inactive" title="Zobraziť alebo skryť dĺžku meraného úseku (napr. / 50 m alebo / 100 m) v názve sklonových POI a automatického Najprudšieho stúpania">📏 Úsek: VYP</button>
                                 <button type="button" id="btn-poi-add-on-map" class="btn-poi-small" title="Zavrie tento editor a aktivuje vkladanie a presúvanie POI priamo kliknutím do mapy (v 3D zrovná pohľad zhora)" disabled>🗺️ Pridať v mape</button>
                                 <button type="button" id="btn-poi-bulk-config" class="btn-poi-small" title="Hromadné úpravy všetkých POI (čas zobrazenia, farba 3D tabule, 2. riadok, viditeľnosť, zámok, fotky) a uloženie vlastných predvolieb">⚡ Hromadne</button>
+                                <button type="button" id="btn-import-wpt" class="btn-poi-small" title="Naimportovať body záujmu (&lt;wpt&gt; / &lt;CoursePoint&gt;) zo samostatného GPX alebo TCX súboru k načítanej trase (bez prepísania trasy)" disabled>📥 Import WPT</button>
+                                <input type="file" id="poi-wpt-import-input" class="poi-file-input-hidden" accept=".gpx,.tcx,.xml,application/gpx+xml,text/xml" multiple>
                                 <button type="button" id="btn-auto-pois" class="btn-poi-small btn-poi-auto-scan" title="Znovu vyhľadať a doplniť chýbajúce automatické POI (najvyšší/najnižší bod, najprudšie stúpanie, prestávky, teploty, prechody etáp a waypointy) bez duplikovania už existujúcich bodov">✨ Auto</button>
                                 <button type="button" id="btn-clear-pois" class="btn-poi-small btn-poi-clear" title="Vymazať všetky body záujmu">🗑️ Vymazať všetky</button>
                                 <button type="button" id="btn-collapse-poi-editor" class="btn-poi-small btn-win-collapse" aria-expanded="true" title="Zbaliť / rozbaliť okno editora do jedného riadku">▲</button>
@@ -24797,7 +24824,7 @@
 <div id="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="help-modal-box">
         <div class="help-modal-header">
-            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.640</span>
+            <span class="help-modal-title" id="help-modal-title">❓ Návod na používanie – V3SOFT CartoLinka v2.641</span>
             <div class="help-modal-header-actions">
                 <button type="button" id="btn-help-mode" class="help-mode-toggle mode-pro" aria-pressed="false" title="Prepína medzi podrobným návodom (PRO) a skráteným návodom pre začiatočníkov (HOBBY)">
                     <span class="help-mode-opt opt-pro">PRO</span>
@@ -24843,7 +24870,7 @@
                 <!-- 1. Rýchly štart & 4 zóny -->
                 <div class="help-section" id="hp-start">
                     <div class="help-sec-hdr">
-                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.640)</h3>
+                        <h3>1. Rýchly štart a orientácia v PC štúdiu (v2.641)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
@@ -24893,7 +24920,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>📂 Otvoriť</strong> <span class="help-badge-both">PC/M</span></td>
-                                    <td>Načíta trasu alebo projekt: <strong><code>.fit</code></strong> (⭐ odporúčaný binárny formát zo športových hodiniek a cyklopočítačov — 10–20× menší, kompletná telemetria aj multišport), <strong><code>.gpx</code> / <code>.tcx</code></strong> (univerzálne XML formáty z plánovačov vrátane Waypointov / CoursePoints), <strong><code>.igc</code></strong> (FAI letecký záznam pre paragliding/vetrone — na PC sa sám prepne do <em>🪂 Let</em> a <em>3D</em>) alebo <strong><code>.clink</code></strong> (uložený projekt / štýl; aj viac súborov naraz pre viacdňové <em>Etapy</em>). Vedľajší odznak zobrazuje názov aktuálneho súboru.</td>
+                                    <td>Načíta trasu alebo projekt: <strong><code>.fit</code></strong> (⭐ odporúčaný binárny formát zo športových hodiniek a cyklopočítačov — 10–20× menší, kompletná telemetria aj multišport), <strong><code>.gpx</code> / <code>.tcx</code></strong> (univerzálne XML formáty z plánovačov vrátane Waypointov / CoursePoints — ak už máte trasu načítanú a nahráte samostatný súbor iba s bodmi <code>&lt;wpt&gt;</code> bez trasy, body sa rovno pridajú do POI bez prepísania trasy), <strong><code>.igc</code></strong> (FAI letecký záznam pre paragliding/vetrone — na PC sa sám prepne do <em>🪂 Let</em> a <em>3D</em>) alebo <strong><code>.clink</code></strong> (uložený projekt / štýl; aj viac súborov naraz pre viacdňové <em>Etapy</em>). Vedľajší odznak zobrazuje názov aktuálneho súboru.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>💾 EXPORT</strong> <span class="help-badge-both">PC/M</span></td>
@@ -25178,7 +25205,7 @@
                     <div class="help-item">
                         <span class="help-item-title">📍 POI &amp; 📍 POI Editor (body záujmu, fotky a 3D značky):</span>
                         <br>• <strong>Tlačidlá v karte:</strong> <strong>📍 POI</strong> zapne priame vkladanie a presúvanie uzlov v mape; <strong>📍 POI Editor (N)</strong> otvorí plávajúcu tabuľku všetkých bodov (má aj záložku pre <em>Climber</em>).
-                        <br>• <strong>Tlačidlá v hlavičke POI Editora:</strong> <strong><code>📷 X/20 ⚙️</code></strong> (počítadlo fotiek; klik otvorí hromadné a predvolené nastavenie fotiek) · <strong>📐 Sklon: 50m / 100m</strong> (dĺžka meraného úseku pre najprudšie stúpanie aj manuálne sklonové body) · <strong>📏 Úsek: ZAP/VYP</strong> (doplní napr. <code>/ 50 m</code> do názvu sklonu) · <strong>🗺️ Pridať v mape</strong> (zavrie okno a prepne na klikanie v mape; v 3D je hore pilulka <em>🧭 Zhora 0°</em>) · <strong>⚡ Hromadne</strong> (hromadná úprava času s filtrom <em>Všetky / S fotkou / Bez fotky</em>, farby 3D tabule, 2. riadku, hromadné nastavenie škálovacej veľkosti <strong>🏛️ 3D objektov (%)</strong> alebo vypnutie všetkých naraz, hromadné ZAP/VYP a zámok + vlastné predvoľby <em>⭐ Predvolené</em>) · <strong>✨ Auto</strong> (znovu nájde a doplní chýbajúce automatické POI a waypointy bez duplikovania) · <strong>🗑️ Vymazať všetky</strong> · <strong>▲</strong> (zbalenie) · <strong>✕ Zavrieť</strong>.
+                        <br>• <strong>Tlačidlá v hlavičke POI Editora:</strong> <strong><code>📷 X/20 ⚙️</code></strong> (počítadlo fotiek; klik otvorí hromadné a predvolené nastavenie fotiek) · <strong>📐 Sklon: 50m / 100m</strong> (dĺžka meraného úseku pre najprudšie stúpanie aj manuálne sklonové body) · <strong>📏 Úsek: ZAP/VYP</strong> (doplní napr. <code>/ 50 m</code> do názvu sklonu) · <strong>🗺️ Pridať v mape</strong> (zavrie okno a prepne na klikanie v mape; v 3D je hore pilulka <em>🧭 Zhora 0°</em>) · <strong>⚡ Hromadne</strong> (hromadná úprava času s filtrom <em>Všetky / S fotkou / Bez fotky</em>, farby 3D tabule, 2. riadku, hromadné nastavenie škálovacej veľkosti <strong>🏛️ 3D objektov (%)</strong> alebo vypnutie všetkých naraz, hromadné ZAP/VYP a zámok + vlastné predvoľby <em>⭐ Predvolené</em>) · <strong>📥 Import WPT</strong> (naimportuje body záujmu <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> zo samostatných GPX/TCX súborov k načítanej trase bez jej prepísania — s 37 automaticky rozpoznanými ikonami, 5 km filtrom od trasy, ochranou duplicít a zachovaním presnej GPS polohy mimo trasy &gt;25 m) · <strong>✨ Auto</strong> (znovu nájde a doplní chýbajúce automatické POI a waypointy bez duplikovania) · <strong>🗑️ Vymazať všetky</strong> · <strong>▲</strong> (zbalenie) · <strong>✕ Zavrieť</strong>.
                         <br>• <strong>Lišta 3D značiek (3D PIN):</strong> <strong>3D PIN: ZAP/VYP</strong> (možno pripraviť už v 2D — v 2D sa naďalej hrajú horné banery, v 3D ich nahradia tabule na bielej nožičke s oblúčikom a zákrytom za kopcami) · <strong>🎉 Konfety: ZAP/VYP</strong> (globálny prepínač gejzíru konfiet; pri každom bode sa zapínajú/vypínajú samostatnou ikonou <strong>🎉</strong>) · <strong>Veľkosť písma (14 – 36 px)</strong> · <strong>Výška nožičky (30 – 120 px)</strong>.
                         <br>• <strong>Lišta 🏛️ 3D Objekty (3D, prevýšenie ≤ 1.5×) <span class="help-badge-both">PC/M</span>:</strong> Nad ľubovoľný bod záujmu môžete v 3D postaviť jeden z <strong>15 natívnych bielych architektonických 3D modelov</strong> (<em>Rozhľadňa drevená / kovová / murovaná, Chata drevená / murovaná, Bufet / maringotka</em> s maketou pivného pohára na streche a výdajným okienkom, <em>Sedačková lanovka, Vysielač kovový / budova + stožiar, Obelisk, Hrad / zrúcanina, Zámok / kaštieľ, Kostolík / kaplnka, Vrcholový kríž</em> a <em>Oblúk Štart / Cieľ</em>, ktorý sa sám natáča kolmo na smer trasy). Modely majú plný 3D zákryt za horami (WebGL Z-buffer), preberajú svetlo zo <em>Slnka / Sun-Sync</em> a v <em>Nočnom neóne</em> im teplým svetlom žiaria okná a majáky. Nastavíte globálny efekt (<strong>⬆️ Zo zeme Pop-up</strong> alebo <strong>🧱 Poskladanie Build-up</strong>), globálnu veľkosť <strong><code>60 % – 500 %</code></strong> a pri každom bode jeho natočenie tlačidlom <strong>↻</strong> po <strong><code>+15°</code></strong> (pravý klik = reset na <code>0°</code> / auto). Pri zapnutom <strong>3D PIN</strong> prebehne <strong>2-taktová choreografia</strong>: najprv vystúpi 3D stavba, vzápätí z jej vrcholu vyrastie skrátená nožička s tabuľou a odpália sa konfety presne zo špičky objektu; pri odchode (aj v <em>3D Outre</em>) sa najprv stiahne tabuľa a až potom zmizne objekt. <em>Poznámka:</em> 3D objekty vyžadujú <strong>Zvýraznenie reliéfu ≤ 1.5×</strong>, aby budovy nelietali ani sa nedeformovali na extrémnych svahoch — pri vyššom prevýšení sa lišta uzamkne a tlačidlom <strong>ⓘ</strong> ho jedným klikom znížite na <code>1.5×</code>.
                         <br>• <strong>Formulár pridania &amp; 2-riadkové karty zoznamu:</strong> Zadajte <strong>km</strong> (2 des. miesta), <strong>Názov</strong> (ak necháte názov prázdny a pripojíte fotku, zobrazí sa <strong>čistá samotná fotografia bez 2D banera aj bez 3D tabule</strong>), <strong>Ikonu</strong> (67 SVG ikon + <em>🚫 Nič</em>, 6 kategórií, vyhľadávanie bez diakritiky a <em>Naposledy použité</em>), <strong>2. riadok</strong> (<em>Výška / Kilometer / Denný čas 24h / Prestávka z GPX / Vlastný text max. 20 znakov / Nič</em>), <strong>3D objekt</strong>, <strong>Čas (s)</strong>, <strong>Farbu 3D tabule</strong> (auto kontrast písma a rámika), <strong>Fotografiu (📷)</strong> (max. 20 ks/projekt, kompresia do 1 080 px), <strong>Konfety (🎉)</strong> a <strong>+ Pridať</strong>. Každý riadok v zozname na PC má vľavo <em>ZAP + KM + Názov</em> a vpravo <strong>2 presne zarovnané riadky ovládacích prvkov</strong>: hore <em>Ikona, 2. riadok, Čas, 3D PIN, Farba, <strong>👁️</strong> (živý náhľad — na PC dočasne skryje okno POI editora na dobu trvania POI alebo do stlačenia <code>Esc</code>, aby ste videli čistú 3D scénu), <strong>✕</strong></em>; dole <em><strong>🏛️ 3D objekt</strong>, <strong>↻ (+15°)</strong>, <strong>🎉</strong>, <strong>🐢</strong> (cyklické spomalenie pri bode: <code>0.5× → 0.3× → 0.15× → 0.05× → VYP</code>; pravý klik vypne), <strong>📐</strong> (presný sklon na mieste; pravý klik vypne živý prepočet), <strong>🖼️ / 📷</strong> (veľkosť <code>20 – 100 %</code>, 4 zóny + Auto + <strong>📋 Použiť na všetky</strong> / <strong>⭐ Predvolené</strong>), <strong>🔒</strong> (zámok)</em>.
@@ -25290,11 +25317,11 @@
                 <!-- 12. Mobilná verzia -->
                 <div class="help-section" id="hp-mobile">
                     <div class="help-sec-hdr">
-                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.640M)</h3>
+                        <h3>12. Mobilná verzia rozhrania – Mobile Studio (v2.641M)</h3>
                         <a href="#help-pro-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.640M</em>):
+                        Na smartfónoch a tabletoch (Android, iOS, iPadOS) sa aplikácia sama prepne do dotykového rozhrania (prípona <strong>M</strong> vo verzii, napr. <em>v2.641M</em>):
                         <br>• <strong>Horná lišta:</strong> Logo <em>CartoLinka</em>, <strong>📂 Otvoriť</strong>, <strong>↩ Späť</strong>, <strong>💾 Uložiť</strong> (zelený indikátor zmien), jazyk a <strong>⚙️</strong> (<em>Tmavý / ❄️ Denný režim ICE, prepínač rozhrania Auto | Mobil | PC, INFO, HELP, RESET</em> — na výkonných tabletoch ako iPad Pro tak môžete po potvrdení varovania prepnúť aj do plného PC rozhrania a kedykoľvek sa vrátiť späť).
                         <br>• <strong>Spodný palcový dock + 5 záložiek:</strong> Prepínač <strong>2D | 3D</strong>, <strong>▶ AI</strong>, <strong>▶ PLAY / ■ STOP</strong>, červená ikona kamery <strong>🎥</strong> a 5 záložiek (<strong>🗺️ Mapa · ✨ Čiara · 🎥 Kamera · 📊 HUD · 📍 Obsah</strong>).
                         <br>• <strong>Výsuvný Bottom Sheet:</strong> Nad hárkom ostáva 100 % živá mapa (zatvoríte cez ✕, kliknutím na záložku alebo stiahnutím tiahla nadol; pri <em>PLAY</em> a <em>🎥</em> sa zbalí sám). Na šírku (landscape) sa dock zlúči a panel ukotví vľavo (340 px). Posuvníky majú krokovacie tlačidlá <strong>− / +</strong>.
@@ -25385,7 +25412,7 @@
                         </table>
                     </div>
 
-                    <div class="help-specs-subtitle">📱 Ovládanie na mobile a tablete (v2.640M – dotykové gestá)</div>
+                    <div class="help-specs-subtitle">📱 Ovládanie na mobile a tablete (v2.641M – dotykové gestá)</div>
                     <div class="help-specs-table-wrap">
                         <table class="help-specs-table">
                             <thead>
@@ -25582,7 +25609,7 @@
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Sekcia 📍 Obsah:</span>
-                        <br>• <strong>📍 POI / POI Editor:</strong> Auto body + vlastné miesta (67 ikon, fotky max. <strong>20 ks</strong> s vlastnou veľkosťou a 4 zónami cez <strong>🖼️</strong>; prázdny názov = čistá fotka bez štítku). V 3D režime môžete bodom priradiť <strong>3D PIN</strong> (dopravná tabuľa na nožičke + <strong>🎉 konfety</strong>) aj jeden z <strong>15 bielych 🏛️ 3D objektov</strong> (3 rozhľadne, 2 chaty, bufet-maringotka s pivným pohárom, sedačková lanovka, 2 vysielače, obelisk, hrad, zámok, kostolík, kríž, oblúk Štart/Cieľ — efekty <em>Pop-up / Build-up</em>, veľkosť <code>60 – 500 %</code>, otáčanie po <code>+15°</code>; platí do prevýšenia terénu <code>≤ 1.5×</code>). Ikonou <strong>🐢</strong> pri bode zapnete spomalenie (<code>0.5× – 0.05×</code>), cez <strong>⚡ Hromadne</strong> upravíte všetky body naraz, <strong>👁️</strong> na PC dočasne skryje okno editora pre čistý náhľad (<code>Esc</code> vráti späť) a <strong>🎯</strong> (zlatý terčík z GPS fotky) presunie bod na miesto záberu. Na mobile slúži <strong>🎯 POI v mape</strong>.
+                        <br>• <strong>📍 POI / POI Editor:</strong> Auto body + vlastné miesta (67 ikon, fotky max. <strong>20 ks</strong> s vlastnou veľkosťou a 4 zónami cez <strong>🖼️</strong>; prázdny názov = čistá fotka bez štítku). V 3D režime môžete bodom priradiť <strong>3D PIN</strong> (dopravná tabuľa na nožičke + <strong>🎉 konfety</strong>) aj jeden z <strong>15 bielych 🏛️ 3D objektov</strong> (3 rozhľadne, 2 chaty, bufet-maringotka s pivným pohárom, sedačková lanovka, 2 vysielače, obelisk, hrad, zámok, kostolík, kríž, oblúk Štart/Cieľ — efekty <em>Pop-up / Build-up</em>, veľkosť <code>60 – 500 %</code>, otáčanie po <code>+15°</code>; platí do prevýšenia terénu <code>≤ 1.5×</code>). Ikonou <strong>🐢</strong> pri bode zapnete spomalenie (<code>0.5× – 0.05×</code>), cez <strong>📥 Import WPT</strong> (alebo bežným nahratím GPX bez trasy) doplníte samostatné <code>&lt;wpt&gt;</code> body k načítanej trase, cez <strong>⚡ Hromadne</strong> upravíte všetky body naraz, <strong>👁️</strong> na PC dočasne skryje okno editora pre čistý náhľad (<code>Esc</code> vráti späť) a <strong>🎯</strong> (zlatý terčík z GPS fotky) presunie bod na miesto záberu. Na mobile slúži <strong>🎯 POI v mape</strong>.
                         <br>• <strong>⏩ Tempo (PC):</strong> Plynulé spomalenie/zrýchlenie úsekov 2 klikmi na trasu (<em>OD → DO</em>) alebo 1 klikom na celú trasu cez <strong>✨ Auto tempo</strong> podľa <strong>4 metrík</strong> (<em>⛰️ Sklon, ⚡ Rýchlosť, 🔥 Výkon, ❤️ Tep</em>) s prepínačom <strong><code>⇄ Obrátiť</code></strong>, zobrazením nameraných hodnôt v riadkoch aj bublinkách a ochranou zamknutých <strong>🔒</strong> zón.
                         <br>• <strong>⛰️ Climber (úprava PC, prehrávanie aj na mobile z .clink):</strong> Automatické kategórie kopcov aj ručné označenie <em>Zjazdov</em> (2 klikmi + <code>TAB</code> na dvojkoľajke).
                         <br>• <strong>🚇 Portal (úprava PC, prehrávanie aj na mobile z .clink):</strong> Tunely (skryté / prerušované) a vzdušné mosty s piliermi a 3D závojom. <em>Pozor:</em> automatické <strong>🔎 Skontrolovať</strong> môže robiť chyby — úseky si vždy ručne overte na 3D mape.
@@ -25613,7 +25640,7 @@
                         <br>• <strong>Užitočné kliky:</strong> Dvojklik na posuvník vráti predvolenú hodnotu, koliesko nad bublinkou POI/uzlom dronu upraví trvanie/výšku, pravý klik na uzol alebo ikonu (<code>🖼️</code>, <code>🐢</code>, <code>↻</code>) zmaže bod alebo vráti hodnotu na <em>Auto</em>.
                     </div>
                     <div class="help-item">
-                        <span class="help-item-title">📱 Ovládanie na mobile a tablete (v2.640M):</span>
+                        <span class="help-item-title">📱 Ovládanie na mobile a tablete (v2.641M):</span>
                         <br>• <strong>Gestá v mape:</strong> 1 prst = posun mapy · 2 prsty (zovretie/roztiahnutie) = zoom · 2 prsty otočenie = otáčanie 3D mapy · 2 prsty posun hore/dole = 3D náklon.
                         <br>• <strong>Rozhranie:</strong> 5 záložiek dole (na šírku panel vľavo), zbalenie potiahnutím tiahla nadol, presné tlačidlá <code>− / +</code> pri posuvníkoch, podržaním zmeníte poradie dlaždíc v <strong>📊 HUD</strong>, zameriavač <strong>🎯 POI v mape</strong> (<code>🧭 0°</code> + <code>➕ Pridať sem</code>) a tlačidlo <strong>🎥</strong> pre čistú celú obrazovku bez líšt (na iPhone ťuknutím vrátite menu).
                     </div>
@@ -25626,7 +25653,7 @@
                     </div>
                     <div class="help-item">
                         <strong>Časová os (PC):</strong> Potiahnite bežec na spodnej lište s profilom pre rýchly skok na ľubovoľnú sekundu alebo použite tlačidlá <strong>⏮ / ⏭</strong> na preskakovanie medzi POI.
-                        <br><strong>Mobil (v2.640M):</strong> Automaticky prehráva 1:1 všetky PC projekty <code>.clink</code> vrátane <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em>.
+                        <br><strong>Mobil (v2.641M):</strong> Automaticky prehráva 1:1 všetky PC projekty <code>.clink</code> vrátane <em>Climbera, Portalu, Tempa, Etáp, Letu</em> aj <em>Vlastnej dráhy</em>.
                     </div>
                     <div class="help-warning-guide">
                         <h4>💡 Dva rýchle tipy pre najplynulejšie video</h4>
@@ -25662,7 +25689,7 @@
             <div class="info-line"><strong>Koncept a dizajn:</strong> Vlado Troják</div>
             <div class="info-line"><strong>Kód a vývoj:</strong> AI Gemini Argon + Neon</div>
             <div class="info-line"><strong>Rok výroby:</strong> 11/2026</div>
-            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.640</span></div>
+            <div class="info-line"><strong>Verzia:</strong> <span id="info-version-val">v2.641</span></div>
             <div class="info-freeware">Táto aplikácia je freeware.</div>
             <button type="button" id="btn-pwa-install" title="Nainštalovať CartoLinku ako samostatnú aplikáciu na PC alebo mobil">
                 📲 INŠTALOVAŤ APLIKÁCIU
@@ -25694,13 +25721,13 @@
                 <div class="info-app-heading">V3SOFT CARTOLINKA</div>
                 <div class="changelog-version-row">
                     <strong id="changelog-ver-label">Verzia:</strong>
-                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.640</span>
+                    <span class="changelog-ver-pill" id="changelog-ver-val">v2.641</span>
                 </div>
             </div>
             <div class="changelog-current-card">
                 <div class="changelog-group-hdr">
                     <div class="changelog-section-title" id="changelog-section-title">Aktuálna verzia:</div>
-                    <span class="changelog-group-badge" id="changelog-current-badge">v2.640</span>
+                    <span class="changelog-group-badge" id="changelog-current-badge">v2.641</span>
                 </div>
                 <div id="changelog-hotfix-wrap" style="display:none;"></div>
                 <ul class="changelog-list" id="changelog-list"></ul>
@@ -26167,7 +26194,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.640';
+    const CARTOLINKA_I18N_BUILD = '2.641';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -28984,6 +29011,8 @@
     let cam3dRadarSizePct = 50;
     let gl3dRadarPreviewUntilMs = 0;
     let gl3dRadarPreviewRaf = null;
+    let gl3dRadarWasActive = false;
+    let gl3dRadarOriginMs = 0;
 
     // Cache vybraných nastavení mimo horúcu 240 Hz / rAF animačnú slučku (0× DOM čítanie počas letu)
     let cachedTrailMode = 'full';
@@ -33811,6 +33840,8 @@
     const btnPoiEditor = document.getElementById('btn-poi-editor');
     const poiEditorPanel = document.getElementById('poi-editor-panel');
     const btnClosePoiEditor = document.getElementById('btn-close-poi-editor');
+    const btnImportWpt = document.getElementById('btn-import-wpt');
+    const poiWptImportInput = document.getElementById('poi-wpt-import-input');
     const btnAutoPois = document.getElementById('btn-auto-pois');
     const btnClearPois = document.getElementById('btn-clear-pois');
     const btnAddPoi = document.getElementById('btn-add-poi');
@@ -37345,10 +37376,16 @@
         });
     }
 
+    const WPT_IMPORT_MAX_TRACK_DIST_KM = 5.0; // Max. vzdialenosť importovaných samostatných WPT od trasy (ochrana pred veľkými databázami)
+    const WPT_OFFROUTE_SNAP_KM = 0.025;       // > 25 m od trasy zachová presné GPS súradnice pre 3D PIN aj uzol na mape
+
     function syncClearRecreatePoisButtonUI() {
+        const hasTrackForPoiActions = Boolean((rawPoints && rawPoints.length >= 2) || (originalRawPoints && originalRawPoints.length >= 2));
         if (btnAutoPois) {
-            const hasTrackForAuto = Boolean((rawPoints && rawPoints.length >= 2) || (originalRawPoints && originalRawPoints.length >= 2));
-            btnAutoPois.disabled = !hasTrackForAuto;
+            btnAutoPois.disabled = !hasTrackForPoiActions;
+        }
+        if (btnImportWpt) {
+            btnImportWpt.disabled = !hasTrackForPoiActions;
         }
         if (!btnClearPois) return;
         const isEmpty = (poiItems.length === 0);
@@ -37365,22 +37402,85 @@
         }
     }
 
-    function extractXmlWaypointsAsPois(xmlDoc, origPts) {
-        const result = [];
-        if (!xmlDoc || !origPts || origPts.length < 2) return result;
-        const extractedWaypoints = [];
+    function mapWaypointSymbolToPoiIcon(rawSymOrType) {
+        const raw = String(rawSymOrType || '').trim().toLowerCase();
+        if (!raw) return 'pin';
+        const s = raw.normalize('NFD').replace(/[̀-ͯ]/g, '');
+        if (/(lookout|rozhladn|rozhledn|tower|watchtower|veza)/.test(s)) return 'lookout';
+        if (/(viewpoint|vyhliad|vyhlid|scenic|vista|panorama)/.test(s)) return 'viewpoint';
+        if (/(pass|sedlo|priesmyk|col|saddle)/.test(s)) return 'pass';
+        if (/(summit|peak|mountain|climb|category|vrchol|hora|kopec|hill)/.test(s)) return 'mountain';
+        if (/(valley|udol|dolina)/.test(s)) return 'valley';
+        if (/(spring|water|drinking|fountain|pramen|studnick|voda)/.test(s)) return 'water';
+        if (/(lake|dam|pond|jazero|priehrad|pleso|rybnik)/.test(s)) return 'lake';
+        if (/(castle|ruin|fort|chateau|hrad|zamok|zamek|zrucanin)/.test(s)) return 'castle';
+        if (/(church|chapel|bell|kostol|kostel|kaplnk|kapl|zvonic)/.test(s)) return 'church';
+        if (/(cross|kriz|calvary|kalvar)/.test(s)) return 'cross';
+        if (/(monument|museum|memorial|statue|pamat|muze)/.test(s)) return 'monument';
+        if (/(hut|chalet|cabin|chat|kolib|salas)/.test(s)) return 'hut';
+        if (/(shelter|bivouac|utuln|bivak|pristres)/.test(s)) return 'shelter';
+        if (/(hotel|lodging|hostel|penzion|ubytov)/.test(s)) return 'hotel';
+        if (/(camp|tent|stan|kemp|tabor)/.test(s)) return 'tent';
+        if (/(campfire|fire|ohnisk)/.test(s)) return 'campfire';
+        if (/(beer|pub|bar|brewery|pivo|pivov|krcm|hospod)/.test(s)) return 'beer';
+        if (/(coffee|cafe|bakery|kava|kaviar|cukrar)/.test(s)) return 'coffee';
+        if (/(food|restaurant|dining|picnic|bufet|jedlo|restaur)/.test(s)) return 'food';
+        if (/(shop|store|market|grocery|obchod|potravin)/.test(s)) return 'shop';
+        if (/(parking|parkov)/.test(s)) return 'parking';
+        if (/(bridge|viaduct|most|lavk)/.test(s)) return 'bridge';
+        if (/(tunnel|tunel)/.test(s)) return 'tunnel';
+        if (/(train|rail|station|vlak|stanic|nadraz)/.test(s)) return 'train';
+        if (/(cable|lift|gondola|lanovk)/.test(s)) return 'cablecar';
+        if (/(fuel|gas|benzink|cerpac)/.test(s)) return 'fuel';
+        if (/(service|repair|bike.?shop|servis|oprav)/.test(s)) return 'service';
+        if (/(photo|camera|fotopoint|foto)/.test(s)) return 'photo';
+        if (/(danger|warning|caution|hazard|pozor|vystrah)/.test(s)) return 'warning';
+        if (/(finish|cie[lľ]|cil)/.test(s)) return 'finish';
+        if (/(flag|start|checkpoint|vlajk)/.test(s)) return 'flag';
+        if (/(gazebo|altan)/.test(s)) return 'gazebo';
+        if (/(bench|lavick)/.test(s)) return 'bench';
+        if (/(forest|tree|strom|les)/.test(s)) return 'tree';
+        if (/(rock|cave|skal|jaskyn|jeskyn)/.test(s)) return 'rock';
+        if (/(border|hranic)/.test(s)) return 'border';
+        return 'pin';
+    }
 
-        // 1. GPX <wpt>
-        const wpts = xmlDoc.getElementsByTagName('wpt');
+    function extractRawWaypointsFromXmlDoc(xmlDoc) {
+        const extractedWaypoints = [];
+        if (!xmlDoc) return extractedWaypoints;
+
+        // 1. GPX <wpt> (bez ohľadu na XML namespace)
+        let wpts = Array.from(xmlDoc.getElementsByTagName('wpt'));
+        if (wpts.length === 0) {
+            const allEls = xmlDoc.getElementsByTagName('*');
+            for (let i = 0; i < allEls.length; i++) {
+                const ln = (allEls[i].localName || allEls[i].tagName.split(':').pop()).toLowerCase();
+                if (ln === 'wpt') wpts.push(allEls[i]);
+            }
+        }
         for (let w = 0; w < wpts.length; w++) {
             const wNode = wpts[w];
-            const wLat = parseFloat(wNode.getAttribute('lat'));
-            const wLon = parseFloat(wNode.getAttribute('lon'));
-            const nameNode = wNode.getElementsByTagName('name')[0];
-            const wName = nameNode ? nameNode.textContent.trim() : `Waypoint ${w + 1}`;
-            if (!isNaN(wLat) && !isNaN(wLon)) {
-                extractedWaypoints.push({ lat: wLat, lon: wLon, name: wName, icon: 'pin' });
+            const wLat = parseStrictCoordinate(wNode.getAttribute('lat'));
+            const wLon = parseStrictCoordinate(wNode.getAttribute('lon'));
+            if (!Number.isFinite(wLat) || !Number.isFinite(wLon) || wLat < -90 || wLat > 90 || wLon < -180 || wLon > 180) {
+                continue;
             }
+            let wName = '';
+            let wSym = '';
+            let wType = '';
+            const chs = wNode.getElementsByTagName('*');
+            for (let j = 0; j < chs.length; j++) {
+                const ch = chs[j];
+                const ln = (ch.localName || ch.tagName.split(':').pop()).toLowerCase();
+                const txt = ch.textContent ? ch.textContent.trim() : '';
+                if (!txt) continue;
+                if (!wName && ln === 'name') wName = txt;
+                else if (!wSym && ln === 'sym') wSym = txt;
+                else if (!wType && ln === 'type') wType = txt;
+            }
+            if (!wName) wName = `Waypoint ${w + 1}`;
+            const mappedIcon = mapWaypointSymbolToPoiIcon(`${wSym} ${wType}`);
+            extractedWaypoints.push({ lat: wLat, lon: wLon, name: wName, icon: mappedIcon });
         }
 
         // 2. TCX <CoursePoint>
@@ -37402,53 +37502,247 @@
             for (let j = 0; j < cpChildren.length; j++) {
                 const ch = cpChildren[j];
                 const ln = (ch.localName || ch.tagName.split(':').pop()).toLowerCase();
-                if (isNaN(cpLat) && ln === 'latitudedegrees') cpLat = parseFloat(ch.textContent);
-                else if (isNaN(cpLon) && ln === 'longitudedegrees') cpLon = parseFloat(ch.textContent);
+                if (isNaN(cpLat) && ln === 'latitudedegrees') cpLat = parseStrictCoordinate(ch.textContent);
+                else if (isNaN(cpLon) && ln === 'longitudedegrees') cpLon = parseStrictCoordinate(ch.textContent);
                 else if (ln === 'name' && ch.textContent.trim()) cpName = ch.textContent.trim();
                 else if (ln === 'pointtype' && ch.textContent.trim()) cpType = ch.textContent.trim().toLowerCase();
             }
-            if (!isNaN(cpLat) && !isNaN(cpLon)) {
-                let mappedIcon = 'pin';
-                if (cpType.includes('summit') || cpType.includes('climb') || cpType.includes('category') || cpType.includes('valley')) mappedIcon = 'mountain';
-                else if (cpType.includes('water')) mappedIcon = 'water';
-                else if (cpType.includes('food')) mappedIcon = 'food';
-                else if (cpType.includes('danger')) mappedIcon = 'flag';
-                extractedWaypoints.push({ lat: cpLat, lon: cpLon, name: cpName, icon: mappedIcon });
+            if (Number.isFinite(cpLat) && Number.isFinite(cpLon) && cpLat >= -90 && cpLat <= 90 && cpLon >= -180 && cpLon <= 180) {
+                extractedWaypoints.push({ lat: cpLat, lon: cpLon, name: cpName, icon: mapWaypointSymbolToPoiIcon(cpType) });
+            }
+        }
+        return extractedWaypoints;
+    }
+
+    function inspectXmlTrackAndWaypointSummary(xmlText) {
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(xmlText, 'text/xml');
+        if (xml.getElementsByTagName('parsererror').length > 0) {
+            return { validXml: false, xml: null, trackPointCount: 0, waypoints: [] };
+        }
+        let ptNodes = Array.from(xml.getElementsByTagName('trkpt'));
+        if (ptNodes.length === 0) ptNodes = Array.from(xml.getElementsByTagName('Trackpoint'));
+        if (ptNodes.length === 0) {
+            const allEls = xml.getElementsByTagName('*');
+            for (let i = 0; i < allEls.length; i++) {
+                const ln = (allEls[i].localName || allEls[i].tagName.split(':').pop()).toLowerCase();
+                if (ln === 'trkpt' || ln === 'trackpoint' || ln === 'rtept') ptNodes.push(allEls[i]);
+            }
+        }
+        let validTrackPts = 0;
+        for (let i = 0; i < ptNodes.length; i++) {
+            const ptNode = ptNodes[i];
+            let lat = parseStrictCoordinate(ptNode.getAttribute('lat'));
+            let lon = parseStrictCoordinate(ptNode.getAttribute('lon'));
+            if (isNaN(lat) || isNaN(lon)) {
+                const chs = ptNode.getElementsByTagName('*');
+                for (let j = 0; j < chs.length; j++) {
+                    const ch = chs[j];
+                    const ln = (ch.localName || ch.tagName.split(':').pop()).toLowerCase();
+                    if (isNaN(lat) && ln === 'latitudedegrees') lat = parseStrictCoordinate(ch.textContent);
+                    else if (isNaN(lon) && ln === 'longitudedegrees') lon = parseStrictCoordinate(ch.textContent);
+                }
+            }
+            if (Number.isFinite(lat) && Number.isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+                validTrackPts++;
+                if (validTrackPts >= 2) break;
+            }
+        }
+        const waypoints = extractRawWaypointsFromXmlDoc(xml);
+        return { validXml: true, xml, trackPointCount: validTrackPts, waypoints };
+    }
+
+    function extractXmlWaypointsAsPois(xmlDoc, origPts, opts = {}) {
+        const result = [];
+        if (!xmlDoc || !origPts || origPts.length < 2) return result;
+        const maxTrackDistKm = (opts && Number.isFinite(opts.maxTrackDistKm)) ? opts.maxTrackDistKm : Infinity;
+        const statsOut = (opts && opts.statsOut && typeof opts.statsOut === 'object') ? opts.statsOut : null;
+        const extractedWaypoints = extractRawWaypointsFromXmlDoc(xmlDoc);
+        if (statsOut) {
+            statsOut.totalWaypoints = extractedWaypoints.length;
+            statsOut.tooFarCount = 0;
+        }
+        if (extractedWaypoints.length === 0) return result;
+
+        const mode = document.getElementById('trim-stats-mode') ? document.getElementById('trim-stats-mode').value : 'preserve';
+        const defDur = (typeof getDefaultPoiDurationSec === 'function') ? getDefaultPoiDurationSec() : 4.0;
+        const defPinColor = (typeof getDefaultPoiPinColor === 'function') ? getDefaultPoiPinColor() : '#ffffff';
+        const defSubType = (typeof getDefaultPoiSubType === 'function') ? getDefaultPoiSubType() : 'ele';
+        const defPhotoPos = (typeof getDefaultPoiPhotoPos === 'function') ? getDefaultPoiPhotoPos() : 'auto';
+        const defPhotoScale = (typeof getDefaultPoiPhotoScale === 'function') ? getDefaultPoiPhotoScale() : 40;
+
+        for (let w = 0; w < extractedWaypoints.length; w++) {
+            const wp = extractedWaypoints[w];
+            let bestDist = Infinity;
+            let bestKm = 0;
+            for (let k = 0; k < origPts.length; k++) {
+                const d = getDistance(wp.lat, wp.lon, origPts[k].lat, origPts[k].lon);
+                if (d < bestDist) {
+                    bestDist = d;
+                    bestKm = origPts[k].origCumDist;
+                }
+            }
+            if (bestDist > maxTrackDistKm) {
+                if (statsOut) statsOut.tooFarCount++;
+                continue;
+            }
+            const wpOrigKm = Math.round(bestKm * 100) / 100;
+            const wpDispKm = Math.round(((mode === 'preserve') ? wpOrigKm : (wpOrigKm - trimOffsetDist)) * 100) / 100;
+            const keepOffRoute = (bestDist > WPT_OFFROUTE_SNAP_KM);
+            result.push({
+                id: poiNextId++,
+                km: wpDispKm,
+                origKm: wpOrigKm,
+                customKm: false,
+                name: wp.name,
+                icon: wp.icon || 'pin',
+                duration: defDur,
+                photoData: null,
+                photoPos: defPhotoPos,
+                photoScale: defPhotoScale,
+                enabled: true,
+                pin3d: true,
+                pinColor: defPinColor,
+                obj3d: 'none',
+                obj3dRotDeg: 0,
+                slowMult: 0,
+                subType: defSubType,
+                subText: '',
+                offRoute: keepOffRoute,
+                lat: keepOffRoute ? (Math.round(wp.lat * 1e6) / 1e6) : null,
+                lon: keepOffRoute ? (Math.round(wp.lon * 1e6) / 1e6) : null,
+                isAuto: false,
+                triggered: false
+            });
+        }
+        return result;
+    }
+
+    function formatWptImportCountLabel(count) {
+        if (count === 1) return '1 bod';
+        if (count >= 2 && count <= 4) return `${count} body`;
+        return `${count} bodov`;
+    }
+
+    function importStandaloneWaypointsFromXmlText(xmlText, sourceFileName, options = {}) {
+        const silentToast = Boolean(options && options.silentToast);
+        const fromPoiButton = Boolean(options && options.fromPoiButton);
+        const maxDistKm = (options && Number.isFinite(options.maxTrackDistKm)) ? options.maxTrackDistKm : WPT_IMPORT_MAX_TRACK_DIST_KM;
+
+        let xml = (options && options.preParsedXml) ? options.preParsedXml : null;
+        if (!xml) {
+            const parser = new DOMParser();
+            xml = parser.parseFromString(xmlText, 'text/xml');
+            if (xml.getElementsByTagName('parsererror').length > 0) {
+                if (!silentToast) i18nAlert('Súbor nie je platný GPX/TCX XML. Skontrolujte jeho formát.');
+                return { ok: false, reason: 'parse_error', addedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: 0 };
             }
         }
 
-        if (extractedWaypoints.length > 0) {
-            const mode = document.getElementById('trim-stats-mode') ? document.getElementById('trim-stats-mode').value : 'preserve';
-            for (let w = 0; w < extractedWaypoints.length; w++) {
-                const wp = extractedWaypoints[w];
-                let bestDist = Infinity;
-                let bestKm = 0;
-                for (let k = 0; k < origPts.length; k++) {
-                    const d = getDistance(wp.lat, wp.lon, origPts[k].lat, origPts[k].lon);
-                    if (d < bestDist) {
-                        bestDist = d;
-                        bestKm = origPts[k].origCumDist;
-                    }
+        const rawWpts = extractRawWaypointsFromXmlDoc(xml);
+        if (rawWpts.length === 0) {
+            if (!silentToast && fromPoiButton && typeof showClinkToast === 'function') {
+                showClinkToast('ℹ️ Vybraný súbor neobsahuje žiadne body záujmu (<wpt> / <CoursePoint>).', 3200);
+            }
+            return { ok: false, reason: 'no_waypoints', addedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: 0 };
+        }
+
+        if (!originalRawPoints || originalRawPoints.length < 2) {
+            if (!silentToast) {
+                i18nAlert('Súbor obsahuje iba body záujmu (<wpt>) bez trasy. Najprv načítajte súbor s trasou (.gpx / .tcx / .fit) a potom naimportujte body záujmu.');
+            }
+            return { ok: false, reason: 'no_track', addedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: rawWpts.length };
+        }
+
+        const stats = { totalWaypoints: 0, tooFarCount: 0 };
+        const candidates = extractXmlWaypointsAsPois(xml, originalRawPoints, {
+            maxTrackDistKm: maxDistKm,
+            statsOut: stats
+        });
+
+        const resolveGeoForWptDup = (p) => {
+            if (p && p.offRoute && Number.isFinite(p.lat) && Number.isFinite(p.lon)) {
+                return { lat: p.lat, lon: p.lon };
+            }
+            if (p && typeof getInterpolatedTrackPointAtDisplayedKm === 'function') {
+                const tp = getInterpolatedTrackPointAtDisplayedKm(p.km);
+                if (tp && Number.isFinite(tp.lat) && Number.isFinite(tp.lon)) {
+                    return { lat: tp.lat, lon: tp.lon };
                 }
-                const wpOrigKm = Math.round(bestKm * 100) / 100;
-                const wpDispKm = Math.round(((mode === 'preserve') ? wpOrigKm : (wpOrigKm - trimOffsetDist)) * 100) / 100;
-                result.push({
-                    id: poiNextId++,
-                    km: wpDispKm,
-                    origKm: wpOrigKm,
-                    customKm: false,
-                    name: wp.name,
-                    icon: wp.icon || 'pin',
-                    duration: 4.0,
-                    photoData: null,
-                    enabled: true,
-                    pin3d: true,
-                    isAuto: false,
-                    triggered: false
-                });
+            }
+            return null;
+        };
+
+        const isWptDupAgainstList = (cand, list) => {
+            const cNameNorm = String(cand.name || '').trim().toLowerCase();
+            const cOrigKm = Number.isFinite(cand.origKm) ? cand.origKm : (Number(cand.km) || 0);
+            const cGeo = resolveGeoForWptDup(cand);
+            for (let i = 0; i < list.length; i++) {
+                const ex = list[i];
+                if (!ex) continue;
+                const exNameNorm = String(ex.name || '').trim().toLowerCase();
+                const exOrigKm = Number.isFinite(ex.origKm) ? ex.origKm : (Number(ex.km) || 0);
+                const exGeo = resolveGeoForWptDup(ex);
+                const geoDistM = (cGeo && exGeo) ? (getDistance(cGeo.lat, cGeo.lon, exGeo.lat, exGeo.lon) * 1000.0) : Infinity;
+
+                // 1. Zhodný názov v okolí 300 m (geograficky alebo po trase)
+                if (cNameNorm && exNameNorm === cNameNorm && (geoDistM <= 300.0 || Math.abs(exOrigKm - cOrigKm) <= 0.30)) {
+                    return true;
+                }
+                // 2. Prakticky identická poloha existujúceho vlastného bodu (<= 25 m)
+                if (!ex.isAuto && geoDistM <= 25.0) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        const toAdd = [];
+        let dupCount = 0;
+        for (let i = 0; i < candidates.length; i++) {
+            const cand = candidates[i];
+            if (!cand) continue;
+            if (isWptDupAgainstList(cand, poiItems) || isWptDupAgainstList(cand, toAdd)) {
+                dupCount++;
+                continue;
+            }
+            toAdd.push(cand);
+        }
+
+        const addedCount = toAdd.length;
+        const tooFarCount = stats.tooFarCount || 0;
+
+        if (addedCount > 0) {
+            for (let i = 0; i < toAdd.length; i++) {
+                poiItems.push(toAdd[i]);
+            }
+            sortPoisByKm();
+            savePoisToStorage();
+            renderPoiList();
+            if (!IS_MOBILE_BROWSER && typeof renderPoiMapOverlayPositions === 'function') renderPoiMapOverlayPositions();
+            if (typeof renderStaticProfile === 'function') renderStaticProfile();
+            if (typeof rebuildTimelineMarkers === 'function') rebuildTimelineMarkers();
+            if (typeof scheduleUndoSnapshot === 'function') scheduleUndoSnapshot(true);
+            if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
+        }
+
+        if (!silentToast && typeof showClinkToast === 'function') {
+            if (addedCount > 0) {
+                const notes = [];
+                if (dupCount > 0) notes.push(`duplicity: ${dupCount}`);
+                if (tooFarCount > 0) notes.push(`>5 km od trasy: ${tooFarCount}`);
+                const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
+                showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(addedCount)} do POI${suffix}`, 3800);
+            } else if (dupCount > 0 && tooFarCount === 0) {
+                showClinkToast(`ℹ️ Import WPT: všetky body (${dupCount}) už v POI existujú.`, 3200);
+            } else if (tooFarCount > 0 && dupCount === 0) {
+                showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${tooFarCount} bodov je ďalej ako 5 km od trasy).`, 4200);
+            } else {
+                showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${dupCount}, >5 km od trasy: ${tooFarCount}).`, 3800);
             }
         }
-        return result;
+
+        return { ok: true, addedCount, dupCount, tooFarCount, totalWaypoints: stats.totalWaypoints };
     }
 
     function updatePoiCountBadge() {
@@ -41783,6 +42077,79 @@
             showClinkToast('ℹ️ Všetky automatické POI už na trase existujú (žiadne nechýbajú).', 2800);
         }
         return addedCount;
+    }
+
+    if (btnImportWpt && poiWptImportInput) {
+        if (IS_MOBILE_BROWSER) {
+            poiWptImportInput.removeAttribute('accept');
+        }
+        btnImportWpt.addEventListener('click', e => {
+            e.stopPropagation();
+            if (!originalRawPoints || originalRawPoints.length < 2) {
+                if (typeof showClinkToast === 'function') showClinkToast('⚠️ Najskôr načítajte trasu.', 2400);
+                return;
+            }
+            poiWptImportInput.value = '';
+            poiWptImportInput.click();
+        });
+        poiWptImportInput.addEventListener('change', async e => {
+            const files = Array.from(e.target.files || []);
+            e.target.value = '';
+            if (files.length === 0) return;
+            if (!originalRawPoints || originalRawPoints.length < 2) {
+                i18nAlert('Najskôr načítajte súbor s trasou (.gpx / .tcx / .fit) a potom naimportujte body záujmu.');
+                return;
+            }
+            if (files.length === 1) {
+                const f = files[0];
+                if (f.size > MAX_TRACK_FILE_BYTES) {
+                    i18nAlert('Súbor je príliš veľký. Maximálna podporovaná veľkosť je 50 MB.');
+                    return;
+                }
+                try {
+                    const txt = await f.text();
+                    importStandaloneWaypointsFromXmlText(txt, f.name, { fromPoiButton: true });
+                } catch (wptErr) {
+                    console.error('Chyba pri importe WPT súboru:', wptErr);
+                    i18nAlert('Súbor s bodmi záujmu sa nepodarilo prečítať.');
+                }
+                return;
+            }
+            let sumAdded = 0, sumDup = 0, sumFar = 0, sumFound = 0;
+            for (let fi = 0; fi < files.length; fi++) {
+                const f = files[fi];
+                if (!f || f.size > MAX_TRACK_FILE_BYTES) continue;
+                try {
+                    const txt = await f.text();
+                    const res = importStandaloneWaypointsFromXmlText(txt, f.name, { fromPoiButton: true, silentToast: true });
+                    if (res) {
+                        sumAdded += res.addedCount || 0;
+                        sumDup += res.dupCount || 0;
+                        sumFar += res.tooFarCount || 0;
+                        sumFound += res.totalWaypoints || 0;
+                    }
+                } catch (wptErr) {
+                    console.warn('Chyba pri importe WPT súboru:', f.name, wptErr);
+                }
+            }
+            if (typeof showClinkToast === 'function') {
+                if (sumAdded > 0) {
+                    const notes = [];
+                    if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
+                    if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
+                    const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
+                    showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
+                } else if (sumFound === 0) {
+                    showClinkToast('ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).', 3200);
+                } else if (sumDup > 0 && sumFar === 0) {
+                    showClinkToast(`ℹ️ Import WPT: všetky body (${sumDup}) už v POI existujú.`, 3200);
+                } else if (sumFar > 0 && sumDup === 0) {
+                    showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${sumFar} bodov je ďalej ako 5 km od trasy).`, 4200);
+                } else {
+                    showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${sumDup}, >5 km od trasy: ${sumFar}).`, 3800);
+                }
+            }
+        });
     }
 
     if (btnAutoPois) {
@@ -52715,7 +53082,7 @@
         const payload = {
             app: 'V3SOFT CartoLinka',
             formatVersion: CLINK_FORMAT_VERSION,
-            appVersion: IS_MOBILE_BROWSER ? 'v2.640M' : 'v2.640',
+            appVersion: IS_MOBILE_BROWSER ? 'v2.641M' : 'v2.641',
             sourcePlatform: IS_MOBILE_BROWSER ? 'mobile' : 'pc',
             exportType: isProject ? 'project' : 'style',
             exportedAt: new Date().toISOString(),
@@ -53354,6 +53721,23 @@
                 }
             }
 
+            // Ochrana pred prepísaním načítanej trasy pri vložení GPX/TCX súboru bez trasy (napr. iba <wpt> / <CoursePoint>)
+            if (ptNodes.length < 2) {
+                if (!clinkProjectOverride) {
+                    const standaloneWpts = extractRawWaypointsFromXmlDoc(xml);
+                    if (standaloneWpts.length > 0) {
+                        importStandaloneWaypointsFromXmlText(xmlText, sourceFileName, { fromMainUpload: true, preParsedXml: xml });
+                        return false;
+                    }
+                    i18nAlert('Súbor neobsahuje platnú trasu (menej ako 2 GPS body) ani body záujmu (<wpt>).');
+                }
+                return false;
+            }
+
+            const prevOrigRawPointsBackup = originalRawPoints;
+            const prevTelemetryFlagsBackup = {
+                hasTimeData, hasPwrData, hasHrData, hasTempData, hasCadData
+            };
             originalRawPoints = [];
             let origCumDist = 0;
             let origCumEle = 0;
@@ -53919,92 +54303,8 @@
                 }
                 const autoPois = analyzeTrackAutoPois(originalRawPoints);
                 if (!hadSavedPois) {
-                    poiItems = [...autoPois];
-                    const extractedWaypoints = [];
-
-                    // 1. GPX <wpt>
-                    const wpts = xml.getElementsByTagName('wpt');
-                    for (let w = 0; w < wpts.length; w++) {
-                        const wNode = wpts[w];
-                        const wLat = parseFloat(wNode.getAttribute('lat'));
-                        const wLon = parseFloat(wNode.getAttribute('lon'));
-                        const nameNode = wNode.getElementsByTagName('name')[0];
-                        const wName = nameNode ? nameNode.textContent.trim() : `Waypoint ${w + 1}`;
-                        if (!isNaN(wLat) && !isNaN(wLon)) {
-                            extractedWaypoints.push({ lat: wLat, lon: wLon, name: wName, icon: 'pin' });
-                        }
-                    }
-
-                    // 2. TCX <CoursePoint>
-                    let coursePts = Array.from(xml.getElementsByTagName('CoursePoint'));
-                    if (coursePts.length === 0) {
-                        const allEls = xml.getElementsByTagName('*');
-                        for (let c = 0; c < allEls.length; c++) {
-                            const ln = (allEls[c].localName || allEls[c].tagName.split(':').pop()).toLowerCase();
-                            if (ln === 'coursepoint') coursePts.push(allEls[c]);
-                        }
-                    }
-                    for (let c = 0; c < coursePts.length; c++) {
-                        const cpNode = coursePts[c];
-                        let cpLat = NaN;
-                        let cpLon = NaN;
-                        let cpName = `CoursePoint ${c + 1}`;
-                        let cpType = '';
-                        const cpChildren = cpNode.getElementsByTagName('*');
-                        for (let j = 0; j < cpChildren.length; j++) {
-                            const ch = cpChildren[j];
-                            const ln = (ch.localName || ch.tagName.split(':').pop()).toLowerCase();
-                            if (isNaN(cpLat) && ln === 'latitudedegrees') cpLat = parseFloat(ch.textContent);
-                            else if (isNaN(cpLon) && ln === 'longitudedegrees') cpLon = parseFloat(ch.textContent);
-                            else if (ln === 'name' && ch.textContent.trim()) cpName = ch.textContent.trim();
-                            else if (ln === 'pointtype' && ch.textContent.trim()) cpType = ch.textContent.trim().toLowerCase();
-                        }
-                        if (!isNaN(cpLat) && !isNaN(cpLon)) {
-                            let mappedIcon = 'pin';
-                            if (cpType.includes('summit') || cpType.includes('climb') || cpType.includes('category') || cpType.includes('valley')) mappedIcon = 'mountain';
-                            else if (cpType.includes('water')) mappedIcon = 'water';
-                            else if (cpType.includes('food')) mappedIcon = 'food';
-                            else if (cpType.includes('danger')) mappedIcon = 'flag';
-                            extractedWaypoints.push({ lat: cpLat, lon: cpLon, name: cpName, icon: mappedIcon });
-                        }
-                    }
-
-                    if (extractedWaypoints.length > 0) {
-                        for (let w = 0; w < extractedWaypoints.length; w++) {
-                            const wp = extractedWaypoints[w];
-                            let bestDist = Infinity;
-                            let bestKm = 0;
-                            for (let k = 0; k < originalRawPoints.length; k++) {
-                                const d = getDistance(wp.lat, wp.lon, originalRawPoints[k].lat, originalRawPoints[k].lon);
-                                if (d < bestDist) {
-                                    bestDist = d;
-                                    bestKm = originalRawPoints[k].origCumDist;
-                                }
-                            }
-                            const wpOrigKm = Math.round(bestKm * 100) / 100;
-                            poiItems.push({
-                                id: poiNextId++,
-                                km: wpOrigKm,
-                                origKm: wpOrigKm,
-                                customKm: false,
-                                name: wp.name,
-                                icon: wp.icon || 'pin',
-                                duration: getDefaultPoiDurationSec(),
-                                photoData: null,
-                                photoPos: getDefaultPoiPhotoPos(),
-                                photoScale: getDefaultPoiPhotoScale(),
-                                enabled: true,
-                                pinColor: getDefaultPoiPinColor(),
-                                obj3d: 'none',
-                                obj3dRotDeg: 0,
-                                slowMult: 0,
-                                subType: getDefaultPoiSubType(),
-                                subText: '',
-                                isAuto: false,
-                                triggered: false
-                            });
-                        }
-                    }
+                    const wpPoisInit = extractXmlWaypointsAsPois(xml, originalRawPoints);
+                    poiItems = [...autoPois, ...wpPoisInit];
                     sortPoisByKm();
                     savePoisToStorage();
                     renderPoiList();
@@ -54179,6 +54479,21 @@
                 if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
                 if (typeof resetUndoHistoryForCurrentTrack === 'function') resetUndoHistoryForCurrentTrack();
                 return true;
+            }
+            // Obnova pôvodnej trasy a telemetrie, ak mal súbor < 2 platné súradnice
+            originalRawPoints = prevOrigRawPointsBackup;
+            hasTimeData = prevTelemetryFlagsBackup.hasTimeData;
+            hasPwrData = prevTelemetryFlagsBackup.hasPwrData;
+            hasHrData = prevTelemetryFlagsBackup.hasHrData;
+            hasTempData = prevTelemetryFlagsBackup.hasTempData;
+            hasCadData = prevTelemetryFlagsBackup.hasCadData;
+            if (!clinkProjectOverride) {
+                const fallbackWpts = extractRawWaypointsFromXmlDoc(xml);
+                if (fallbackWpts.length > 0) {
+                    importStandaloneWaypointsFromXmlText(xmlText, sourceFileName, { fromMainUpload: true, preParsedXml: xml });
+                    return false;
+                }
+                i18nAlert('Súbor neobsahuje platnú trasu (menej ako 2 GPS body) ani body záujmu (<wpt>).');
             }
             return false;
     }
@@ -57852,10 +58167,34 @@
 
         const runChoice = async (mode) => {
             const files = bikepackingState.pendingFiles;
+            const pendingWpts = Array.isArray(bikepackingState.pendingWptFiles) ? bikepackingState.pendingWptFiles : [];
+            bikepackingState.pendingWptFiles = null;
             closeBikepackingAddModal();
             if (!files || files.length === 0) return;
             try {
                 await ingestPcTrackFiles(files, mode);
+                if (pendingWpts.length > 0 && originalRawPoints && originalRawPoints.length > 1) {
+                    let sumAdded = 0, sumDup = 0, sumFar = 0;
+                    for (let wi = 0; wi < pendingWpts.length; wi++) {
+                        const res = importStandaloneWaypointsFromXmlText(pendingWpts[wi].xmlText, pendingWpts[wi].file.name, {
+                            fromMainUpload: true,
+                            preParsedXml: pendingWpts[wi].xml,
+                            silentToast: pendingWpts.length > 1
+                        });
+                        if (res) {
+                            sumAdded += res.addedCount || 0;
+                            sumDup += res.dupCount || 0;
+                            sumFar += res.tooFarCount || 0;
+                        }
+                    }
+                    if (pendingWpts.length > 1 && sumAdded > 0 && typeof showClinkToast === 'function') {
+                        const notes = [];
+                        if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
+                        if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
+                        const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
+                        showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
+                    }
+                }
             } catch (err) {
                 console.error('Chyba pri načítaní Bikepacking etáp:', err);
                 i18nAlert('Nepodarilo sa spracovať vybrané súbory: ' + (err && err.message ? err.message : err));
@@ -57907,9 +58246,76 @@
                 }
                 return;
             }
-            const trackFiles = selectedFiles.filter(f => !isClinkFileName(f.name));
+            const nonClinkFiles = selectedFiles.filter(f => !isClinkFileName(f.name));
             e.target.value = '';
-            if (trackFiles.length === 0) return;
+            if (nonClinkFiles.length === 0) return;
+
+            // Inteligentné oddelenie čistých WPT súborov (bez <trk>/<rte>/<Trackpoint>) od súborov s trasou
+            const trackFiles = [];
+            const wptOnlyEntries = [];
+            for (let fi = 0; fi < nonClinkFiles.length; fi++) {
+                const f = nonClinkFiles[fi];
+                const low = String(f.name || '').toLowerCase();
+                if (low.endsWith('.fit') || low.endsWith('.igc')) {
+                    trackFiles.push(f);
+                    continue;
+                }
+                if (f.size <= MAX_TRACK_FILE_BYTES && (low.endsWith('.gpx') || low.endsWith('.tcx') || low.endsWith('.xml'))) {
+                    try {
+                        const txt = await f.text();
+                        const info = inspectXmlTrackAndWaypointSummary(txt);
+                        if (info.validXml && info.trackPointCount < 2 && info.waypoints.length > 0) {
+                            wptOnlyEntries.push({ file: f, xmlText: txt, xml: info.xml });
+                            continue;
+                        }
+                    } catch (sniffWptErr) {}
+                }
+                trackFiles.push(f);
+            }
+
+            // Ak používateľ nahral iba WPT súbor(y) bez trasy: pri načítanej trase ich hneď naimportujeme do POI bez prepísania trasy
+            if (trackFiles.length === 0 && wptOnlyEntries.length > 0) {
+                if (!originalRawPoints || originalRawPoints.length < 2) {
+                    i18nAlert('Súbor obsahuje iba body záujmu (<wpt>) bez trasy. Najprv načítajte súbor s trasou (.gpx / .tcx / .fit) a potom naimportujte body záujmu.');
+                    return;
+                }
+                if (wptOnlyEntries.length === 1) {
+                    importStandaloneWaypointsFromXmlText(wptOnlyEntries[0].xmlText, wptOnlyEntries[0].file.name, {
+                        fromMainUpload: true,
+                        preParsedXml: wptOnlyEntries[0].xml
+                    });
+                } else {
+                    let sumAdded = 0, sumDup = 0, sumFar = 0;
+                    for (let wi = 0; wi < wptOnlyEntries.length; wi++) {
+                        const res = importStandaloneWaypointsFromXmlText(wptOnlyEntries[wi].xmlText, wptOnlyEntries[wi].file.name, {
+                            fromMainUpload: true,
+                            preParsedXml: wptOnlyEntries[wi].xml,
+                            silentToast: true
+                        });
+                        if (res) {
+                            sumAdded += res.addedCount || 0;
+                            sumDup += res.dupCount || 0;
+                            sumFar += res.tooFarCount || 0;
+                        }
+                    }
+                    if (typeof showClinkToast === 'function') {
+                        if (sumAdded > 0) {
+                            const notes = [];
+                            if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
+                            if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
+                            const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
+                            showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
+                        } else if (sumDup > 0 && sumFar === 0) {
+                            showClinkToast(`ℹ️ Import WPT: všetky body (${sumDup}) už v POI existujú.`, 3200);
+                        } else if (sumFar > 0 && sumDup === 0) {
+                            showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${sumFar} bodov je ďalej ako 5 km od trasy).`, 4200);
+                        } else {
+                            showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${sumDup}, >5 km od trasy: ${sumFar}).`, 3800);
+                        }
+                    }
+                }
+                return;
+            }
 
             const hasIgcInSelection = trackFiles.some(f => String(f.name || '').toLowerCase().endsWith('.igc'));
             const hasExistingTrack = Boolean(!currentTrackIsDemo && originalRawPoints && originalRawPoints.length > 1 && lastLoadedTrackRawText);
@@ -57924,11 +58330,34 @@
                         console.warn('Existujúcu trasu sa nepodarilo previesť do etapy:', exErr);
                     }
                 }
+                bikepackingState.pendingWptFiles = wptOnlyEntries.length > 0 ? wptOnlyEntries : null;
                 openBikepackingAddModal(trackFiles);
                 return;
             }
             try {
                 await ingestPcTrackFiles(trackFiles, 'replace');
+                if (wptOnlyEntries.length > 0 && originalRawPoints && originalRawPoints.length > 1) {
+                    let sumAdded = 0, sumDup = 0, sumFar = 0;
+                    for (let wi = 0; wi < wptOnlyEntries.length; wi++) {
+                        const res = importStandaloneWaypointsFromXmlText(wptOnlyEntries[wi].xmlText, wptOnlyEntries[wi].file.name, {
+                            fromMainUpload: true,
+                            preParsedXml: wptOnlyEntries[wi].xml,
+                            silentToast: wptOnlyEntries.length > 1
+                        });
+                        if (res) {
+                            sumAdded += res.addedCount || 0;
+                            sumDup += res.dupCount || 0;
+                            sumFar += res.tooFarCount || 0;
+                        }
+                    }
+                    if (wptOnlyEntries.length > 1 && sumAdded > 0 && typeof showClinkToast === 'function') {
+                        const notes = [];
+                        if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
+                        if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
+                        const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
+                        showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
+                    }
+                }
             } catch (pcLoadErr) {
                 console.error('Chyba pri načítaní trasy na PC:', pcLoadErr);
                 i18nAlert('Súbor sa nepodarilo spracovať: ' + (pcLoadErr && pcLoadErr.message ? pcLoadErr.message : pcLoadErr));
@@ -59439,6 +59868,14 @@
         if (customRailCorridorPts && customRailCorridorPts.length >= 2) {
             collect3DCorridorTileUrls(customRailCorridorPts, demTpl, zDem, 1, seen, urls, MAX_DEM_URLS);
         }
+        if (document.getElementById('camera-mode')?.value === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor() && customCamState && customCamState.tripod) {
+            const tpPre = customCamState.tripod;
+            const tpSightPts = [
+                { lat: tpPre.lat, lon: tpPre.lon, cumDist: 0 },
+                { lat: pts[0].lat, lon: pts[0].lon, cumDist: Math.max(0.1, getDistance(tpPre.lat, tpPre.lon, pts[0].lat, pts[0].lon)) }
+            ];
+            collect3DCorridorTileUrls(tpSightPts, demTpl, zDem, 1, seen, urls, MAX_DEM_URLS + 12);
+        }
 
         if (basemapTpl) {
             // 2. Stredový koridor rastrových dlaždíc v cieľovom zoome (štart -> cieľ + vlastná dráha kamery)
@@ -59585,6 +60022,22 @@
         };
         addRing(demTpl, zDem, 1);
         addRing(basemapTpl, zLock, 1);
+        if (document.getElementById('camera-mode')?.value === 'tripod' && typeof hasValidTripodAnchor === 'function' && hasValidTripodAnchor() && customCamState && customCamState.tripod) {
+            const tpS = customCamState.tripod;
+            const nTD = Math.pow(2, zDem);
+            const cTp = latLonToSlippyTile(tpS.lat, tpS.lon, zDem);
+            for (let dx = -1; dx <= 1; dx++) {
+                for (let dy = -1; dy <= 1; dy++) {
+                    const tx = ((cTp.x + dx) % nTD + nTD) % nTD;
+                    const ty = Math.max(0, Math.min(nTD - 1, cTp.y + dy));
+                    const key = `${demTpl}|${zDem}/${tx}/${ty}`;
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        urls.push(expand3DTileUrl(demTpl, zDem, tx, ty));
+                    }
+                }
+            }
+        }
 
         const pStartCfg = (cfg.isTopoSingleLayer && cfg.topoLockProvider) ? TOPO_LOCK_PROVIDERS[cfg.topoLockProvider] : null;
         const startConcurrency = pStartCfg
@@ -66425,7 +66878,11 @@
                                 ? (cached3DCamSettings.radarSizePct / 50.0)
                                 : 0.0;
                             const radarActiveNow = (portalHeadMult3D > 0.85 && radarMultNow > 0.005 && (isAnimating || is3DIntroRunning || is3DWarmupDemoRunning || radarPreviewActive || (is3DOutroRunning && headScaleMult > 0.25)));
-                            const pulsePhase = radarActiveNow ? ((nowRadarMs % 1600) / 1600) : 0.0;
+                            if (radarActiveNow && !gl3dRadarWasActive) {
+                                gl3dRadarOriginMs = nowRadarMs;
+                            }
+                            gl3dRadarWasActive = radarActiveNow;
+                            const pulsePhase = radarActiveNow ? (((nowRadarMs - gl3dRadarOriginMs) % 1600) / 1600) : 0.0;
 
                             const headRadarScaleNow = radarActiveNow ? (1.0 + 1.8 * radarMultNow) : 1.0;
                             const hCoreNorm = (headRadiusPx + 0.5 * headStrokePx) / Math.max(1, vpH);
@@ -70727,8 +71184,14 @@
                             droneGroundEleWorldM: initTp.droneGroundEleWorldM
                         };
                         setHudIntroHidden(true);
-                        set3DCenterClamped(true);
-                        map3d.jumpTo({ center: [initTp.centerLon, initTp.centerLat], zoom: startZoomTp, pitch: startPitchTp, bearing: startBearingTp });
+                        const hasTerrTpIntro = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
+                        if (hasTerrTpIntro && Number.isFinite(initTp.targetEleWorldM)) {
+                            set3DCenterClamped(false);
+                            jump3DCameraWithElevation([initTp.centerLon, initTp.centerLat], startZoomTp, startPitchTp, startBearingTp, initTp.targetEleWorldM);
+                        } else {
+                            set3DCenterClamped(true);
+                            map3d.jumpTo({ center: [initTp.centerLon, initTp.centerLat], zoom: startZoomTp, pitch: startPitchTp, bearing: startBearingTp });
+                        }
                     } else {
                         intro3DTargetPose = null;
                         const hasTerrTp = Boolean(typeof map3d.getTerrain === 'function' && map3d.getTerrain());
@@ -71408,6 +71871,7 @@
                 : (Number.isFinite(pose.targetEleWorldM) ? pose.targetEleWorldM : startEle);
             map3dLastFallbackEle = NaN;
             set3DCenterClamped(false);
+            jump3DCameraWithElevation([pose.startLon, pose.startLat], pose.startZoom, pose.startPitch, pose.startBearing, startEle);
         } else {
             set3DCenterClamped(true);
         }
@@ -73040,6 +73504,7 @@
         let liveVBearing = 0;
         let liveVPitch = 0;
         let liveVEle = 0;
+        let liveVZoom = 0;
         let targetBearingAbs = 0;
         let curOutroBearing = 0;
         let prevEase = 0;
@@ -73090,6 +73555,7 @@
                 liveVBearing = Number.isFinite(opts.liveVel.vBearing) ? opts.liveVel.vBearing : 0;
                 liveVPitch = Number.isFinite(opts.liveVel.vPitch) ? opts.liveVel.vPitch : 0;
                 liveVEle = Number.isFinite(opts.liveVel.vEle) ? opts.liveVel.vEle : 0;
+                liveVZoom = Number.isFinite(opts.liveVel.vZoom) ? opts.liveVel.vZoom : 0;
             }
         } else {
             // Priame spustenie (napr. z tlačidla 🎬 Náhľad v okne SÚHRN)
@@ -73297,9 +73763,11 @@
                 liveMx += liveVxMerc * intP;
                 liveMy += liveVyMerc * intP;
                 liveEle += liveVEle * intP;
+                liveZoom = Math.max(4.0, Math.min(19.0, liveZoom + liveVZoom * intP));
                 liveVxMerc *= dampP;
                 liveVyMerc *= dampP;
                 liveVEle *= dampP;
+                liveVZoom *= dampP;
                 // Živú uhlovú rýchlosť držíme bez predčasného exponenciálneho prepadu — plynulo ju preberá váha prechodu (nulové kolísanie tempa)
                 dLiveBearingStep = liveVBearing * stepDt;
                 unwrappedLiveBearing += dLiveBearingStep;
@@ -74021,7 +74489,9 @@
         if (!skipPrepare || !activePoints || activePoints.length < 2 || !cameraRailPoints || cameraRailPoints.length < 2) {
             prepareSceneBeforeStart();
         } else if (is3DModeActive() && map3d && map3dReady) {
-            if (!handoffOpts && typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+            // Po 5 s zahrievaní v CINEMA (skipPrepare = true) už basemap-3d nebúrame – zmena orientácie mobilu (výška -> šírka)
+            // by inak zmazala vrstvu mapy na ~250 ms a odhalila holý béžový 3D terén. Synchronizujeme len ak zdroj chýba alebo pri resume z časovej osi.
+            if (!handoffOpts && typeof sync3DBasemapMaxZoomIfNeeded === 'function' && (Boolean(startFromOpts) || !map3d.getSource('basemap-3d'))) {
                 sync3DBasemapMaxZoomIfNeeded(true);
             }
             const cfgStart3d = get3DCameraSettings();
@@ -74410,40 +74880,103 @@
         let tripodAimEle = 0;
         let tripodAimEleVel = 0;
         let tripodDesiredAltWorld = 0;
+        let tpInitBearingOff = 0;
+        let tpInitPitchOff = 0;
+        let tpInitZoomOff = 0;
+        let tpInitOffsetDecay = 0;
         let tripodStaticLivePose = useTripodStatic ? (cam3dTripodStaticPose || resolveTripodStaticPose(get3DCameraSettings())) : null;
         if (useTripodGimbal && typeof computeTripodGimbalPoseAtPoint === 'function') {
-            const initTpSeed = computeTripodGimbalPoseAtPoint(activePoints[0].lat, activePoints[0].lon, activePoints[0].ele || 0, get3DCameraSettings(), 0);
+            const cfgTpInit = get3DCameraSettings();
+            const initTpSeed = computeTripodGimbalPoseAtPoint(activePoints[0].lat, activePoints[0].lon, activePoints[0].ele || 0, cfgTpInit, 0);
             currCamX = (activePoints[0].lon - refLon) * mPerLon;
             currCamY = (activePoints[0].lat - refLat) * mPerLat;
             prevCamX = currCamX;
             prevCamY = currCamY;
             camVx = 0; camVy = 0;
-            if (initTpSeed) {
-                prevDroneZoom = initTpSeed.zoom;
-                currDroneZoom = initTpSeed.zoom;
+            const hasTpIntroHandoff = Boolean(
+                handoffOpts &&
+                Number.isFinite(handoffOpts.endZoom) &&
+                Number.isFinite(handoffOpts.endPitch) &&
+                Number.isFinite(handoffOpts.endBearing)
+            );
+            const hasLiveRenderedWarmPose = Boolean(!hasTpIntroHandoff && skipPrepare && map3d && map3dReady);
+            if (initTpSeed || hasTpIntroHandoff) {
+                // Presné nadviazanie na vykreslenú pózu (z 3D intra alebo zo statickej pauzy zahrievania v CINEMA -> 0 px prebliknutie)
+                let startZ = initTpSeed ? initTpSeed.zoom : handoffOpts.endZoom;
+                let startP = initTpSeed ? initTpSeed.pitchDeg : handoffOpts.endPitch;
+                let startB = initTpSeed ? initTpSeed.bearingDeg : handoffOpts.endBearing;
+                let startEleTp = initTpSeed ? initTpSeed.targetEleWorldM : (Number.isFinite(handoffOpts?.endEle) ? handoffOpts.endEle : 0);
+                let startDroneAlt = initTpSeed ? initTpSeed.droneAltWorldM : (Number.isFinite(handoffOpts?.droneAltWorldM) ? handoffOpts.droneAltWorldM : 0);
+                let startDroneGround = initTpSeed ? initTpSeed.droneGroundEleWorldM : (Number.isFinite(handoffOpts?.droneGroundEleWorldM) ? handoffOpts.droneGroundEleWorldM : 0);
+
+                if (hasTpIntroHandoff) {
+                    startZ = handoffOpts.endZoom;
+                    startP = handoffOpts.endPitch;
+                    startB = handoffOpts.endBearing;
+                    if (handoffOpts.hasTerrainEle && Number.isFinite(handoffOpts.endEle)) {
+                        startEleTp = handoffOpts.endEle;
+                    }
+                    if (Number.isFinite(handoffOpts.droneAltWorldM)) {
+                        startDroneAlt = handoffOpts.droneAltWorldM;
+                    }
+                    if (Number.isFinite(handoffOpts.droneGroundEleWorldM)) {
+                        startDroneGround = handoffOpts.droneGroundEleWorldM;
+                    }
+                } else if (hasLiveRenderedWarmPose) {
+                    const liveZMap = map3d.getZoom();
+                    const livePMap = map3d.getPitch();
+                    const liveBMap = map3d.getBearing();
+                    const liveEMap = (typeof map3d.getCenterElevation === 'function') ? map3d.getCenterElevation() : NaN;
+                    if (Number.isFinite(liveZMap)) startZ = liveZMap;
+                    if (Number.isFinite(livePMap)) startP = livePMap;
+                    if (Number.isFinite(liveBMap)) startB = ((liveBMap % 360) + 360) % 360;
+                    if (Number.isFinite(liveEMap)) startEleTp = liveEMap;
+                }
+
+                prevDroneZoom = startZ;
+                currDroneZoom = startZ;
                 droneZoomVel = 0;
-                droneAltWorld = initTpSeed.droneAltWorldM;
-                tripodDesiredAltWorld = initTpSeed.droneAltWorldM;
+                droneAltWorld = startDroneAlt;
+                tripodDesiredAltWorld = initTpSeed ? initTpSeed.droneAltWorldM : startDroneAlt;
                 droneAltVel = 0;
                 droneAltInitialized = true;
-                droneGroundSmoothed = initTpSeed.droneGroundEleWorldM;
-                droneGroundRawLast = initTpSeed.droneGroundEleWorldM;
+                droneGroundSmoothed = initTpSeed ? initTpSeed.droneGroundEleWorldM : startDroneGround;
+                droneGroundRawLast = droneGroundSmoothed;
                 droneGroundInitialized = true;
-                cam3dBearingDeg = initTpSeed.bearingDeg;
-                cam3dPrevBearingDeg = initTpSeed.bearingDeg;
+                cam3dBearingDeg = startB;
+                cam3dPrevBearingDeg = startB;
                 cam3dBearingVel = 0;
-                cam3dDynPitchDeg = initTpSeed.pitchDeg;
-                cam3dPrevDynPitchDeg = initTpSeed.pitchDeg;
-                cam3dTargetPitchDeg = initTpSeed.pitchDeg;
+                cam3dDynPitchDeg = startP;
+                cam3dPrevDynPitchDeg = startP;
+                cam3dTargetPitchDeg = startP;
                 cam3dDynPitchVel = 0;
-                cam3dEle = initTpSeed.targetEleWorldM;
-                cam3dPrevEle = initTpSeed.targetEleWorldM;
-                cam3dSmoothedTargetEle = initTpSeed.targetEleWorldM;
-                cam3dLastRawGroundEle = initTpSeed.targetEleWorldM;
-                tripodAimEle = initTpSeed.targetEleWorldM;
+                cam3dEle = startEleTp;
+                cam3dPrevEle = startEleTp;
+                cam3dSmoothedTargetEle = initTpSeed ? initTpSeed.targetEleWorldM : startEleTp;
+                cam3dLastRawGroundEle = cam3dSmoothedTargetEle;
+                tripodAimEle = startEleTp;
                 tripodAimEleVel = 0;
                 cam3dEleVel = 0;
                 cam3dEleInitialized = true;
+
+                // Zachytenie prípadnej rozdielovej odchýlky po dočítaní DEM/resize viewportu pre hladký ~0,8 s dobeh bez skoku
+                if ((hasTpIntroHandoff || hasLiveRenderedWarmPose) && typeof solve3DDroneCameraPose === 'function') {
+                    const tpInitObj = ensureTripodStateObj();
+                    const exagTp0 = Math.max(1.0, cfgTpInit.exaggeration || 1.4);
+                    const checkSolved0 = solve3DDroneCameraPose(
+                        tpInitObj.lat, tpInitObj.lon, droneAltWorld,
+                        activePoints[0].lat, activePoints[0].lon, tripodAimEle,
+                        exagTp0, startB, MAP3D_DRONE_FLIGHT_MAX_PITCH
+                    );
+                    if (checkSolved0) {
+                        tpInitBearingOff = normalize3DAngleDeltaDeg(checkSolved0.bearingDeg, startB);
+                        tpInitPitchOff = startP - checkSolved0.pitchDeg;
+                        tpInitZoomOff = startZ - checkSolved0.zoom;
+                        if (Math.abs(tpInitBearingOff) > 0.01 || Math.abs(tpInitPitchOff) > 0.01 || Math.abs(tpInitZoomOff) > 0.002) {
+                            tpInitOffsetDecay = 1.0;
+                        }
+                    }
+                }
             }
         }
         if (useCustomDrone && (!handoffOpts || !cachedPreparedDroneAltReady) && typeof rebuildCustomCamDroneAltAnchorCache === 'function') {
@@ -75131,10 +75664,27 @@
                         exag, cam3dBearingDeg, MAP3D_DRONE_FLIGHT_MAX_PITCH
                     );
                     if (solvedTp) {
-                        cam3dBearingDeg = solvedTp.bearingDeg;
-                        cam3dTargetPitchDeg = solvedTp.pitchDeg;
-                        cam3dDynPitchDeg = solvedTp.pitchDeg;
-                        currDroneZoom = solvedTp.zoom;
+                        const prevB = cam3dBearingDeg;
+                        const prevP = cam3dDynPitchDeg;
+                        const prevZ = currDroneZoom;
+                        if (tpInitOffsetDecay > 1e-4) {
+                            tpInitOffsetDecay *= Math.exp(-dt / 0.28);
+                            if (tpInitOffsetDecay < 1e-4) tpInitOffsetDecay = 0;
+                        }
+                        const nextB = (solvedTp.bearingDeg + tpInitBearingOff * tpInitOffsetDecay + 360) % 360;
+                        const nextP = Math.max(0, Math.min(MAP3D_DRONE_FLIGHT_MAX_PITCH, solvedTp.pitchDeg + tpInitPitchOff * tpInitOffsetDecay));
+                        const nextZ = Math.max(5.5, Math.min(19.5, solvedTp.zoom + tpInitZoomOff * tpInitOffsetDecay));
+                        const velAlphaTp = 1.0 - Math.exp(-dt / 0.06);
+                        const instVB = normalize3DAngleDeltaDeg(prevB, nextB) / dt;
+                        const instVP = (nextP - prevP) / dt;
+                        const instVZ = (nextZ - prevZ) / dt;
+                        cam3dBearingVel += (instVB - cam3dBearingVel) * velAlphaTp;
+                        cam3dDynPitchVel += (instVP - cam3dDynPitchVel) * velAlphaTp;
+                        droneZoomVel += (instVZ - droneZoomVel) * velAlphaTp;
+                        cam3dBearingDeg = nextB;
+                        cam3dTargetPitchDeg = nextP;
+                        cam3dDynPitchDeg = nextP;
+                        currDroneZoom = nextZ;
                     }
                 } else if (cameraMode === 'follow' && useCustomDrone) {
                     // Krok 4: 240 Hz 3D Dron – fyzický let kamery po vlastnej krivke vo zvolenej výške nad terénom + gimbal na hlavičku trasy
@@ -75530,6 +76080,10 @@
                 : resumeStartFrac;
             if (cameraMode === 'follow') {
                 if (useTripodGimbal && typeof computeTripodGimbalPoseAtPoint === 'function') {
+                    tpInitOffsetDecay = 0;
+                    tpInitBearingOff = 0;
+                    tpInitPitchOff = 0;
+                    tpInitZoomOff = 0;
                     currCamX = (rLon - refLon) * mPerLon;
                     currCamY = (rLat - refLat) * mPerLat;
                     prevCamX = currCamX;
@@ -76900,7 +77454,8 @@
                                 vyMerc: -(camVy / mPerLat) * mercScalePerDeg / cosLatEnd,
                                 vBearing: cam3dBearingVel,
                                 vPitch: cam3dDynPitchVel,
-                                vEle: cam3dEleInitialized ? cam3dEleVel : 0
+                                vEle: cam3dEleInitialized ? cam3dEleVel : 0,
+                                vZoom: (useCustomDrone || useTripodGimbal) ? droneZoomVel : 0
                             };
                         } else {
                             const cfgEnd = get3DCameraSettings();
@@ -77462,6 +78017,37 @@
                         typeof rebuildCustomCamDroneAltAnchorCache === 'function') {
                         rebuildCustomCamDroneAltAnchorCache();
                         cachedPreparedDroneAltReady = true;
+                    }
+                    // Pre Gimbal Statív aktualizujeme cieľovú pózu 3D intra nad čerstvo dočítaným DEM bez viditeľného skoku počas zahrievania
+                    if (document.getElementById('camera-mode')?.value === 'tripod' &&
+                        typeof isTripodGimbalActivePC === 'function' &&
+                        isTripodGimbalActivePC() &&
+                        typeof computeTripodGimbalPoseAtPoint === 'function' &&
+                        activePoints && activePoints.length >= 2 &&
+                        intro3DTargetPose && map3d) {
+                        const freshTpIntro = computeTripodGimbalPoseAtPoint(activePoints[0].lat, activePoints[0].lon, activePoints[0].ele || 0, get3DCameraSettings(true), 0);
+                        if (freshTpIntro) {
+                            const curC = map3d.getCenter();
+                            const curZ = map3d.getZoom();
+                            const curP = map3d.getPitch();
+                            const curB = map3d.getBearing();
+                            intro3DTargetPose = {
+                                startLon: (curC && Number.isFinite(curC.lng)) ? curC.lng : intro3DTargetPose.startLon,
+                                startLat: (curC && Number.isFinite(curC.lat)) ? curC.lat : intro3DTargetPose.startLat,
+                                startZoom: Number.isFinite(curZ) ? curZ : intro3DTargetPose.startZoom,
+                                startPitch: Number.isFinite(curP) ? curP : intro3DTargetPose.startPitch,
+                                startBearing: Number.isFinite(curB) ? curB : intro3DTargetPose.startBearing,
+                                endLon: freshTpIntro.centerLon,
+                                endLat: freshTpIntro.centerLat,
+                                endZoom: freshTpIntro.zoom,
+                                endPitch: freshTpIntro.pitchDeg,
+                                endBearing: freshTpIntro.bearingDeg,
+                                bearingSweepDeg: normalize3DAngleDeltaDeg(Number.isFinite(curB) ? curB : intro3DTargetPose.startBearing, freshTpIntro.bearingDeg),
+                                targetEleWorldM: freshTpIntro.targetEleWorldM,
+                                droneAltWorldM: freshTpIntro.droneAltWorldM,
+                                droneGroundEleWorldM: freshTpIntro.droneGroundEleWorldM
+                            };
+                        }
                     }
                     if (typeof sync3DAtmosphereForAnimStart === 'function') {
                         sync3DAtmosphereForAnimStart(true);
@@ -81785,7 +82371,7 @@
 
     // Záloha vstavaného slovenského obsahu HELP pre okamžité bezstratové prepínanie SK <-> iný jazyk
     const HELP_SK_DEFAULT = {
-        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.640',
+        title: helpModalTitleEl ? helpModalTitleEl.textContent : '❓ Návod na používanie – V3SOFT CartoLinka v2.641',
         closeLabel: btnCloseHelp ? btnCloseHelp.textContent : '✕ Zavrieť',
         closeTitle: btnCloseHelp ? btnCloseHelp.title : 'Zavrieť nápovedu (Esc)',
         videoLabel: 'VIDEO NÁVOD',
@@ -81810,7 +82396,7 @@
         const p = Object.assign({}, HELP_SK_DEFAULT, pack || {});
         const modeTag = (currentHelpMode === 'hobby') ? 'HOBBY' : 'PRO';
         const langTag = (lang || 'sk').toUpperCase();
-        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.640';
+        const safeVer = (typeof CARTOLINKA_I18N_BUILD === 'string' && CARTOLINKA_I18N_BUILD) ? ('v' + CARTOLINKA_I18N_BUILD) : 'v2.641';
         const pdfDocTitle = `CartoLinka_${safeVer}_Navod_${modeTag}_${langTag}`;
         const rawTitle = (p.title || 'V3SOFT CartoLinka – Návod na používanie').replace(/^❓\s*/, '');
         const escPdf = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -108573,8 +109159,17 @@ Potiahnite po trase pre posunutie`;
                 poiFooter.appendChild(mobSlopeRow);
             }
             const mobBulkBtnEl = document.getElementById('btn-poi-bulk-config');
-            if (mobBulkBtnEl) {
+            const mobImportWptBtnEl = document.getElementById('btn-import-wpt');
+            if (mobBulkBtnEl && mobImportWptBtnEl) {
+                const mobToolsRow = document.createElement('div');
+                mobToolsRow.className = 'mob-poi-slope-row';
+                mobToolsRow.appendChild(mobBulkBtnEl);
+                mobToolsRow.appendChild(mobImportWptBtnEl);
+                poiFooter.appendChild(mobToolsRow);
+            } else if (mobBulkBtnEl) {
                 poiFooter.appendChild(mobBulkBtnEl);
+            } else if (mobImportWptBtnEl) {
+                poiFooter.appendChild(mobImportWptBtnEl);
             }
             if (btnAutoPois && btnClearPois) {
                 const mobActRow = document.createElement('div');
@@ -110952,7 +111547,7 @@ Potiahnite po trase pre posunutie`;
     // Zobrazuje sa v SK pre SK/CZ a v EN pre všetky ostatné jazyky bez zásahu do lang/*.js
     // =========================================================================
     (function initVersionChangelogModal() {
-        const CHANGELOG_VERSION = 'v2.640';
+        const CHANGELOG_VERSION = 'v2.641';
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -110962,16 +111557,20 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
-                hotfix: {
-                    badge: '🛠️ HOTFIX',
-                    text: 'Drobné opravy zobrazovania mapy a plynulé nadviazanie smeru rotácie pri prechode do 3D outra.'
-                },
                 items: [
-                    '<strong>Obojsmerné <code>Pomalé krúženie ↻ / ↺ (Celá trasa)</code> v 3D kamere (PC &amp; Mobil):</strong> V roletke <em>Orientácia 3D kamery</em> sú teraz dve nezávislé voľby smeru krúženia okolo celej trasy — <strong>v smere (<code>↻</code>)</strong> aj <strong>proti smeru hodinových ručičiek (<code>↺</code>)</strong>, aby sa okružné horské trasy dali oblietať v rovnakom smere ako jazdec bez zakrývania reliéfom. Plne podporované v 3D animácii, časovej osi (<em>Timeline</em>), plynulom prechode do 3D záverov aj v projektoch <code>.clink</code>.',
-                    '<strong>Ručné otáčanie 3D mapy cez <code>Ctrl + koliesko myši</code> (PC):</strong> Nová nadstavba nad existujúcim ovládaním (pravé tlačidlo myši aj <code>Ctrl + ťahanie</code> ostávajú nezmenené) umožňuje plynulo pootáčať 3D mapu kolieskom myši po <code>10°</code> (s <code>Ctrl + Shift + koliesko</code> jemne po <code>2°</code>) bez zoomovania stránky v prehliadači a bez kolízie s 3D hľadáčikom dronu či pinch-zoomom na touchpade.',
-                    '<strong>Nová sekcia <code>Ovládanie &amp; klávesové skratky</code> v Nápovede (PC &amp; Mobil):</strong> Prehľadný súhrn všetkých klávesových skratiek, gest myši a dotykového ovládania na mobile (aj v PDF exporte a 7 jazykových balíkoch).'
+                    '<strong>Import samostatných <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> k načítanej trase (PC &amp; Mobil):</strong> Ak už máte načítanú trasu a nahráte samostatný GPX/TCX súbor obsahujúci iba body záujmu (bez <code>&lt;trk&gt;</code>), aplikácia trasu neprepíše a body rovno pridá do POI (na PC aj bez vyvolania Bikepacking okna). V POI Editore pribudlo aj dedikované tlačidlo <strong><code>📥 Import WPT</code></strong> s podporou viacerých súborov, 37 automaticky mapovanými ikonami zo <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, zachovaním presných GPS súradníc mimo trasy (<code>&gt;25 m</code>), <code>5 km</code> filtrom a ochranou proti duplikátom.',
+                    '<strong>Bezšvový štart 3D animácie v <code>CINEMA</code> bez prebliknutia (PC &amp; Mobil):</strong> Predhriatie 3D terénu pod kotvou <em>📍 Statívu</em>, presné nadviazanie <em>Gimbal Statívu</em> na živú pózu po zahriatí aj na 3D intro, odstránenie <code>~250 ms</code> prebliknutia holého terénu pri otočení mobilu na šírku po 5 s pauze, synchrónne ukotvenie štartu 3D intra a čistý nábeh radaru od fázy <code>0</code>.',
+                    '<strong>Plynulý 5-osový prechod <code>Gimbal Statív</code> → 3D Outro:</strong> Priebežný 240 Hz výpočet filtrovaných rýchlostí otáčania, náklonu a zoomu (<code>bearing</code>, <code>pitch</code>, <code>zoom</code>) s exponenciálnym dobehom zoomu v 3D záveroch pre <em>Gimbal Statív</em> aj <em>3D Dron</em> bez trhnutia na konci trasy.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.640',
+                        subtitle: 'Obojsmerné Pomalé krúženie ↻/↺, Ctrl + koliesko v 3D & sekcia Skratky v Nápovede',
+                        items: [
+                            '<strong>Obojsmerné <code>Pomalé krúženie ↻ / ↺</code> (PC &amp; Mobil) &amp; <code>Ctrl + koliesko</code> (PC):</strong> nezávislý výber smeru obletu celej trasy v 3D kamere, plynulé ručné otáčanie mapy po <code>10°</code> (<code>2°</code> so <code>Shift</code>) a nová sekcia <em>Ovládanie &amp; klávesové skratky</em> v Nápovede.',
+                            '<strong>🛠️ Hotfix:</strong> drobné opravy zobrazovania mapy a plynulé nadviazanie smeru rotácie pri prechode do 3D outra.'
+                        ]
+                    },
                     {
                         version: 'v2.639',
                         subtitle: 'Adaptívne ✨ Auto tempo podľa 4 metrík, živá telemetria v mape + 3D/Record Hotfix & Optimalizácia',
@@ -111062,16 +111661,20 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
-                hotfix: {
-                    badge: '🛠️ HOTFIX',
-                    text: 'Minor map display fixes and seamless rotation-direction continuity into 3D outros.'
-                },
                 items: [
-                    '<strong>Bidirectional <code>Slow Orbit ↻ / ↺ (Full Route)</code> in 3D Camera (PC &amp; Mobile):</strong> Two independent orbit direction options in <em>3D Camera Orientation</em> — <strong>clockwise (<code>↻</code>)</strong> and <strong>counter-clockwise (<code>↺</code>)</strong> — so circular mountain routes can be orbited in the same direction as the rider without terrain hiding the track. Fully supported in 3D playback, <em>Timeline</em> scrub/resume, smooth 3D outro transitions, and <code>.clink</code> projects.',
-                    '<strong>Manual 3D Map Rotation via <code>Ctrl + Mouse Wheel</code> (PC):</strong> Additive layer on top of existing controls (right-drag and <code>Ctrl + drag</code> remain unchanged) that smoothly rotates the 3D map by <code>10°</code> per notch (<code>2°</code> fine step with <code>Ctrl + Shift + wheel</code>) without triggering browser page zoom and without interfering with the 3D Drone Viewfinder or touchpad pinch-zoom.',
-                    '<strong>New <code>Controls &amp; Keyboard Shortcuts</code> Help Section (PC &amp; Mobile):</strong> Complete guide to all keyboard shortcuts, mouse gestures, and mobile touch controls (including PDF export and all 7 language packs).'
+                    '<strong>Standalone <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> Import for Loaded Routes (PC &amp; Mobile):</strong> Uploading a waypoint-only GPX/TCX file (without <code>&lt;trk&gt;</code>) while a route is already loaded now adds its points directly into POIs without overwriting the route (and without triggering the Bikepacking modal on PC). Also added a dedicated <strong><code>📥 Import WPT</code></strong> button in the POI Editor supporting multi-file selection, 37 auto-mapped icons from <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, off-route GPS preservation (<code>&gt;25 m</code>), a <code>5 km</code> proximity filter, and duplicate protection.',
+                    '<strong>Flash-Free 3D <code>CINEMA</code> Startup (PC &amp; Mobile):</strong> Prewarms 3D terrain tiles under the <em>📍 Tripod</em> anchor, seamlessly hands off <em>Gimbal Tripod</em> from the warmed frame and 3D intro, prevents <code>basemap-3d</code> teardown when rotating mobile portrait → landscape during the 5 s warmup (eliminating the ~250 ms bare-terrain flash), anchors 3D intro elevation synchronously, and starts radar pulses cleanly from phase <code>0</code>.',
+                    '<strong>Seamless 5-Axis <code>Gimbal Tripod</code> → 3D Outro Continuity:</strong> Tracks real 240 Hz filtered bearing, pitch, and zoom velocities and applies smooth exponential zoom inertia in <code>stepOutro</code> for both <em>Gimbal Tripod</em> and <em>3D Drone</em> with zero jerk at the finish line.'
                 ],
                 previous: [
+                    {
+                        version: 'v2.640',
+                        subtitle: 'Bidirectional Slow Orbit ↻/↺, Ctrl + Wheel 3D Rotation & Shortcuts Help Section',
+                        items: [
+                            '<strong>Bidirectional <code>Slow Orbit ↻ / ↺</code> (PC &amp; Mobile) &amp; <code>Ctrl + Wheel</code> (PC):</strong> independent clockwise/counter-clockwise full-route orbit options, smooth <code>10°</code> (<code>2°</code> with <code>Shift</code>) manual 3D map rotation, and a new <em>Controls &amp; Keyboard Shortcuts</em> guide.',
+                            '<strong>🛠️ Hotfix:</strong> minor map display fixes and seamless rotation-direction continuity into 3D outros.'
+                        ]
+                    },
                     {
                         version: 'v2.639',
                         subtitle: 'Adaptive ✨ Auto Tempo across 4 Metrics, Live Map Telemetry + 3D/Record Hotfix & Optimization',
