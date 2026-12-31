@@ -37624,6 +37624,30 @@
         return `${count} bodov`;
     }
 
+    function showWptImportSummaryToast(addedCount, updatedCount, dupCount, tooFarCount, totalWaypoints = 0, isMultiFile = false) {
+        if (typeof showClinkToast !== 'function') return;
+        const notes = [];
+        if (dupCount > 0) notes.push(`duplicity: ${dupCount}`);
+        if (tooFarCount > 0) notes.push(`>5 km od trasy: ${tooFarCount}`);
+        const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
+
+        if (addedCount > 0 && updatedCount > 0) {
+            showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(addedCount)}, aktualizovaných ${formatWptImportCountLabel(updatedCount)} v POI${suffix}`, 4000);
+        } else if (addedCount > 0) {
+            showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(addedCount)} do POI${suffix}`, 3800);
+        } else if (updatedCount > 0) {
+            showClinkToast(`🔄 Import WPT: aktualizovaných ${formatWptImportCountLabel(updatedCount)} v POI${suffix}`, 3800);
+        } else if (isMultiFile && totalWaypoints === 0) {
+            showClinkToast('ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).', 3200);
+        } else if (dupCount > 0 && tooFarCount === 0) {
+            showClinkToast(`ℹ️ Import WPT: všetky body (${dupCount}) už v POI existujú.`, 3200);
+        } else if (tooFarCount > 0 && dupCount === 0) {
+            showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${tooFarCount} bodov je ďalej ako 5 km od trasy).`, 4200);
+        } else {
+            showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${dupCount}, >5 km od trasy: ${tooFarCount}).`, 3800);
+        }
+    }
+
     function importStandaloneWaypointsFromXmlText(xmlText, sourceFileName, options = {}) {
         const silentToast = Boolean(options && options.silentToast);
         const fromPoiButton = Boolean(options && options.fromPoiButton);
@@ -37635,7 +37659,7 @@
             xml = parser.parseFromString(xmlText, 'text/xml');
             if (xml.getElementsByTagName('parsererror').length > 0) {
                 if (!silentToast) i18nAlert('Súbor nie je platný GPX/TCX XML. Skontrolujte jeho formát.');
-                return { ok: false, reason: 'parse_error', addedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: 0 };
+                return { ok: false, reason: 'parse_error', addedCount: 0, updatedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: 0 };
             }
         }
 
@@ -37644,14 +37668,14 @@
             if (!silentToast && fromPoiButton && typeof showClinkToast === 'function') {
                 showClinkToast('ℹ️ Vybraný súbor neobsahuje žiadne body záujmu (<wpt> / <CoursePoint>).', 3200);
             }
-            return { ok: false, reason: 'no_waypoints', addedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: 0 };
+            return { ok: false, reason: 'no_waypoints', addedCount: 0, updatedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: 0 };
         }
 
         if (!originalRawPoints || originalRawPoints.length < 2) {
             if (!silentToast) {
                 i18nAlert('Súbor obsahuje iba body záujmu (<wpt>) bez trasy. Najprv načítajte súbor s trasou (.gpx / .tcx / .fit) a potom naimportujte body záujmu.');
             }
-            return { ok: false, reason: 'no_track', addedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: rawWpts.length };
+            return { ok: false, reason: 'no_track', addedCount: 0, updatedCount: 0, dupCount: 0, tooFarCount: 0, totalWaypoints: rawWpts.length };
         }
 
         const stats = { totalWaypoints: 0, tooFarCount: 0 };
@@ -37673,10 +37697,14 @@
             return null;
         };
 
-        const isWptDupAgainstList = (cand, list) => {
-            const cNameNorm = String(cand.name || '').trim().toLowerCase();
+        const findBestWptMatchInList = (cand, list) => {
+            const cNameTrim = String(cand.name || '').trim();
+            const cNameNorm = cNameTrim.toLowerCase();
             const cOrigKm = Number.isFinite(cand.origKm) ? cand.origKm : (Number(cand.km) || 0);
             const cGeo = resolveGeoForWptDup(cand);
+            let bestCloseCustom = null;
+            let bestCloseDistM = Infinity;
+
             for (let i = 0; i < list.length; i++) {
                 const ex = list[i];
                 if (!ex) continue;
@@ -37687,32 +37715,60 @@
 
                 // 1. Zhodný názov v okolí 300 m (geograficky alebo po trase)
                 if (cNameNorm && exNameNorm === cNameNorm && (geoDistM <= 300.0 || Math.abs(exOrigKm - cOrigKm) <= 0.30)) {
-                    return true;
+                    return { matchType: 'same_name', existing: ex, distM: geoDistM };
                 }
-                // 2. Prakticky identická poloha existujúceho vlastného bodu (<= 25 m)
-                if (!ex.isAuto && geoDistM <= 25.0) {
-                    return true;
+                // 2. Prakticky identická poloha existujúceho vlastného bodu (<= 25 m) – vyberieme najbližší
+                if (!ex.isAuto && geoDistM <= 25.0 && geoDistM < bestCloseDistM) {
+                    bestCloseDistM = geoDistM;
+                    bestCloseCustom = ex;
                 }
             }
-            return false;
+            if (bestCloseCustom) {
+                return { matchType: 'same_pos', existing: bestCloseCustom, distM: bestCloseDistM };
+            }
+            return null;
         };
 
         const toAdd = [];
+        const updatedIds = new Set();
+        let updatedCount = 0;
         let dupCount = 0;
+
         for (let i = 0; i < candidates.length; i++) {
             const cand = candidates[i];
             if (!cand) continue;
-            if (isWptDupAgainstList(cand, poiItems) || isWptDupAgainstList(cand, toAdd)) {
+            // Kontrola duplicity v rámci novopridávaných bodov toho istého súboru
+            if (findBestWptMatchInList(cand, toAdd)) {
                 dupCount++;
                 continue;
             }
-            toAdd.push(cand);
+            const exMatch = findBestWptMatchInList(cand, poiItems);
+            if (!exMatch) {
+                toAdd.push(cand);
+                continue;
+            }
+            const ex = exMatch.existing;
+            const cNameTrim = String(cand.name || '').trim();
+            const exNameTrim = String(ex.name || '').trim();
+            const candHasMappedIcon = Boolean(cand.icon && cand.icon !== 'pin');
+            const nameChanged = Boolean(cNameTrim && cNameTrim !== exNameTrim);
+            const iconChanged = Boolean(candHasMappedIcon && cand.icon !== ex.icon);
+
+            // Ak na rovnakých súradniciach (<= 25 m) alebo rovnakom bode existuje nezamknutý vlastný POI a zmenil sa <name> alebo rozpoznaná ikona, aktualizujeme ho
+            if (!ex.isAuto && !ex.locked && !updatedIds.has(ex.id) && (nameChanged || iconChanged)) {
+                if (nameChanged) ex.name = cNameTrim;
+                if (iconChanged) ex.icon = cand.icon;
+                updatedIds.add(ex.id);
+                updatedCount++;
+            } else {
+                dupCount++;
+            }
         }
 
         const addedCount = toAdd.length;
         const tooFarCount = stats.tooFarCount || 0;
 
-        if (addedCount > 0) {
+        if (addedCount > 0 || updatedCount > 0) {
             for (let i = 0; i < toAdd.length; i++) {
                 poiItems.push(toAdd[i]);
             }
@@ -37726,23 +37782,11 @@
             if (typeof markClinkProjectDirty === 'function') markClinkProjectDirty();
         }
 
-        if (!silentToast && typeof showClinkToast === 'function') {
-            if (addedCount > 0) {
-                const notes = [];
-                if (dupCount > 0) notes.push(`duplicity: ${dupCount}`);
-                if (tooFarCount > 0) notes.push(`>5 km od trasy: ${tooFarCount}`);
-                const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
-                showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(addedCount)} do POI${suffix}`, 3800);
-            } else if (dupCount > 0 && tooFarCount === 0) {
-                showClinkToast(`ℹ️ Import WPT: všetky body (${dupCount}) už v POI existujú.`, 3200);
-            } else if (tooFarCount > 0 && dupCount === 0) {
-                showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${tooFarCount} bodov je ďalej ako 5 km od trasy).`, 4200);
-            } else {
-                showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${dupCount}, >5 km od trasy: ${tooFarCount}).`, 3800);
-            }
+        if (!silentToast) {
+            showWptImportSummaryToast(addedCount, updatedCount, dupCount, tooFarCount, stats.totalWaypoints, false);
         }
 
-        return { ok: true, addedCount, dupCount, tooFarCount, totalWaypoints: stats.totalWaypoints };
+        return { ok: true, addedCount, updatedCount, dupCount, tooFarCount, totalWaypoints: stats.totalWaypoints };
     }
 
     function updatePoiCountBadge() {
@@ -42115,7 +42159,7 @@
                 }
                 return;
             }
-            let sumAdded = 0, sumDup = 0, sumFar = 0, sumFound = 0;
+            let sumAdded = 0, sumUpdated = 0, sumDup = 0, sumFar = 0, sumFound = 0;
             for (let fi = 0; fi < files.length; fi++) {
                 const f = files[fi];
                 if (!f || f.size > MAX_TRACK_FILE_BYTES) continue;
@@ -42124,6 +42168,7 @@
                     const res = importStandaloneWaypointsFromXmlText(txt, f.name, { fromPoiButton: true, silentToast: true });
                     if (res) {
                         sumAdded += res.addedCount || 0;
+                        sumUpdated += res.updatedCount || 0;
                         sumDup += res.dupCount || 0;
                         sumFar += res.tooFarCount || 0;
                         sumFound += res.totalWaypoints || 0;
@@ -42132,23 +42177,7 @@
                     console.warn('Chyba pri importe WPT súboru:', f.name, wptErr);
                 }
             }
-            if (typeof showClinkToast === 'function') {
-                if (sumAdded > 0) {
-                    const notes = [];
-                    if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
-                    if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
-                    const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
-                    showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
-                } else if (sumFound === 0) {
-                    showClinkToast('ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).', 3200);
-                } else if (sumDup > 0 && sumFar === 0) {
-                    showClinkToast(`ℹ️ Import WPT: všetky body (${sumDup}) už v POI existujú.`, 3200);
-                } else if (sumFar > 0 && sumDup === 0) {
-                    showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${sumFar} bodov je ďalej ako 5 km od trasy).`, 4200);
-                } else {
-                    showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${sumDup}, >5 km od trasy: ${sumFar}).`, 3800);
-                }
-            }
+            showWptImportSummaryToast(sumAdded, sumUpdated, sumDup, sumFar, sumFound, true);
         });
     }
 
@@ -58174,7 +58203,7 @@
             try {
                 await ingestPcTrackFiles(files, mode);
                 if (pendingWpts.length > 0 && originalRawPoints && originalRawPoints.length > 1) {
-                    let sumAdded = 0, sumDup = 0, sumFar = 0;
+                    let sumAdded = 0, sumUpdated = 0, sumDup = 0, sumFar = 0, sumFound = 0;
                     for (let wi = 0; wi < pendingWpts.length; wi++) {
                         const res = importStandaloneWaypointsFromXmlText(pendingWpts[wi].xmlText, pendingWpts[wi].file.name, {
                             fromMainUpload: true,
@@ -58183,16 +58212,14 @@
                         });
                         if (res) {
                             sumAdded += res.addedCount || 0;
+                            sumUpdated += res.updatedCount || 0;
                             sumDup += res.dupCount || 0;
                             sumFar += res.tooFarCount || 0;
+                            sumFound += res.totalWaypoints || 0;
                         }
                     }
-                    if (pendingWpts.length > 1 && sumAdded > 0 && typeof showClinkToast === 'function') {
-                        const notes = [];
-                        if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
-                        if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
-                        const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
-                        showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
+                    if (pendingWpts.length > 1 && (sumAdded > 0 || sumUpdated > 0)) {
+                        showWptImportSummaryToast(sumAdded, sumUpdated, sumDup, sumFar, sumFound, true);
                     }
                 }
             } catch (err) {
@@ -58285,7 +58312,7 @@
                         preParsedXml: wptOnlyEntries[0].xml
                     });
                 } else {
-                    let sumAdded = 0, sumDup = 0, sumFar = 0;
+                    let sumAdded = 0, sumUpdated = 0, sumDup = 0, sumFar = 0, sumFound = 0;
                     for (let wi = 0; wi < wptOnlyEntries.length; wi++) {
                         const res = importStandaloneWaypointsFromXmlText(wptOnlyEntries[wi].xmlText, wptOnlyEntries[wi].file.name, {
                             fromMainUpload: true,
@@ -58294,25 +58321,13 @@
                         });
                         if (res) {
                             sumAdded += res.addedCount || 0;
+                            sumUpdated += res.updatedCount || 0;
                             sumDup += res.dupCount || 0;
                             sumFar += res.tooFarCount || 0;
+                            sumFound += res.totalWaypoints || 0;
                         }
                     }
-                    if (typeof showClinkToast === 'function') {
-                        if (sumAdded > 0) {
-                            const notes = [];
-                            if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
-                            if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
-                            const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
-                            showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
-                        } else if (sumDup > 0 && sumFar === 0) {
-                            showClinkToast(`ℹ️ Import WPT: všetky body (${sumDup}) už v POI existujú.`, 3200);
-                        } else if (sumFar > 0 && sumDup === 0) {
-                            showClinkToast(`⚠️ Import WPT: žiadny bod nebol pridaný (všetkých ${sumFar} bodov je ďalej ako 5 km od trasy).`, 4200);
-                        } else {
-                            showClinkToast(`ℹ️ Import WPT: žiadne nové body (duplicity: ${sumDup}, >5 km od trasy: ${sumFar}).`, 3800);
-                        }
-                    }
+                    showWptImportSummaryToast(sumAdded, sumUpdated, sumDup, sumFar, sumFound, true);
                 }
                 return;
             }
@@ -58337,7 +58352,7 @@
             try {
                 await ingestPcTrackFiles(trackFiles, 'replace');
                 if (wptOnlyEntries.length > 0 && originalRawPoints && originalRawPoints.length > 1) {
-                    let sumAdded = 0, sumDup = 0, sumFar = 0;
+                    let sumAdded = 0, sumUpdated = 0, sumDup = 0, sumFar = 0, sumFound = 0;
                     for (let wi = 0; wi < wptOnlyEntries.length; wi++) {
                         const res = importStandaloneWaypointsFromXmlText(wptOnlyEntries[wi].xmlText, wptOnlyEntries[wi].file.name, {
                             fromMainUpload: true,
@@ -58346,16 +58361,14 @@
                         });
                         if (res) {
                             sumAdded += res.addedCount || 0;
+                            sumUpdated += res.updatedCount || 0;
                             sumDup += res.dupCount || 0;
                             sumFar += res.tooFarCount || 0;
+                            sumFound += res.totalWaypoints || 0;
                         }
                     }
-                    if (wptOnlyEntries.length > 1 && sumAdded > 0 && typeof showClinkToast === 'function') {
-                        const notes = [];
-                        if (sumDup > 0) notes.push(`duplicity: ${sumDup}`);
-                        if (sumFar > 0) notes.push(`>5 km od trasy: ${sumFar}`);
-                        const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : '';
-                        showClinkToast(`📥 Import WPT: pridaných ${formatWptImportCountLabel(sumAdded)} do POI${suffix}`, 3800);
+                    if (wptOnlyEntries.length > 1 && (sumAdded > 0 || sumUpdated > 0)) {
+                        showWptImportSummaryToast(sumAdded, sumUpdated, sumDup, sumFar, sumFound, true);
                     }
                 }
             } catch (pcLoadErr) {
@@ -59753,10 +59766,15 @@
                 paint: {
                     'raster-fade-duration': cfg.isTopoSingleLayer ? 0 : 300,
                     'raster-brightness-min': bgAndSkySync.rasterBrightnessMin || 0.0,
+                    'raster-brightness-min-transition': { duration: 0, delay: 0 },
                     'raster-brightness-max': bgAndSkySync.rasterBrightnessMax,
+                    'raster-brightness-max-transition': { duration: 0, delay: 0 },
                     'raster-saturation': bgAndSkySync.rasterSaturation,
+                    'raster-saturation-transition': { duration: 0, delay: 0 },
                     'raster-contrast': bgAndSkySync.rasterContrast,
-                    'raster-hue-rotate': bgAndSkySync.rasterHueRotate || 0
+                    'raster-contrast-transition': { duration: 0, delay: 0 },
+                    'raster-hue-rotate': bgAndSkySync.rasterHueRotate || 0,
+                    'raster-hue-rotate-transition': { duration: 0, delay: 0 }
                 }
             }, beforeId);
             sync3DTileCacheBuffer();
@@ -59901,12 +59919,18 @@
                 source: MAP3D_OUTRO_HQ_SRC_ID,
                 paint: {
                     'raster-opacity': clampedInit,
+                    'raster-opacity-transition': { duration: 0, delay: 0 },
                     'raster-fade-duration': 0,
                     'raster-brightness-min': envCfg.rasterBrightnessMin || 0.0,
+                    'raster-brightness-min-transition': { duration: 0, delay: 0 },
                     'raster-brightness-max': envCfg.rasterBrightnessMax,
+                    'raster-brightness-max-transition': { duration: 0, delay: 0 },
                     'raster-saturation': envCfg.rasterSaturation,
+                    'raster-saturation-transition': { duration: 0, delay: 0 },
                     'raster-contrast': envCfg.rasterContrast,
-                    'raster-hue-rotate': envCfg.rasterHueRotate || 0
+                    'raster-contrast-transition': { duration: 0, delay: 0 },
+                    'raster-hue-rotate': envCfg.rasterHueRotate || 0,
+                    'raster-hue-rotate-transition': { duration: 0, delay: 0 }
                 }
             }, beforeId);
 
@@ -60943,7 +60967,10 @@
             {
                 id: 'bg-3d',
                 type: 'background',
-                paint: { 'background-color': bgAndSky.bgColor }
+                paint: {
+                    'background-color': bgAndSky.bgColor,
+                    'background-color-transition': { duration: 0, delay: 0 }
+                }
             }
         ];
 
@@ -60976,10 +61003,15 @@
                     paint: {
                         'raster-fade-duration': cfg.isTopoSingleLayer ? 0 : 300,
                         'raster-brightness-min': bgAndSky.rasterBrightnessMin || 0.0,
+                        'raster-brightness-min-transition': { duration: 0, delay: 0 },
                         'raster-brightness-max': bgAndSky.rasterBrightnessMax,
+                        'raster-brightness-max-transition': { duration: 0, delay: 0 },
                         'raster-saturation': bgAndSky.rasterSaturation,
+                        'raster-saturation-transition': { duration: 0, delay: 0 },
                         'raster-contrast': bgAndSky.rasterContrast,
-                        'raster-hue-rotate': bgAndSky.rasterHueRotate || 0
+                        'raster-contrast-transition': { duration: 0, delay: 0 },
+                        'raster-hue-rotate': bgAndSky.rasterHueRotate || 0,
+                        'raster-hue-rotate-transition': { duration: 0, delay: 0 }
                     }
                 });
             } else {
@@ -61019,11 +61051,15 @@
                     : normalize3DSunDirDeg(cfg3d.sunDirectionDeg);
                 const hsPaint = {
                     'hillshade-exaggeration': hsExag,
+                    'hillshade-exaggeration-transition': { duration: 0, delay: 0 },
                     'hillshade-illumination-direction': sunDir,
                     'hillshade-illumination-anchor': 'map',
                     'hillshade-shadow-color': bgAndSky.hillshadeShadow,
+                    'hillshade-shadow-color-transition': { duration: 0, delay: 0 },
                     'hillshade-highlight-color': bgAndSky.hillshadeHighlight,
-                    'hillshade-accent-color': bgAndSky.hillshadeAccent
+                    'hillshade-highlight-color-transition': { duration: 0, delay: 0 },
+                    'hillshade-accent-color': bgAndSky.hillshadeAccent,
+                    'hillshade-accent-color-transition': { duration: 0, delay: 0 }
                 };
                 if (doesMapLibreSupportHillshadeMethod()) {
                     hsPaint['hillshade-method'] = 'igor';
@@ -61040,6 +61076,7 @@
 
         const styleObj = {
             version: 8,
+            transition: { duration: 0, delay: 0 },
             sources,
             layers
         };
@@ -61236,14 +61273,20 @@
         }
     }
 
-    // Úplné predsynchronizovanie 3D atmosféry, oblohy, hmly, hillshade a Sun-Sync na štartový bod (t = 0) ešte počas statickej pauzy pred introm / CINEMA záznamom
-    function sync3DAtmosphereForAnimStart(forceNow = true) {
+    // Úplné predsynchronizovanie 3D atmosféry, oblohy, hmly, hillshade a Sun-Sync na štartový bod (t = 0) ešte počas statickej pauzy pred introm / CINEMA záznamom aj po návrate do editora
+    function sync3DAtmosphereForAnimStart(forceNow = true, resetPreviewSlider = false) {
         if (!is3DModeActive()) return false;
         const cfg3d = get3DCameraSettings(true);
         const pts = (activePoints && activePoints.length > 0) ? activePoints : rawPoints;
         const p0 = (pts && pts.length > 0) ? pts[0] : null;
         if (cfg3d.skyMood === 'sun_sync' && p0) {
             resetSunSyncAnimTransit();
+            if (resetPreviewSlider) {
+                sunSyncState.previewFrac = 0.0;
+                if (typeof cam3dSunSyncPreviewInput !== 'undefined' && cam3dSunSyncPreviewInput) {
+                    cam3dSunSyncPreviewInput.value = '0';
+                }
+            }
             sunSyncState.lastAppliedElevDeg = NaN;
             sunSyncState.lastAppliedAzDeg = NaN;
             sunSyncState.lastAppliedMs = 0;
@@ -74518,6 +74561,9 @@
             if (typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
                 sync3DBasemapMaxZoomIfNeeded(false);
             }
+            if (typeof sync3DAtmosphereForAnimStart === 'function') {
+                sync3DAtmosphereForAnimStart(true, true);
+            }
         }
         timelineCurrentFrac = 0;
         timelineScrubMode = false;
@@ -78193,6 +78239,9 @@
         if (!isAnimating && typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
             restore3DRouteOpacity();
         }
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+            sync3DAtmosphereForAnimStart(true, true);
+        }
         if (typeof syncExportWidgetState === 'function') syncExportWidgetState();
         setTimeout(() => {
             map.invalidateSize();
@@ -78384,7 +78433,7 @@
                     if (!preWarmDone && ((elapsed >= MIN_WAIT_MS - 700 && corridorDone && mapTilesReady) || elapsed >= MIN_WAIT_MS - 240)) {
                         runPreStartWarmRefresh();
                     }
-                    if (elapsed >= MIN_WAIT_MS && corridorDone && mapTilesReady && preWarmDone && (nowPollMs - preWarmReadyMs >= 60)) {
+                    if (elapsed >= MIN_WAIT_MS && corridorDone && mapTilesReady && preWarmDone && (nowPollMs - preWarmReadyMs >= 180)) {
                         triggerRec3DStart();
                     }
                 }, 120);
@@ -80729,6 +80778,9 @@
         if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
             restore3DRouteOpacity();
         }
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+            sync3DAtmosphereForAnimStart(true, true);
+        }
         if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
             syncPcCanvasAspectLayout(true);
         }
@@ -81050,6 +81102,9 @@
 
         if (typeof cancel3DRecPrewarm === 'function') cancel3DRecPrewarm();
         stopCurrentAnimation();
+        if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+            sync3DAtmosphereForAnimStart(true, true);
+        }
         if (typeof syncAutoPlayButtonState === 'function') syncAutoPlayButtonState();
 
         // Výstup z fullscreenu / fallback čistého režimu
@@ -81118,6 +81173,9 @@
 
             hideUiForCinemaMode();
             stopCurrentAnimation();
+            if (is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+                sync3DAtmosphereForAnimStart(true, false);
+            }
             scheduleCinemaPlaybackStart(250);
         } catch (err) {
             mobileCleanRecActive = false;
@@ -81516,6 +81574,9 @@
             syncPcCanvasAspectLayout(true);
         }
         stopCurrentAnimation();
+        if (is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+            sync3DAtmosphereForAnimStart(true, false);
+        }
         scheduleCinemaPlaybackStart(250);
     }
 
@@ -82502,7 +82563,10 @@
                 return;
             }
 
-            // 6. Spustenie čistého Cinema 3D prewarmu koridoru + štart animácie
+            // 6. Prioritné nasvietenie 3D scény na štart (t = 0) + spustenie čistého Cinema 3D prewarmu koridoru
+            if (is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+                sync3DAtmosphereForAnimStart(true, false);
+            }
             scheduleCinemaPlaybackStart(200);
         } catch (aiErr) {
             console.error('Chyba pri AutoPlay AI:', aiErr);
@@ -82550,6 +82614,9 @@
             }
             if (!isAnimating && typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
                 restore3DRouteOpacity();
+            }
+            if (!isAnimating && !is3DIntroRunning && !is3DOutroRunning && typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
+                sync3DAtmosphereForAnimStart(true, true);
             }
             if (!IS_MOBILE_BROWSER && typeof syncPcCanvasAspectLayout === 'function') {
                 syncPcCanvasAspectLayout(true);
@@ -111856,7 +111923,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Predchádzajúce verzie',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: 'Ostré satelitné zaostrenie v 3D záveroch <em>🦅 Jastrab</em> a <em>Oblet cieľa</em> (PC &amp; Mobil): nad cieľom obletu sa na satelitných mapách (<em>Google, Esri, Mapy.com Letecká</em>) plynulo rozsvieti lokálna HD vrstva <code>Z16</code> v širokom okolí bez zmeny hlavnej jazdy, bez prebliknutia a s minimálnou spotrebou API dát (plná farebná zhoda s <em>Blue Marble</em>, <em>Nocou</em> aj <em>Sun-Sync</em>).'
+                    text: '<strong>Ostré satelitné zaostrenie v 3D záveroch <em>🦅 Jastrab</em> a <em>Oblet cieľa</em> (PC &amp; Mobil):</strong> lokálna HD vrstva <code>Z16</code> v širokom okolí cieľa na satelitných mapách (<em>Google, Esri, Mapy.com Letecká</em>) bez prebliknutia a s plnou farebnou zhodou.<br>• <strong>Prioritné 3D osvetlenie (<em>Sun-Sync</em>) v <code>CINEMA</code> &amp; návrat na svetlo štartu:</strong> okamžité (<code>0 ms</code>) nasvietenie dlaždíc a oblohy na počiatočný čas trasy ešte pred 3D introm a automatické obnovenie štartového svetla po návrate z <em>Náhľadu / Záznamu / STOP</em> (žiadne tmavé nočné dlaždice pri opakovanom spustení).<br>• <strong>Aktualizácia upravených názvov <code>&lt;name&gt;</code> pri re-importe WPT:</strong> opätovné nahratie GPX/TCX súboru s upraveným názvom bodu na rovnakých súradniciach (<code>≤ 25 m</code>) automaticky aktualizuje nezamknutý POI pri zachovaní fotky, 3D objektu aj nastavení (zamknuté 🔒 body ostávajú chránené).'
                 },
                 items: [
                     '<strong>Import samostatných <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> k načítanej trase (PC &amp; Mobil):</strong> Ak už máte načítanú trasu a nahráte samostatný GPX/TCX súbor obsahujúci iba body záujmu (bez <code>&lt;trk&gt;</code>), aplikácia trasu neprepíše a body rovno pridá do POI (na PC aj bez vyvolania Bikepacking okna). V POI Editore pribudlo aj dedikované tlačidlo <strong><code>📥 Import WPT</code></strong> s podporou viacerých súborov, 37 automaticky mapovanými ikonami zo <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, zachovaním presných GPS súradníc mimo trasy (<code>&gt;25 m</code>), <code>5 km</code> filtrom a ochranou proti duplikátom.',
@@ -111964,7 +112031,7 @@ Potiahnite po trase pre posunutie`;
                 historyHeading: 'Previous versions',
                 hotfix: {
                     badge: '🛠️ HOTFIX',
-                    text: 'Crisp satellite focus in <em>🦅 Hawk</em> and <em>Orbit Finish / Peak</em> 3D outros (PC &amp; Mobile): a local high-detail <code>Z16</code> satellite layer smoothly fades in over a wide area around the orbit target on satellite basemaps (<em>Google, Esri, Mapy.com Aerial</em>) with zero flash, minimal API load, and full color grading match (<em>Blue Marble, Night, Sun-Sync</em>).'
+                    text: '<strong>Crisp satellite focus in <em>🦅 Hawk</em> and <em>Orbit Finish / Peak</em> 3D outros (PC &amp; Mobile):</strong> local <code>Z16</code> high-detail satellite layer over a wide area around the orbit target (<em>Google, Esri, Mapy.com Aerial</em>) with zero flash and full color grading match.<br>• <strong>Priority 3D lighting (<em>Sun-Sync</em>) in <code>CINEMA</code> &amp; start-light reset:</strong> instant (<code>0 ms</code>) tile and sky lighting sync to track start time before the 3D intro begins, plus automatic restoration to start lighting on return from <em>Preview / Record / STOP</em> (eliminating dark night tiles on replay).<br>• <strong>Smart <code>&lt;name&gt;</code> updates on WPT re-import:</strong> re-importing a GPX/TCX file with edited waypoint names at the same coordinates (<code>≤ 25 m</code>) automatically updates unlocked POIs in place while keeping photos, 3D objects, and styling intact (locked 🔒 points stay protected).'
                 },
                 items: [
                     '<strong>Standalone <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> Import for Loaded Routes (PC &amp; Mobile):</strong> Uploading a waypoint-only GPX/TCX file (without <code>&lt;trk&gt;</code>) while a route is already loaded now adds its points directly into POIs without overwriting the route (and without triggering the Bikepacking modal on PC). Also added a dedicated <strong><code>📥 Import WPT</code></strong> button in the POI Editor supporting multi-file selection, 37 auto-mapped icons from <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, off-route GPS preservation (<code>&gt;25 m</code>), a <code>5 km</code> proximity filter, and duplicate protection.',
