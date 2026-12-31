@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Portuguese Language Pack (PT)
-// Build: v2.640 (Bidirectional Slow Orbit ↻/↺, Ctrl+Wheel 3D Map Rotation & Controls Help Section) + v2.639
+// Build: v2.641 (Standalone WPT/CoursePoint Import, Flash-Free 3D CINEMA Start & Seamless Gimbal Tripod → 3D Outro) + v2.640
 // Place this file in: lang/pt.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2158,7 +2158,16 @@
             "✨ Auto (tep ⇄)": "✨ Auto (ritmo card. ⇄)",
             "⚠️ Nepodarilo sa vygenerovať zóny tempa pre túto trasu.": "⚠️ Não foi possível gerar zonas de tempo para esta rota.",
             "Prehliadač po zdieľaní karty nepovolil automatický prechod na celú obrazovku. Kliknite nižšie (alebo stlačte": "O navegador bloqueou a mudança automática para ecrã inteiro após partilhar o separador. Clique abaixo (ou prima",
-            ") pre čistý záznam v plnom rozlíšení 16:9 (napr. 1920×1080) bez líšt prehliadača.": ") para uma gravação limpa em resolução 16:9 completa (ex. 1920×1080) sem barras do navegador."
+            ") pre čistý záznam v plnom rozlíšení 16:9 (napr. 1920×1080) bez líšt prehliadača.": ") para uma gravação limpa em resolução 16:9 completa (ex. 1920×1080) sem barras do navegador.",
+            // v2.641 Standalone WPT/CoursePoint Import
+            "📥 Import WPT": "📥 Importar WPT",
+            "Naimportovať body záujmu (<wpt> / <CoursePoint>) zo samostatného GPX alebo TCX súboru k načítanej trase (bez prepísania trasy)": "Importar pontos de interesse (<wpt> / <CoursePoint>) de um ficheiro GPX ou TCX separado para a rota carregada (sem substituir a rota)",
+            "Súbor obsahuje iba body záujmu (<wpt>) bez trasy. Najprv načítajte súbor s trasou (.gpx / .tcx / .fit) a potom naimportujte body záujmu.": "O ficheiro contém apenas pontos de interesse (<wpt>) sem rota. Carregue primeiro um ficheiro de rota (.gpx / .tcx / .fit) e depois importe os pontos.",
+            "Najskôr načítajte súbor s trasou (.gpx / .tcx / .fit) a potom naimportujte body záujmu.": "Carregue primeiro um ficheiro de rota (.gpx / .tcx / .fit) e depois importe os pontos de interesse.",
+            "Súbor neobsahuje platnú trasu (menej ako 2 GPS body) ani body záujmu (<wpt>).": "O ficheiro não contém uma rota válida (menos de 2 pontos GPS) nem pontos de interesse (<wpt>).",
+            "Súbor s bodmi záujmu sa nepodarilo prečítať.": "Não foi possível ler o ficheiro de pontos de interesse.",
+            "ℹ️ Vybraný súbor neobsahuje žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ O ficheiro selecionado não contém pontos de interesse (<wpt> / <CoursePoint>).",
+            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ Os ficheiros selecionados não contêm pontos de interesse (<wpt> / <CoursePoint>)."
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2613,7 +2622,12 @@
             [/^Auto samo vyberie spomalenie a zrýchlenie podľa: (\S+) (.+?)( \(obrátené\))?, alebo vyberte pevný násobok$/, (_, ico, lbl, inv) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Auto escolhe câmara lenta e aceleração por: {ico} {lbl}{inv}, ou escolha um fator fixo".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv ? ' ' + "(invertido)" : ''); }],
             [/^Automatický výber tempa podľa: (\S+) (.+?) \((.+?)\)$/, (_, ico, lbl, hint) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; const hm = {"⛰️ stúpanie → 🐢 · zjazd → ⚡": "⛰️ subida → 🐢 · descida → ⚡", "⚡ pomaly → 🐢 · rýchlo → ⚡": "⚡ lento → 🐢 · rápido → ⚡", "⚡ rýchlo → 🐢 · pomaly → ⚡": "⚡ rápido → 🐢 · lento → ⚡", "🔥 vysoké W → 🐢 · zjazd → ⚡": "🔥 W altos → 🐢 · descida → ⚡", "🔥 vysoké W → ⚡ · nízke W → 🐢": "🔥 W altos → ⚡ · W baixos → 🐢", "❤️ vysoký tep → 🐢 · nízky → ⚡": "❤️ FC alta → 🐢 · baixa → ⚡", "❤️ vysoký tep → ⚡ · nízky → 🐢": "❤️ FC alta → ⚡ · baixa → 🐢"}; return "Seleção automática de tempo por: {ico} {lbl} ({hint})".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{hint}', hm[hint] || hint); }],
             [/^Resetovať túto zónu na automatický násobok podľa: (\S+) (.+?)( ⇄)?$/, (_, ico, lbl, inv) => { const ml = {"Sklon a dĺžka": "Declive e distância", "Rýchlosť (km/h)": "Velocidade (km/h)", "Výkon (W)": "Potência (W)", "Tep (bpm)": "Ritmo cardíaco (bpm)"}; return "Repor esta zona para o multiplicador auto por: {ico} {lbl}{inv}".replace('{ico}', ico).replace('{lbl}', ml[lbl] || lbl).replace('{inv}', inv || ''); }],
-            [/^✨ Auto-profil \((\S+) (.+?)( ⇄)?\): (\d+) zón \((.+)\)$/, (_, ico, sh, inv, n, rest) => { const ms = {"sklon a dĺžka": "declive e distância", "rýchlosť": "velocidade", "výkon": "potência", "tep": "ritmo card."}; const rr = rest.replace(' až ', " a ").replace(/preskočených/g, "ignoradas"); return "✨ Auto-perfil ({ico} {short}{inv}): {n} zonas ({rng})".replace('{ico}', ico).replace('{short}', ms[sh] || sh).replace('{inv}', inv || '').replace('{n}', n).replace('{rng}', rr); }]
+            [/^✨ Auto-profil \((\S+) (.+?)( ⇄)?\): (\d+) zón \((.+)\)$/, (_, ico, sh, inv, n, rest) => { const ms = {"sklon a dĺžka": "declive e distância", "rýchlosť": "velocidade", "výkon": "potência", "tep": "ritmo card."}; const rr = rest.replace(' až ', " a ").replace(/preskočených/g, "ignoradas"); return "✨ Auto-perfil ({ico} {short}{inv}): {n} zonas ({rng})".replace('{ico}', ico).replace('{short}', ms[sh] || sh).replace('{inv}', inv || '').replace('{n}', n).replace('{rng}', rr); }],
+            // v2.641 Importação independente de WPT/CoursePoint
+            [/^📥 Import WPT: pridaných (\d+) (?:bod|body|bodov) do POI(?: \((.+)\))?$/, (_, n, meta) => { const cnt = Number(n); const lbl = cnt === 1 ? '1 ponto' : `${cnt} pontos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km da rota:') + ')' : ''; return `📥 Importar WPT: adicionados ${lbl} aos POI${m}`; }],
+            [/^ℹ️ Import WPT: všetky body \((\d+)\) už v POI existujú\.$/, 'ℹ️ Importar WPT: todos os pontos ($1) já existem nos POI.'],
+            [/^⚠️ Import WPT: žiadny bod nebol pridaný \(všetkých (\d+) bodov je ďalej ako 5 km od trasy\)\.$/, '⚠️ Importar WPT: nenhum ponto adicionado (todos os $1 pontos estão a mais de 5 km da rota).'],
+            [/^ℹ️ Import WPT: žiadne nové body \(duplicity: (\d+), >5 km od trasy: (\d+)\)\.$/, 'ℹ️ Importar WPT: sem novos pontos (duplicados: $1, >5 km da rota: $2).']
         ]
     };
 })();
