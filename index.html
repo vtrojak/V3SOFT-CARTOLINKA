@@ -59737,13 +59737,15 @@
             };
             if (tileBoundsSync) srcDefSync.bounds = tileBoundsSync;
             map3d.addSource('basemap-3d', srcDefSync);
-            const beforeId = map3d.getLayer('color-relief-3d-layer')
-                ? 'color-relief-3d-layer'
-                : (map3d.getLayer('topo-dim-3d-layer')
-                    ? 'topo-dim-3d-layer'
-                    : (map3d.getLayer('hillshade-3d-layer')
-                        ? 'hillshade-3d-layer'
-                        : (map3d.getLayer(get3DChunkGlowOuterId(0)) ? get3DChunkGlowOuterId(0) : undefined)));
+            const beforeId = map3d.getLayer('basemap-3d-outro-hq-layer')
+                ? 'basemap-3d-outro-hq-layer'
+                : (map3d.getLayer('color-relief-3d-layer')
+                    ? 'color-relief-3d-layer'
+                    : (map3d.getLayer('topo-dim-3d-layer')
+                        ? 'topo-dim-3d-layer'
+                        : (map3d.getLayer('hillshade-3d-layer')
+                            ? 'hillshade-3d-layer'
+                            : (map3d.getLayer(get3DChunkGlowOuterId(0)) ? get3DChunkGlowOuterId(0) : undefined))));
             map3d.addLayer({
                 id: 'basemap-3d-layer',
                 type: 'raster',
@@ -59760,6 +59762,221 @@
             sync3DTileCacheBuffer();
         } catch (err) {
             console.warn('3D maxzoom sync skipped:', err);
+        }
+    }
+    // =========================================================================
+    // LOKÁLNA HD SATELITNÁ VRSTVA PRE 3D OUTRO (JASTRAB / OBLET CIEĽA – HOTFIX v2.641)
+    // Zaisťuje ostré Z16 satelitné dlaždice v širokom okolí cieľa bez zmeny hlavnej jazdy
+    // a bez zásahu do turistických máp (0 ms blik, minimálna záťaž API).
+    // =========================================================================
+    const MAP3D_OUTRO_HQ_SRC_ID = 'basemap-3d-outro-hq';
+    const MAP3D_OUTRO_HQ_LAYER_ID = 'basemap-3d-outro-hq-layer';
+    let outro3DHqActiveSig = '';
+    let outro3DHqLastOpacity = -1;
+    let outro3DHqPrewarmDoneSig = '';
+
+    function resolve3DOutroHqTarget(modeOverride = null, planOverride = null) {
+        if (!is3DModeActive()) return null;
+        const cfg = get3DBasemapConfig();
+        // Výhradne satelitné mapy (Google, Esri, Mapy.com Letecká); turistické mapy ostávajú nedotknuté
+        if (!cfg || !cfg.isSatelliteBasemap || !Array.isArray(cfg.tiles) || cfg.tiles.length === 0) return null;
+
+        const mode = modeOverride || summary3DOutroMode;
+        if (mode !== 'hawk_orbit' && mode !== 'summit_orbit') return null;
+
+        const pts = (activePoints && activePoints.length >= 2) ? activePoints : rawPoints;
+        if (!pts || pts.length < 2) return null;
+
+        let lat = NaN;
+        let lon = NaN;
+
+        if (planOverride && Number.isFinite(planOverride.targetLat) && Number.isFinite(planOverride.targetLon)) {
+            lat = planOverride.targetLat;
+            lon = planOverride.targetLon;
+        } else if (mode === 'hawk_orbit') {
+            const curHawk = (typeof resolveCurrentHawkTargetLive === 'function') ? resolveCurrentHawkTargetLive() : null;
+            if (curHawk && Number.isFinite(curHawk.lat) && Number.isFinite(curHawk.lon)) {
+                lat = curHawk.lat;
+                lon = curHawk.lon;
+            } else if (typeof getHighestTrackPointForHawk === 'function') {
+                const hiPt = getHighestTrackPointForHawk();
+                if (hiPt && Number.isFinite(hiPt.lat) && Number.isFinite(hiPt.lon)) {
+                    lat = hiPt.lat;
+                    lon = hiPt.lon;
+                }
+            }
+        } else {
+            const lastPt = pts[pts.length - 1];
+            lat = lastPt.lat;
+            lon = lastPt.lon;
+        }
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+
+        const srcMax = (typeof cfg.maxzoom === 'number') ? cfg.maxzoom : 19;
+        // Max. strop pevne Z16 (PC aj Mobil) – pri Z17 dochádza na Mapy.com Letecká k rušivej zmene farebnej palety
+        const targetMaxZ = Math.min(srcMax, 16);
+
+        // Ak už hlavný podklad beží na rovnakom alebo vyššom strope detailu, HD vrstvu netreba
+        if (Number.isFinite(map3dAppliedBasemapMaxZoom) && map3dAppliedBasemapMaxZoom >= targetMaxZ) {
+            return null;
+        }
+
+        // Široký polomer zaostrenia okolo cieľa (PC: 4,0 km -> 8×8 km; Mobil: 2,4 km -> 4,8×4,8 km)
+        const radiusKm = IS_MOBILE_BROWSER ? 2.4 : 4.0;
+        const dLat = radiusKm / 111.32;
+        const dLon = radiusKm / Math.max(12.0, 111.32 * Math.cos(lat * DEG_TO_RAD));
+        const bounds = [
+            Math.max(-180, lon - dLon),
+            Math.max(-85, lat - dLat),
+            Math.min(180, lon + dLon),
+            Math.min(85, lat + dLat)
+        ];
+        const minzoom = Math.max(14, targetMaxZ - 1);
+        const mapStyleVal = document.getElementById('map-style')?.value || 'satellite_hybrid';
+        const sig = `${mapStyleVal}|${lat.toFixed(4)}|${lon.toFixed(4)}|Z${minzoom}-${targetMaxZ}|R${radiusKm}`;
+        return {
+            lat,
+            lon,
+            bounds,
+            minzoom,
+            maxzoom: targetMaxZ,
+            radiusKm,
+            cfg,
+            sig
+        };
+    }
+
+    function remove3DOutroHqLayer() {
+        outro3DHqActiveSig = '';
+        outro3DHqLastOpacity = -1;
+        if (!map3d) return;
+        try {
+            if (map3d.getLayer(MAP3D_OUTRO_HQ_LAYER_ID)) {
+                map3d.removeLayer(MAP3D_OUTRO_HQ_LAYER_ID);
+            }
+            if (map3d.getSource(MAP3D_OUTRO_HQ_SRC_ID)) {
+                map3d.removeSource(MAP3D_OUTRO_HQ_SRC_ID);
+            }
+        } catch (err) {}
+    }
+
+    function ensure3DOutroHqLayer(targetInfo, initialOpacity = 0.0) {
+        if (!map3d || !map3dReady || !targetInfo || !targetInfo.cfg || !targetInfo.cfg.tiles) return false;
+        const clampedInit = Math.max(0, Math.min(1, Number(initialOpacity) || 0));
+        if (outro3DHqActiveSig === targetInfo.sig && map3d.getLayer(MAP3D_OUTRO_HQ_LAYER_ID) && map3d.getSource(MAP3D_OUTRO_HQ_SRC_ID)) {
+            return true;
+        }
+        remove3DOutroHqLayer();
+        try {
+            const cfg = targetInfo.cfg;
+            const cfg3dNow = get3DCameraSettings(true);
+            const mapStyleNow = document.getElementById('map-style')?.value || 'satellite_hybrid';
+            const pitchNow = (typeof map3d.getPitch === 'function') ? map3d.getPitch() : cfg3dNow.pitch;
+            const envCfg = get3DBackgroundAndSkyConfig(mapStyleNow, cfg.solidColor || null, cfg3dNow.skyMood, pitchNow);
+
+            // Priame satelitné dlaždice (obchádza topolock:// stitcher -> 0 zbytočných 4×4 volaní na Mapy.com API)
+            map3d.addSource(MAP3D_OUTRO_HQ_SRC_ID, {
+                type: 'raster',
+                tiles: cfg.tiles,
+                tileSize: cfg.tileSize || 256,
+                minzoom: targetInfo.minzoom,
+                maxzoom: targetInfo.maxzoom,
+                bounds: targetInfo.bounds
+            });
+
+            const beforeId = map3d.getLayer('color-relief-3d-layer')
+                ? 'color-relief-3d-layer'
+                : (map3d.getLayer('topo-dim-3d-layer')
+                    ? 'topo-dim-3d-layer'
+                    : (map3d.getLayer('hillshade-3d-layer')
+                        ? 'hillshade-3d-layer'
+                        : (map3d.getLayer(get3DChunkGlowOuterId(0))
+                            ? get3DChunkGlowOuterId(0)
+                            : (map3d.getLayer(MAP3D_CUSTOM_GL_LAYER_ID) ? MAP3D_CUSTOM_GL_LAYER_ID : undefined))));
+
+            map3d.addLayer({
+                id: MAP3D_OUTRO_HQ_LAYER_ID,
+                type: 'raster',
+                source: MAP3D_OUTRO_HQ_SRC_ID,
+                paint: {
+                    'raster-opacity': clampedInit,
+                    'raster-fade-duration': 0,
+                    'raster-brightness-min': envCfg.rasterBrightnessMin || 0.0,
+                    'raster-brightness-max': envCfg.rasterBrightnessMax,
+                    'raster-saturation': envCfg.rasterSaturation,
+                    'raster-contrast': envCfg.rasterContrast,
+                    'raster-hue-rotate': envCfg.rasterHueRotate || 0
+                }
+            }, beforeId);
+
+            outro3DHqActiveSig = targetInfo.sig;
+            outro3DHqLastOpacity = clampedInit;
+            return true;
+        } catch (err) {
+            console.warn('3D Outro HD vrstva preskočená:', err);
+            remove3DOutroHqLayer();
+            return false;
+        }
+    }
+
+    function set3DOutroHqOpacity(rawOpacity) {
+        if (!map3d || !map3dReady || !outro3DHqActiveSig) return;
+        const clamped = Math.max(0, Math.min(1, Number(rawOpacity) || 0));
+        const quant = (clamped <= 0.005) ? 0.0 : ((clamped >= 0.995) ? 1.0 : (Math.round(clamped * 50) / 50));
+        if (Math.abs(quant - outro3DHqLastOpacity) < 1e-4) return;
+        outro3DHqLastOpacity = quant;
+        try {
+            if (map3d.getLayer(MAP3D_OUTRO_HQ_LAYER_ID)) {
+                map3d.setPaintProperty(MAP3D_OUTRO_HQ_LAYER_ID, 'raster-opacity', quant);
+            }
+        } catch (err) {}
+    }
+
+    function collect3DOutroHqPrewarmUrls(targetInfo, seenSet, outUrls) {
+        if (!targetInfo || !targetInfo.cfg || !Array.isArray(targetInfo.cfg.tiles) || targetInfo.cfg.tiles.length === 0) return;
+        const tpl = targetInfo.cfg.tiles[0];
+        const addRing = (zLvl, radiusTiles) => {
+            const nT = Math.pow(2, zLvl);
+            const c = latLonToSlippyTile(targetInfo.lat, targetInfo.lon, zLvl);
+            for (let dx = -radiusTiles; dx <= radiusTiles; dx++) {
+                for (let dy = -radiusTiles; dy <= radiusTiles; dy++) {
+                    const tx = ((c.x + dx) % nT + nT) % nT;
+                    const ty = Math.max(0, Math.min(nT - 1, c.y + dy));
+                    const key = `${tpl}|${zLvl}/${tx}/${ty}`;
+                    if (!seenSet.has(key)) {
+                        seenSet.add(key);
+                        outUrls.push(expand3DTileUrl(tpl, zLvl, tx, ty));
+                    }
+                }
+            }
+        };
+        // Jadrový ostrý prstenec nad cieľom obletu + stredný prechodový prstenec (PC: 25+9=34 ks, Mobil: 9+9=18 ks)
+        addRing(targetInfo.maxzoom, IS_MOBILE_BROWSER ? 1 : 2);
+        if (targetInfo.minzoom < targetInfo.maxzoom) {
+            addRing(targetInfo.minzoom, 1);
+        }
+    }
+
+    function prewarm3DOutroHqTilesGentle(targetInfo) {
+        if (!targetInfo || outro3DHqPrewarmDoneSig === targetInfo.sig) return;
+        outro3DHqPrewarmDoneSig = targetInfo.sig;
+        const seen = new Set();
+        const urls = [];
+        collect3DOutroHqPrewarmUrls(targetInfo, seen, urls);
+        if (urls.length === 0) return;
+        let idx = 0;
+        const workerCount = Math.min(2, urls.length);
+        for (let w = 0; w < workerCount; w++) {
+            (async () => {
+                while (idx < urls.length) {
+                    const u = urls[idx++];
+                    try {
+                        const res = await fetchTileWithTimeoutAndRetry(u, { timeoutMs: TILE_FETCH_TIMEOUT_MS, maxRetries: 1, baseBackoffMs: 250 });
+                        if (res && res.ok) await res.arrayBuffer();
+                    } catch (e) {}
+                }
+            })();
         }
     }
 
@@ -59938,6 +60155,13 @@
                     addBboxTiles(basemapTpl, estOverviewZ + 1, 0, overviewBudget);
                 }
             }
+        }
+
+        // 6. Pri satelitných mapách a 3D závere Jastrab / Oblet cieľa predhriať kompaktný HD okruh (Z16/Z15) nad cieľom
+        const hqOutroPrewarmTarget = resolve3DOutroHqTarget();
+        if (hqOutroPrewarmTarget) {
+            collect3DOutroHqPrewarmUrls(hqOutroPrewarmTarget, seen, urls);
+            outro3DHqPrewarmDoneSig = hqOutroPrewarmTarget.sig;
         }
 
         if (urls.length === 0) return;
@@ -60955,6 +61179,13 @@
                     map3d.setPaintProperty('basemap-3d-layer', 'raster-saturation', envCfg.rasterSaturation);
                     map3d.setPaintProperty('basemap-3d-layer', 'raster-contrast', envCfg.rasterContrast);
                     map3d.setPaintProperty('basemap-3d-layer', 'raster-hue-rotate', envCfg.rasterHueRotate || 0);
+                }
+                if (map3d.getLayer(MAP3D_OUTRO_HQ_LAYER_ID)) {
+                    map3d.setPaintProperty(MAP3D_OUTRO_HQ_LAYER_ID, 'raster-brightness-min', envCfg.rasterBrightnessMin || 0.0);
+                    map3d.setPaintProperty(MAP3D_OUTRO_HQ_LAYER_ID, 'raster-brightness-max', envCfg.rasterBrightnessMax);
+                    map3d.setPaintProperty(MAP3D_OUTRO_HQ_LAYER_ID, 'raster-saturation', envCfg.rasterSaturation);
+                    map3d.setPaintProperty(MAP3D_OUTRO_HQ_LAYER_ID, 'raster-contrast', envCfg.rasterContrast);
+                    map3d.setPaintProperty(MAP3D_OUTRO_HQ_LAYER_ID, 'raster-hue-rotate', envCfg.rasterHueRotate || 0);
                 }
                 if (map3d.getLayer('color-relief-3d-layer')) {
                     map3d.setPaintProperty('color-relief-3d-layer', 'color-relief-color', get3DHypsoColorReliefExpr(cfg3d.skyMood));
@@ -70367,6 +70598,9 @@
         cam3dEleInitialized = false;
         sync3DHeadMarkerAppearance();
 
+        outro3DHqActiveSig = '';
+        outro3DHqLastOpacity = -1;
+        outro3DHqPrewarmDoneSig = '';
         // { diff: false } zaručí čisté načítanie nového podkladu a spoľahlivé vyvolanie style.load + opätovné pridanie 3D vrstiev trasy
         map3d.setStyle(build3DMapStyleObject(), { diff: false });
         map3d.once('styledata', () => {
@@ -72555,6 +72789,7 @@
         }
         if (resetVisuals) {
             reset3DOutroVisualOverrides();
+            remove3DOutroHqLayer();
         }
         if (resetPadding && map3d && typeof map3d.setPadding === 'function') {
             try { map3d.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } catch (e) {}
@@ -73627,6 +73862,12 @@
         }
 
         let liveOrbitZoom = getEffectiveOutroZoom();
+        const hqOutroTarget = resolve3DOutroHqTarget(mode, plan);
+        if (hqOutroTarget) {
+            ensure3DOutroHqLayer(hqOutroTarget, preState ? Math.max(0, outro3DHqLastOpacity) : 0.0);
+        } else {
+            remove3DOutroHqLayer();
+        }
         const wasComet = (cachedTrailMode === 'comet');
         const baseCometKm = Math.max(0.5, cachedCometLengthKm || 3.0);
         let fallbackRevealed = false;
@@ -73787,6 +74028,11 @@
                 prevEase = ease;
                 const uClean = Math.min(1.0, cleanElapsedSec / Math.max(0.1, durationSec));
 
+                if (hqOutroTarget) {
+                    const hqFadeStart = preState ? 0.14 : 0.04;
+                    const hqFadeEnd = preState ? 0.62 : 0.48;
+                    set3DOutroHqOpacity(smooth01((uCam - hqFadeStart) / (hqFadeEnd - hqFadeStart)));
+                }
                 const dynTargetZoom = getEffectiveOutroZoom();
                 const curZoom = liveZoom + (dynTargetZoom - liveZoom) * ease;
                 const liveInvScale0 = Math.pow(2, -liveZoom);
@@ -73921,6 +74167,9 @@
             }
 
             // Dokončenie fázy oddialenia (uzamknutie finálneho čistého stavu trasy)
+            if (hqOutroTarget) {
+                set3DOutroHqOpacity(1.0);
+            }
             if (applyCleanRouteOutro) {
                 gl3dOutroHeadScaleMult = 0.0;
                 gl3dOutroHeadOpacity = 0.0;
@@ -74207,6 +74456,9 @@
         const map3dElStop = document.getElementById('map-3d');
         if (map3dElStop) map3dElStop.classList.remove('map-end-filter');
         if (head3dMarkerEl) head3dMarkerEl.classList.remove('head-3d-fading');
+        if (typeof remove3DOutroHqLayer === 'function') {
+            remove3DOutroHqLayer();
+        }
         if (typeof set3DCenterClamped === 'function') {
             set3DCenterClamped(true);
         }
@@ -75075,6 +75327,7 @@
             : (speedMode === 'duration' ? (totalDistKm / exactDurationSec) : 0.8);
         let prevStepDistKm = 0;
         let physicsFinished = false;
+        let outro3DHqGentlePrewarmTriggered = false;
         outro3DPreBlendState = null;
         if ((!handoffOpts || !cachedPreparedTempoReady) && typeof rebuildTempoTimeMap === 'function') {
             rebuildTempoTimeMap(false);
@@ -76606,6 +76859,11 @@
                             : (speedMode === 'realtime' && canUseRealTime)
                                 ? Math.max(0, (endTimeMs - currSimTimeMs) / (1000 * baseRealTimeFactor * timelapseMult))
                                 : Math.max(0, ((activePoints.length - 1) - currFloatIndex) / Math.max(1e-6, pointsRatePerSec));
+                    if (!outro3DHqGentlePrewarmTriggered && remSec <= 10.0 && (summary3DOutroMode === 'hawk_orbit' || summary3DOutroMode === 'summit_orbit')) {
+                        outro3DHqGentlePrewarmTriggered = true;
+                        const hqGentleTarget = resolve3DOutroHqTarget(summary3DOutroMode, null);
+                        if (hqGentleTarget) prewarm3DOutroHqTilesGentle(hqGentleTarget);
+                    }
                     if (remSec <= preOutroLeadSec) {
                         const activeSummaryPre = summaryItems.filter(s => s.enabled);
                         let liveInitBearingVel = 0;
@@ -76659,6 +76917,10 @@
                                 livePitch: liveCamPitch,
                                 liveEle: liveCamEle
                             };
+                            const hqPreTarget = resolve3DOutroHqTarget(prePlan.mode, prePlan);
+                            if (hqPreTarget) {
+                                ensure3DOutroHqLayer(hqPreTarget, 0.0);
+                            }
                         }
                     }
                 }
@@ -76688,6 +76950,10 @@
                     po.liveEle = liveCamEle;
 
                     const uCam = Math.min(1.0, po.elapsedSec / Math.max(0.1, po.totalSpanSec));
+                    if (outro3DHqActiveSig && uCam > 0.14) {
+                        const hfPre = Math.max(0.0, Math.min(1.0, (uCam - 0.14) / 0.48));
+                        set3DOutroHqOpacity(hfPre * hfPre * (3.0 - 2.0 * hfPre));
+                    }
                     const ease = ease3DOutroDrone(uCam, po.aEff, 0.36);
                     const dEasePre = Math.max(0.0, ease - po.prevEase);
                     po.prevEase = ease;
@@ -111557,6 +111823,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: 'Ostré satelitné zaostrenie v 3D záveroch <em>🦅 Jastrab</em> a <em>Oblet cieľa</em> (PC &amp; Mobil): nad cieľom obletu sa na satelitných mapách (<em>Google, Esri, Mapy.com Letecká</em>) plynulo rozsvieti lokálna HD vrstva <code>Z16</code> v širokom okolí bez zmeny hlavnej jazdy, bez prebliknutia a s minimálnou spotrebou API dát (plná farebná zhoda s <em>Blue Marble</em>, <em>Nocou</em> aj <em>Sun-Sync</em>).'
+                },
                 items: [
                     '<strong>Import samostatných <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> k načítanej trase (PC &amp; Mobil):</strong> Ak už máte načítanú trasu a nahráte samostatný GPX/TCX súbor obsahujúci iba body záujmu (bez <code>&lt;trk&gt;</code>), aplikácia trasu neprepíše a body rovno pridá do POI (na PC aj bez vyvolania Bikepacking okna). V POI Editore pribudlo aj dedikované tlačidlo <strong><code>📥 Import WPT</code></strong> s podporou viacerých súborov, 37 automaticky mapovanými ikonami zo <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, zachovaním presných GPS súradníc mimo trasy (<code>&gt;25 m</code>), <code>5 km</code> filtrom a ochranou proti duplikátom.',
                     '<strong>Bezšvový štart 3D animácie v <code>CINEMA</code> bez prebliknutia (PC &amp; Mobil):</strong> Predhriatie 3D terénu pod kotvou <em>📍 Statívu</em>, presné nadviazanie <em>Gimbal Statívu</em> na živú pózu po zahriatí aj na 3D intro, odstránenie <code>~250 ms</code> prebliknutia holého terénu pri otočení mobilu na šírku po 5 s pauze, synchrónne ukotvenie štartu 3D intra a čistý nábeh radaru od fázy <code>0</code>.',
@@ -111661,6 +111931,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: 'Crisp satellite focus in <em>🦅 Hawk</em> and <em>Orbit Finish / Peak</em> 3D outros (PC &amp; Mobile): a local high-detail <code>Z16</code> satellite layer smoothly fades in over a wide area around the orbit target on satellite basemaps (<em>Google, Esri, Mapy.com Aerial</em>) with zero flash, minimal API load, and full color grading match (<em>Blue Marble, Night, Sun-Sync</em>).'
+                },
                 items: [
                     '<strong>Standalone <code>&lt;wpt&gt;</code> / <code>&lt;CoursePoint&gt;</code> Import for Loaded Routes (PC &amp; Mobile):</strong> Uploading a waypoint-only GPX/TCX file (without <code>&lt;trk&gt;</code>) while a route is already loaded now adds its points directly into POIs without overwriting the route (and without triggering the Bikepacking modal on PC). Also added a dedicated <strong><code>📥 Import WPT</code></strong> button in the POI Editor supporting multi-file selection, 37 auto-mapped icons from <code>&lt;sym&gt;</code>/<code>&lt;type&gt;</code>, off-route GPS preservation (<code>&gt;25 m</code>), a <code>5 km</code> proximity filter, and duplicate protection.',
                     '<strong>Flash-Free 3D <code>CINEMA</code> Startup (PC &amp; Mobile):</strong> Prewarms 3D terrain tiles under the <em>📍 Tripod</em> anchor, seamlessly hands off <em>Gimbal Tripod</em> from the warmed frame and 3D intro, prevents <code>basemap-3d</code> teardown when rotating mobile portrait → landscape during the 5 s warmup (eliminating the ~250 ms bare-terrain flash), anchors 3D intro elevation synchronously, and starts radar pulses cleanly from phase <code>0</code>.',
