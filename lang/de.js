@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – German Language Pack (DE)
-// Build: v2.642 (Orbit Period Mode s/360°, Initial Orbit Angle -180°..+180° & Smooth 2.5 s Ramp-Up) + v2.641
+// Build: v2.642-hf2 (Orbit Period s/360°, Initial Angle -180°..+180°, 3D Full Route Zoom -1.0..+2.0 & Esri Single-Layer Lock)
 // Place this file in: lang/de.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2176,7 +2176,8 @@
             "Trvanie jedného celého okruhu kamery (360°) v sekundách (15 – 600 s na posuvníku, ručne 10 – 1 200 s)": "Dauer einer vollständigen Kamera-Umrundung (360°) in Sekunden (15 – 600 s per Regler, manuell 10 – 1 200 s)",
             "Ručné zadanie dĺžky jedného okruhu kamery (360°) v sekundách (10 – 1 200 s)": "Manuelle Eingabe der Dauer einer 360°-Umrundung in Sekunden (10 – 1 200 s)",
             "Prevziať aktuálnu celkovú dĺžku animácie pre presne 1 oblet (360°)": "Aktuelle Gesamtdauer der Animation für genau 1 Umrundung (360°) übernehmen",
-            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Start-Azimut der Kamera für den langsamen Umflug um die gesamte Strecke (-180° bis +180°, 5°-Schritte; Live-Vorschau in der 3D-Karte)"
+            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Start-Azimut der Kamera für den langsamen Umflug um die gesamte Strecke (-180° bis +180°, 5°-Schritte; Live-Vorschau in der 3D-Karte)",
+            "Relatívne priblíženie alebo oddialenie pohľadu Celá trasa v 3D (-1.0 = vyššie, 0.0 = Auto, +2.0 = bližšie; živý 3D náhľad)": "Relatives Herein- oder Herauszoomen für 3D Ganze Route (-1.0 = höher, 0.0 = Auto, +2.0 = näher; Live-3D-Vorschau)"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR

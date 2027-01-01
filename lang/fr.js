@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – French Language Pack (FR)
-// Build: v2.642 (Orbit Period Mode s/360°, Initial Orbit Angle -180°..+180° & Smooth 2.5 s Ramp-Up) + v2.641
+// Build: v2.642-hf2 (Orbit Period s/360°, Initial Angle -180°..+180°, 3D Full Route Zoom -1.0..+2.0 & Esri Single-Layer Lock)
 // Place this file in: lang/fr.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2176,7 +2176,8 @@
             "Trvanie jedného celého okruhu kamery (360°) v sekundách (15 – 600 s na posuvníku, ručne 10 – 1 200 s)": "Durée d’un tour complet de la caméra (360°) en secondes (15 – 600 s au curseur, 10 – 1 200 s manuellement)",
             "Ručné zadanie dĺžky jedného okruhu kamery (360°) v sekundách (10 – 1 200 s)": "Saisie manuelle de la durée d’un tour complet (360°) en secondes (10 – 1 200 s)",
             "Prevziať aktuálnu celkovú dĺžku animácie pre presne 1 oblet (360°)": "Reprendre la durée totale actuelle de l’animation pour exactement 1 tour (360°)",
-            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Azimut initial de la caméra au départ de l’orbite lente autour du parcours (-180° à +180°, pas de 5° ; aperçu en direct sur la carte 3D)"
+            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Azimut initial de la caméra au départ de l’orbite lente autour du parcours (-180° à +180°, pas de 5° ; aperçu en direct sur la carte 3D)",
+            "Relatívne priblíženie alebo oddialenie pohľadu Celá trasa v 3D (-1.0 = vyššie, 0.0 = Auto, +2.0 = bližšie; živý 3D náhľad)": "Zoom relatif avant ou arrière pour la vue Tracé complet en 3D (-1.0 = plus haut, 0.0 = Auto, +2.0 = plus proche ; aperçu 3D en direct)"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
