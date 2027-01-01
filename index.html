@@ -28155,6 +28155,7 @@
     let map3dPendingFitBounds = false;
     let map3dAppliedBasemapKey = '';
     let map3dAppliedBasemapMaxZoom = 19;
+    let map3dAppliedBasemapLocked = false;
     let map3dPrewarmAbortController = null;
     let map3dRecPrewarmPollInterval = null;
     let map3dRecHardMaxTimeout = null;
@@ -50743,6 +50744,7 @@
             if (safeLocalStorageSetItem('arcgis_esri_api_key', esriKeyInput.value.trim(), 'ArcGIS API kľúč')) {
                 if (typeof updateStorageUsageBadge === 'function') updateStorageUsageBadge();
             }
+            if (typeof clearTopoLockCaches === 'function') clearTopoLockCaches('esri_imagery_api');
             updateMapLayer();
         });
     }
@@ -59495,6 +59497,30 @@
             retryDelayMs: 140,
             buildUrl: (z, x, y, apiKey) => `https://api.mapy.com/v1/maptiles/aerial/256/${z}/${x}/${y}?apikey=${encodeURIComponent(apiKey)}`
         },
+        esri_imagery: {
+            needsApiKey: false,
+            maxStitchDz: IS_MOBILE_BROWSER ? 1 : 2,
+            dz2RadiusKm: IS_MOBILE_BROWSER ? 0 : 18,
+            outSizeDz1: 512,
+            outSizeDz2: 512,
+            encodeFormat: 'image/jpeg',
+            encodeQuality: 0.88,
+            maxConcurrent: IS_MOBILE_BROWSER ? 6 : 12,
+            retryDelayMs: 140,
+            buildUrl: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`
+        },
+        esri_imagery_api: {
+            needsApiKey: true,
+            maxStitchDz: IS_MOBILE_BROWSER ? 1 : 2,
+            dz2RadiusKm: IS_MOBILE_BROWSER ? 0 : 18,
+            outSizeDz1: 512,
+            outSizeDz2: 512,
+            encodeFormat: 'image/jpeg',
+            encodeQuality: 0.88,
+            maxConcurrent: IS_MOBILE_BROWSER ? 6 : 12,
+            retryDelayMs: 140,
+            buildUrl: (z, x, y, apiKey) => `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}?token=${encodeURIComponent(apiKey)}`
+        },
         esri_topo: {
             needsApiKey: false,
             maxStitchDz: 2,
@@ -59708,6 +59734,23 @@
         return false;
     }
 
+    function isSlippyTileIn3DRouteBbox(z, x, y, padKm) {
+        if (!Number.isFinite(padKm) || padKm < 0) return false;
+        const corridor = getTopoLockRouteCorridorSamples();
+        if (!corridor) return (z >= 10);
+
+        const n = Math.pow(2, z);
+        const west = (x / n) * 360.0 - 180.0;
+        const east = ((x + 1) / n) * 360.0 - 180.0;
+        const north = Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * RAD_TO_DEG;
+        const south = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 1)) / n))) * RAD_TO_DEG;
+
+        const dLat = padKm / 111.32;
+        const dLon = padKm / (111.32 * Math.max(0.15, Math.cos(corridor.midLat * DEG_TO_RAD)));
+
+        return !(east < corridor.minLon - dLon || west > corridor.maxLon + dLon || north < corridor.minLat - dLat || south > corridor.maxLat + dLat);
+    }
+
     function runWithTopoLockConcurrency(provider, maxConcurrent, taskFn) {
         let q = topoLockQueues.get(provider);
         if (!q) {
@@ -59750,6 +59793,11 @@
         if (provider === 'mapy_aerial') {
             const m = url.match(/\/maptiles\/aerial\/256\/(\d+)\/(\d+)\/(\d+)/);
             return m ? `mapy_aerial/${m[1]}/${m[2]}/${m[3]}` : null;
+        }
+        if (provider === 'esri_imagery' || provider === 'esri_imagery_api') {
+            const m = url.match(/\/World_Imagery\/MapServer\/tile\/(\d+)\/(\d+)\/(\d+)/);
+            // Esri používa poradie /{z}/{y}/{x} -> normalizujeme na /{z}/{x}/{y}
+            return m ? `${provider}/${m[1]}/${m[3]}/${m[2]}` : null;
         }
         if (provider === 'esri_topo') {
             const m = url.match(/\/World_Topo_Map\/MapServer\/tile\/(\d+)\/(\d+)\/(\d+)/);
@@ -60114,7 +60162,8 @@
                     is3DOutroRunning &&
                     (summary3DOutroMode === 'pullback' || summary3DOutroMode === 'pullback_orbit' || summary3DOutroMode === 'topdown')
                 );
-                const isAerialProvider = (provider === 'mapy_aerial');
+                const isEsriImageryProvider = (provider === 'esri_imagery' || provider === 'esri_imagery_api');
+                const isAerialProvider = (provider === 'mapy_aerial' || isEsriImageryProvider);
                 const camModeNow = document.getElementById('camera-mode')?.value || 'follow';
 
                 let shouldStitch = false;
@@ -60129,6 +60178,10 @@
                 } else if (dz === 2 && pCfg.maxStitchDz >= 2 && pCfg.dz2RadiusKm > 0) {
                     if (lockZ >= 17) {
                         shouldStitch = false;
+                    } else if (isEsriImageryProvider && camModeNow === 'static' && !is3DOutroRunning) {
+                        // Esri World Imagery v režime Celá trasa: jednotná satelitná vrstva v celom vnútri aj okolí 360° okruhu bez preblikávania mozaík
+                        const bboxPadKm = (lockZ <= 14) ? 20.0 : ((lockZ === 15) ? 5.0 : 2.5);
+                        shouldStitch = isSlippyTileIn3DRouteBbox(reqZ, reqX, reqY, bboxPadKm);
                     } else if (lockZ === 16) {
                         const isShortStaticRoute = Boolean(
                             camModeNow === 'static' &&
@@ -60246,8 +60299,14 @@
         }
     }
 
-    function build3DBasemapSourceTiles(cfg, lockedMaxZ) {
-        if (cfg && cfg.isTopoSingleLayer && cfg.topoLockProvider && ensureTopoLockProtocolRegistered()) {
+    function shouldUse3DSingleLayerLock(cfg, forPlayback = false) {
+        if (!cfg || !cfg.isTopoSingleLayer || !cfg.topoLockProvider) return false;
+        if (cfg.isEsriImageryLock && !forPlayback) return false;
+        return true;
+    }
+
+    function build3DBasemapSourceTiles(cfg, lockedMaxZ, forPlayback = false) {
+        if (shouldUse3DSingleLayerLock(cfg, forPlayback) && ensureTopoLockProtocolRegistered()) {
             const pCfg = TOPO_LOCK_PROVIDERS[cfg.topoLockProvider];
             if (pCfg && (!pCfg.needsApiKey || cfg.apiKey)) {
                 const keySuffix = (pCfg.needsApiKey && cfg.apiKey) ? `?apikey=${encodeURIComponent(cfg.apiKey)}` : '';
@@ -60323,13 +60382,34 @@
             };
         }
         if (style === 'esri_imagery') {
-            return { tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], useDem: true, maxzoom: 19, tileSize: 256, isSatelliteBasemap: true };
+            return {
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                useDem: true,
+                maxzoom: 19,
+                tileSize: 256,
+                isTopoSingleLayer: true,
+                isAerialSingleLayer: true,
+                isEsriImageryLock: true,
+                isSatelliteBasemap: true,
+                topoLockProvider: 'esri_imagery'
+            };
         }
         if (style === 'esri_imagery_api') {
             if (!esriApiKey) {
                 return { solidColor: '#111111', tiles: null, useDem: true };
             }
-            return { tiles: [`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(esriApiKey)}`], useDem: true, maxzoom: 19, tileSize: 256, isSatelliteBasemap: true };
+            return {
+                tiles: [`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${encodeURIComponent(esriApiKey)}`],
+                useDem: true,
+                maxzoom: 19,
+                tileSize: 256,
+                isTopoSingleLayer: true,
+                isAerialSingleLayer: true,
+                isEsriImageryLock: true,
+                isSatelliteBasemap: true,
+                topoLockProvider: 'esri_imagery_api',
+                apiKey: esriApiKey
+            };
         }
         if (style === 'esri_topo') {
             return {
@@ -60379,6 +60459,7 @@
         const srcMax = (cfg && typeof cfg.maxzoom === 'number') ? cfg.maxzoom : 19;
         const isTopoLock = Boolean(cfg && cfg.isTopoSingleLayer);
         const isAerialLock = Boolean(cfg && cfg.isAerialSingleLayer);
+        const isEsriImageryLock = Boolean(cfg && cfg.isEsriImageryLock);
         const isSatOrAerial = Boolean(cfg && cfg.isSatelliteBasemap);
         const cameraMode = document.getElementById('camera-mode')?.value || 'follow';
 
@@ -60397,7 +60478,13 @@
             playbackMaxZ = Math.min(srcMax, Math.max(12, Math.ceil(z3d)));
         } else {
             const staticZ = (typeof cam3dStaticZoom === 'number' && Number.isFinite(cam3dStaticZoom)) ? cam3dStaticZoom : 13;
-            if (isAerialLock) {
+            if (isEsriImageryLock) {
+                // Esri World Imagery v režime Celá trasa: jednotná paleta v celom 360° zábere (Z12 pre 100+ km okruhy až Z16 pre krátke trasy; dz <= 2 pokrýva aj horizont)
+                const esriStaticZ = IS_MOBILE_BROWSER
+                    ? Math.max(11, Math.min(15, Math.round(staticZ + 0.25) + 1))
+                    : Math.max(12, Math.min(16, Math.round(staticZ + 0.25) + 1));
+                playbackMaxZ = Math.min(srcMax, esriStaticZ);
+            } else if (isAerialLock) {
                 // Mapy.com Letecká v režime Celá trasa: max. +2 úrovne nad stredom na PC (dz <= 2 -> celá trasa z jednej palety)
                 const aerialStaticZ = IS_MOBILE_BROWSER
                     ? Math.max(12, Math.min(15, Math.round(staticZ) + 1))
@@ -60415,6 +60502,9 @@
             }
         }
 
+        if (!forPlayback && isEsriImageryLock) {
+            return srcMax;
+        }
         if (!forPlayback && isSatOrAerial) {
             const editorSatFloor = IS_MOBILE_BROWSER ? 15 : 16;
             return Math.min(srcMax, Math.max(editorSatFloor, playbackMaxZ));
@@ -60441,10 +60531,13 @@
         if (!map3d || !map3dReady) return;
         const cfg = get3DBasemapConfig();
         if (!cfg || !cfg.tiles) return;
-        const targetMaxZ = get3DLockedBasemapMaxZoom(cfg, Boolean(forPlayback));
-        if (map3dAppliedBasemapMaxZoom === targetMaxZ && map3d.getSource('basemap-3d')) return;
+        const isPb = Boolean(forPlayback);
+        const targetMaxZ = get3DLockedBasemapMaxZoom(cfg, isPb);
+        const useSingleLayerLock = shouldUse3DSingleLayerLock(cfg, isPb);
+        if (map3dAppliedBasemapMaxZoom === targetMaxZ && map3dAppliedBasemapLocked === useSingleLayerLock && map3d.getSource('basemap-3d')) return;
 
         map3dAppliedBasemapMaxZoom = targetMaxZ;
+        map3dAppliedBasemapLocked = useSingleLayerLock;
         try {
             if (map3d.getLayer('basemap-3d-layer')) {
                 map3d.removeLayer('basemap-3d-layer');
@@ -60458,7 +60551,7 @@
             const tileBoundsSync = compute3DTrackTileBounds(cfg3dSync.terrainRangeKm);
             const srcDefSync = {
                 type: 'raster',
-                tiles: build3DBasemapSourceTiles(cfg, targetMaxZ),
+                tiles: build3DBasemapSourceTiles(cfg, targetMaxZ, isPb),
                 tileSize: cfg.tileSize || 256,
                 maxzoom: targetMaxZ
             };
@@ -60478,7 +60571,7 @@
                 type: 'raster',
                 source: 'basemap-3d',
                 paint: {
-                    'raster-fade-duration': cfg.isTopoSingleLayer ? 0 : 300,
+                    'raster-fade-duration': useSingleLayerLock ? 0 : 300,
                     'raster-brightness-min': bgAndSkySync.rasterBrightnessMin || 0.0,
                     'raster-brightness-min-transition': { duration: 0, delay: 0 },
                     'raster-brightness-max': bgAndSkySync.rasterBrightnessMax,
@@ -60833,6 +60926,44 @@
         }
 
         if (basemapTpl) {
+            // 2a. Esri World Imagery v režime Celá trasa: plošné 360° predhriatie celého okruhu + okolia priamo do RAM cache (topolock://)
+            const isEsriStaticOrbitPrewarm = Boolean(cfg.isEsriImageryLock && (document.getElementById('camera-mode')?.value === 'static'));
+            if (isEsriStaticOrbitPrewarm) {
+                let sMinLon = Infinity, sMaxLon = -Infinity, sMinLat = Infinity, sMaxLat = -Infinity;
+                for (let i = 0; i < pts.length; i++) {
+                    const p = pts[i];
+                    if (p.lon < sMinLon) sMinLon = p.lon;
+                    if (p.lon > sMaxLon) sMaxLon = p.lon;
+                    if (p.lat < sMinLat) sMinLat = p.lat;
+                    if (p.lat > sMaxLat) sMaxLat = p.lat;
+                }
+                const nTStatic = Math.pow(2, zLock);
+                const tlS = latLonToSlippyTile(sMaxLat, sMinLon, zLock);
+                const brS = latLonToSlippyTile(sMinLat, sMaxLon, zLock);
+                const marginS = IS_MOBILE_BROWSER ? 1 : (zLock <= 13 ? 2 : 1);
+                const x0S = tlS.x - marginS, x1S = brS.x + marginS;
+                const y0S = Math.max(0, tlS.y - marginS), y1S = Math.min(nTStatic - 1, brS.y + marginS);
+                const cxS = (x0S + x1S) * 0.5;
+                const cyS = (y0S + y1S) * 0.5;
+                const staticCandidates = [];
+                for (let tx = x0S; tx <= x1S; tx++) {
+                    for (let ty = y0S; ty <= y1S; ty++) {
+                        const wx = ((tx % nTStatic) + nTStatic) % nTStatic;
+                        staticCandidates.push({ wx, ty, d2: (tx - cxS) * (tx - cxS) + (ty - cyS) * (ty - cyS) });
+                    }
+                }
+                staticCandidates.sort((a, b) => a.d2 - b.d2);
+                const staticPrewarmCap = IS_MOBILE_BROWSER ? MAX_TOTAL_URLS : Math.max(MAX_TOTAL_URLS, 420);
+                for (let ci = 0; ci < staticCandidates.length && urls.length < staticPrewarmCap; ci++) {
+                    const sc = staticCandidates[ci];
+                    const key = `${basemapTpl}|${zLock}/${sc.wx}/${sc.ty}`;
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        urls.push(expand3DTileUrl(basemapTpl, zLock, sc.wx, sc.ty));
+                    }
+                }
+            }
+
             // 2. Stredový koridor rastrových dlaždíc v cieľovom zoome (štart -> cieľ + vlastná dráha kamery)
             collect3DCorridorTileUrls(pts, basemapTpl, zLock, 0, seen, urls, MAX_TOTAL_URLS);
             if (customRailCorridorPts && customRailCorridorPts.length >= 2) {
@@ -61701,11 +61832,14 @@
             if (tileBounds3D) sources['dem-3d'].bounds = tileBounds3D;
 
             if (cfg.tiles) {
-                const lockedMaxZ = get3DLockedBasemapMaxZoom(cfg, Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning));
+                const forPlaybackStyleNow = Boolean(isAnimating || is3DIntroRunning || is3DOutroRunning);
+                const lockedMaxZ = get3DLockedBasemapMaxZoom(cfg, forPlaybackStyleNow);
+                const useLockStyleNow = shouldUse3DSingleLayerLock(cfg, forPlaybackStyleNow);
                 map3dAppliedBasemapMaxZoom = lockedMaxZ;
+                map3dAppliedBasemapLocked = useLockStyleNow;
                 sources['basemap-3d'] = {
                     type: 'raster',
-                    tiles: build3DBasemapSourceTiles(cfg, lockedMaxZ),
+                    tiles: build3DBasemapSourceTiles(cfg, lockedMaxZ, forPlaybackStyleNow),
                     tileSize: cfg.tileSize || 256,
                     maxzoom: lockedMaxZ
                 };
@@ -61715,7 +61849,7 @@
                     type: 'raster',
                     source: 'basemap-3d',
                     paint: {
-                        'raster-fade-duration': cfg.isTopoSingleLayer ? 0 : 300,
+                        'raster-fade-duration': useLockStyleNow ? 0 : 300,
                         'raster-brightness-min': bgAndSky.rasterBrightnessMin || 0.0,
                         'raster-brightness-min-transition': { duration: 0, delay: 0 },
                         'raster-brightness-max': bgAndSky.rasterBrightnessMax,
@@ -61730,6 +61864,7 @@
                 });
             } else {
                 map3dAppliedBasemapMaxZoom = 12;
+                map3dAppliedBasemapLocked = false;
             }
 
             // Hypsometrická výšková farebná vrstva priamo z DEM (natívna vrstva MapLibre v5.6+ color-relief, 0 kreditov API)
@@ -71152,6 +71287,12 @@
             if (is3DOutroRunning && typeof stop3DOutroSequence === 'function') {
                 stop3DOutroSequence(false, false);
             }
+            if (!isAnimating && !is3DIntroRunning && !is3DOutroRunning && !(typeof isRecFullscreenOrCleanActive === 'function' && isRecFullscreenOrCleanActive()) && map3dAppliedBasemapLocked) {
+                const cfgInteract = (typeof get3DBasemapConfig === 'function') ? get3DBasemapConfig() : null;
+                if (cfgInteract && cfgInteract.isEsriImageryLock && typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+                    sync3DBasemapMaxZoomIfNeeded(false);
+                }
+            }
         };
         const pause3DDemSliceForInteract = (holdMs = 240) => {
             gl3dUserInteractUntilMs = Math.max(gl3dUserInteractUntilMs, performance.now() + holdMs);
@@ -75268,6 +75409,9 @@
                     }
                 }
             }
+            if (typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+                sync3DBasemapMaxZoomIfNeeded(true);
+            }
             set3DCenterClamped(true);
             map3d.jumpTo({
                 center: previewCenter,
@@ -79108,6 +79252,9 @@
         if (map3dEl) map3dEl.classList.remove('map-end-filter');
         if (!isAnimating && typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
             restore3DRouteOpacity();
+        }
+        if (!isAnimating && !is3DIntroRunning && !is3DOutroRunning && typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+            sync3DBasemapMaxZoomIfNeeded(false);
         }
         if (typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
             sync3DAtmosphereForAnimStart(true, true);
@@ -83496,6 +83643,9 @@
             }
             if (!isAnimating && typeof is3DModeActive === 'function' && is3DModeActive() && typeof restore3DRouteOpacity === 'function') {
                 restore3DRouteOpacity();
+            }
+            if (!isAnimating && !is3DIntroRunning && !is3DOutroRunning && typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DBasemapMaxZoomIfNeeded === 'function') {
+                sync3DBasemapMaxZoomIfNeeded(false);
             }
             if (!isAnimating && !is3DIntroRunning && !is3DOutroRunning && typeof is3DModeActive === 'function' && is3DModeActive() && typeof sync3DAtmosphereForAnimStart === 'function') {
                 sync3DAtmosphereForAnimStart(true, true);
@@ -112810,7 +112960,7 @@ Potiahnite po trase pre posunutie`;
     // =========================================================================
     (function initVersionChangelogModal() {
         const CHANGELOG_VERSION = 'v2.642';
-        const CHANGELOG_RELEASE_SIG = 'v2.642';
+        const CHANGELOG_RELEASE_SIG = 'v2.642-hf1';
         const CHANGELOG_SEEN_KEY = 'cartolinka_changelog_seen_sig';
         const CHANGELOG_NEW_TAG_I18N = {
             sk: 'NOVÉ',
@@ -112831,7 +112981,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Verzia:',
                 sectionTitle: 'Novinky v aktuálnej verzii:',
                 historyHeading: 'Predchádzajúce verzie',
-                hotfix: null,
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>Jednovrstvový zámok 3D satelitných dlaždíc pre Esri World Imagery (PC &amp; Mobil):</strong> Odstránené preblikávanie rôznych generácií satelitných snímok pri 360° krúžení na dlhých 100+ km trasách aj počas 3D letu — obe vrstvy <em>Esri World Imagery</em> (vrátane ArcGIS API) teraz využívajú jednotnú zamknutú úroveň dlaždíc cez Web Worker bez prelínania vrstiev a plošné 360° predhriatie v režime <em>Celá trasa</em> (topo mapy, Mapy.com aj Google bez zmeny).'
+                },
                 items: [
                     '<strong>Čas jedného okruhu krúženia v sekundách (<code>°/s | s / 360°</code> + <code>🔗 = Animácia</code>, PC &amp; Mobil):</strong> Na karte <em>3D Prelet &amp; Náklon</em> pri voľbe <em>Kamera → Celá trasa → Pomalé krúženie ↻/↺</em> pribudol prepínač režimu <strong><code>°/s | s / 360°</code></strong>. Umožňuje nastaviť presnú dĺžku jedného úplného obletu (<code>360°</code>) posuvníkom (<code>15–600 s</code>), ručným zadaním čísla (<code>10–1 200 s</code>) alebo jedným klikom na <strong><code>🔗 = Animácia</code></strong> (prevezme presnú dĺžku aktuálnej animácie so živým prepočtom napr. <code>90 s (4.0°/s)</code>).',
                     '<strong>Počiatočný uhol krúženia (<code>-180° až +180°</code>, PC &amp; Mobil):</strong> Pri <em>Pomalom krúžení ↻/↺</em> sa posuvník pod orientáciou 3D kamery automaticky prepne na <strong>Počiatočný uhol</strong> (krok <code>5°</code>, živý 3D náhľad so svetovou stranou), s vlastnou oddelenou pamäťou od <em>Šikmého bočného uhla</em>, plnou podporou v <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code> aj <code>.clink</code>.',
@@ -112945,7 +113098,10 @@ Potiahnite po trase pre posunutie`;
                 versionLabel: 'Version:',
                 sectionTitle: 'New in current version:',
                 historyHeading: 'Previous versions',
-                hotfix: null,
+                hotfix: {
+                    badge: '🛠️ HOTFIX',
+                    text: '<strong>Single-Layer 3D Satellite Lock for Esri World Imagery (PC &amp; Mobile):</strong> Eliminates satellite mosaic flickering during 360° full-route orbits on 100+ km loops as well as 3D flights — both <em>Esri World Imagery</em> layers (including ArcGIS API) now render from one unified locked tile level via Web Worker with zero cross-fade flicker and full 360° area prewarm in <em>Full Route</em> mode (topo maps, Mapy.com, and Google remain untouched).'
+                },
                 items: [
                     '<strong>Orbit Period Mode in Seconds (<code>°/s | s / 360°</code> + <code>🔗 = Animation</code>, PC &amp; Mobile):</strong> Added a <strong><code>°/s | s / 360°</code></strong> toggle inside the <em>3D Flight &amp; Pitch</em> card whenever <em>Camera → Full Route → Slow Orbit ↻/↺</em> is selected. Set the exact duration of one full <code>360°</code> orbit via slider (<code>15–600 s</code>), manual numeric input (<code>10–1,200 s</code>), or one click on <strong><code>🔗 = Animation</code></strong> to match the current total animation length (with live readout e.g. <code>90 s (4.0°/s)</code>).',
                     '<strong>Initial Orbit Angle (<code>-180° to +180°</code>, PC &amp; Mobile):</strong> In <em>Slow Orbit ↻/↺</em> mode, the slider below 3D Camera Orientation dynamically switches to <strong>Initial Angle</strong> (<code>5°</code> steps, live 3D WYSIWYG preview with compass direction) with separate saved memory from <em>Side Offset Angle</em>, fully supported across <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code>, and <code>.clink</code>.',
