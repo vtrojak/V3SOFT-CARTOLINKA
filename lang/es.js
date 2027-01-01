@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Spanish Language Pack (ES)
-// Build: v2.641 (Standalone WPT/CoursePoint Import, Flash-Free 3D CINEMA Start & Seamless Gimbal Tripod → 3D Outro) + v2.640
+// Build: v2.642 (Orbit Period Mode s/360°, Initial Orbit Angle -180°..+180° & Smooth 2.5 s Ramp-Up) + v2.641
 // Place this file in: lang/es.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2167,7 +2167,16 @@
             "Súbor neobsahuje platnú trasu (menej ako 2 GPS body) ani body záujmu (<wpt>).": "El archivo no contiene una ruta válida (menos de 2 puntos GPS) ni puntos de interés (<wpt>).",
             "Súbor s bodmi záujmu sa nepodarilo prečítať.": "No se pudo leer el archivo de puntos de interés.",
             "ℹ️ Vybraný súbor neobsahuje žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ El archivo seleccionado no contiene puntos de interés (<wpt> / <CoursePoint>).",
-            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ Los archivos seleccionados no contienen puntos de interés (<wpt> / <CoursePoint>)."
+            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ Los archivos seleccionados no contienen puntos de interés (<wpt> / <CoursePoint>).",
+            // v2.642 Orbit Period Mode & Initial Orbit Angle
+            "🔗 = Animácia": "🔗 = Animación",
+            "Počiatočný uhol": "Ángulo inicial",
+            "Nastaviť rýchlosť krúženia v stupňoch za sekundu (1 – 25°/s)": "Ajustar velocidad de órbita en grados por segundo (1 – 25°/s)",
+            "Nastaviť trvanie jedného úplného obletu (360°) v sekundách": "Ajustar duración de una vuelta completa (360°) en segundos",
+            "Trvanie jedného celého okruhu kamery (360°) v sekundách (15 – 600 s na posuvníku, ručne 10 – 1 200 s)": "Duración de una vuelta completa de la cámara (360°) en segundos (15 – 600 s en deslizador, 10 – 1 200 s manual)",
+            "Ručné zadanie dĺžky jedného okruhu kamery (360°) v sekundách (10 – 1 200 s)": "Entrada manual de la duración de una vuelta completa (360°) en segundos (10 – 1 200 s)",
+            "Prevziať aktuálnu celkovú dĺžku animácie pre presne 1 oblet (360°)": "Copiar la duración total actual de la animación para exactamente 1 vuelta (360°)",
+            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Acimut inicial de la cámara al comenzar la órbita lenta alrededor de toda la ruta (-180° a +180°, paso de 5°; vista previa en vivo en el mapa 3D)"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2629,7 +2638,10 @@
             [/^⚠️ Import WPT: žiadny bod nebol pridaný \(všetkých (\d+) bodov je ďalej ako 5 km od trasy\)\.$/, '⚠️ Importar WPT: no se añadió ningún punto (todos los $1 puntos están a más de 5 km de la ruta).'],
             [/^ℹ️ Import WPT: žiadne nové body \(duplicity: (\d+), >5 km od trasy: (\d+)\)\.$/, 'ℹ️ Importar WPT: no hay puntos nuevos (duplicados: $1, >5 km de la ruta: $2).'],
             [/^📥 Import WPT: pridaných (\d+) (?:bod|body|bodov), aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nA, nU, meta) => { const fmt = c => c === 1 ? '1 punto' : `${c} puntos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km de la ruta:') + ')' : ''; return `📥 Importar WPT: añadidos ${fmt(Number(nA))}, actualizados ${fmt(Number(nU))} en POI${m}`; }],
-            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const c = Number(nU); const lbl = c === 1 ? '1 punto' : `${c} puntos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km de la ruta:') + ')' : ''; return `🔄 Importar WPT: actualizados ${lbl} en POI${m}`; }]
+            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const c = Number(nU); const lbl = c === 1 ? '1 punto' : `${c} puntos`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicados:').replace('>5 km od trasy:', '>5 km de la ruta:') + ')' : ''; return `🔄 Importar WPT: actualizados ${lbl} en POI${m}`; }],
+            // v2.642 Orbit Period Mode & Initial Orbit Angle
+            [/^🔗 Krúženie nastavené na 1 okruh: (.+)$/, '🔗 Órbita ajustada a 1 vuelta completa: $1'],
+            [/^([+-]\d+)° \((S|SV|V|JV|J|JZ|Z|SZ)\)$/, (_, deg, dir) => { const dMap = { S: 'N', SV: 'NE', V: 'E', JV: 'SE', J: 'S', JZ: 'SO', Z: 'O', SZ: 'NO' }; return `${deg}° (${dMap[dir] || dir})`; }]
         ]
     };
 })();

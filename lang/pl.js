@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – Polish Language Pack (PL)
-// Build: v2.641 (Standalone WPT/CoursePoint Import, Flash-Free 3D CINEMA Start & Seamless Gimbal Tripod → 3D Outro) + v2.640
+// Build: v2.642 (Orbit Period Mode s/360°, Initial Orbit Angle -180°..+180° & Smooth 2.5 s Ramp-Up) + v2.641
 // Place this file in: lang/pl.js
 (function () {
     function plPlural(n, one, few, many) {
@@ -2175,7 +2175,16 @@
             "Súbor neobsahuje platnú trasu (menej ako 2 GPS body) ani body záujmu (<wpt>).": "Plik nie zawiera prawidłowej trasy (mniej niż 2 punkty GPS) ani punktów POI (<wpt>).",
             "Súbor s bodmi záujmu sa nepodarilo prečítať.": "Nie udało się odczytać pliku z punktami POI.",
             "ℹ️ Vybraný súbor neobsahuje žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ Wybrany plik nie zawiera żadnych punktów POI (<wpt> / <CoursePoint>).",
-            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ Wybrane pliki nie zawierają żadnych punktów POI (<wpt> / <CoursePoint>)."
+            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ Wybrane pliki nie zawierają żadnych punktów POI (<wpt> / <CoursePoint>).",
+            // v2.642 Orbit Period Mode & Initial Orbit Angle
+            "🔗 = Animácia": "🔗 = Animacja",
+            "Počiatočný uhol": "Kąt początkowy",
+            "Nastaviť rýchlosť krúženia v stupňoch za sekundu (1 – 25°/s)": "Ustaw prędkość krążenia w stopniach na sekundę (1 – 25°/s)",
+            "Nastaviť trvanie jedného úplného obletu (360°) v sekundách": "Ustaw czas jednego pełnego oblotu (360°) w sekundach",
+            "Trvanie jedného celého okruhu kamery (360°) v sekundách (15 – 600 s na posuvníku, ručne 10 – 1 200 s)": "Czas jednego pełnego okrążenia kamery (360°) w sekundach (15 – 600 s suwakiem, ręcznie 10 – 1 200 s)",
+            "Ručné zadanie dĺžky jedného okruhu kamery (360°) v sekundách (10 – 1 200 s)": "Ręczne wpisanie czasu jednego okrążenia kamery (360°) w sekundach (10 – 1 200 s)",
+            "Prevziať aktuálnu celkovú dĺžku animácie pre presne 1 oblet (360°)": "Pobierz aktualny całkowity czas animacji dla dokładnie 1 oblotu (360°)",
+            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Początkowy azymut kamery przy starcie powolnego krążenia wokół całej trasy (-180° do +180°, krok 5°; podgląd na żywo na mapie 3D)"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2633,7 +2642,10 @@
             [/^⚠️ Import WPT: žiadny bod nebol pridaný \(všetkých (\d+) bodov je ďalej ako 5 km od trasy\)\.$/, '⚠️ Import WPT: nie dodano żadnego punktu (wszystkie $1 pkt są dalej niż 5 km od trasy).'],
             [/^ℹ️ Import WPT: žiadne nové body \(duplicity: (\d+), >5 km od trasy: (\d+)\)\.$/, 'ℹ️ Import WPT: brak nowych punktów (duplikaty: $1, >5 km od trasy: $2).'],
             [/^📥 Import WPT: pridaných (\d+) (?:bod|body|bodov), aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nA, nU, meta) => { const fmt = c => { const m10 = c % 10, m100 = c % 100; return c === 1 ? '1 punkt' : ((m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? `${c} punkty` : `${c} punktów`); }; const m = meta ? ' (' + meta.replace('duplicity:', 'duplikaty:').replace('>5 km od trasy:', '>5 km od trasy:') + ')' : ''; return `📥 Import WPT: dodano ${fmt(Number(nA))}, zaktualizowano ${fmt(Number(nU))} w POI${m}`; }],
-            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const c = Number(nU), m10 = c % 10, m100 = c % 100; const lbl = c === 1 ? '1 punkt' : ((m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? `${c} punkty` : `${c} punktów`); const m = meta ? ' (' + meta.replace('duplicity:', 'duplikaty:').replace('>5 km od trasy:', '>5 km od trasy:') + ')' : ''; return `🔄 Import WPT: zaktualizowano ${lbl} w POI${m}`; }]
+            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const c = Number(nU), m10 = c % 10, m100 = c % 100; const lbl = c === 1 ? '1 punkt' : ((m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? `${c} punkty` : `${c} punktów`); const m = meta ? ' (' + meta.replace('duplicity:', 'duplikaty:').replace('>5 km od trasy:', '>5 km od trasy:') + ')' : ''; return `🔄 Import WPT: zaktualizowano ${lbl} w POI${m}`; }],
+            // v2.642 Orbit Period Mode & Initial Orbit Angle
+            [/^🔗 Krúženie nastavené na 1 okruh: (.+)$/, '🔗 Krążenie ustawione na 1 pełne okrążenie: $1'],
+            [/^([+-]\d+)° \((S|SV|V|JV|J|JZ|Z|SZ)\)$/, (_, deg, dir) => { const dMap = { S: 'N', SV: 'NE', V: 'E', JV: 'SE', J: 'S', JZ: 'SW', Z: 'W', SZ: 'NW' }; return `${deg}° (${dMap[dir] || dir})`; }]
         ]
     };
 })();

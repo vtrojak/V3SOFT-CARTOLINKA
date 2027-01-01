@@ -1,5 +1,5 @@
 // V3SOFT CartoLinka – English Language Pack (EN)
-// Build: v2.641 (Standalone WPT/CoursePoint Import, Flash-Free 3D CINEMA Start & Seamless Gimbal Tripod → 3D Outro) + v2.640
+// Build: v2.642 (Orbit Period Mode s/360°, Initial Orbit Angle -180°..+180° & Smooth 2.5 s Ramp-Up) + v2.641
 // Place this file in: lang/en.js
 (function () {
     window.CARTOLINKA_LANGS = window.CARTOLINKA_LANGS || {};
@@ -2186,7 +2186,16 @@
             "Súbor neobsahuje platnú trasu (menej ako 2 GPS body) ani body záujmu (<wpt>).": "The file contains neither a valid route (fewer than 2 GPS points) nor any waypoints (<wpt>).",
             "Súbor s bodmi záujmu sa nepodarilo prečítať.": "Could not read the waypoints file.",
             "ℹ️ Vybraný súbor neobsahuje žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ The selected file contains no waypoints (<wpt> / <CoursePoint>).",
-            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ The selected files contain no waypoints (<wpt> / <CoursePoint>)."
+            "ℹ️ Vybrané súbory neobsahujú žiadne body záujmu (<wpt> / <CoursePoint>).": "ℹ️ The selected files contain no waypoints (<wpt> / <CoursePoint>).",
+            // v2.642 Orbit Period Mode & Initial Orbit Angle
+            "🔗 = Animácia": "🔗 = Animation",
+            "Počiatočný uhol": "Initial Angle",
+            "Nastaviť rýchlosť krúženia v stupňoch za sekundu (1 – 25°/s)": "Set orbit speed in degrees per second (1 – 25°/s)",
+            "Nastaviť trvanie jedného úplného obletu (360°) v sekundách": "Set duration of one full 360° orbit in seconds",
+            "Trvanie jedného celého okruhu kamery (360°) v sekundách (15 – 600 s na posuvníku, ručne 10 – 1 200 s)": "Duration of one full camera orbit (360°) in seconds (15 – 600 s on slider, manually 10 – 1,200 s)",
+            "Ručné zadanie dĺžky jedného okruhu kamery (360°) v sekundách (10 – 1 200 s)": "Manual input for one full camera orbit (360°) in seconds (10 – 1,200 s)",
+            "Prevziať aktuálnu celkovú dĺžku animácie pre presne 1 oblet (360°)": "Copy current total animation duration for exactly 1 full orbit (360°)",
+            "Počiatočný azimut kamery pri štarte pomalého krúženia okolo celej trasy (-180° až +180°, krok 5°; živý náhľad priamo v 3D mape)": "Starting camera bearing for Slow Orbit around the full route (-180° to +180°, 5° step; live preview directly on the 3D map)"
         },
         patterns: [
             // v2.631 – PC 16:9 / 9:16 Portrait & 100/120 fps HFR
@@ -2654,7 +2663,10 @@
             [/^⚠️ Import WPT: žiadny bod nebol pridaný \(všetkých (\d+) bodov je ďalej ako 5 km od trasy\)\.$/, '⚠️ WPT Import: no point added (all $1 points are farther than 5 km from the route).'],
             [/^ℹ️ Import WPT: žiadne nové body \(duplicity: (\d+), >5 km od trasy: (\d+)\)\.$/, 'ℹ️ WPT Import: no new points (duplicates: $1, >5 km from route: $2).'],
             [/^📥 Import WPT: pridaných (\d+) (?:bod|body|bodov), aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nA, nU, meta) => { const a = Number(nA), u = Number(nU); const lA = a === 1 ? '1 point' : `${a} points`; const lU = u === 1 ? '1 point' : `${u} points`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicates:').replace('>5 km od trasy:', '>5 km from route:') + ')' : ''; return `📥 WPT Import: added ${lA}, updated ${lU} in POIs${m}`; }],
-            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const u = Number(nU); const lU = u === 1 ? '1 point' : `${u} points`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicates:').replace('>5 km od trasy:', '>5 km from route:') + ')' : ''; return `🔄 WPT Import: updated ${lU} in POIs${m}`; }]
+            [/^🔄 Import WPT: aktualizovaných (\d+) (?:bod|body|bodov) v POI(?: \((.+)\))?$/, (_, nU, meta) => { const u = Number(nU); const lU = u === 1 ? '1 point' : `${u} points`; const m = meta ? ' (' + meta.replace('duplicity:', 'duplicates:').replace('>5 km od trasy:', '>5 km from route:') + ')' : ''; return `🔄 WPT Import: updated ${lU} in POIs${m}`; }],
+            // v2.642 Orbit Period Mode & Initial Orbit Angle
+            [/^🔗 Krúženie nastavené na 1 okruh: (.+)$/, '🔗 Orbit set to 1 full lap: $1'],
+            [/^([+-]\d+)° \((S|SV|V|JV|J|JZ|Z|SZ)\)$/, (_, deg, dir) => { const dMap = { S: 'N', SV: 'NE', V: 'E', JV: 'SE', J: 'S', JZ: 'SW', Z: 'W', SZ: 'NW' }; return `${deg}° (${dMap[dir] || dir})`; }]
         ]
     };
 })();
