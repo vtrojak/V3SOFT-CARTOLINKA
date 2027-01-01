@@ -25360,7 +25360,7 @@
                         <span class="help-item-title">Karta „Mapový podklad“:</span>
                         <br>• <strong>Podklad mapy:</strong> Voľba podkladu pod animovanou trasou:
                         <br>&nbsp;&nbsp;– <em>Jednofarebné plátna (pre strih):</em> <strong>Čierne pozadie (bez mapy)</strong> (pre režim prelínania <em>Screen / Add</em>), <strong>Zelené / Modré / Červené plátno (Chroma Key)</strong> na kľúčovanie farby v strižni.
-                        <br>&nbsp;&nbsp;– <em>Satelitné mapy:</em> <strong>Google Satellite Hybrid</strong> (s názvami obcí a cestami) / <strong>Google Satellite (Čistá)</strong> (bez popisov), <strong>Esri World Imagery (Satelitná)</strong> (bez kľúča) / <strong>Esri World Imagery (ArcGIS API)</strong> (mozaiky <em>Vantor Vivid</em> / Earthstar Geographics s bezplatným API kľúčom až 2 mil. dlaždíc/mesiac; automaticky zobrazuje kartu <em>Powered by Esri</em>).
+                        <br>&nbsp;&nbsp;– <em>Satelitné mapy:</em> <strong>Google Satellite Hybrid</strong> (s názvami obcí a cestami) / <strong>Google Satellite (Čistá)</strong> (bez popisov), <strong>Esri World Imagery (Satelitná)</strong> (bez kľúča) / <strong>Esri World Imagery (ArcGIS API)</strong> (mozaiky <em>Vantor Vivid</em> / Earthstar Geographics s bezplatným API kľúčom až 2 mil. dlaždíc/mesiac; automaticky zobrazuje kartu <em>Powered by Esri</em>; v 3D editore zaostrujú naplno po <code>Z19</code> a počas animácie bežia cez jednovrstvový zámok bez preblikávania mozaík).
                         <br>&nbsp;&nbsp;– <em>Turistické a topo mapy:</em> <strong>Mapy.com Turistická / Zimná / Letecká</strong> (vyžadujú API kľúč Seznam.cz), <strong>OpenTopoMap (Turistická)</strong>, <strong>Esri World Topographic Map</strong>, <strong>CyclOSM (Cyklistická)</strong>.
                         <br>&nbsp;&nbsp;– <em>Čisté 3D reliéfy bez nápisov (0 API kreditov):</em> <strong>🤍 Mapterhorn 3D – Sadrový / 🖤 Grafitový / 🎨 Výškový reliéf (DEM)</strong>. Pri výbere v 2D aplikácia sama prepne do 3D a zapne <em>Tieňovanie svahov</em> na <em>80 %</em>.
                         <br>• <strong>Stmavenie (0 % – 80 %):</strong> Filter pre svetlé topo mapy (predvolene <em>40 %</em>) a Mapterhorn 3D podklady (predvolene <em>0 %</em>), aby nad nimi jasne vynikla farba čiary a neón.
@@ -25474,7 +25474,7 @@
                     <div class="help-item">
                         <span class="help-item-title">Karta „Pohyb kamery“:</span>
                         <br>• <strong>Režim kamery:</strong> <em>Sledovať čiaru</em> (plynulý let s predstihom look-ahead a tlmením v serpentínach), <em>Celá trasa</em> (statický pohľad na celú trasu naraz), <em>Vlastná dráha</em> (otvorí PC editor dráhy kamery) alebo <strong>📍 Pevný bod (Statív)</strong> <span class="help-badge-pc">PC</span> (zavesenie dronu v jedinom pevnom bode 3D mapy — pozri nižšie).
-                        <br>• <strong>Zoom (10 – 18):</strong> Priblíženie mapy v režime <em>Sledovať čiaru</em> (10 = veľký nadhľad, 18 = detail).
+                        <br>• <strong>Zoom (10 – 18) / Relatívny 3D Zoom (-1.0 až +2.0):</strong> Priblíženie mapy v režime <em>Sledovať čiaru</em> a <em>Koľajnica</em> (10 = veľký nadhľad, 18 = detail). V 3D režime pri voľbe <em>Celá trasa</em> sa posuvník automaticky prepne na jemný relatívny zoom (<strong><code>Auto</code> / <code>-1.0 až +2.0</code></strong>, krok <code>0.1</code>, živý 3D náhľad a oddelená pamäť).
                     </div>
                     <div class="help-item">
                         <span class="help-item-title">Karta „Rýchlosť &amp; Trvanie“:</span>
@@ -25956,7 +25956,7 @@
                         <a href="#help-hobby-toc" class="help-back-top">↑ Obsah</a>
                     </div>
                     <div class="help-item">
-                        • <strong>Pohyb a rýchlosť:</strong> <em>Sledovať čiaru</em> (+ <em>Zoom</em>), <em>Celá trasa</em> (v 3D aj s obojsmerným <strong>Pomalým krúžením ↻ / ↺</strong> — v smere alebo proti smeru hodinových ručičiek), na PC <strong>Vlastná dráha</strong> (<em>🛤️ Koľajnica</em> / <em>🚁 3D Dron</em> — najrýchlejšie kliknite <strong>📥 Prevziať</strong> a upravte body) alebo <strong>📍 Pevný bod (Statív)</strong> pre zjazdovky a krátke okruhy (natočte 3D mapu → <strong>📸 Použiť aktuálny pohľad</strong> → vyberte <em>🔒 Statický</em> alebo <em>🎯 Gimbal</em> s pružným výťahom a kontrolou terénu <em>LoS</em>; <code>V</code> otvorí hľadáčik). Pre dĺžku videa je najľahšia voľba <strong>Presná dĺžka (1 – 1 800 s)</strong>.
+                        • <strong>Pohyb a rýchlosť:</strong> <em>Sledovať čiaru</em> (+ <em>Zoom</em>), <em>Celá trasa</em> (v 3D aj s jemným <strong>Zoomom -1.0 až +2.0</strong>, obojsmerným <strong>Pomalým krúžením ↻ / ↺</strong>, presným časom okruhu <code>s / 360°</code> a <em>Počiatočným uhlom</em>), na PC <strong>Vlastná dráha</strong> (<em>🛤️ Koľajnica</em> / <em>🚁 3D Dron</em> — najrýchlejšie kliknite <strong>📥 Prevziať</strong> a upravte body) alebo <strong>📍 Pevný bod (Statív)</strong> pre zjazdovky a krátke okruhy (natočte 3D mapu → <strong>📸 Použiť aktuálny pohľad</strong> → vyberte <em>🔒 Statický</em> alebo <em>🎯 Gimbal</em> s pružným výťahom a kontrolou terénu <em>LoS</em>; <code>V</code> otvorí hľadáčik). Pre dĺžku videa je najľahšia voľba <strong>Presná dĺžka (1 – 1 800 s)</strong>.
                         <br>• <strong>3D karty &amp; 🎬 Záver 3D:</strong> Po prepnutí na <strong>3D</strong> nastavíte náklon, úvodný nálet (Intro), výšku kopcov, slnko, náladu oblohy (<em>☀️ Deň</em>, <strong>🌍 Blue Marble</strong> s intenzitou <code>0 – 100 %</code>, <em>🌅 Zlatá hodinka</em>, <em>🌙 Nočný neón</em> alebo dynamický <strong>🌞 Priebeh dňa (Sun-Sync)</strong> podľa GPS či vlastného času s posuvníkom <em>Náhľad dňa</em> + voliteľné <strong>☀️ Slnko na oblohe (ZAP / VYP)</strong> so zákrytom za horami), hmlu a dohľad (50 km). V karte <strong>🎬 Záver 3D &amp; Jastrab</strong> vyberiete štýl záveru (napr. <em>Oddialenie, Pomalý oblet</em> alebo <strong>🦅 Jastrab</strong> nad POI bodom) a otestujete cez <strong>🎬 Náhľad</strong>.
                         <div class="help-warning-guide">
                             <h4>⚠️ Upozornenie k výkonu (Tieňovanie svahov):</h4>
@@ -26565,7 +26565,7 @@
     // =========================================================================
     // 0a. JADRO LOKALIZÁCIE I18N (v2.624 – SK/EN/CZ/PL/DE/FR/ES/PT, LAZY lang/*.js)
     // =========================================================================
-    const CARTOLINKA_I18N_BUILD = '2.642';
+    const CARTOLINKA_I18N_BUILD = '2.642hf2';
     const CARTOLINKA_LANG_STORAGE_KEY = 'cartolinka_lang_v1';
     const CARTOLINKA_LANG_ORDER = ['sk', 'en', 'cz', 'pl', 'de', 'fr', 'es', 'pt'];
     const CARTOLINKA_LANG_META = {
@@ -28910,7 +28910,10 @@
     let cam3dPrevBearingDeg = 0;
     let cam3dBearingVel = 0;
     let cam3dStaticCenter = null; // [lon, lat]
+    let cam3dStaticBaseZoom = 12;
     let cam3dStaticZoom = 12;
+    let cam3dStaticZoomOffset = 0;
+    let cameraFollowZoomVal = 14;
     let cam3dEle = 0;
     let cam3dPrevEle = 0;
     let cam3dEleVel = 0;
@@ -29503,6 +29506,39 @@
         const n = parseInt(val, 10);
         if (!Number.isFinite(n)) return 0;
         return Math.max(-180, Math.min(180, n));
+    }
+
+    function clampCameraFollowZoom(val) {
+        const n = parseInt(val, 10);
+        if (!Number.isFinite(n)) return 14;
+        return Math.max(10, Math.min(18, n));
+    }
+
+    function clamp3DStaticZoomOffset(val) {
+        const n = parseFloat(val);
+        if (!Number.isFinite(n)) return 0;
+        const r = Math.round(Math.max(-1.0, Math.min(2.0, n)) * 10) / 10;
+        return Object.is(r, -0) ? 0 : r;
+    }
+
+    function format3DStaticZoomOffsetLabel(val) {
+        const v = clamp3DStaticZoomOffset(val);
+        if (Math.abs(v) < 0.05) return 'Auto';
+        return v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1);
+    }
+
+    function getFollowCameraZoomVal() {
+        return clampCameraFollowZoom(cameraFollowZoomVal);
+    }
+
+    function is3DStaticZoomSliderMode() {
+        const mode = document.getElementById('camera-mode')?.value || 'follow';
+        return Boolean(mode === 'static' && typeof is3DModeActive === 'function' && is3DModeActive());
+    }
+
+    function getEffective3DStaticZoom(baseZ = cam3dStaticBaseZoom) {
+        const b = Number.isFinite(baseZ) ? baseZ : 12;
+        return Math.max(3.0, Math.min(18.0, b + clamp3DStaticZoomOffset(cam3dStaticZoomOffset)));
     }
 
     function format3DOrbitStartAngleLabel(degVal) {
@@ -32434,8 +32470,7 @@
             return lockedRouteAheadDashCycles;
         }
         const camMode = cached3DCamSettings.cameraMode || document.getElementById('camera-mode')?.value || 'follow';
-        let refZoom = parseFloat(document.getElementById('camera-zoom')?.value);
-        if (!Number.isFinite(refZoom)) refZoom = 14;
+        let refZoom = getFollowCameraZoomVal();
         if (camMode === 'static') {
             if (is3DMode && typeof cam3dStaticZoom === 'number' && Number.isFinite(cam3dStaticZoom)) {
                 refZoom = cam3dStaticZoom;
@@ -50073,9 +50108,32 @@
     });
 
     document.getElementById('camera-zoom').addEventListener('input', e => {
-        document.getElementById('lbl-zoom').innerText = e.target.value;
-        if (!IS_MOBILE_BROWSER && typeof syncCustomCamBarUI === 'function' && typeof isCustomCamModeSelectedPC === 'function' && isCustomCamModeSelectedPC()) {
-            syncCustomCamBarUI();
+        const lblZ = document.getElementById('lbl-zoom');
+        if (is3DStaticZoomSliderMode()) {
+            const off = clamp3DStaticZoomOffset(e.target.value);
+            cam3dStaticZoomOffset = off;
+            cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
+            if (lblZ) lblZ.innerText = format3DStaticZoomOffsetLabel(off);
+            if (typeof is3DModeActive === 'function' && is3DModeActive() && map3d && map3dReady && !isAnimating && !is3DIntroRunning && !is3DOutroRunning) {
+                const cfgNow = get3DCameraSettings();
+                if (cam3dStaticCenter) {
+                    map3d.jumpTo({
+                        center: cam3dStaticCenter,
+                        zoom: cam3dStaticZoom,
+                        pitch: cfgNow.pitch,
+                        bearing: get3DStaticInitialBearing(cfgNow)
+                    });
+                } else {
+                    map3d.setZoom(cam3dStaticZoom);
+                }
+                if (typeof sync3DHeadMarkerScreenPos === 'function') sync3DHeadMarkerScreenPos();
+            }
+        } else {
+            cameraFollowZoomVal = clampCameraFollowZoom(e.target.value);
+            if (lblZ) lblZ.innerText = String(cameraFollowZoomVal);
+            if (!IS_MOBILE_BROWSER && typeof syncCustomCamBarUI === 'function' && typeof isCustomCamModeSelectedPC === 'function' && isCustomCamModeSelectedPC()) {
+                syncCustomCamBarUI();
+            }
         }
     });
     document.getElementById('anim-speed').addEventListener('input', e => {
@@ -50122,6 +50180,7 @@
         const camSel = document.getElementById('camera-mode');
         const zoomGroupEl = document.getElementById('zoom-group');
         const zoomInputEl = document.getElementById('camera-zoom');
+        const lblZoomEl = document.getElementById('lbl-zoom');
         if (!camSel || !zoomGroupEl || !zoomInputEl) return;
         const mode = camSel.value || 'follow';
         const active3d = Boolean(typeof is3DModeActive === 'function' && is3DModeActive());
@@ -50129,9 +50188,30 @@
         const isCustomEligible = (mode === 'custom' && (!IS_MOBILE_BROWSER || hasValidPath));
         const isCustomDrone = (isCustomEligible && active3d && typeof customCamState !== 'undefined' && customCamState.subMode === 'drone');
         const isCustomRail = (isCustomEligible && !isCustomDrone);
-        const zoomActive = (mode === 'follow' || isCustomRail);
+        const isStatic3DZoom = (mode === 'static' && active3d);
+        const zoomActive = (mode === 'follow' || isCustomRail || isStatic3DZoom);
         zoomGroupEl.classList.toggle('group-disabled', !zoomActive);
         zoomInputEl.disabled = !zoomActive;
+        if (isStatic3DZoom) {
+            const off = clamp3DStaticZoomOffset(cam3dStaticZoomOffset);
+            cam3dStaticZoomOffset = off;
+            cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
+            zoomInputEl.min = '-1';
+            zoomInputEl.max = '2';
+            zoomInputEl.step = '0.1';
+            zoomInputEl.value = off.toFixed(1);
+            zoomInputEl.title = 'Relatívne priblíženie alebo oddialenie pohľadu Celá trasa v 3D (-1.0 = vyššie, 0.0 = Auto, +2.0 = bližšie; živý 3D náhľad)';
+            if (lblZoomEl) lblZoomEl.innerText = format3DStaticZoomOffsetLabel(off);
+        } else {
+            const fz = clampCameraFollowZoom(cameraFollowZoomVal);
+            cameraFollowZoomVal = fz;
+            zoomInputEl.min = '10';
+            zoomInputEl.max = '18';
+            zoomInputEl.step = '1';
+            zoomInputEl.value = String(fz);
+            zoomInputEl.title = 'Úroveň priblíženia mapy v režime sledovania čiary (10 = veľký nadhľad, 18 = detail)';
+            if (lblZoomEl) lblZoomEl.innerText = String(fz);
+        }
         if (IS_MOBILE_BROWSER && typeof syncMobStudioCameraPill === 'function') {
             syncMobStudioCameraPill();
         }
@@ -53469,7 +53549,8 @@
             routeAheadMode: normalizeRouteAheadMode(document.getElementById('route-ahead-mode')?.value),
             routeAheadColor: normalizeRouteAheadColor(document.getElementById('route-ahead-color')?.value),
             cameraMode: document.getElementById('camera-mode').value,
-            cameraZoom: document.getElementById('camera-zoom').value,
+            cameraZoom: String(getFollowCameraZoomVal()),
+            cam3dStaticZoomOffset: clamp3DStaticZoomOffset(cam3dStaticZoomOffset).toFixed(1),
             cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
             cam3dPitch: (IS_MOBILE_BROWSER && Number.isFinite(mobClinkPitchOverrideDeg))
                 ? String(Math.round(mobClinkPitchOverrideDeg))
@@ -60473,7 +60554,7 @@
                 ? estimate3DDroneLockedMaxZoom(srcMax)
                 : Math.min(srcMax, 16);
         } else if (cameraMode === 'follow' || cameraMode === 'custom') {
-            const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14') || 14;
+            const targetZoom = getFollowCameraZoomVal();
             const z3d = Math.max(8, targetZoom - 0.8);
             playbackMaxZ = Math.min(srcMax, Math.max(12, Math.ceil(z3d)));
         } else {
@@ -71869,7 +71950,7 @@
         const cfg3d = get3DCameraSettings();
         const fitPad3d = IS_MOBILE_BROWSER
             ? 42
-            : (isPcPortrait9x16Active() ? { top: 76, bottom: 88, left: 32, right: 32 } : 95);
+            : (isPcPortrait9x16Active() ? { top: 76, bottom: 88, left: 32, right: 32 } : 56);
         const initStaticBearing = get3DStaticInitialBearing(cfg3d);
         map3d.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
             padding: fitPad3d,
@@ -71877,11 +71958,13 @@
             bearing: initStaticBearing,
             duration: 0
         });
-        cam3dStaticZoom = map3d.getZoom();
+        cam3dStaticBaseZoom = map3d.getZoom();
+        cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
+        const appliedFitZoom = (cfg3d.cameraMode === 'static') ? cam3dStaticZoom : cam3dStaticBaseZoom;
         // Okamžité zarovnanie otočného bodu na cam3dStaticCenter eliminuje skok medzi predhriatím a 1. snímkou animácie
         map3d.jumpTo({
             center: cam3dStaticCenter,
-            zoom: cam3dStaticZoom,
+            zoom: appliedFitZoom,
             pitch: cfg3d.pitch,
             bearing: initStaticBearing
         });
@@ -72019,15 +72102,17 @@
             const initUploadBearing = get3DStaticInitialBearing(cfg3d);
             set3DCenterClamped(true);
             map3d.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
-                padding: IS_MOBILE_BROWSER ? 42 : (isPcPortrait9x16Active() ? { top: 76, bottom: 88, left: 32, right: 32 } : 95),
+                padding: IS_MOBILE_BROWSER ? 42 : (isPcPortrait9x16Active() ? { top: 76, bottom: 88, left: 32, right: 32 } : 56),
                 pitch: cfg3d.pitch,
                 bearing: initUploadBearing,
                 duration: 0
             });
-            cam3dStaticZoom = map3d.getZoom();
+            cam3dStaticBaseZoom = map3d.getZoom();
+            cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
+            const appliedUploadZoom = (cfg3d.cameraMode === 'static') ? cam3dStaticZoom : cam3dStaticBaseZoom;
             map3d.jumpTo({
                 center: cam3dStaticCenter,
-                zoom: cam3dStaticZoom,
+                zoom: appliedUploadZoom,
                 pitch: cfg3d.pitch,
                 bearing: initUploadBearing
             });
@@ -72243,7 +72328,7 @@
             try { map3d.resize(); } catch (e) {}
         }
         const cfg3d = get3DCameraSettings();
-        const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14');
+        const targetZoom = getFollowCameraZoomVal();
         const map3dEl = document.getElementById('map-3d');
         if (map3dEl) map3dEl.classList.remove('map-end-filter');
         if (head3dMarkerEl) head3dMarkerEl.classList.remove('head-3d-fading');
@@ -72648,7 +72733,18 @@
             if (is3DModeActive() && !isAnimating && !is3DIntroRunning && !is3DOutroRunning) {
                 sync3DBasemapMaxZoomIfNeeded(false);
                 if (map3d && map3dReady && cached3DCamSettings.cameraMode === 'static') {
-                    map3d.setBearing(get3DStaticInitialBearing(cached3DCamSettings));
+                    cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
+                    if (cam3dStaticCenter) {
+                        map3d.jumpTo({
+                            center: cam3dStaticCenter,
+                            zoom: cam3dStaticZoom,
+                            pitch: cached3DCamSettings.pitch,
+                            bearing: get3DStaticInitialBearing(cached3DCamSettings)
+                        });
+                    } else {
+                        map3d.setBearing(get3DStaticInitialBearing(cached3DCamSettings));
+                    }
+                    if (typeof sync3DHeadMarkerScreenPos === 'function') sync3DHeadMarkerScreenPos();
                 }
             }
         });
@@ -72966,6 +73062,8 @@
                     if (cam3dOrbitPeriodSlider) cam3dOrbitPeriodSlider.value = String(CAM3D_ORBIT_PERIOD_DEFAULT_SEC);
                     cam3dSideAngleDeg = 0;
                     cam3dOrbitStartAngleDeg = 0;
+                    cam3dStaticZoomOffset = 0;
+                    cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
                     if (cam3dSideAngleInput) cam3dSideAngleInput.value = '0';
                     cam3dSlopePitchEnabled = true;
                     if (cam3dIntroModeSel) cam3dIntroModeSel.value = 'fast';
@@ -73000,6 +73098,7 @@
                             map3d.setPitch(cached3DCamSettings.pitch);
                             if (cached3DCamSettings.cameraMode === 'static') {
                                 map3d.setBearing(get3DStaticInitialBearing(cached3DCamSettings));
+                                map3d.setZoom(cam3dStaticZoom);
                             }
                         }
                         if (prevRangeKm !== cached3DCamSettings.terrainRangeKm) {
@@ -73584,7 +73683,7 @@
 
         // Cieľový pohľad pri štarte na cieľovom 3D zoome (vynúti predhriatie zLock dlaždíc a z12 DEM)
         const startPt = pts[0];
-        const targetZoomSlider = parseInt(document.getElementById('camera-zoom')?.value || '14') || 14;
+        const targetZoomSlider = getFollowCameraZoomVal();
         const closeZoom = Math.max(ovZoom + 0.6, Math.max(8, Math.min(17.0, targetZoomSlider - 0.8)));
         const closePitch = Math.min(MAP3D_MAX_PITCH, Math.max(46, pitchLimitUnlocked ? (cfg3d.pitch || 58) : Math.min(64, cfg3d.pitch || 58)));
 
@@ -75387,7 +75486,7 @@
         if (!is3DCustomGlActive()) {
             revealFull3DFallbackRouteForOutro(pts);
         }
-        const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14') || 14;
+        const targetZoom = getFollowCameraZoomVal();
         const startZ3d = Math.max(12.2, Math.min(16.0, targetZoom - 0.8));
         if (map3d) {
             let previewCenter = [lastPt.lon, lastPt.lat];
@@ -75656,7 +75755,7 @@
         const rawCameraMode = document.getElementById('camera-mode').value;
         const useCustomRailPrep = (rawCameraMode === 'custom' && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
         const cameraMode = (rawCameraMode === 'custom') ? 'follow' : rawCameraMode;
-        const targetZoom = parseInt(document.getElementById('camera-zoom').value);
+        const targetZoom = getFollowCameraZoomVal();
 
         // Reset HUD (KLASIK aj MINI) a horného okna PROFIL na počiatočné hodnoty
         const startAltMeters = activePoints[0].ele || 0;
@@ -75813,7 +75912,7 @@
                 const eleSeedLat = initCustomPt ? initCustomPt.lat : cameraRailPoints[0].lat;
                 const isAirSeedNow = Boolean(!initCustomPt && typeof isAirActivity === 'function' && isAirActivity() && activePoints && activePoints[0]);
                 if (isAirSeedNow) {
-                    const seedZ = Math.max(8, (parseInt(document.getElementById('camera-zoom')?.value || '14', 10) || 14) - 0.8);
+                    const seedZ = Math.max(8, getFollowCameraZoomVal() - 0.8);
                     const airSeed = computeAirFollowCameraTargetEle(eleSeedLon, eleSeedLat, activePoints[0].ele || 0, exagStartNow, seedZ, cfgStart3d.pitch);
                     cam3dEle = airSeed.targetEle;
                     cam3dPrevEle = airSeed.targetEle;
@@ -75882,7 +75981,7 @@
         const useCustomDrone = (is3DModeActive() && rawCameraModeAnim === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC());
         const useCustomRail = (rawCameraModeAnim === 'custom' && !useCustomDrone && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
         const cameraMode = (rawCameraModeAnim === 'custom' || useTripodGimbal) ? 'follow' : (useTripodStatic || rawCameraModeAnim === 'tripod' ? 'static' : rawCameraModeAnim);
-        const targetZoom = parseInt(document.getElementById('camera-zoom').value);
+        const targetZoom = getFollowCameraZoomVal();
 
         const speedMode = document.getElementById('speed-mode').value;
         const constSpeedKmPerSec = parseFloat(document.getElementById('anim-speed').value) || 1.0;
@@ -83338,11 +83437,12 @@
                 // 4c. Kamera & 3D parametre
                 const camSel = document.getElementById('camera-mode');
                 if (camSel) camSel.value = 'follow';
+                cameraFollowZoomVal = clampCameraFollowZoom(plan.zoom);
                 const czEl = document.getElementById('camera-zoom');
                 if (czEl) {
-                    czEl.value = String(plan.zoom);
+                    czEl.value = String(cameraFollowZoomVal);
                     const lblZ = document.getElementById('lbl-zoom');
-                    if (lblZ) lblZ.innerText = String(plan.zoom);
+                    if (lblZ) lblZ.innerText = String(cameraFollowZoomVal);
                 }
                 // Orientácia 3D kamery vždy Za smerom jazdy (aj na zimnej mape, aby severné svahy nezakrývali zjazd)
                 if (IS_MOBILE_BROWSER && typeof clearMobileClinkPitchOverride === 'function') {
@@ -85377,6 +85477,7 @@
         routeAheadColor: '#e2e8f0',
         cameraMode: 'follow',
         cameraZoom: '14',
+        cam3dStaticZoomOffset: '0.0',
         cam3dOrientation: 'heading',
         cam3dPitch: '58',
         cam3dExaggeration: '1.4',
@@ -85520,7 +85621,8 @@
                 routeAheadMode: normalizeRouteAheadMode(document.getElementById('route-ahead-mode')?.value),
                 routeAheadColor: normalizeRouteAheadColor(document.getElementById('route-ahead-color')?.value),
                 cameraMode: document.getElementById('camera-mode').value,
-                cameraZoom: document.getElementById('camera-zoom').value,
+                cameraZoom: String(getFollowCameraZoomVal()),
+                cam3dStaticZoomOffset: clamp3DStaticZoomOffset(cam3dStaticZoomOffset).toFixed(1),
                 cam3dOrientation: cam3dOrientationSel ? cam3dOrientationSel.value : 'heading',
                 cam3dPitch: cam3dPitchInput ? String(Math.max(0, Math.min(MAP3D_STD_MAX_PITCH, parseInt(cam3dPitchInput.value, 10) || 58))) : '58',
                 cam3dExaggeration: (isAirActivity() && typeof airSavedGroundExagVal === 'number' && Number.isFinite(airSavedGroundExagVal)) ? airSavedGroundExagVal.toFixed(1) : (cam3dExagInput ? cam3dExagInput.value : '1.4'),
@@ -85812,10 +85914,14 @@
 
             // 5. Kamera, Zoom a Míľniky
             if (s.cameraZoom !== undefined) {
-                const cz = parseInt(s.cameraZoom) || 14;
-                document.getElementById('camera-zoom').value = cz;
-                document.getElementById('lbl-zoom').innerText = cz;
+                cameraFollowZoomVal = clampCameraFollowZoom(s.cameraZoom);
             }
+            if (s.cam3dStaticZoomOffset !== undefined) {
+                cam3dStaticZoomOffset = clamp3DStaticZoomOffset(s.cam3dStaticZoomOffset);
+            } else {
+                cam3dStaticZoomOffset = 0;
+            }
+            cam3dStaticZoom = getEffective3DStaticZoom(cam3dStaticBaseZoom);
             if (s.cameraMode !== undefined) {
                 const hasValidCustomPath = Boolean(typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
                 const allowDeferredProjectCustom = Boolean(opts && opts.deferTrailOverlapCheck && !IS_MOBILE_BROWSER);
@@ -85840,6 +85946,8 @@
                 if (IS_MOBILE_BROWSER && typeof syncMobStudioCameraPill === 'function') {
                     syncMobStudioCameraPill();
                 }
+            } else if (typeof syncZoomControlForCameraMode === 'function') {
+                syncZoomControlForCameraMode();
             }
             if (s.cam3dOrientation !== undefined && cam3dOrientationSel) {
                 if (s.cam3dOrientation === 'heading' || s.cam3dOrientation === 'north' || s.cam3dOrientation === 'orbit' || s.cam3dOrientation === 'orbit_ccw') {
@@ -88989,7 +89097,7 @@
         const pLast = ptCount > 1 ? rawPoints[ptCount - 1] : null;
         const active3d = Boolean(typeof is3DModeActive === 'function' && is3DModeActive());
         const isDrone = Boolean(active3d && customCamState.subMode === 'drone');
-        const zoomVal = document.getElementById('camera-zoom')?.value || '14';
+        const zoomVal = String(getFollowCameraZoomVal());
         const cfg3d = get3DCameraSettings();
         const durVal = document.getElementById('anim-duration')?.value || '60';
         const spdMode = document.getElementById('speed-mode')?.value || 'duration';
@@ -89047,7 +89155,7 @@
         const active3d = Boolean(typeof is3DModeActive === 'function' && is3DModeActive());
         const isDroneGhost = Boolean(active3d && customCamState.subMode === 'drone');
         const cfg3d = get3DCameraSettings();
-        const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14', 10) || 14;
+        const targetZoom = getFollowCameraZoomVal();
         const z3d = Math.max(8, targetZoom - 0.8);
         const exag = Math.max(1.0, cfg3d.exaggeration || 1.4);
         const pitchRad = Math.max(5, Math.min(MAP3D_MAX_PITCH, cfg3d.pitch || 58)) * DEG_TO_RAD;
@@ -91041,7 +91149,7 @@
             ccamDroneProbeLastGeo = null;
             // Režim 🛤️ Koľajnica (v 3D): živý 3D náhľad skutočnej dráhy objektívu kamery vo vzduchu (podľa Zoom, Pitch, Orientácie a Šikmého uhla)
             const sampled = customCamState.sampledCurve;
-            const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14', 10) || 14;
+            const targetZoom = getFollowCameraZoomVal();
             const z3d = Math.max(8, targetZoom - 0.8);
             const pitchDeg = cfg3d.pitch;
             const orient = cfg3d.orientation;
@@ -96990,7 +97098,7 @@ Klik = presunúť POI na presné súradnice fotky`;
 
         // 2. Presná kamera (2D aj 3D: Sledovať čiaru, Celá trasa, Vlastná Koľajnica aj 3D Dron)
         const rawCamMode = document.getElementById('camera-mode')?.value || 'follow';
-        const targetZoom = parseInt(document.getElementById('camera-zoom')?.value || '14', 10) || 14;
+        const targetZoom = getFollowCameraZoomVal();
         const useCustomDrone = (is3DModeActive() && rawCamMode === 'custom' && typeof isCustomCamDroneFlightActivePC === 'function' && isCustomCamDroneFlightActivePC());
         const useCustomRail = (rawCamMode === 'custom' && !useCustomDrone && typeof hasValidCustomCamPathPC === 'function' && hasValidCustomCamPathPC());
         const routeProg01 = (m.totalDistKm > 1e-6) ? Math.max(0, Math.min(1, pos.distKm / m.totalDistKm)) : u;
@@ -112960,7 +113068,7 @@ Potiahnite po trase pre posunutie`;
     // =========================================================================
     (function initVersionChangelogModal() {
         const CHANGELOG_VERSION = 'v2.642';
-        const CHANGELOG_RELEASE_SIG = 'v2.642-hf1';
+        const CHANGELOG_RELEASE_SIG = 'v2.642-hf2';
         const CHANGELOG_SEEN_KEY = 'cartolinka_changelog_seen_sig';
         const CHANGELOG_NEW_TAG_I18N = {
             sk: 'NOVÉ',
@@ -112987,7 +113095,7 @@ Potiahnite po trase pre posunutie`;
                 },
                 items: [
                     '<strong>Čas jedného okruhu krúženia v sekundách (<code>°/s | s / 360°</code> + <code>🔗 = Animácia</code>, PC &amp; Mobil):</strong> Na karte <em>3D Prelet &amp; Náklon</em> pri voľbe <em>Kamera → Celá trasa → Pomalé krúženie ↻/↺</em> pribudol prepínač režimu <strong><code>°/s | s / 360°</code></strong>. Umožňuje nastaviť presnú dĺžku jedného úplného obletu (<code>360°</code>) posuvníkom (<code>15–600 s</code>), ručným zadaním čísla (<code>10–1 200 s</code>) alebo jedným klikom na <strong><code>🔗 = Animácia</code></strong> (prevezme presnú dĺžku aktuálnej animácie so živým prepočtom napr. <code>90 s (4.0°/s)</code>).',
-                    '<strong>Počiatočný uhol krúženia (<code>-180° až +180°</code>, PC &amp; Mobil):</strong> Pri <em>Pomalom krúžení ↻/↺</em> sa posuvník pod orientáciou 3D kamery automaticky prepne na <strong>Počiatočný uhol</strong> (krok <code>5°</code>, živý 3D náhľad so svetovou stranou), s vlastnou oddelenou pamäťou od <em>Šikmého bočného uhla</em>, plnou podporou v <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code> aj <code>.clink</code>.',
+                    '<strong>Počiatočný uhol krúženia (<code>-180° až +180°</code>) &amp; jemný <code>Zoom (-1.0 až +2.0)</code> pre Celú trasu v 3D (PC &amp; Mobil):</strong> Pri <em>Pomalom krúžení ↻/↺</em> sa posuvník pod orientáciou 3D kamery prepne na <strong>Počiatočný uhol</strong> (krok <code>5°</code>, živý 3D náhľad so svetovou stranou) a pri voľbe <em>Celá trasa</em> v 3D sa odomkne aj posuvník <strong>Zoom</strong> (<code>Auto</code> / <code>-1.0 až +2.0</code>, krok <code>0.1</code>, užší východiskový výrez na PC) na doladenie priblíženia bez straty pamäte klasického zoomu. Plná podpora v <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code> aj <code>.clink</code>.',
                     '<strong>Bezšvový štart krúženia bez skoku &amp; plynulý <code>2,5 s</code> rozbeh (PC &amp; Mobil):</strong> Zarovnanie otočného bodu a uhla kamery už počas predhriatia (<code>0 px</code> skok pri prechode na 1. snímku) a hladký C² sínusový nábeh rýchlosti krúženia z <code>0°/s</code> s presnou kompenzáciou <code>360°</code> v režime <code>s / 360°</code>.',
                     '<strong>Viditeľnejší prístup do noviniek verzie (PC &amp; Mobil):</strong> Číslo verzie pod logom má teraz kontrastnú klikateľnú pilulku so šípkou <code>▾</code> a pri novej verzii zobrazí štítok <strong><code>NOVÉ</code></strong> na PC (resp. pulzujúcu bodku na mobile), ktorý po otvorení okna noviniek automaticky zmizne.'
                 ],
@@ -113104,7 +113212,7 @@ Potiahnite po trase pre posunutie`;
                 },
                 items: [
                     '<strong>Orbit Period Mode in Seconds (<code>°/s | s / 360°</code> + <code>🔗 = Animation</code>, PC &amp; Mobile):</strong> Added a <strong><code>°/s | s / 360°</code></strong> toggle inside the <em>3D Flight &amp; Pitch</em> card whenever <em>Camera → Full Route → Slow Orbit ↻/↺</em> is selected. Set the exact duration of one full <code>360°</code> orbit via slider (<code>15–600 s</code>), manual numeric input (<code>10–1,200 s</code>), or one click on <strong><code>🔗 = Animation</code></strong> to match the current total animation length (with live readout e.g. <code>90 s (4.0°/s)</code>).',
-                    '<strong>Initial Orbit Angle (<code>-180° to +180°</code>, PC &amp; Mobile):</strong> In <em>Slow Orbit ↻/↺</em> mode, the slider below 3D Camera Orientation dynamically switches to <strong>Initial Angle</strong> (<code>5°</code> steps, live 3D WYSIWYG preview with compass direction) with separate saved memory from <em>Side Offset Angle</em>, fully supported across <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code>, and <code>.clink</code>.',
+                    '<strong>Initial Orbit Angle (<code>-180° to +180°</code>) &amp; Fine <code>Zoom (-1.0 to +2.0)</code> for 3D Full Route (PC &amp; Mobile):</strong> In <em>Slow Orbit ↻/↺</em> mode, the slider below 3D Camera Orientation dynamically switches to <strong>Initial Angle</strong> (<code>5°</code> steps, live 3D WYSIWYG preview with compass direction), and the <strong>Zoom</strong> slider unlocks for 3D <em>Full Route</em> (<code>Auto</code> / <code>-1.0 to +2.0</code>, <code>0.1</code> steps, tighter default PC framing) with independent saved memory from follow zoom. Fully supported across <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code>, and <code>.clink</code>.',
                     '<strong>Jump-Free Orbit Prewarm &amp; Smooth <code>2.5 s</code> Ramp-Up (PC &amp; Mobile):</strong> Aligns the static camera pivot and starting bearing already during prewarm (<code>0 px</code> jump on frame 1) and applies a smooth C² sinusoidal acceleration from <code>0°/s</code> with exact <code>360°</code> period compensation in <code>s / 360°</code> mode.',
                     '<strong>Clearer Version Changelog Button (PC &amp; Mobile):</strong> The version number below the logo is now styled as a contrasting clickable pill with a <code>▾</code> caret and displays a smart <strong><code>NEW</code></strong> badge on PC (or pulsing dot on mobile) for unread updates, dismissing automatically once opened.'
                 ],
