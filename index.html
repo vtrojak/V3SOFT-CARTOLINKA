@@ -175,12 +175,90 @@
             color: #00f5ff;
             text-shadow: 0 0 8px rgba(0, 245, 255, 0.75);
         }
+        .app-version-meta-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+            line-height: 1;
+        }
+        .app-version-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            height: 16px;
+            padding: 0 5px 0 6px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.40);
+            box-sizing: border-box;
+            transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .app-version-badge:hover .app-version-pill {
+            background: rgba(0, 229, 255, 0.24);
+            border-color: rgba(0, 229, 255, 0.85);
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+        }
         .app-version-num {
-            font-size: 10px;
-            font-weight: 700;
-            color: #aaa;
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #b9f6ff;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
+            line-height: 1;
+        }
+        .app-version-caret {
+            font-size: 8.5px;
+            line-height: 1;
+            color: #7eeeff;
+            opacity: 0.92;
+            transform: translateY(-0.5px);
+            transition: transform 0.16s ease, color 0.16s ease;
+        }
+        .app-version-badge:hover .app-version-caret {
+            color: #ffffff;
+            transform: translateY(0.5px);
+        }
+        .app-version-new-tag {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            height: 16px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+            border: 1px solid #ffd54f;
+            color: #ffffff;
+            font-size: 8.5px;
+            font-weight: 900;
+            letter-spacing: 0.45px;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 0 7px rgba(255, 152, 0, 0.55);
+            box-sizing: border-box;
+            animation: verNewPulse 2.4s ease-in-out infinite;
+        }
+        .app-version-badge.has-unread-changelog .app-version-new-tag {
+            display: inline-flex;
+        }
+        .app-version-unread-dot {
+            display: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffab00;
+            box-shadow: 0 0 6px rgba(255, 171, 0, 0.95);
+            flex-shrink: 0;
+            animation: verDotPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes verNewPulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 152, 0, 0.45); filter: brightness(1); }
+            50% { box-shadow: 0 0 11px rgba(255, 193, 7, 0.90); filter: brightness(1.10); }
+        }
+        @keyframes verDotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.84); }
         }
         .control-group {
             display: flex;
@@ -15048,7 +15126,10 @@
         }
         body.pc-studio-cp #controls .app-version-num {
             font-size: 9.5px;
-            color: var(--cp-text-muted);
+            color: #c8f7ff;
+        }
+        body.pc-studio-cp #controls .app-version-badge:hover .app-version-num {
+            color: #ffffff;
         }
 
         .cp-top-btn {
@@ -17590,9 +17671,31 @@
             color: #0284c7 !important;
             text-shadow: none !important;
         }
+        body.pc-studio-cp.cp-theme-ice #controls .app-version-pill {
+            background: rgba(2, 132, 199, 0.10) !important;
+            border-color: rgba(2, 132, 199, 0.42) !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #controls .app-version-badge:hover .app-version-pill {
+            background: rgba(2, 132, 199, 0.20) !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 2px 7px rgba(2, 132, 199, 0.24) !important;
+        }
         body.pc-studio-cp.cp-theme-ice #controls .app-version-num {
-            color: #475569 !important;
+            color: #0369a1 !important;
             text-shadow: none !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #controls .app-version-caret {
+            color: #0284c7 !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #controls .app-version-badge:hover .app-version-num,
+        body.pc-studio-cp.cp-theme-ice #controls .app-version-badge:hover .app-version-caret {
+            color: #0c4a6e !important;
+        }
+        body.pc-studio-cp.cp-theme-ice #controls .app-version-new-tag {
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+            border-color: #fb923c !important;
+            color: #ffffff !important;
+            box-shadow: 0 1px 6px rgba(234, 88, 12, 0.35) !important;
         }
         body.pc-studio-cp.cp-theme-ice #controls .cp-top-btn,
         body.pc-studio-cp.cp-theme-ice #controls #btn-info,
@@ -18359,9 +18462,33 @@
         body.pc-studio-cp.cp-theme-retro #controls .app-version-title .brand-carto {
             color: var(--retro-main) !important;
         }
-        body.pc-studio-cp.cp-theme-retro #controls .app-version-num {
-            color: var(--retro-muted) !important;
-            text-shadow: 0 0 4px var(--retro-glow-32);
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-pill {
+            background: #000000 !important;
+            border: 1px solid var(--retro-border-mid) !important;
+            border-radius: 2px !important;
+            box-shadow: inset 0 0 5px var(--retro-glow-12) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-badge:hover .app-version-pill {
+            background: var(--retro-glow-18) !important;
+            border-color: var(--retro-bright) !important;
+            box-shadow: 0 0 8px var(--retro-glow-55) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-num,
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-caret {
+            color: var(--retro-main) !important;
+            text-shadow: 0 0 4px var(--retro-glow-32) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-badge:hover .app-version-num,
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-badge:hover .app-version-caret {
+            color: var(--retro-bright) !important;
+        }
+        body.pc-studio-cp.cp-theme-retro #controls .app-version-new-tag {
+            background: var(--retro-main) !important;
+            border: 1px solid var(--retro-bright) !important;
+            border-radius: 2px !important;
+            color: #000000 !important;
+            text-shadow: none !important;
+            box-shadow: 0 0 8px var(--retro-glow-65) !important;
         }
         body.pc-studio-cp.cp-theme-retro .cp-file-pill {
             background: #000000 !important;
@@ -19258,10 +19385,33 @@
             letter-spacing: 0.3px;
             white-space: nowrap;
         }
+        body.is-mobile-browser.mob-studio-v25 #controls .app-version-meta-row {
+            margin-top: 2px;
+        }
+        body.is-mobile-browser.mob-studio-v25 #controls .app-version-pill {
+            height: 16px;
+            padding: 0 5px 0 6px;
+            gap: 3px;
+            background: rgba(0, 229, 255, 0.13);
+            border: 1px solid rgba(0, 229, 255, 0.44);
+        }
         body.is-mobile-browser.mob-studio-v25 #controls .app-version-num {
-            font-size: 9.5px !important;
-            color: var(--mob-text-muted) !important;
-            letter-spacing: 0.6px;
+            font-size: 9px !important;
+            color: #c8f7ff !important;
+            letter-spacing: 0.45px;
+        }
+        body.is-mobile-browser.mob-studio-v25 #controls .app-version-caret {
+            font-size: 8.5px !important;
+            color: #7eeeff !important;
+        }
+        body.is-mobile-browser.mob-studio-v25 #controls .app-version-new-tag {
+            display: none !important;
+        }
+        body.is-mobile-browser.mob-studio-v25 #controls .app-version-badge.has-unread-changelog .app-version-unread-dot {
+            display: inline-block;
+        }
+        body.is-mobile-browser.mob-studio-v25 #controls .app-version-badge.has-unread-changelog .app-version-pill {
+            border-color: rgba(255, 193, 7, 0.72);
         }
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-title {
             color: #0f172a !important;
@@ -19274,6 +19424,21 @@
         body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-title .brand-linka {
             color: #0284c7 !important;
             text-shadow: none !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-pill {
+            background: rgba(2, 132, 199, 0.11) !important;
+            border-color: rgba(2, 132, 199, 0.42) !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-badge.has-unread-changelog .app-version-pill {
+            border-color: #ea580c !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-num,
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-caret {
+            color: #0369a1 !important;
+        }
+        body.is-mobile-browser.mob-studio-v25.mob-theme-ice #controls .app-version-unread-dot {
+            background: #ea580c !important;
+            box-shadow: 0 0 5px rgba(234, 88, 12, 0.75) !important;
         }
 
         .mob-s-top-btn {
@@ -22932,7 +23097,14 @@
         <div id="controls-staging-pool" hidden aria-hidden="true">
             <div class="app-version-badge" id="btn-app-changelog" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="changelog-modal-overlay" title="Zobraziť zmeny a novinky verzie">
                 <span class="app-version-title">V3SOFT <span class="brand-carto">Carto</span><span class="brand-linka">Linka</span></span>
-                <span class="app-version-num">v2.642</span>
+                <span class="app-version-meta-row">
+                    <span class="app-version-pill">
+                        <span class="app-version-unread-dot" aria-hidden="true"></span>
+                        <span class="app-version-num">v2.642</span>
+                        <span class="app-version-caret" aria-hidden="true">▾</span>
+                    </span>
+                    <span class="app-version-new-tag" id="app-version-new-tag">NOVÉ</span>
+                </span>
             </div>
             <button id="btn-info" type="button" title="Informácie o aplikácii">ℹ️ INFO</button>
             <button id="btn-help" type="button" title="Zobraziť podrobný návod a vysvetlenie všetkých nastavení aplikácie">❓ HELP</button>
@@ -112638,6 +112810,18 @@ Potiahnite po trase pre posunutie`;
     // =========================================================================
     (function initVersionChangelogModal() {
         const CHANGELOG_VERSION = 'v2.642';
+        const CHANGELOG_RELEASE_SIG = 'v2.642';
+        const CHANGELOG_SEEN_KEY = 'cartolinka_changelog_seen_sig';
+        const CHANGELOG_NEW_TAG_I18N = {
+            sk: 'NOVÉ',
+            cz: 'NOVÉ',
+            en: 'NEW',
+            pl: 'NOWE',
+            de: 'NEU',
+            fr: 'NOUVEAU',
+            es: 'NUEVO',
+            pt: 'NOVO'
+        };
         const CHANGELOG_DATA = {
             sk: {
                 badgeTitle: 'Zobraziť zmeny a novinky verzie',
@@ -112651,7 +112835,8 @@ Potiahnite po trase pre posunutie`;
                 items: [
                     '<strong>Čas jedného okruhu krúženia v sekundách (<code>°/s | s / 360°</code> + <code>🔗 = Animácia</code>, PC &amp; Mobil):</strong> Na karte <em>3D Prelet &amp; Náklon</em> pri voľbe <em>Kamera → Celá trasa → Pomalé krúženie ↻/↺</em> pribudol prepínač režimu <strong><code>°/s | s / 360°</code></strong>. Umožňuje nastaviť presnú dĺžku jedného úplného obletu (<code>360°</code>) posuvníkom (<code>15–600 s</code>), ručným zadaním čísla (<code>10–1 200 s</code>) alebo jedným klikom na <strong><code>🔗 = Animácia</code></strong> (prevezme presnú dĺžku aktuálnej animácie so živým prepočtom napr. <code>90 s (4.0°/s)</code>).',
                     '<strong>Počiatočný uhol krúženia (<code>-180° až +180°</code>, PC &amp; Mobil):</strong> Pri <em>Pomalom krúžení ↻/↺</em> sa posuvník pod orientáciou 3D kamery automaticky prepne na <strong>Počiatočný uhol</strong> (krok <code>5°</code>, živý 3D náhľad so svetovou stranou), s vlastnou oddelenou pamäťou od <em>Šikmého bočného uhla</em>, plnou podporou v <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code> aj <code>.clink</code>.',
-                    '<strong>Bezšvový štart krúženia bez skoku &amp; plynulý <code>2,5 s</code> rozbeh (PC &amp; Mobil):</strong> Zarovnanie otočného bodu a uhla kamery už počas predhriatia (<code>0 px</code> skok pri prechode na 1. snímku) a hladký C² sínusový nábeh rýchlosti krúženia z <code>0°/s</code> s presnou kompenzáciou <code>360°</code> v režime <code>s / 360°</code>.'
+                    '<strong>Bezšvový štart krúženia bez skoku &amp; plynulý <code>2,5 s</code> rozbeh (PC &amp; Mobil):</strong> Zarovnanie otočného bodu a uhla kamery už počas predhriatia (<code>0 px</code> skok pri prechode na 1. snímku) a hladký C² sínusový nábeh rýchlosti krúženia z <code>0°/s</code> s presnou kompenzáciou <code>360°</code> v režime <code>s / 360°</code>.',
+                    '<strong>Viditeľnejší prístup do noviniek verzie (PC &amp; Mobil):</strong> Číslo verzie pod logom má teraz kontrastnú klikateľnú pilulku so šípkou <code>▾</code> a pri novej verzii zobrazí štítok <strong><code>NOVÉ</code></strong> na PC (resp. pulzujúcu bodku na mobile), ktorý po otvorení okna noviniek automaticky zmizne.'
                 ],
                 previous: [
                     {
@@ -112764,7 +112949,8 @@ Potiahnite po trase pre posunutie`;
                 items: [
                     '<strong>Orbit Period Mode in Seconds (<code>°/s | s / 360°</code> + <code>🔗 = Animation</code>, PC &amp; Mobile):</strong> Added a <strong><code>°/s | s / 360°</code></strong> toggle inside the <em>3D Flight &amp; Pitch</em> card whenever <em>Camera → Full Route → Slow Orbit ↻/↺</em> is selected. Set the exact duration of one full <code>360°</code> orbit via slider (<code>15–600 s</code>), manual numeric input (<code>10–1,200 s</code>), or one click on <strong><code>🔗 = Animation</code></strong> to match the current total animation length (with live readout e.g. <code>90 s (4.0°/s)</code>).',
                     '<strong>Initial Orbit Angle (<code>-180° to +180°</code>, PC &amp; Mobile):</strong> In <em>Slow Orbit ↻/↺</em> mode, the slider below 3D Camera Orientation dynamically switches to <strong>Initial Angle</strong> (<code>5°</code> steps, live 3D WYSIWYG preview with compass direction) with separate saved memory from <em>Side Offset Angle</em>, fully supported across <em>Timeline</em>, <code>LocalStorage</code>, <code>Undo/Redo</code>, and <code>.clink</code>.',
-                    '<strong>Jump-Free Orbit Prewarm &amp; Smooth <code>2.5 s</code> Ramp-Up (PC &amp; Mobile):</strong> Aligns the static camera pivot and starting bearing already during prewarm (<code>0 px</code> jump on frame 1) and applies a smooth C² sinusoidal acceleration from <code>0°/s</code> with exact <code>360°</code> period compensation in <code>s / 360°</code> mode.'
+                    '<strong>Jump-Free Orbit Prewarm &amp; Smooth <code>2.5 s</code> Ramp-Up (PC &amp; Mobile):</strong> Aligns the static camera pivot and starting bearing already during prewarm (<code>0 px</code> jump on frame 1) and applies a smooth C² sinusoidal acceleration from <code>0°/s</code> with exact <code>360°</code> period compensation in <code>s / 360°</code> mode.',
+                    '<strong>Clearer Version Changelog Button (PC &amp; Mobile):</strong> The version number below the logo is now styled as a contrasting clickable pill with a <code>▾</code> caret and displays a smart <strong><code>NEW</code></strong> badge on PC (or pulsing dot on mobile) for unread updates, dismissing automatically once opened.'
                 ],
                 previous: [
                     {
@@ -112868,6 +113054,7 @@ Potiahnite po trase pre posunutie`;
         };
 
         const badgeBtn = document.getElementById('btn-app-changelog');
+        const newTagEl = document.getElementById('app-version-new-tag');
         const overlayEl = document.getElementById('changelog-modal-overlay');
         const closeBtn = document.getElementById('btn-close-changelog');
         const titleEl = document.getElementById('changelog-modal-title');
@@ -112882,6 +113069,30 @@ Potiahnite po trase pre posunutie`;
         const historyListEl = document.getElementById('changelog-history-list');
         if (!badgeBtn || !overlayEl) return;
 
+        let isChangelogUnread = true;
+        try {
+            isChangelogUnread = (localStorage.getItem(CHANGELOG_SEEN_KEY) !== CHANGELOG_RELEASE_SIG);
+        } catch (err) {
+            isChangelogUnread = true;
+        }
+
+        function syncChangelogUnreadBadge() {
+            const lang = (typeof getAppLang === 'function') ? getAppLang() : 'sk';
+            if (newTagEl) {
+                newTagEl.textContent = CHANGELOG_NEW_TAG_I18N[lang] || CHANGELOG_NEW_TAG_I18N.en;
+            }
+            badgeBtn.classList.toggle('has-unread-changelog', Boolean(isChangelogUnread));
+        }
+
+        function markChangelogAsSeen() {
+            if (!isChangelogUnread) return;
+            isChangelogUnread = false;
+            try {
+                localStorage.setItem(CHANGELOG_SEEN_KEY, CHANGELOG_RELEASE_SIG);
+            } catch (err) {}
+            syncChangelogUnreadBadge();
+        }
+
         function getChangelogPack() {
             const lang = (typeof getAppLang === 'function') ? getAppLang() : 'sk';
             return (lang === 'sk' || lang === 'cz') ? CHANGELOG_DATA.sk : CHANGELOG_DATA.en;
@@ -112891,6 +113102,7 @@ Potiahnite po trase pre posunutie`;
             const pack = getChangelogPack();
             badgeBtn.title = pack.badgeTitle;
             badgeBtn.setAttribute('aria-label', `${pack.badgeTitle} (${CHANGELOG_VERSION})`);
+            syncChangelogUnreadBadge();
             if (titleEl) titleEl.textContent = pack.modalTitle;
             if (closeBtn) {
                 closeBtn.textContent = pack.closeBtn;
@@ -112931,6 +113143,7 @@ Potiahnite po trase pre posunutie`;
         }
 
         function openChangelogModal() {
+            markChangelogAsSeen();
             syncChangelogModalUI();
             overlayEl.classList.add('open');
         }
