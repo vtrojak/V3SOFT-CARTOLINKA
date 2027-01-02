@@ -59215,7 +59215,13 @@
         }
         if (cam3dOrbitSpeedInput) {
             cam3dOrbitSpeedInput.disabled = !isRotSpeedActive || useOrbitPeriodUi;
-            cam3dOrbitSpeedInput.style.display = useOrbitPeriodUi ? 'none' : '';
+            const mobOrbitWrap = cam3dOrbitSpeedInput.closest('.mob-slider-wrap');
+            if (mobOrbitWrap) {
+                mobOrbitWrap.style.display = useOrbitPeriodUi ? 'none' : '';
+                cam3dOrbitSpeedInput.style.display = '';
+            } else {
+                cam3dOrbitSpeedInput.style.display = useOrbitPeriodUi ? 'none' : '';
+            }
         }
         if (cam3dOrbitPeriodBox) {
             cam3dOrbitPeriodBox.style.display = useOrbitPeriodUi ? 'flex' : 'none';
@@ -109944,6 +109950,10 @@ Potiahnite po trase pre posunutie`;
             btnMinus.addEventListener('click', () => stepBy(-1));
             btnPlus.addEventListener('click', () => stepBy(1));
 
+            if (slider.style.display === 'none') {
+                wrap.style.display = 'none';
+                slider.style.display = '';
+            }
             slider.parentNode.insertBefore(wrap, slider);
             wrap.appendChild(btnMinus);
             tapArea.appendChild(slider);
